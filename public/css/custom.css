@@ -1,0 +1,17 @@
+/* --------------------- Login Page --------------------- */
+.login-div-custom{
+    /*background-color: #354f9e !important;*/
+    background-color: #354f9e !important;
+}
+.login-logo-custom{
+    background-color: #ffffff;
+}
+.custom-text-color{
+    color: #cba052;
+}
+.login-submit-btn{
+    background-color: #cba052;
+}
+.login-text-custom{
+    color: #cba052 !important;
+}
