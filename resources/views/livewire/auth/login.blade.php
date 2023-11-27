@@ -1,4 +1,4 @@
-<main>
+<main class="login-main-custom">
     <title>{{env('APP_NAME')}} - Sign In page</title>
     <!-- Section -->
     <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">
@@ -9,37 +9,37 @@
                 data-background-lg="/assets/img/illustrations/bg-image-dentist-10.svg">--}}
             <div wire:ignore.self class="row justify-content-center form-bg-image">
                 <div class="col-12 d-flex align-items-center justify-content-center">
-                    <div class="bg-white shadow-soft border rounded border-light p-4 p-lg-5 w-100 fmxw-500 login-div-custom">
-                        <div class="col-12 d-flex align-items-center justify-content-center mb-2">
-                            <img class="rounded login-logo-custom" alt="Image placeholder" width="200" src="/assets/img/illustrations/University-Logo-Vertical.png">
+                    <div class="bg-white shadow-lg border rounded border-white p-4 p-lg-5 w-100 fmxw-500 login-div-custom">
+                        <div class="col-12 d-flex align-items-center justify-content-center mb-3">
+                            <img class="rounded login-logo-custom" alt="Image placeholder" width="250" src="/assets/img/illustrations/University-Logo-White-Vertical.png">
                         </div>
                         <div class="text-center text-md-center mb-4 mt-md-0">
-                            <h1 class="mb-1 h2 text-white">{{env('APP_NAME')}}</h1>
-                            <p class="mb-0 h6 custom-text-color">{{env('TAG_LINE')}}</p>
+                            <h1 class="mb-2 h2 text-gray-700">{{env('APP_NAME')}}</h1>
+                            <p class="mb-0 h6 login-header-text fw-bolder">{{env('TAG_LINE')}}</p>
                         </div>
                         @error('systemFeedback')
-                        <div class="text-center text-md-center mb-4 mt-md-0 text-warning">
+                        <div class="text-center text-md-center mb-4 mt-md-0 text-secondary">
                             <p>{{$message}}</p>
                         </div>
                         @enderror
                         <form wire:submit.prevent="login" action="#" class="mt-4" method="POST" autocomplete="off">
                             <!-- Form -->
-                            <div class="form-group mb-4 text-white">
+                            <div class="form-group mb-4 text-gray-700">
                                 <label for="email">Your Username</label>
                                 <div class="input-group">
                                     <span class="input-group-text" id="basic-addon1">
                                         <i class="fas fa-user mx-1"></i>
                                     </span>
-                                    <input wire:model="username" type="text" class="form-control"
-                                        placeholder="E.g. jdoe" id="username" autofocus required>
+                                    <input wire:model="email" type="text" class="form-control"
+                                        placeholder="E.g. jdoe" id="email" autofocus required>
                                 </div>
-                                @error('username') <div wire:key="form" class="invalid-feedback"> {{$message}} </div>
+                                @error('email') <div wire:key="form" class="invalid-feedback"> {{$message}} </div>
                                 @enderror
                             </div>
                             <!-- End of Form -->
                             <div class="form-group">
                                 <!-- Form -->
-                                <div class="form-group mb-4 text-white">
+                                <div class="form-group mb-4 text-gray-700">
                                     <label for="password">Your Password</label>
                                     <div class="input-group">
                                         <span class="input-group-text" id="basic-addon2"><svg
@@ -69,12 +69,19 @@
                                 </a>
                             </div>
                             <div>
-                                <a href="{{ env('FORGOT_PASSWORD_STAFF_URL') }}" target="_blank" class="small text-right text-white">Forgot password?</a>
+                                <a href="{{ env('FORGOT_PASSWORD_STAFF_URL') }}" target="_blank" class="small text-right text-gray-700">Forgot password?</a>
                             </div>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
-                            <span class="fw-normal text-gray-200">
-                                {{env('ICTS_NAME')}}
+                            <a href="#">
+                                <small class="fw-bold text-gray-500">
+                                View our policy
+                                </small>
+                            </a>
+                        </div>
+                        <div class="d-flex justify-content-center align-items-center mt-3">
+                            <span class="fw-bold text-gray-600">
+                                &copy; <?=date('Y');?> {{env('ICTS_NAME')}}
                             </span>
                         </div>
                     </div>

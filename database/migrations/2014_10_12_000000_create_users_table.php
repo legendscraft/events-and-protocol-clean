@@ -14,18 +14,23 @@ class CreateUsersTable extends Migration
     public function up()
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->increments('id')->unique();
-            $table->string('first_name')->nullable();
+            $table->id();
             $table->string('last_name')->nullable();
+            $table->string('other_names');
             $table->string('gender')->nullable();
-            $table->string('email')->unique();
+            $table->string('username');
+            $table->string('email')->unique()->nullable();
+            $table->unsignedBigInteger('user_type');
             $table->string('password');
             $table->string('address')->nullable();
             $table->string('number')->nullable();
             $table->string('city')->nullable();
             $table->string('ZIP')->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->rememberToken()->unique();
+            $table->boolean('active')->default(true);
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('deactivated_by')->nullable();
+            $table->rememberToken();
             $table->timestamps();
         });
     }

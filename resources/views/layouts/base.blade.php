@@ -24,11 +24,11 @@
     @endif
 
     <!-- Favicons -->
-    <link rel="apple-touch-icon" href="../../assets/img/favicon/dr-ganda-icon.png" sizes="180x180">
-    <link rel="icon" href="../../assets/img/favicon/dr-ganda-icon.png" sizes="32x32" type="image/png">
-    <link rel="icon" href="../../assets/img/favicon/dr-ganda-icon.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/img/favicon/Starthmore-Logo-Colour-new.gif" sizes="180x180">
+    <link rel="icon" href="../../assets/img/favicon/Starthmore-Logo-Colour-new.gif" sizes="32x32" type="image/png">
+    <link rel="icon" href="../../assets/img/favicon/Starthmore-Logo-Colour-new.gif" sizes="16x16" type="image/png">
     <link rel="mask-icon" href="../../assets/img/favicon/safari-pinned-tab.svg" color="#563d7c">
-    <link rel="icon" href="../../assets/img/favicon/dr-ganda-icon.png">
+    <link rel="icon" href="../../assets/img/favicon/Starthmore-Logo-Colour-new.gif">
     <meta name="msapplication-config" content="../../assets/img/favicons/browserconfig.xml">
     <meta name="theme-color" content="#563d7c">
     <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
@@ -48,6 +48,10 @@
     <link type="text/css" href="/css/volt.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link type="text/css" href="/css/custom.css" rel="stylesheet">
+    <!-- DataTables -->
+    <link type="text/css" href="/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
+    <link type="text/css" href="/assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css" rel="stylesheet">
 
     @livewireStyles
 
@@ -82,6 +86,28 @@
     <!-- Volt JS -->
     <script src="/assets/js/volt.js"></script>
 
+    <!-- jQuery | jQuery UI 1.11.4 | DataTables  & Plugins | ChartJS-->
+    <!-- jQuery -->
+    <script src="/assets/plugins/jquery/jquery.min.js"></script>
+    <!-- jQuery UI 1.11.4 -->
+    <script src="/assets/plugins/jquery-ui/jquery-ui.min.js"></script>
+    <!-- DataTables  & Plugins -->
+    <script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="/assets/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+    <script src="/assets/plugins/datatables-responsive/js/responsive.bootstrap4.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/dataTables.buttons.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.bootstrap4.js"></script>
+    <script src="/assets/plugins/jszip/jszip.min.js"></script>
+    <script src="/assets/plugins/pdfmake/pdfmake.js"></script>
+    <script src="/assets/plugins/pdfmake/vfs_fonts.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.html5.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.print.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.colVis.js"></script>
+    <!-- ChartJS -->
+    <script src="/assets/plugins/chart.js/Chart.min.js"></script>
+
+
     @if(env('IS_DEMO'))
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=UA-141734189-6"></script>
@@ -92,14 +118,16 @@
         gtag('config', 'UA-141734189-6');
         </script>
         <!-- Google Tag Manager -->
-        <script>(function (w, d, s, l, i) {
+        <script>
+            (function (w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
             'gtm.start':
                 new Date().getTime(), event: 'gtm.js'
             }); var f = d.getElementsByTagName(s)[0],
             j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
                 'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-THQTXJ7');</script>
+            })(window, document, 'script', 'dataLayer', 'GTM-THQTXJ7');
+        </script>
         <!-- End Google Tag Manager -->
     @endif
 

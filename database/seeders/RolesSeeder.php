@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Seeders;
+
+use Carbon\Carbon;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class RolesSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $data = [
+            ['name' => 'Admin', 'display_name' => 'Administrator', 'description' => 'Administrator Role', 'created_by' => 1, 'created_at' => Carbon::parse(date('Y-m-d H:i:s')),'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))],
+            ['name' => 'EventsAdmin', 'display_name' => 'EventsAdmin', 'description' => 'EventsAdmin Role', 'created_by' => 1, 'created_at' => Carbon::parse(date('Y-m-d H:i:s')),'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))],
+            ['name' => 'EventsFacilitator', 'display_name' => 'EventsFacilitator', 'description' => 'EventsFacilitator Role', 'created_by' => 1, 'created_at' => Carbon::parse(date('Y-m-d H:i:s')),'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))],
+            ['name' => 'HoD', 'display_name' => 'HoD', 'description' => 'HoD Role', 'created_by' => 1, 'created_at' => Carbon::parse(date('Y-m-d H:i:s')),'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))],
+            ['name' => 'BasicUser', 'display_name' => 'BasicUser', 'description' => 'BasicUser Role', 'created_by' => 1, 'created_at' => Carbon::parse(date('Y-m-d H:i:s')),'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))],
+        ];
+
+        DB::table('roles')->insert($data);
+    }
+}

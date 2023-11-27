@@ -54,24 +54,21 @@ Route::get('/upgrade-to-pro', UpgradeToPro::class)->name('upgrade-to-pro');
 Route::middleware('auth')->group(function () {
 
     # -------------------------------------- System routes --------------------------------------
-    Route::get('/appointments', \App\Http\Livewire\AppointmentsCalendar::class)->name('appointments');
-    Route::get('/create-patient', \App\Http\Livewire\Patients\Create::class)->name('create-patient');
-
-    # -------------------------------------- Template routes --------------------------------------
-    Route::get('/profile', Profile::class)->name('profile');
-    Route::get('/profile-example', ProfileExample::class)->name('profile-example');
-    Route::get('/users', Users::class)->name('users');
-    Route::get('/login-example', LoginExample::class)->name('login-example');
-    Route::get('/register-example', RegisterExample::class)->name('register-example');
-    Route::get('/forgot-password-example', ForgotPasswordExample::class)->name('forgot-password-example');
-    Route::get('/reset-password-example', ResetPasswordExample::class)->name('reset-password-example');
+    # Dashboard
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
-    Route::get('/transactions', Transactions::class)->name('transactions');
-    Route::get('/bootstrap-tables', BootstrapTables::class)->name('bootstrap-tables');
-    Route::get('/lock', Lock::class)->name('lock');
-    Route::get('/buttons', Buttons::class)->name('buttons');
-    Route::get('/notifications', Notifications::class)->name('notifications');
-    Route::get('/forms', Forms::class)->name('forms');
-    Route::get('/modals', Modals::class)->name('modals');
-    Route::get('/typography', Typography::class)->name('typography');
+
+    # Departments
+    Route::get('/department', \App\Http\Livewire\Department\Index::class)->name('department');
+    Route::get('/create-department', \App\Http\Livewire\Department\Create::class)->name('create-department');
+    Route::get('/edit-department/{id}', \App\Http\Livewire\Department\Edit::class)->name('edit-department');
+
+    # Users
+    Route::get('/users', \App\Http\Livewire\User\Index::class)->name('users');
+    Route::get('/create-user', \App\Http\Livewire\User\Create::class)->name('create-user');
+    Route::get('/edit-user/{id}', \App\Http\Livewire\User\Edit::class)->name('edit-user');
+    Route::get('/profile', Profile::class)->name('profile');
+
+    # Roles
+    Route::get('/roles', \App\Http\Livewire\Role\Index::class)->name('roles');
+    Route::get('/show-role/{id}', \App\Http\Livewire\Role\Show::class)->name('show-role');
 });

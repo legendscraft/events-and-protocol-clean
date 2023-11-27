@@ -1,17 +1,43 @@
 /* --------------------- Login Page --------------------- */
-.login-div-custom{
-    /*background-color: #354f9e !important;*/
+.login-main-custom{
     background-color: #354f9e !important;
 }
+.login-div-custom{
+    /*background-color: #cba052 !important;*/
+    background-color: #ffffff !important;
+    /*-webkit-box-shadow: 0 0 10px #EFE3CB !important;
+    box-shadow: 0 0 10px #EFE3CB !important;*/
+}
 .login-logo-custom{
-    background-color: #ffffff;
+    /*background-color: #ffffff;*/
+    background-color: #354f9e;
 }
 .custom-text-color{
+    /*color: #354f9e;*/
     color: #cba052;
 }
 .login-submit-btn{
-    background-color: #cba052;
+    /*background-color: #cba052;*/
+    background-color: #354f9e;
 }
 .login-text-custom{
     color: #cba052 !important;
+}
+.login-header-text{
+    color: #cba052 !important;
+}
+/* --------------------- Side Nav --------------------- */
+.side-nav-custom{
+    background-color: #354f9e!important;
+}
+/* --------------------- Footer --------------------- */
+.footer-custom{
+    background-color: #cba052 !important;
+}
+.top-bar-div-custom{
+    background-color: #e03c31!important;
+}
+/* --------------------- Profile Page --------------------- */
+.profile-photo-custom{
+    background-color: #cba052 !important;
 }

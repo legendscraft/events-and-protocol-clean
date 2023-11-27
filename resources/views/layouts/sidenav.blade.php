@@ -1,4 +1,4 @@
-<nav id="sidebarMenu" class="sidebar d-lg-block bg-info text-white collapse" data-simplebar>
+<nav id="sidebarMenu" class="sidebar d-lg-block bg-info text-white collapse side-nav-custom" data-simplebar>
   <div class="sidebar-inner px-2 pt-3">
     <ul class="nav flex-column pt-3 pt-md-0">
       {{--<li class="nav-item text-center">
@@ -6,13 +6,14 @@
             <img class="rounded bg-success text-center" alt="Image placeholder" width="100" src="/assets/img/illustrations/dr.ganda.logo.png">
         </a>
       </li>--}}
-      <li class="nav-item text-center bg-white border border-3 border-gray-200 rounded-3 mb-2">
+      <li class="nav-item text-center mb-2">
           <a href="/dashboard">
-            <img class="rounded text-center" alt="Image placeholder" width="150" src="/assets/img/illustrations/dr.ganda.logo.png">
+            <img class="rounded text-center" alt="Image placeholder" width="250" src="/assets/img/illustrations/University-Logo-White-Vertical.png">
           </a>
-          <p class="mt-2 ms-1 sidebar-text h6 text-gray-600">
+          <h5>{{env('APP_NAME')}}</h5>
+          {{--<p class="mt-2 ms-1 sidebar-text h6 text-gray-600">
             {{env('TAG_LINE')}}
-          </p>
+          </p>--}}
       </li>
       <li class="nav-item {{ Request::segment(1) == 'dashboard' ? 'active' : '' }}">
         <a href="/dashboard" class="nav-link">
@@ -29,7 +30,7 @@
               data-bs-target="#submenu-laravel" aria-expanded="true">
           <span>
             <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">TMD Research</span>
+            <span class="sidebar-text">Departments</span>
           </span>
           <span class="link-arrow">
             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -42,14 +43,16 @@
         </span>
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
-                    <li class="nav-item {{ Request::segment(1) == 'create-patient' ? 'active' : '' }}">
-                        <a href="{{route('create-patient')}}" class="nav-link">
+                    <li class="nav-item {{ Request::segment(1) == 'create-department' ? 'active' : '' }}">
+                        <a href="{{route('create-department')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create</span>
                         </a>
                     </li>
-                    <li class="nav-item {{ Request::segment(1) == 'users' ? 'active' : '' }}">
-                        <a href="/users" class="nav-link">
-                            <span class="sidebar-text">User management</span>
+                    <li class="nav-item {{ Request::segment(1) == 'department' ? 'active' : '' }}">
+                        <a href="{{route('department')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Departments List</span>
                         </a>
                     </li>
                 </ul>
@@ -60,7 +63,7 @@
           data-bs-target="#submenu-laravel" aria-expanded="true">
           <span>
             <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">Patients</span>
+            <span class="sidebar-text">Users</span>
           </span>
           <span class="link-arrow">
             <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -73,14 +76,16 @@
         </span>
         <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
           <ul class="flex-column nav">
-            <li class="nav-item {{ Request::segment(1) == 'create-patient' ? 'active' : '' }}">
-              <a href="{{route('create-patient')}}" class="nav-link">
+            <li class="nav-item {{ Request::segment(1) == 'create-user' ? 'active' : '' }}">
+              <a href="{{route('create-user')}}" class="nav-link">
+                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                 <span class="sidebar-text">Create</span>
               </a>
             </li>
             <li class="nav-item {{ Request::segment(1) == 'users' ? 'active' : '' }}">
               <a href="/users" class="nav-link">
-                <span class="sidebar-text">User management</span>
+                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                <span class="sidebar-text">Users List</span>
               </a>
             </li>
           </ul>
@@ -95,7 +100,7 @@
                   d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
                 </path>
               </svg></span>
-            <span class="sidebar-text">Appointments </span>
+            <span class="sidebar-text">HoD Tasks</span>
           </span>
           <span>
             <span class="badge badge-sm bg-secondary ms-1">3</span>
@@ -111,11 +116,11 @@
           <span class="sidebar-text">Settings</span>
         </a>
       </li>
-      <li class="nav-item text-center">
+      {{--<li class="nav-item text-center">
         <a href="/dashboard" class="btn-upgrade-pro">
-            <img class="text-center" alt="Image placeholder" width="100" src="/assets/img/illustrations/animated-dentist.gif">
+            <img class="text-center" alt="Image placeholder" width="100" src="/assets/img/illustrations/strath.png">
         </a>
-      </li>
+      </li>--}}
     </ul>
   </div>
 </nav>
