@@ -17,7 +17,7 @@ class Edit extends Component
     public function mount($id)
     {
         if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
-            return redirect('dashboard');
+            # return redirect('dashboard');
         }
 
         $this->department = Department::find($id);

@@ -25,7 +25,7 @@ class Create extends Component
     public function mount()
     {
         if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('Director')) {
-            return redirect('dashboard');
+            # return redirect('dashboard');
         }
     }
 

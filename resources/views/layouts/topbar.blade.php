@@ -94,7 +94,7 @@
             <div class="media d-flex align-items-center">
               <div class="media-body ms-2 text-white align-items-center d-none d-lg-block">
                 {{--<img class="avatar rounded-circle mr-2" alt="Image placeholder" src="/assets/img/team/avatar.jpg">--}}
-                <p class="mb-0 font-small fw-bolder text-white">{{auth()->user()->last_name}}</p>
+                <p class="mb-0 font-small fw-bolder text-white">{{auth()->user()->username}}</p>
                 {{--<span class="mb-0 font-small fw-bold text-white">{{  auth()->user()->other_names ? auth()->user()->other_names . ' ' . auth()->user()->last_name : 'User Name'}}</span>--}}
               </div>
             </div>
