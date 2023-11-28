@@ -7,6 +7,8 @@ use App\Http\Livewire\Components\Modals;
 use App\Http\Livewire\Components\Notifications;
 use App\Http\Livewire\Components\Typography;
 use App\Http\Livewire\Dashboard;
+use App\Http\Livewire\Department\Create;
+use App\Http\Livewire\Department\Edit;
 use App\Http\Livewire\Err404;
 use App\Http\Livewire\Err500;
 use App\Http\Livewire\ResetPassword;
@@ -59,8 +61,13 @@ Route::middleware('auth')->group(function () {
 
     # Departments
     Route::get('/department', \App\Http\Livewire\Department\Index::class)->name('department');
-    Route::get('/create-department', \App\Http\Livewire\Department\Create::class)->name('create-department');
-    Route::get('/edit-department/{id}', \App\Http\Livewire\Department\Edit::class)->name('edit-department');
+    Route::get('/create-department', Create::class)->name('create-department');
+    Route::get('/edit-department/{id}', Edit::class)->name('edit-department');
+
+    # Facilitator
+    Route::get('/facilitator', \App\Http\Livewire\Facilitator\Index::class)->name('facilitator');
+    Route::get('/create-facilitator', Create::class)->name('create-facilitator');
+    Route::get('/edit-facilitator/{id}', Edit::class)->name('edit-facilitator');
 
     # Users
     Route::get('/users', \App\Http\Livewire\User\Index::class)->name('users');
