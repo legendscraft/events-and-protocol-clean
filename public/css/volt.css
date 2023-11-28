@@ -14514,13 +14514,13 @@ textarea.form-control-lg {
     margin-bottom: .2rem; }
     .sidebar .nav-item.active > .nav-link {
       color: #F2F4F6;
-      background-color: #374151; }
+      background-color: #cba052; }
     .sidebar .nav-item .nav-link {
       color: #ffffff;
       cursor: pointer; }
       .sidebar .nav-item .nav-link:hover {
         color: #F2F4F6;
-        background-color: #374151; }
+        background-color: #cba052; }
   .sidebar .nav-link + .multi-level {
     margin-top: .2rem; }
   .sidebar .nav-link {
@@ -14530,7 +14530,7 @@ textarea.form-control-lg {
     border-radius: 0.5rem; }
     .sidebar .nav-link .sidebar-icon {
       margin-right: .5rem;
-      color: #9CA3AF; }
+      color: #ffffff; }
     .sidebar .nav-link .link-arrow {
       font-size: 0.875rem; }
     .sidebar .nav-link[data-bs-toggle=collapse][aria-expanded=true] .link-arrow {
