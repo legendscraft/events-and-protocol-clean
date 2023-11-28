@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Database\Seeders\VenueSeeder;
+use Database\Seeders\VenueAreaSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,7 +19,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesSeeder::class,
             UserSeeder::class,
-            DepartmentsSeeder::class
+            DepartmentsSeeder::class,
+            VenueAreaSeeder::class,
+            VenueSeeder::class,
+
         ]);
     }
 }

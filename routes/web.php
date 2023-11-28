@@ -75,6 +75,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/edit-user/{id}', \App\Http\Livewire\User\Edit::class)->name('edit-user');
     Route::get('/profile', Profile::class)->name('profile');
 
+    #Venues & Venue Areas
+    Route::get('/venue', \App\Http\Livewire\Venue\Index::class)->name('venues');
+    Route::get('/create-venue', \App\Http\Livewire\Venue\Create::class)->name('create-venues');
+    Route::get('/edit-venue/{id}', \App\Http\Livewire\Venue\Edit::class)->name('edit-venues');
+    Route::get('/venue-area', \App\Http\Livewire\VenueArea\Index::class)->name('venue-areas');
+    Route::get('/create-venue-area', \App\Http\Livewire\VenueArea\Create::class)->name('create-venue-areas');
+    Route::get('/edit-venues-area/{id}', \App\Http\Livewire\VenueArea\Edit::class)->name('edit-venue-areas');
+
+
     # Roles
     Route::get('/roles', \App\Http\Livewire\Role\Index::class)->name('roles');
     Route::get('/show-role/{id}', \App\Http\Livewire\Role\Show::class)->name('show-role');
