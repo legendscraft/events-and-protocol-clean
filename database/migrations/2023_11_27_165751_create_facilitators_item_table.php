@@ -19,8 +19,6 @@ return new class extends Migration
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();
-
-
         });
     }
 

@@ -85,7 +85,7 @@
                     <li class="nav-item {{ Request::segment(1) == 'facilitator' ? 'active' : '' }}">
                         <a href="{{route('facilitator')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Departments List</span>
+                            <span class="sidebar-text">Facilitators List</span>
                         </a>
                     </li>
                 </ul>
