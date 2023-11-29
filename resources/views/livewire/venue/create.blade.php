@@ -21,7 +21,7 @@
             <div>
                 <a href="{{route('venues')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View Venue
+                    &nbsp;View Venues
                 </a>
             </div>
         </div>
@@ -52,9 +52,9 @@
                             </div>
                             
                             <div class="form-group">
-                                <label for="charge">Venue Charge</label>
-                                <input type="text" class="form-control" id="charge" placeholder="50000" wire:model="charge">
-                                @error('charge') <span class="text-danger">{{ $message }}</span> @enderror
+                                <label for="charges">Venue Charge</label>
+                                <input type="text" class="form-control" id="charges" placeholder="50000" wire:model="charges">
+                                @error('charges') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                         
                             <div class="form-group">

@@ -14,7 +14,9 @@ class Index extends Component
     }
     public static function getAllVenueAreas()
     {
-        return VenueArea::leftJoin('users', 'users.id', '=', 'venue_areas.created_by') ->get(['venue_areas.*','users.other_names'])->where('venue_areas.delete_status' , '=' , 0);
+        return VenueArea::leftJoin('users', 'users.id', '=', 'venue_areas.created_by') 
+            ->where('venue_areas.delete_status' , '=' , 0)
+            ->get(['venue_areas.*','users.other_names']);
     }
     public function deleteVenueArea($id)
     {

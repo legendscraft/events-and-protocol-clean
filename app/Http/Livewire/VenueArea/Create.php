@@ -37,11 +37,11 @@ class Create extends Component
 
     public function render()
     {
-        $VenueAreas = $this->getAllVenueAreas();
+        $VenueAreas = Create::getAllVenueAreas();
         return view('livewire.venue-area.create', compact('VenueAreas'));
     }
 
-    public function getAllVenueAreas()
+    public static function getAllVenueAreas()
     {
         $activeVenueAreas = VenueArea::where('delete_status', '=', 0)->count();
         $inactiveVenueAreas = VenueArea::where('delete_status', '=', 1)->count();

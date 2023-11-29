@@ -57,17 +57,8 @@ class Edit extends Component
 
     public function render()
     {
-        $VenueAreas = Edit::getAllVenueAreas();
+        $VenueAreas = Create::getAllVenueAreas();
         return view('livewire.venue-area.edit', compact('VenueAreas'));
     }
 
-    public static function getAllVenueAreas()
-    {
-        $activeVenueAreas = VenueArea::where('delete_status', '=', 0)->count();
-        $inactiveVenueAreas = VenueArea::where('delete_status', '=', 1)->count();
-        $VenueAreas['Active_VenueAreas'] = $activeVenueAreas;
-        $VenueAreas['Inactive_VenueAreas'] = $inactiveVenueAreas;
-
-        return json_encode($VenueAreas);
-    }
 }

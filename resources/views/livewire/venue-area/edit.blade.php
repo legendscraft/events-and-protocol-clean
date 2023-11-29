@@ -90,7 +90,7 @@
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <div class="chart-area" wire:ignore>
-                            <canvas id="VenueAreaBreakdownChart"></canvas>
+                            <canvas id="VenueAreasBreakdownChart"></canvas>
                         </div>
                     </div>
                 </div>
@@ -115,10 +115,7 @@
     });
 </script>
 <script>
-    $(document).ready(function(){
-        initChartJs()
-    });
-    function initChartJs() {
+    $(document).ready(function() {
         var labels = [];
         var data = [];
         var backgroundColor = [];
@@ -144,7 +141,7 @@
             backgroundColor.push(backgroundColorDeclaration[random]);
         }
         //-------------
-        //- BAR CHART FOR DEPARTMENTS-
+        //- BAR CHART FOR Venue Area-
         //-------------
         // Get context with jQuery - using jQuery's .get() method.
         var donutChartCanvas = $('#VenueAreasBreakdownChart').get(0).getContext('2d')
@@ -170,5 +167,5 @@
             data: donutData,
             options: donutOptions
         })
-    }
+    });
 </script>
