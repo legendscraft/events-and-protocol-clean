@@ -9,6 +9,7 @@ class Create extends Component
 {
     public $name;
     public $email;
+    public $description;
 
 //    public function mount()
 //    {
@@ -21,7 +22,8 @@ class Create extends Component
     {
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
-            'email' => 'required|unique:facilitators|max:255'
+            'email' => 'required|unique:facilitators|max:255',
+            'description' => 'nullable'
         ]);
 
         $validatedData['created_by'] = auth()->user()->id;

@@ -55,6 +55,12 @@
                                 @error('email') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Your Order" wire:model="description"></textarea>
+                                @error('description') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
                             <div class="form-group mt-2">
                                 <div class="mb-3">
                                     <span class="h6 fw-bold">Active/Inactive</span>

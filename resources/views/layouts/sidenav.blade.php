@@ -25,6 +25,8 @@
           <span class="sidebar-text">Dashboard</span>
         </a>
       </li>
+
+        <!-- start Departments Section -->
         <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
               data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -58,6 +60,7 @@
                 </ul>
             </div>
         </li>
+<<<<<<< HEAD
         {{-- Venues and Venue Areas List --}}
         <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
@@ -106,6 +109,11 @@
                 </ul>
             </div>
         </li>
+=======
+        <!-- End Departments Section -->
+
+        <!-- Start Facilitators Section -->
+>>>>>>> bcae103 (Added Facilitators Module)
         <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
               data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -136,9 +144,24 @@
                             <span class="sidebar-text">Facilitators List</span>
                         </a>
                     </li>
+                    <li class="nav-item {{ Request::segment(1) == 'create-facilitatoritem' ? 'active' : '' }}">
+                        <a href="{{route('create-facilitatoritem')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Create Facilitator Item</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{ Request::segment(1) == 'facilitatoritem' ? 'active' : '' }}">
+                        <a href="{{route('facilitatoritem')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Facilitators Item List</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </li>
+        <!-- End Facilitators Section -->
+
+          <!-- Start Users Section -->
       <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
           data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -172,7 +195,9 @@
           </ul>
         </div>
       </li>
-      <li class="nav-item">
+        <!-- End Users Section -->
+
+        <li class="nav-item">
         <a href="#" target="_blank" class="nav-link d-flex justify-content-between">
           <span>
             <span class="sidebar-icon"><svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"

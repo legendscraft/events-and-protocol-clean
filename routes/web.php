@@ -66,8 +66,13 @@ Route::middleware('auth')->group(function () {
 
     # Facilitator
     Route::get('/facilitator', \App\Http\Livewire\Facilitator\Index::class)->name('facilitator');
-    Route::get('/create-facilitator', Create::class)->name('create-facilitator');
-    Route::get('/edit-facilitator/{id}', Edit::class)->name('edit-facilitator');
+    Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');
+    Route::get('/edit-facilitator/{id}', \App\Http\Livewire\Facilitator\Edit::class)->name('edit-facilitator');
+
+    # Facilitator_item
+    Route::get('/facilitatoritem', \App\Http\Livewire\FacilitatorItem\Index::class)->name('facilitatoritem');
+    Route::get('/create-facilitatoritem', \App\Http\Livewire\FacilitatorItem\Create::class)->name('create-facilitatoritem');
+    Route::get('/edit-facilitatoritem/{id}', \App\Http\Livewire\FacilitatorItem\Edit::class)->name('edit-facilitatoritem');
 
     # Users
     Route::get('/users', \App\Http\Livewire\User\Index::class)->name('users');

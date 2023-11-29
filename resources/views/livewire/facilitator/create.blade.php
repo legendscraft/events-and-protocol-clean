@@ -5,7 +5,13 @@
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
                 <li class="breadcrumb-item">
                     <a href="#">
-                        <svg class="icon icon-xxs" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        <svg class="icon icon-xxs"
+                             fill="none" stroke="currentColor"
+                             viewBox="0 0 24 24"
+                             xmlns="http://www.w3.org/2000/svg"><path
+                                stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
@@ -33,16 +39,23 @@
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
+
                             <div class="form-group">
-                                <label for="dept_name">Facilitator Name</label>
+                                <label for="name">Facilitator Name</label>
                                 <input type="text" class="form-control" id="name" placeholder="E.g. Cafeteria" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-group">
-                                <label for="dept_abbr">Email</label>
+                                <label for="email">Email</label>
                                 <input type="text" class="form-control" id="email" placeholder="E.g. cafeteria@strathmore.edu" wire:model="email">
                                 @error('email') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">Description</label>
+                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Your Order" wire:model="description"></textarea>
+                                @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="mt-3">
@@ -69,13 +82,6 @@
     </div>
 </div>
 
-{{--<script type="text/javascript">
-    window.$wireui.notify({
-        title: 'Profile saved!',
-        description: 'Your profile was successfully saved',
-        icon: 'success'
-    })
-</script>--}}
 
 <script>
     $(document).ready(function() {

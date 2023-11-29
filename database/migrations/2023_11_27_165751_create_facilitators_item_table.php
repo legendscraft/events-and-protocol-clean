@@ -14,7 +14,6 @@ return new class extends Migration
     {
         Schema::create('facilitators_item', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Facilitator::class);
             $table->string('name')->unique();
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('created_by')->nullable();
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('facilitators_item');
+       //
     }
 };

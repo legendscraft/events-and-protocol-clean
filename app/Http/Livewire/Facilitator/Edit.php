@@ -4,6 +4,9 @@ namespace App\Http\Livewire\Facilitator;
 
 use App\Models\Facilitator;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
+use Illuminate\Foundation\Application;
 use Livewire\Component;
 
 class Edit extends Component
@@ -11,19 +14,21 @@ class Edit extends Component
     public $facilitator;
     public $name;
     public $email;
+    public $description;
     public $active;
 
-//    public function mount($id)
-//    {
+    public function mount($id)
+    {
 //        if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
 //            return redirect('dashboard');
 //        }
-//
-//        $this->department = Department::find($id);
-//        $this->dept_name = $this->department->dept_name;
-//        $this->dept_abbr = $this->department->dept_abbr;
-//        $this->active = $this->department->active;
-//    }
+
+        $this->facilitator = Facilitator::find($id);
+        $this->name = $this->facilitator->name;
+        $this->email = $this->facilitator->email;
+        $this->description = $this->facilitator->description;
+        $this->active = $this->facilitator->active;
+    }
 
     public function update()
     {
@@ -32,7 +37,8 @@ class Edit extends Component
 
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
-            'email' => 'required|max:255'
+            'email' => 'required|max:255',
+            'description' => 'nullable'
         ]);
 
         if($this->active){
@@ -44,14 +50,15 @@ class Edit extends Component
         $updateArray = array(
             'name' => $validatedData['name'],
             'email' => $validatedData['email'],
+            'description' => $validatedData['description'],
             'created_by' => auth()->user()->id,
             'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         );
 
-        $findFacilitator = Facilitator::where('email',$validatedData['email'])->first();
+        $findFacilitator = Facilitator::where('name',$validatedData['name'])->first();
         if(!is_null($findFacilitator)){
-            unset($updateArray['email']);
+            unset($updateArray['name']);
         }
 
         $message = 'Failed to Update Facilitator';
@@ -67,7 +74,7 @@ class Edit extends Component
         session()->flash('alert-class', $alert_class);
         return back()->with($facilitators);
     }
-    public function render()
+    public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
         $facilitators = Create::getAllfacilitators();
         return view('livewire.facilitator.edit',compact('facilitators'));

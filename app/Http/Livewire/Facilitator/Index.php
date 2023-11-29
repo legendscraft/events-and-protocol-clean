@@ -17,7 +17,7 @@ class Index extends Component
 
     public function render()
     {
-        $facilitators = Create::getAllfacilitators();
+        $facilitators = $this->getAllFacilitators();
         return view('livewire.facilitator.index' ,compact('facilitators'));
     }
 
