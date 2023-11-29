@@ -14,10 +14,10 @@ class VenueSeeder extends Seeder
      */
     public function run(): void
     {
-        $data = [
+        /*$data = [
             ['id' => 1, 'venue_area_id'=> 1, 'created_by' => 2, 'name' => 'Unspecified', 'description' => 'Unspecified','capacity' => 300, 'charges' => 25000,'delete_status' => 0, 'created_at' => Carbon::parse(date('Y-m-d H:i:s')),'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))],
         ];
-        DB::table('venues')->insert($data);
+        DB::table('venues')->insert($data);*/
 
     }
 }
