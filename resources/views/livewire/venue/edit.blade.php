@@ -134,8 +134,8 @@
             'rgba(255, 206, 86, 1)',
             'rgba(75, 192, 192, 1)'
         ];
-        const venue = JSON.parse('<?php print_r($venues);?>');
-        for (const [key, value] of Object.entries(venue)) {
+        const venues = JSON.parse('<?php print_r($Venues);?>');
+        for (const [key, value] of Object.entries(venues)) {
             labels.push(key.split('_').join(' '));
             data.push(value);
             // backgroundColor.push('#00c0ef');

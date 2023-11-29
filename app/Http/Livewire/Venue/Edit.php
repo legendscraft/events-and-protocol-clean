@@ -67,8 +67,8 @@ class Edit extends Component
 
     public function render()
     {
-        $venues = Create::getAllVenues();
+        $Venues = Create::getAllVenues();
         $venueAreas = VenueArea::all()->where('delete_status', '=' , 0 );
-        return view('livewire.venue.edit',compact('venues','venueAreas'));
+        return view('livewire.venue.edit',compact('Venues','venueAreas'));
     }
 }
