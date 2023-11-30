@@ -42,4 +42,8 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function departments() {
+        return $this->belongsToMany('App\Models\Department', 'user_department')->withPivot(['user_id','department_id']);
+    }
 }
