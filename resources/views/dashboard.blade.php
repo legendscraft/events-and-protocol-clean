@@ -34,14 +34,15 @@
                     </div>
                     <div class="col-12 col-xl-7 px-xl-0">
                         <div class="d-none d-sm-block">
-                            <h2 class="h6 text-gray-400 mb-0">Total Interviews</h2>
+                            <h2 class="h6 text-gray-400 mb-0">Total Users</h2>
                             <h3 class="fw-extrabold mb-2">25</h3>
                         </div>
-                        <small class="d-flex align-items-center text-gray-500">
-                            Feb 1 - Apr 1
-                        </small>
                         <div class="small d-flex mt-1">
-                            <div>Since last month <svg class="icon icon-xs text-success" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"></path></svg><span class="text-success fw-bolder">22%</span></div>
+                            <div>
+                                <a href="#" class="fw-bolder text-gray-500">
+                                    <small>View</small>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -59,14 +60,15 @@
                     </div>
                     <div class="col-12 col-xl-7 px-xl-0">
                         <div class="d-none d-sm-block">
-                            <h2 class="h6 text-gray-400 mb-0">Total Complete Interviews</h2>
+                            <h2 class="h6 text-gray-400 mb-0">Total Departments</h2>
                             <h3 class="fw-extrabold mb-2">9</h3>
                         </div>
-                        <small class="d-flex align-items-center text-gray-500">
-                            Feb 1 - Apr 1
-                        </small>
                         <div class="small d-flex mt-1">
-                            <div>Since last month <svg class="icon icon-xs text-danger" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg><span class="text-danger fw-bolder">2%</span></div>
+                            <div>
+                                <a href="#" class="fw-bolder text-gray-500">
+                                    <small>View</small>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -84,14 +86,15 @@
                     </div>
                     <div class="col-12 col-xl-7 px-xl-0">
                         <div class="d-none d-sm-block">
-                            <h2 class="h6 text-gray-400 mb-0">Total Incomplete Interviews</h2>
+                            <h2 class="h6 text-gray-400 mb-0">Total Events</h2>
                             <h3 class="fw-extrabold mb-2">4</h3>
                         </div>
-                        <small class="text-gray-500">
-                            Feb 1 - Apr 1
-                        </small>
                         <div class="small d-flex mt-1">
-                            <div>Since last month <svg class="icon icon-xs text-success" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"></path></svg><span class="text-success fw-bolder">4%</span></div>
+                            <div>
+                                <a href="#" class="fw-bolder text-gray-500">
+                                    <small>View</small>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -101,9 +104,9 @@
 </div>
 <div class="row">
     <div class="col-12 col-xl-12">
-        <div class="col-12 px-0 mb-4">
+        <div class="mb-4">
             <div class="card border-0 shadow">
-                <div class="card-header d-flex flex-row align-items-center flex-0 border-bottom">
+                {{--<div class="card-header d-flex flex-row align-items-center flex-0 border-bottom">
                     <div class="d-block">
                         <div class="h6 fw-normal text-gray mb-2">Total orders</div>
                         <h2 class="h3 fw-extrabold">452</h2>
@@ -122,9 +125,12 @@
                             <span class="fw-normal small">August</span>
                         </div>
                     </div>
-                </div>
-                <div class="card-body p-2" style="height:250px;">
-                    <div class="ct-chart-ranking ct-golden-section ct-series-a" style="height:200px;"></div>
+                </div>--}}
+                <div class="card-body align-items-center" {{--style="height:250px;"--}}>
+                    <livewire:calendar />
+                    @livewireScripts
+                    @stack('scripts')
+                    {{--<div class="ct-chart-ranking ct-golden-section ct-series-a" style="height:200px;"></div>--}}
                 </div>
             </div>
         </div>

@@ -11,6 +11,7 @@ use App\Http\Livewire\Department\Create;
 use App\Http\Livewire\Department\Edit;
 use App\Http\Livewire\Err404;
 use App\Http\Livewire\Err500;
+use App\Http\Livewire\Event\Calendar;
 use App\Http\Livewire\ResetPassword;
 use App\Http\Livewire\ForgotPassword;
 use App\Http\Livewire\Lock;
@@ -27,6 +28,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Livewire\ResetPasswordExample;
 use App\Http\Livewire\UpgradeToPro;
 use App\Http\Livewire\Users;
+use Livewire\Livewire;
 
 /*
 |--------------------------------------------------------------------------
@@ -58,6 +60,7 @@ Route::middleware('auth')->group(function () {
     # -------------------------------------- System routes --------------------------------------
     # Dashboard
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
+    Livewire::component('calendar', Calendar::class);
 
     # Departments
     Route::get('/department', \App\Http\Livewire\Department\Index::class)->name('department');
