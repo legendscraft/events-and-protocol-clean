@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - Show Venue Area</title>
+    <title>{{env('APP_NAME')}} - Show Venue</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,7 +9,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Departments</li>
+                <li class="breadcrumb-item active" aria-current="page">Venues</li>
                 <li class="breadcrumb-item active" aria-current="page">Show Venues</li>
             </ol>
         </nav>
@@ -29,7 +29,7 @@
                 </p>
             </div>
             <div>
-                <a href="{{route('department')}}" class="btn btn-warning d-inline-flex align-items-center">
+                <a href="{{route('venue')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
                     &nbsp;View Venues
                 </a>

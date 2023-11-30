@@ -9,7 +9,7 @@ class Index extends Component
 {
     public function render()
     {
-        $venues = $this->getAllVenues();
+        $venues = Index::getAllVenues();
         return view('livewire.venue.index',compact('venues'));
     }
     public static function getAllVenues()

@@ -91,5 +91,7 @@ Route::middleware('auth')->group(function () {
 
     # Roles
     Route::get('/roles', \App\Http\Livewire\Role\Index::class)->name('roles');
+    Route::get('/create-role', \App\Http\Livewire\Role\Create::class)->name('create-role');
+    Route::get('/edit-role/{id}', \App\Http\Livewire\Role\Edit::class)->name('edit-role');
     Route::get('/show-role/{id}', \App\Http\Livewire\Role\Show::class)->name('show-role');
 });

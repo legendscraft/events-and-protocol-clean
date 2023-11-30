@@ -46,7 +46,7 @@ class Edit extends Component
             'name' => $validatedData['name'],
             'venue_area_id' => $validatedData['venue_area_id'],
             'description' => $validatedData['description'],
-            'capacity' => $validatedData['charges'],
+            'capacity' => $validatedData['capacity'],
             'charges' => $validatedData['charges'],
             'created_by' => auth()->user()->id,
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
