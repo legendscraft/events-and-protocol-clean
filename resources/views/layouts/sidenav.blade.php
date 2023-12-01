@@ -193,7 +193,7 @@
         </div>
       </li>
         <!-- End Users Section -->
-        
+
         <!-- Start Roles and Permissions Section -->
       <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
@@ -213,13 +213,13 @@
         </span>
         <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
           <ul class="flex-column nav">
-            <li class="nav-item {{ Request::segment(1) == 'create-user' ? 'active' : '' }}">
+            <li class="nav-item {{ Request::segment(1) == 'create-role' ? 'active' : '' }}">
               <a href="{{route('create-role')}}" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                 <span class="sidebar-text">Create</span>
               </a>
             </li>
-            <li class="nav-item {{ Request::segment(1) == 'users' ? 'active' : '' }}">
+            <li class="nav-item {{ Request::segment(1) == 'roles' ? 'active' : '' }}">
               <a href="{{route('roles')}}" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                 <span class="sidebar-text">Roles List</span>

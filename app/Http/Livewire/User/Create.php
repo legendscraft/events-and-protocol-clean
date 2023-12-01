@@ -47,18 +47,19 @@ class Create extends Component
             'city' => ['max:255'],
             'ZIP' => ['max:255'],
             'selected_role' => ['required'],
-            'group' => ['max:255']
+//            'group' => ['max:255']
         ]);
 
         $roles = \App\Http\Livewire\Role\Index::getAllRoles();
         # $groups = \App\Models\Group::where('active',1)->get();
 
         if($validatedData['selected_role'] == 4 || $validatedData['selected_role'] == 5){
-            if(is_null($validatedData['group'])){
-                $this->addError('group','Users with GroupHoD or CaseAdmin Role must assigned a group');
-                # return back()->with([$roles,$groups]);
+//            if(is_null($validatedData['group'])){
+//                $this->addError('group','Users with GroupHoD or CaseAdmin Role must assigned a group');
+//                # return back()->with([$roles,$groups]);
+//            }
                 return back()->with($roles);
-            }
+
         }
 
         if(!is_null($validatedData['number']) && User::where('number', '=', $validatedData['number'])->first()){
@@ -111,6 +112,6 @@ class Create extends Component
         $roles = \App\Http\Livewire\Role\Index::getAllRoles();
         # $groups = \App\Models\Group::where('active',1)->get();
         # return view('livewire.user.create',compact('roles','groups'));
-        return view('livewire.user.create',compact('roles',));
+        return view('livewire.user.create',compact('roles'));
     }
 }

@@ -22,7 +22,8 @@ class User extends Authenticatable
         'email',
         'password',
     ]; */
-    protected $guarded=[];
+    protected $guarded=['id'];
+
 
     /**
      * The attributes that should be hidden for arrays.
@@ -46,4 +47,5 @@ class User extends Authenticatable
     public function departments() {
         return $this->belongsToMany('App\Models\Department', 'user_department')->withPivot(['user_id','department_id']);
     }
+
 }
