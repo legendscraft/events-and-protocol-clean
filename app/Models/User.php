@@ -48,4 +48,9 @@ class User extends Authenticatable
         return $this->belongsToMany('App\Models\Department', 'user_department')->withPivot(['user_id','department_id']);
     }
 
+    public function roles(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Role::class, 'user_type');
+    }
+
 }

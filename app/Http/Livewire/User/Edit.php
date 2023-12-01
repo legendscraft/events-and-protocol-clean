@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\User;
 
+use App\Models\Role;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\Factory;
@@ -22,10 +23,13 @@ class Edit extends Component
     public $city;
     public $ZIP;
     public $selected_role;
+
+    public $roles;
     # public $group;
 
     public function mount($id)
     {
+        $this->roles = Role::all();
         if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
             # return redirect('dashboard');
         }
@@ -102,7 +106,6 @@ class Edit extends Component
     }
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
-//        $users = Create::getAllUsers();
         return view('livewire.user.edit');
     }
 }

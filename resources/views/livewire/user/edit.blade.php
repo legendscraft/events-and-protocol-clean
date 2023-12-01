@@ -133,47 +133,44 @@
                                         </div>
                                     </div>
                                 </div>
-{{--                                <div class="col-12 col-xl-4">--}}
-{{--                                    <div class="row">--}}
-{{--                                        <div class="col-12 mb-4">--}}
-{{--                                            <div class="card shadow border-0 p-0">--}}
-{{--                                                <div class="card-body pb-5">--}}
-{{--                                                    <div class="text-center">--}}
-{{--                                                        <h4 class="h3">--}}
-{{--                                                            Roles & Groups--}}
-{{--                                                        </h4>--}}
-{{--                                                        <h5 class="fw-normal">Assign System Role / Group</h5>--}}
-{{--                                                    </div>--}}
-{{--                                                    <div class="row">--}}
-{{--                                                        <div class="col-6 col-xl-4 p-4">--}}
-{{--                                                            <h4 class="h5">Select Role</h4>--}}
-{{--                                                            @foreach($roles as $role)--}}
-{{--                                                                <div class="form-check">--}}
-{{--                                                                    <input class="form-check-input" wire:model="selected_role" type="radio" name="exampleRadios" id="rolesRadios" value="{{$role->id}}">--}}
-{{--                                                                    <label class="form-check-label" for="rolesRadios">--}}
-{{--                                                                        <span class="mr-3">{{$role->name}}</span>--}}
-{{--                                                                    </label>--}}
-{{--                                                                </div>--}}
-{{--                                                            @endforeach--}}
-{{--                                                        </div>--}}
-{{--                                                        <div class="row">--}}
-{{--                                                            <div class="col-12 col-xl-12 p-2">--}}
-{{--                                                                @error('selected_role')--}}
-{{--                                                                <div class="alert alert-danger" role="alert">--}}
-{{--                                                                    <span class="text-danger">{{ $message }}</span>--}}
-{{--                                                                </div>--}}
-{{--                                                                @enderror--}}
-{{--                                                            </div>--}}
-{{--                                                            <div class="mt-3">--}}
-{{--                                                                <button type="submit" class="btn btn-info mt-2 animate-up-2">Create User</button>--}}
-{{--                                                            </div>--}}
-{{--                                                        </div>--}}
-{{--                                                    </div>--}}
-{{--                                                </div>--}}
-{{--                                            </div>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
+                                <div class="col-12 col-xl-4">
+                                    <div class="row">
+                                        <div class="col-12 mb-4">
+                                            <div class="card shadow border-0 p-0">
+                                                <div class="card-body pb-5">
+                                                    <div class="text-center">
+                                                        <h4 class="h3">
+                                                            Roles & Groups
+                                                        </h4>
+                                                        <h5 class="fw-normal">Assign System Role / Group</h5>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-6 col-xl-4 p-4">
+                                                            <h4 class="h5">Select Role</h4>
+                                                            @foreach($roles as $role)
+                                                                <div class="form-check">
+                                                                    <input class="form-check-input" wire:model="selected_role" type="radio" name="exampleRadios" id="rolesRadios" value="{{$role->id}}">
+                                                                    <label class="form-check-label" for="rolesRadios">
+                                                                        <span class="mr-3">{{$role->name}}</span>
+                                                                    </label>
+                                                                </div>
+                                                            @endforeach
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-12 col-xl-12 p-2">
+                                                                @error('selected_role')
+                                                                <div class="alert alert-danger" role="alert">
+                                                                    <span class="text-danger">{{ $message }}</span>
+                                                                </div>
+                                                                @enderror
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <div class="mt-3">
                                 <button type="button" class="btn btn-danger" wire:click="update">Edit User</button>
