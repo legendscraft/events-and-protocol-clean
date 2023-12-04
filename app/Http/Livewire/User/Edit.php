@@ -27,6 +27,7 @@ class Edit extends Component
     public $roles;
     # public $group;
 
+
     public function mount($id)
     {
         $this->roles = Role::all();
@@ -54,11 +55,13 @@ class Edit extends Component
         //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
-        $validatedData = $this->validate([
+        $this->user_type = (string) $this->user_type; // Convert to string
+
+        $this->validate([
             'last_name' => ['required', 'string', 'max:255'],
             'other_names' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,' . $this->user->id],
+            'username' => ['required', 'string', 'max:255', 'unique:users,username,' . $this->user->id],
             'gender' => ['required', 'string', 'max:255'],
             'user_type' => ['required', 'string', 'max:255'],
             'address' => ['max:255'],
@@ -71,23 +74,24 @@ class Edit extends Component
         // No need to toggle the location property as it's handled directly in the Blade view
 
         $updateArray = [
-            'last_name' => $validatedData['last_name'],
-            'other_names' => $validatedData['other_names'],
-            'email' => $validatedData['email'],
-            'username' => $validatedData['username'],
-            'gender' => $validatedData['gender'],
-            'user_type' => $validatedData['user_type'],
-            'address' => $validatedData['address'],
-            'number' => $validatedData['number'],
-            'city' => $validatedData['city'],
-            'ZIP' => $validatedData['ZIP'],
-            'selected_role' => $validatedData['selected_role'],
+            'last_name' => $this->last_name,
+            'other_names' => $this->other_names,
+            'email' => $this->email,
+            'username' => $this->username,
+            'gender' => $this->gender,
+            'user_type' => $this->user_type,
+            'address' => $this->address,
+            'number' => $this->number,
+            'city' => $this->city,
+            'ZIP' => $this->ZIP,
+//            'selected_role' => $this->selected_role,
             'created_by' => auth()->user()->id,
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 
-        $findUser = User::where('username',$validatedData['username'])->first();
-        if(!is_null($findUser)){
+        // Check if the provided username already exists (excluding the current user)
+        $findUser = User::where('username', $this->username)->where('id', '!=', $this->user->id)->first();
+        if (!is_null($findUser)) {
             unset($updateArray['username']);
         }
 
