@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
@@ -44,13 +45,14 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function departments() {
+    public function departments(): BelongsToMany
+    {
         return $this->belongsToMany('App\Models\Department', 'user_department')->withPivot(['user_id','department_id']);
     }
 
-    public function roles(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function roles(): BelongsToMany
     {
-        return $this->belongsTo(Role::class, 'user_type');
+        return $this->belongsToMany(Role::class, 'role_user');
     }
 
 }

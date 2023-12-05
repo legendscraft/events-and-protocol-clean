@@ -10,7 +10,7 @@
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">User</li>
-                <li class="breadcrumb-item active" aria-current="page">Show users</li>
+                <li class="breadcrumb-item active" aria-current="page">Show Users</li>
             </ol>
         </nav>
         <div>
@@ -24,14 +24,14 @@
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4">Users</h1>
                 <p class="mb-0">
-                    Users :
-                    <span class="text-info">{{$this->user->Username}}</span>
+                    Edit Users :
+                    <span class="text-info">{{$this->user->username}}</span>
                 </p>
             </div>
             <div>
                 <a href="{{route('users')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View users
+                    &nbsp;View Users
                 </a>
             </div>
         </div>
@@ -142,20 +142,27 @@
                                                         <h4 class="h3">
                                                             Roles & Groups
                                                         </h4>
-                                                        <h5 class="fw-normal">Assign System Role / Group</h5>
+                                                        <h5 class="fw-normal">Edit System Role / Group</h5>
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-6 col-xl-4 p-4">
                                                             <h4 class="h5">Select Role</h4>
                                                             @foreach($roles as $role)
                                                                 <div class="form-check">
-                                                                    <input class="form-check-input" wire:model="selected_role" type="radio" name="exampleRadios" id="rolesRadios" value="{{$role->id}}">
-                                                                    <label class="form-check-label" for="rolesRadios">
+                                                                    <input class="form-check-input"
+                                                                           wire:model="selected_role"
+                                                                           type="radio"
+                                                                           name="exampleRadios"
+                                                                           id="rolesRadios{{$role->id}}"
+                                                                           value="{{$role->id}}"
+                                                                           @if($user->hasRole($role->name)) checked @endif>
+                                                                    <label class="form-check-label" for="rolesRadios{{$role->id}}">
                                                                         <span class="mr-3">{{$role->name}}</span>
                                                                     </label>
                                                                 </div>
                                                             @endforeach
                                                         </div>
+                                                    </div>
                                                         <div class="row">
                                                             <div class="col-12 col-xl-12 p-2">
                                                                 @error('selected_role')

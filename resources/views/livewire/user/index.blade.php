@@ -71,7 +71,17 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6 fw-bolder">{{$user->roles->name}}</span></div>
+                                    <div>
+{{--                                        @foreach ($user->roles as $role)--}}
+{{--                                            <span class="h6 fw-bolder">{{ $role->display_name }}</span>--}}
+{{--                                        @endforeach--}}
+                                            @foreach ($user->roles as $index => $role)
+                                            <span class="h6 fw-bolder">{{ $role->display_name }}</span>
+                                            @if ($index < count($user->roles) - 1)
+                                                <span>,</span>
+                                            @endif
+                                            @endforeach
+                                    </div>
                                 </a>
                             </td>
                             <td class="border-0">

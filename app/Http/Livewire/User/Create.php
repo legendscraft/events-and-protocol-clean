@@ -58,7 +58,7 @@ class Create extends Component
 //                $this->addError('group','Users with GroupHoD or CaseAdmin Role must assigned a group');
 //                # return back()->with([$roles,$groups]);
 //            }
-                return back()->with($roles);
+//                return back()->with($roles);
 
         }
 
