@@ -42,7 +42,7 @@
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Username</th>
                         <th class="border-0">Email</th>
-                        <th class="border-0">User Type</th>
+                        <th class="border-0">User Role</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0">Created/Updated By</th>
                         <th class="border-0 rounded-end">Actions</th>

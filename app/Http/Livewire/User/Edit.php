@@ -100,6 +100,7 @@ class Edit extends Component
 //        $users = User::getAllUsers();
 
         if (User::where('id', $this->user->id)->update($updateArray)) {
+            $this->user->roles()->sync([$this->selected_role]);
             $message = 'User Updated Successfully';
             $alert_class = 'alert-success';
         }

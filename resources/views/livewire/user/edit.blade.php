@@ -178,7 +178,6 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
                             <div class="mt-3">
                                 <button type="button" class="btn btn-danger" wire:click="update">Edit User</button>
                             </div>
