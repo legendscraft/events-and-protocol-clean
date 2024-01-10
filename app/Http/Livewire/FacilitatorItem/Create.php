@@ -8,9 +8,13 @@ use Livewire\Component;
 
 class Create extends Component
 {
+
     public $name;
     public $units;
     public $description;
+    public $facilitators;
+    public $selectedFacilitator;
+
 
 //    public function mount()
 //    {
@@ -24,18 +28,19 @@ class Create extends Component
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
             'units' => 'required|integer',
-            'description' => 'nullable'
+            'description' => 'nullable',
+            'selectedFacilitator' => 'required|exists:facilitators,id',
         ]);
 
         $validatedData['created_by'] = auth()->user()->id;
 
-        $message = 'Failed to Create facilitator item';
-        $alert_class = 'alert-danger';
+        $facilitatorItem = FacilitatorItem::create($validatedData);
 
-        if(FacilitatorItem::create($validatedData)){
-            $message = 'Facilitator Item Created Successfully';
-            $alert_class = 'alert-success';
-        }
+        // Attach the selected facilitator to the facilitator item
+        $facilitatorItem->facilitators()->attach($validatedData['selectedFacilitator']);
+
+        $message = 'Facilitator Item Created Successfully';
+        $alert_class = 'alert-success';
 
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
@@ -55,7 +60,7 @@ class Create extends Component
 
     public function render()
     {
-
+        $this->facilitators = Facilitator::all();
         $facilitators_item = Create::getAllFacilitatorItems();
         return view('livewire.facilitator-item.create',compact('facilitators_item'));
     }

@@ -18,7 +18,7 @@ class Edit extends Component
     public $units;
     public $description;
     public $active;
-public $facilitators;
+    public $facilitators;
     public $selectedFacilitators;
 
     public function mount($id)

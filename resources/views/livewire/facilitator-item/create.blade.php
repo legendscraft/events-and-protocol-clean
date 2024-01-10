@@ -41,6 +41,17 @@
                         <form wire:submit.prevent="submit" autocomplete="off">
 
                             <div class="form-group">
+                                <label for="selectedFacilitator">Select Facilitator</label>
+                                <select wire:model="selectedFacilitator" class="form-control">
+                                    <option value="" disabled>Select a facilitator</option>
+                                    @foreach($facilitators as $facilitator)
+                                        <option value="{{ $facilitator->id }}">{{ $facilitator->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('selectedFacilitator') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div class="form-group">
                                 <label for="name">Facilitator Item Name</label>
                                 <input type="text" class="form-control" id="name" placeholder="E.g. Parking" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
