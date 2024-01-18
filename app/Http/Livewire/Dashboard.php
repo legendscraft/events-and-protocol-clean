@@ -5,7 +5,6 @@ namespace App\Http\Livewire;
 use App\Models\Event;
 use App\Models\Facilitator;
 use App\Models\FacilitatorItem;
-use App\Models\NewEvent;
 use App\Models\Venue;
 use Carbon\Carbon;
 use Illuminate\Http\Request;

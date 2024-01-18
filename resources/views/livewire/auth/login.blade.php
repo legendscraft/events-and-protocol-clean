@@ -63,7 +63,7 @@
                         </form>
                         <div class="d-flex justify-content-between align-items-top mt-3">
                             <div>
-                                <a href="#" class="custom-text-color fw-bolder">
+                                <a href="/view-calendar" class="custom-text-color fw-bolder">
                                     <i class="fas fa-calendar mx-1"></i>
                                     View Calendar
                                 </a>
