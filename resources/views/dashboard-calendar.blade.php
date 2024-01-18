@@ -162,7 +162,11 @@
 
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-sm btn-success text-white " id="submitEvent">Submit</button>
+                                    @if($venues->isEmpty())
+                                        <button type="button" class="btn btn-sm btn-success text-white" id="submitEvent" disabled>Submit</button>
+                                    @else
+                                        <button type="button" class="btn btn-sm btn-success text-white " id="submitEvent">Submit</button>
+                                    @endif
                                     <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal" id="closeBookingModal">Close</button>
                                 </div>
                             </div>
