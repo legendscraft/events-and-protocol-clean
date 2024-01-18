@@ -141,14 +141,14 @@
                             <span class="sidebar-text">Facilitators List</span>
                         </a>
                     </li>
-                    <li class="nav-item {{ Request::segment(1) == 'create-facilitatoritem' ? 'active' : '' }}">
-                        <a href="{{route('create-facilitatoritem')}}" class="nav-link">
+                    <li class="nav-item {{ Request::segment(1) == 'create-facilitator-item' ? 'active' : '' }}">
+                        <a href="{{route('create-facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create Facilitator Item</span>
                         </a>
                     </li>
-                    <li class="nav-item {{ Request::segment(1) == 'facilitatoritem' ? 'active' : '' }}">
-                        <a href="{{route('facilitatoritem')}}" class="nav-link">
+                    <li class="nav-item {{ Request::segment(1) == 'facilitator-item' ? 'active' : '' }}">
+                        <a href="{{route('facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Facilitators Item List</span>
                         </a>

@@ -12,7 +12,9 @@ class VenueArea extends Model
     protected $fillable = [
         'created_by', 'name', 'description', 'location', 'delete_status'
     ];
-    public function Venue(){
+
+    public function venue()
+    {
         return $this->hasMany(Venue::class);
     }
 }

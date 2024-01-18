@@ -25,7 +25,7 @@
                 <p class="mb-0">Create a Facilitator Item</p>
             </div>
             <div>
-                <a href="{{route('facilitatoritem')}}" class="btn btn-warning d-inline-flex align-items-center">
+                <a href="{{route('facilitator-item')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
                     &nbsp;View Facilitators Item
                 </a>
@@ -40,33 +40,34 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
 
-                            <div class="form-group">
-                                <label for="selectedFacilitator">Select Facilitator</label>
-                                <select wire:model="selectedFacilitator" class="form-control">
-                                    <option value="" disabled>Select a facilitator</option>
+                            <div class="form-group mt-2">
+                                <label for="facilitator_id">Facilitator *</label>
+                                <select wire:model="facilitator_id" class="form-control">
+                                    <option value="">Select a facilitator</option>
                                     @foreach($facilitators as $facilitator)
                                         <option value="{{ $facilitator->id }}">{{ $facilitator->name }}</option>
                                     @endforeach
                                 </select>
-                                @error('selectedFacilitator') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('facilitator_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
-                            <div class="form-group">
-                                <label for="name">Facilitator Item Name</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. Parking" wire:model="name">
+                            <div class="form-group mt-2">
+                                <label for="name">Facilitator Item Name *</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g. Salad" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
-                            <div class="form-group">
-                                <label for="units">units</label>
-                                <input type="number" class="form-control" id="units" placeholder="E.g. 25" wire:model="units" min="0">
+                            <div class="form-group mt-2">
+                                <label for="units">Units</label>
+                                <small class="text-info">- Number only (decimals are also accepted)</small>
+                                <input type="number" class="form-control" id="units" placeholder="E.g. 25" wire:model="units" min="1">
                                 @error('units') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
 
-                            <div class="form-group">
+                            <div class="form-group mt-2">
                                 <label for="description">Description</label>
-                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Your Order" wire:model="description"></textarea>
+                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Item Description here" wire:model="description"></textarea>
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
@@ -84,7 +85,7 @@
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <div class="chart-area" wire:ignore>
-                            <canvas id="facilitators_itemBreakdownChart"></canvas>
+                            <canvas id="facilitatorItemsBreakdownChart"></canvas>
                         </div>
                     </div>
                 </div>
@@ -118,8 +119,8 @@
             'rgba(255, 206, 86, 1)',
             'rgba(75, 192, 192, 1)'
         ];
-        const facilitators_item = JSON.parse('<?php print_r($facilitators_item);?>');
-        for (const [key, value] of Object.entries(facilitators_item)) {
+        const facilitatorItems = JSON.parse('<?php print_r($facilitatorItems);?>');
+        for (const [key, value] of Object.entries(facilitatorItems)) {
             labels.push(key.split('_').join(' '));
             data.push(value);
             // backgroundColor.push('#00c0ef');
@@ -131,7 +132,7 @@
         //- BAR CHART FOR FACILITATORS ITEM-
         //-------------
         // Get context with jQuery - using jQuery's .get() method.
-        var donutChartCanvas = $('#facilitators_itemBreakdownChart').get(0).getContext('2d')
+        var donutChartCanvas = $('#facilitatorItemsBreakdownChart').get(0).getContext('2d')
         var donutData = {
             labels: labels,
             datasets: [

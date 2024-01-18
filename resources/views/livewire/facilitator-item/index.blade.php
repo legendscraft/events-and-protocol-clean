@@ -32,7 +32,7 @@
                 <p class="mb-0">Create, Edit or Deactivate a Facilitator Item</p>
             </div>
             <div>
-                <a href="{{route('create-facilitatoritem')}}" class="btn btn-danger d-inline-flex align-items-center">
+                <a href="{{route('create-facilitator-item')}}" class="btn btn-danger d-inline-flex align-items-center">
                     <i class="fa fa-plus" aria-hidden="true"></i>
                     &nbsp;Create a Facilitator Item
                 </a>
@@ -47,7 +47,7 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
-                        <th class="border-0">Latest Facilitator</th>
+                        <th class="border-0">Facilitator</th>
                         <th class="border-0">Facilitator Item Name</th>
                         <th class="border-0">Facilitator Item Units</th>
                         <th class="border-0">Facilitator Item Description</th>
@@ -62,7 +62,7 @@
                     @php
                         $count = 0;
                     @endphp
-                    @foreach($facilitators_item as $facilitator_item)
+                    @foreach($facilitatorItems as $facilitatorItem)
                         <tr>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
@@ -71,46 +71,47 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitator_item->facilitators->last()?->name}}</span></div>
+                                    {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
+                                    <div><span class="h6">{{$facilitatorItem->facilitator->name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitator_item->name}}</span></div>
+                                    <div><span class="h6">{{$facilitatorItem->name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitator_item->units}}</span></div>
+                                    <div><span class="h6">{{$facilitatorItem->units}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitator_item->description}}</span></div>
+                                    <div><span class="h6">{{$facilitatorItem->description}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($facilitator_item->created_at))}}</span></div>
+                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($facilitatorItem->created_at))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div>
-                                        @if(is_null($facilitator_item->created_by))
+                                        @if(is_null($facilitatorItem->created_by))
                                             <span class="h6">
-                                            <i class="fa fa-cog" aria-hidden="true"></i>
-                                            System
-                                        </span>
+                                                <i class="fa fa-cog" aria-hidden="true"></i>
+                                                System
+                                            </span>
                                         @else
-                                            <span class="h6">{{$facilitator_item->other_names}}</span>
+                                            <span class="h6">{{$facilitatorItem->user->username}}</span>
                                         @endif
                                     </div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <div class="d-flex align-items-center">
-                                    @if($facilitator_item->active == 1)
+                                    @if($facilitatorItem->active == 1)
                                         <span class="h6 text-success">Active</span>
                                     @else
                                         <span class="h6 text-danger">Inactive</span>
@@ -131,7 +132,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitatoritem', $facilitator_item->id)}}">
+                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator-item', $facilitatorItem->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>

@@ -13,39 +13,43 @@ class Create extends Component
     public $units;
     public $description;
     public $facilitators;
-    public $selectedFacilitator;
+    public $facilitator_id;
 
 
-//    public function mount()
-//    {
-//        if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
-//            return redirect('dashboard');
-//        }
-//    }
+    public function mount()
+    {
+        /*if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
+            return redirect('dashboard');
+        }*/
+    }
 
     public function submit()
     {
         $validatedData = $this->validate([
+            'facilitator_id' => 'required',
             'name' => 'required|min:1|max:255',
-            'units' => 'required|integer',
+            'units' => 'max:255',
             'description' => 'nullable',
-            'selectedFacilitator' => 'required|exists:facilitators,id',
         ]);
 
         $validatedData['created_by'] = auth()->user()->id;
 
-        $facilitatorItem = FacilitatorItem::create($validatedData);
-
+        # $facilitatorItem = FacilitatorItem::create($validatedData);
         // Attach the selected facilitator to the facilitator item
-        $facilitatorItem->facilitators()->attach($validatedData['selectedFacilitator']);
+        # $facilitatorItem->facilitators()->attach($validatedData['selectedFacilitator']);
 
-        $message = 'Facilitator Item Created Successfully';
-        $alert_class = 'alert-success';
+        $message = 'Could not Create Facilitator Item';
+        $alert_class = 'alert-danger';
+
+        if(FacilitatorItem::create($validatedData)){
+            $message = 'Facilitator Item Created Successfully';
+            $alert_class = 'alert-success';
+        }
 
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
 
-        return redirect('facilitatoritem');
+        return redirect('facilitator-item');
     }
 
     public static function getAllFacilitatorItems()
@@ -60,8 +64,9 @@ class Create extends Component
 
     public function render()
     {
-        $this->facilitators = Facilitator::all();
-        $facilitators_item = Create::getAllFacilitatorItems();
-        return view('livewire.facilitator-item.create',compact('facilitators_item'));
+        # $this->facilitators = Facilitator::all();
+        $this->facilitators = Facilitator::where('active',1)->get();
+        $facilitatorItems = Create::getAllFacilitatorItems();
+        return view('livewire.facilitator-item.create',compact('facilitatorItems'));
     }
 }

@@ -4,18 +4,28 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class FacilitatorItem extends Model
 {
     use HasFactory;
-    protected $table = 'facilitators_item';
-    protected $guarded = ['id'];
+    protected $fillable = [
+        'name',
+        'active',
+        'description',
+        'created_by',
+        'facilitator_id',
+        'units',
+        'created_at',
+        'updated_at',
+    ];
 
-    public function facilitators(): BelongsToMany
+    public function facilitator()
     {
-        return $this->belongsToMany(Facilitator::class, 'facilitator_facilitator_items');
+        return $this->belongsTo('App\Models\Facilitator', "facilitator_id", "id");
     }
 
+    public function user()
+    {
+        return $this->belongsTo('App\Models\User', "created_by", "id");
+    }
 }

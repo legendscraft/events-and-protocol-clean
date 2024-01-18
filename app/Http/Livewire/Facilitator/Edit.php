@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Facilitator;
 
 use App\Models\Facilitator;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -15,17 +16,19 @@ class Edit extends Component
     public $name;
     public $email;
     public $description;
+    public $contact_person;
     public $active;
 
     public function mount($id)
     {
-//        if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
-//            return redirect('dashboard');
-//        }
+        /*if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
+            return redirect('dashboard');
+        }*/
 
         $this->facilitator = Facilitator::find($id);
         $this->name = $this->facilitator->name;
         $this->email = $this->facilitator->email;
+        $this->contact_person = $this->facilitator->contact_person;
         $this->description = $this->facilitator->description;
         $this->active = $this->facilitator->active;
     }
@@ -37,8 +40,9 @@ class Edit extends Component
 
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
-            'email' => 'required|max:255',
-            'description' => 'nullable'
+            'email' => 'max:255',
+            'contact_person' => 'required|max:255',
+            'description' => 'max:255|nullable'
         ]);
 
         if($this->active){
@@ -51,6 +55,7 @@ class Edit extends Component
             'name' => $validatedData['name'],
             'email' => $validatedData['email'],
             'description' => $validatedData['description'],
+            'contact_person' => $validatedData['contact_person'],
             'created_by' => auth()->user()->id,
             'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
@@ -77,6 +82,7 @@ class Edit extends Component
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
         $facilitators = Create::getAllfacilitators();
-        return view('livewire.facilitator.edit',compact('facilitators'));
+        $users = User::where('active',1)->with('departments')->get();
+        return view('livewire.facilitator.edit',compact('facilitators','users'));
     }
 }

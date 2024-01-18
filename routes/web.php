@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Livewire\BootstrapTables;
-use App\Http\Livewire\Components\Buttons;
+/*use App\Http\Livewire\Components\Buttons;
 use App\Http\Livewire\Components\Forms;
 use App\Http\Livewire\Components\Modals;
 use App\Http\Livewire\Components\Notifications;
-use App\Http\Livewire\Components\Typography;
+use App\Http\Livewire\Components\Typography;*/
 use App\Http\Livewire\Dashboard;
 use App\Http\Livewire\Department\Create;
 use App\Http\Livewire\Department\Edit;
@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Livewire\ResetPasswordExample;
 use App\Http\Livewire\UpgradeToPro;
 use App\Http\Livewire\Users;
+use Illuminate\Support\Str;
 use Livewire\Livewire;
 
 /*
@@ -60,7 +61,38 @@ Route::middleware('auth')->group(function () {
     # -------------------------------------- System routes --------------------------------------
     # Dashboard
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
-    Livewire::component('calendar', Calendar::class);
+    // Calendar
+    # Livewire::component('calendar', Calendar::class);
+    Route::get('/', function(){
+        return redirect('dashboard');
+    });
+    # Route::view('/', 'dashboard');
+    # Route::view('/', 'tinkerwell');
+
+    Route::get('fullcalender', [App\Http\Controllers\FullCalenderController::class, 'index']);
+    Route::post('fullcalenderAjax', [App\Http\Controllers\FullCalenderController::class, 'ajax']);
+
+    Route::get('fullcalendar', [Dashboard::class, 'mount']);
+    Route::post('fullcalendarAjax', [Dashboard::class, 'ajax']);
+    Route::post('fetch-facilitator-items', [Dashboard::class, 'fetchFacilitatorItem']);
+
+    /*Livewire::component('calendar', Calendar::class);
+
+    Route::get('calendar/events', function(\Illuminate\Http\Request $request) {
+        $name = $request->get('name');
+
+        $events = [];
+        foreach (range(0,6) as $i) {
+            $events[] = [
+                'id' => uniqid(),
+                'title' => Str::random(4) . $name ,
+                'start' => now()->addDay(random_int(-10, 10))->toDateString(),
+            ];
+        }
+
+        return $events;
+
+    });*/
 
     # Departments
     Route::get('/department', \App\Http\Livewire\Department\Index::class)->name('department');
@@ -72,10 +104,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');
     Route::get('/edit-facilitator/{id}', \App\Http\Livewire\Facilitator\Edit::class)->name('edit-facilitator');
 
-    # Facilitator_item
-    Route::get('/facilitatoritem', \App\Http\Livewire\FacilitatorItem\Index::class)->name('facilitatoritem');
-    Route::get('/create-facilitatoritem', \App\Http\Livewire\FacilitatorItem\Create::class)->name('create-facilitatoritem');
-    Route::get('/edit-facilitatoritem/{id}', \App\Http\Livewire\FacilitatorItem\Edit::class)->name('edit-facilitatoritem');
+    # Facilitator Item
+    Route::get('/facilitator-item', \App\Http\Livewire\FacilitatorItem\Index::class)->name('facilitator-item');
+    Route::get('/create-facilitator-item', \App\Http\Livewire\FacilitatorItem\Create::class)->name('create-facilitator-item');
+    Route::get('/edit-facilitator-item/{id}', \App\Http\Livewire\FacilitatorItem\Edit::class)->name('edit-facilitator-item');
 
     # Users
     Route::get('/users', \App\Http\Livewire\User\Index::class)->name('users');
@@ -90,7 +122,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/venue-area', \App\Http\Livewire\VenueArea\Index::class)->name('venue-areas');
     Route::get('/create-venue-area', \App\Http\Livewire\VenueArea\Create::class)->name('create-venue-areas');
     Route::get('/edit-venues-area/{id}', \App\Http\Livewire\VenueArea\Edit::class)->name('edit-venue-areas');
-
 
     # Roles
     Route::get('/roles', \App\Http\Livewire\Role\Index::class)->name('roles');

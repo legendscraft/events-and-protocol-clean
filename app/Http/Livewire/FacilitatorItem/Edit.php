@@ -19,32 +19,35 @@ class Edit extends Component
     public $description;
     public $active;
     public $facilitators;
-    public $selectedFacilitators;
+    public $facilitator_id;
 
     public function mount($id)
     {
-//        if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
-//            return redirect('dashboard');
-//        }
+        /*if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
+            return redirect('dashboard');
+        }*/
 
         $this->facilitator_item = FacilitatorItem::find($id);
         $this->name = $this->facilitator_item->name;
         $this->units = $this->facilitator_item->units;
         $this->description = $this->facilitator_item->description;
         $this->active = $this->facilitator_item->active;
-        $this->facilitators = Facilitator::all();
-        $this->selectedFacilitators = $this->facilitator_item->facilitators->last()?->id;
+        $this->facilitators = Facilitator::where('active',1)->get();
+        # $this->facilitators = Facilitator::all();
+        $this->facilitator_id = $this->facilitator_item->facilitator_id;
+        # $this->selectedFacilitators = $this->facilitator_item->facilitators->last()?->id;
     }
 
-        public function update()
+    public function update()
     {
         //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         $validatedData = $this->validate([
+            'facilitator_id' => 'required',
             'name' => 'required|min:1|max:255',
-            'units' => 'required|integer',
-            'description' => 'nullable'
+            'units' => 'max:255',
+            'description' => 'nullable',
         ]);
 
         if ($this->active) {
@@ -54,6 +57,7 @@ class Edit extends Component
         }
 
         $updateArray = [
+            'facilitator_id' => $validatedData['facilitator_id'],
             'name' => $validatedData['name'],
             'units' => $validatedData['units'],
             'description' => $validatedData['description'],
@@ -67,16 +71,16 @@ class Edit extends Component
             unset($updateArray['name']);
         }
 
-        $message = 'Failed to Update Facilitator';
+        $message = 'Failed to Update Facilitator Item';
         $alert_class = 'alert-danger';
 
         $updatedItem = FacilitatorItem::where('id', $this->facilitator_item->id)->update($updateArray);
 
         if ($updatedItem) {
             // Attach facilitators
-            FacilitatorItem::find($this->facilitator_item->id)->facilitators()->attach($this->selectedFacilitators);
+            # FacilitatorItem::find($this->facilitator_item->id)->facilitators()->attach($this->selectedFacilitators);
 
-            $message = 'Facilitator Updated Successfully';
+            $message = 'Facilitator Item Updated Successfully';
             $alert_class = 'alert-success';
         }
 
@@ -84,12 +88,12 @@ class Edit extends Component
         session()->flash('alert-class', $alert_class);
 
         // Redirect back to the edit page
-        return redirect()->route('edit-facilitatoritem', $this->facilitator_item->id);
+        return redirect()->route('edit-facilitator-item', $this->facilitator_item->id);
     }
 
     public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
-        $facilitators_item = Create::getAllFacilitatorItems();
-        return view('livewire.facilitator-item.edit', compact('facilitators_item'));
+        $facilitatorItems = Create::getAllFacilitatorItems();
+        return view('livewire.facilitator-item.edit', compact('facilitatorItems'));
     }
 }

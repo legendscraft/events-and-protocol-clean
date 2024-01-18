@@ -11,11 +11,21 @@ class Facilitator extends Model
 {
     use HasFactory;
 
-    protected $guarded = ['id'];
+    # protected $guarded = ['id'];
+    protected $fillable = [
+        'name',
+        'email',
+        'contact_person',
+        'description',
+        'active',
+        'created_by',
+        'created_at',
+        'updated_at',
+    ];
 
-    public function facilitatorItems(): BelongsToMany
+    public function facilitatorItems()
     {
-        return $this->belongsToMany(FacilitatorItem::class, 'facilitator_facilitator_item');
+        return $this->hasMany(FacilitatorItem::class);
     }
 
 }

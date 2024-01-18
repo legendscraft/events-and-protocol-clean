@@ -1,7 +1,11 @@
 <title>{{env('APP_NAME')}} - Dashboard</title>
 <div class="py-4">
     <div class="dropdown">
-        <button class="btn btn-secondary d-inline-flex align-items-center me-2 dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <!-- Trigger the modal with a button -->
+        <button class="btn btn-info d-inline-flex align-items-center me-2" id="displayModalBtn" data-toggle="modal" data-target="#modal-notification">
+            How do I create an event?
+        </button>
+        {{--<button class="btn btn-secondary d-inline-flex align-items-center me-2 dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
             <svg class="icon icon-xs me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
             New Task
         </button>
@@ -15,7 +19,7 @@
                 <svg class="dropdown-icon text-danger me-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"></path></svg>
                 My Profile
             </a>
-        </div>
+        </div>--}}
     </div>
 </div>
 <div class="row">
@@ -122,13 +126,47 @@
                         </div>
                     </div>
                 </div>--}}
-                <div class="card-body align-items-center" {{--style="height:250px;"--}}>
-                    <livewire:calendar />
+
+                <!-- Modal Content -->
+                <div class="modal fade" id="modal-notification" tabindex="-1" role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
+                    <div class="modal-dialog modal-info modal-dialog-centered modal-lg" role="document">
+                        <div class="modal-content top-bar-modal-custom" style="background-color: #354f9e!important;">
+                            <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <div class="modal-header">
+                                <h4 class="modal-title text-gray-200" id="modal-title-notification">How do I schedule an event?</h4>
+                            </div>
+                            <div class="modal-body text-white">
+                                <div class="py-3">
+                                    <ol>
+                                        <li>Lorem ipsum dolor sit amet</li>
+                                        <li>Consectetur adipiscing elit</li>
+                                        <li>Ut enim ad minim veniam</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End of Modal Content -->
+
+                {{--<div class="card-body align-items-center" >
+                    <livewire:calendar/>
                     @livewireScripts
                     @stack('scripts')
-                    {{--<div class="ct-chart-ranking ct-golden-section ct-series-a" style="height:200px;"></div>--}}
-                </div>
+                </div>--}}
             </div>
         </div>
     </div>
 </div>
+<script>
+    $(document).ready(function() {
+        // $('#modal-notification').modal('show');
+
+        $("#displayModalBtn").click(function(){
+            $('#modal-notification').modal('show');
+        });
+    });
+</script>

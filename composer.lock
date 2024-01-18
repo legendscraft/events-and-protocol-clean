@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e9cb4d064b9eba4f6cd39a0a3490f00f",
+    "content-hash": "b4fd93be1a489fb903dae55ccf5c055f",
     "packages": [
         {
             "name": "asantibanez/livewire-calendar",
@@ -426,6 +426,61 @@
                 }
             ],
             "time": "2023-08-10T19:36:49+00:00"
+        },
+        {
+            "name": "edrisa/laravel-calendar",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/edrisaturay/laravel-calendar.git",
+                "reference": "4f378f2ae3317209ca58870f5ffbb6352b57c560"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/edrisaturay/laravel-calendar/zipball/4f378f2ae3317209ca58870f5ffbb6352b57c560",
+                "reference": "4f378f2ae3317209ca58870f5ffbb6352b57c560",
+                "shasum": ""
+            },
+            "require": {
+                "laravel/framework": "^7.0|^8.0|^9.0|^10.0",
+                "php": "^7.3|^8.0|^8.1"
+            },
+            "default-branch": true,
+            "type": "package",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Edrisa\\LaravelCalendar\\ServiceProvider"
+                    ],
+                    "aliases": {
+                        "Calendar": "Edrisa\\LaravelCalendar\\Facades\\Calendar"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Edrisa\\LaravelCalendar\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "acaronlex",
+                    "email": "acaronlex@outlook.com"
+                },
+                {
+                    "name": "Edrisa Turay",
+                    "email": "edrisa@edrisa.com"
+                }
+            ],
+            "description": "Laravel helper for FullCalendar.io",
+            "support": {
+                "source": "https://github.com/edrisaturay/laravel-calendar/tree/master"
+            },
+            "time": "2023-05-01T00:34:42+00:00"
         },
         {
             "name": "egulias/email-validator",

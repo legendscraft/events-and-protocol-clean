@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Event extends Model
 {
     use HasFactory;
-
     /**
      * The attributes that are mass assignable.
      *
@@ -16,6 +15,15 @@ class Event extends Model
      */
     protected $fillable = [
         'title',
+        'purpose',
+        'vip_present',
         'start',
+        'end',
+        'no_of_attendees',
+        'hod_approved',
+        'event_admin_approved',
+        'created_by',
+        'facilitator_id',
+        'venue',
     ];
 }
