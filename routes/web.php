@@ -106,6 +106,18 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');
     Route::get('/edit-facilitator/{id}', \App\Http\Livewire\Facilitator\Edit::class)->name('edit-facilitator');
 
+    # Template Type
+    Route::get('/template_type', \App\Http\Livewire\TemplateType\Index::class)->name('template_type');
+    Route::get('/create-template_type', \App\Http\Livewire\TemplateType\Create::class)->name('create-template_type');
+    Route::get('/edit-template_type/{id}', \App\Http\Livewire\TemplateType\Edit::class)->name('edit-template_type');
+
+    # Template Upload
+    Route::get('/template_upload', \App\Http\Livewire\TemplateUpload\Index::class)->name('template_upload');
+    Route::get('/create-template_upload', \App\Http\Livewire\TemplateUpload\Create::class)->name('create-template_upload');
+    Route::get('/edit-template_upload/{id}', \App\Http\Livewire\TemplateUpload\Edit::class)->name('edit-template_upload');
+
+
+
     # Facilitator Item
     Route::get('/facilitator-item', \App\Http\Livewire\FacilitatorItem\Index::class)->name('facilitator-item');
     Route::get('/create-facilitator-item', \App\Http\Livewire\FacilitatorItem\Create::class)->name('create-facilitator-item');

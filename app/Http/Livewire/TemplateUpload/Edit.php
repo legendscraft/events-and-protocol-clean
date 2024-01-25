@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Livewire\TemplateUpload;
+
+use App\Models\TemplateType;
+use App\Models\TemplateUpload;
+use Livewire\Component;
+use Livewire\WithFileUploads;
+
+class Edit extends Component
+{
+    use WithFileUploads;
+
+    public $templateUpload;
+    public $templateTypes;
+    public $template_type_id;
+    public $file;
+    public $name;
+    public $userName;
+    public $description;
+    public $active;
+
+    public function mount($id)
+    {
+        $this->templateUpload = TemplateUpload::find($id);
+        $this->templateTypes = TemplateType::all();
+        $this->template_type_id = $this->templateUpload->template_type_id;
+        $this->name = $this->templateUpload->templateType->name;
+        $this->description = $this->templateUpload->templateType->description;
+        $this->file = $this->templateUpload->file;
+        $this->active = $this->templateUpload->active;
+
+    }
+
+    public function update()
+    {
+        $validatedData = $this->validate([
+            'template_type_id' => 'required|exists:template_types,id',
+            'file' => 'nullable|file|mimes:pdf',
+            'name' => 'required|min:1|max:255',
+            'description' => 'nullable|max:255',
+        ]);
+
+        $updateArray = [
+            'template_type_id' => $validatedData['template_type_id'],
+            'name' => $validatedData['name'],
+            'description' => $validatedData['description'],
+        ];
+
+        if ($validatedData['file']) {
+            // If a new file is uploaded, update the file_path
+            $updateArray['file_path'] = $this->storeFile($validatedData['file']);
+        }
+
+        $this->templateUpload->update($updateArray);
+
+        session()->flash('message', 'Template Upload Updated Successfully');
+        session()->flash('alert-class', 'alert-success');
+
+        // Redirect back to the edit page
+        return redirect()->route('edit-template_upload', $this->templateUpload->id);
+    }
+
+    private function storeFile($file)
+    {
+        $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $extension = $file->getClientOriginalExtension();
+
+        $fileName = $originalName . '_' . time() . '.' . $extension;
+
+        $path = $file->storeAs('template_uploads', $fileName);
+
+        return $path;
+    }
+
+
+    public function render()
+    {
+        $this->templateTypes = TemplateType::where('active',1)->get();
+        $templateUploads = Create::getAllTemplateUploads();
+        return view('livewire.template-upload.edit',compact('templateUploads'));
+    }
+}
