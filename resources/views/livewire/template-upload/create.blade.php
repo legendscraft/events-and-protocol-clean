@@ -18,6 +18,7 @@
                 <h1 class="h4">Upload Document</h1>
                 <p class="mb-0">Upload a document for a specific Template Type</p>
             </div>
+
             <div>
                 <a href="{{ route('template_upload') }}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
@@ -52,6 +53,16 @@
                         </div>
 
                         <div class="form-group mt-2">
+                            <label for="description">Guest List Template (Download and fill for Guests)</label>
+                            <div class="mb-3">
+                                <button class="btn btn-primary" wire:click="downloadTemplate">
+                                    <i class="fa fa-download" aria-hidden="true"></i>
+                                    Download Guest List Template
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-2">
                             <label for="file">Upload Document</label>
                             @if ($file)
                                 <div>
@@ -62,13 +73,6 @@
                                 <input type="file" class="form-control" id="file" wire:model="file">
                                 @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
-                        </div>
-
-                        <div class="mb-3">
-                            <button class="btn btn-success" wire:click="downloadTemplate">
-                                <i class="fa fa-download" aria-hidden="true"></i>
-                                Download Guest List Template
-                            </button>
                         </div>
 
                         <div class="mt-3">
