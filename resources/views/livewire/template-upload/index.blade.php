@@ -116,6 +116,10 @@
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
+                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('download-template', $template_upload->id) }}">
+                                            <i class="fa fa-download" aria-hidden="true"></i>
+                                            &nbsp;Download
+                                        </a>
                                     </div>
                                 </div>
                             </td>

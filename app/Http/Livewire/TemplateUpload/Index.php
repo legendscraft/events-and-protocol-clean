@@ -9,7 +9,7 @@ class Index extends Component
 {
     public function mount()
     {
-        // Your role check logic here
+
     }
 
     public static function getAllTemplateUploads()
@@ -19,6 +19,8 @@ class Index extends Component
             ->select('template_uploads.*', 'users.other_names', 'template_types.*')
             ->get();
     }
+
+
 
     public function render()
     {

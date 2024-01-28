@@ -20,13 +20,22 @@ class Edit extends Component
     public $description;
     public $active;
 
+    public function clearFile()
+    {
+        $this->file = null;
+    }
+
     public function mount($id)
     {
         $this->templateUpload = TemplateUpload::find($id);
         $this->templateTypes = TemplateType::all();
         $this->template_type_id = $this->templateUpload->template_type_id;
-        $this->name = $this->templateUpload->templateType->name;
-        $this->description = $this->templateUpload->templateType->description;
+
+        // Fetch name and description from the related templateType
+        $templateType = $this->templateUpload->templateType;
+        $this->name = $templateType->name;
+        $this->description = $templateType->description;
+
         $this->file = $this->templateUpload->file;
         $this->active = $this->templateUpload->active;
 
@@ -48,7 +57,7 @@ class Edit extends Component
         ];
 
         if ($validatedData['file']) {
-            // If a new file is uploaded, update the file_path
+            // Update the file_path with the original filename
             $updateArray['file_path'] = $this->storeFile($validatedData['file']);
         }
 
@@ -63,10 +72,11 @@ class Edit extends Component
 
     private function storeFile($file)
     {
+        // Use the original filename as the stored filename
         $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
         $extension = $file->getClientOriginalExtension();
 
-        $fileName = $originalName . '_' . time() . '.' . $extension;
+        $fileName = $originalName . '.' . $extension;
 
         $path = $file->storeAs('template_uploads', $fileName);
 

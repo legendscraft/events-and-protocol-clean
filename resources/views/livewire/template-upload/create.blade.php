@@ -35,7 +35,7 @@
                 <div class="card-body">
                     <form wire:submit.prevent="submit" autocomplete="off">
                         <div class="form-group">
-                            <label for="templateTypeId">Select Template Type</label>
+                            <label for="templateTypeId">Select Template Type *</label>
                             <select wire:model="templateTypeId" class="form-control">
                                 <option value="">Select Template Type</option>
                                 @foreach ($templateTypes as $templateType)
@@ -53,7 +53,8 @@
                         </div>
 
                         <div class="form-group mt-2">
-                            <label for="description">Guest List Template (Download and fill for Guests)</label>
+                            <label for="description">Guest List Template</label>
+                            <small class="text-info">- This is a list of Guest attending the event</small>
                             <div class="mb-3">
                                 <button class="btn btn-primary" wire:click="downloadTemplate">
                                     <i class="fa fa-download" aria-hidden="true"></i>
@@ -63,7 +64,7 @@
                         </div>
 
                         <div class="form-group mt-2">
-                            <label for="file">Upload Document</label>
+                            <label for="file">Upload Document *</label>
                             @if ($file)
                                 <div>
                                     <span>{{ $file->getClientOriginalName() }}</span>

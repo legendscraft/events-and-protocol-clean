@@ -22,15 +22,20 @@ class Create extends Component
                 }*/
     }
 
-//    public function updatedTemplateTypeId()
-//    {
-//        $templateType = TemplateType::find($this->templateTypeId);
-//
-//        if ($templateType) {
-//            $this->name = $templateType->name;
-//            $this->description = $templateType->description;
-//        }
-//    }
+    public function clearFile()
+    {
+        $this->reset('file');
+    }
+
+    public function updatedTemplateTypeId()
+    {
+        $templateType = TemplateType::find($this->templateTypeId);
+
+        if ($templateType) {
+            $this->name = $templateType->name;
+            $this->description = $templateType->description;
+        }
+    }
 
     public function downloadTemplate()
     {
@@ -48,7 +53,7 @@ class Create extends Component
     {
         $validatedData = $this->validate([
             'templateTypeId' => 'required|exists:template_types,id',
-            'file' => 'required|file|mimes:pdf',
+            'file' => $this->getFileValidationRule(),
         ]);
 
         $templateType = TemplateType::find($validatedData['templateTypeId']);
@@ -76,12 +81,27 @@ class Create extends Component
         return redirect('template_upload');
     }
 
+    private function getFileValidationRule()
+    {
+        // Determine the accepted file types based on templateTypeId
+        $templateType = TemplateType::find($this->templateTypeId);
+
+        if ($templateType && $templateType->name === 'Guest List') {
+            // Only allow Excel files for the Guest List
+            return 'required|file|mimes:xlsx';
+        } else {
+            // Allow PDF files for other template types
+            return 'required|file|mimes:pdf';
+        }
+    }
+
+
     private function storeFile($file)
     {
         $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
         $extension = $file->getClientOriginalExtension();
 
-        $fileName = $originalName . '_' . time() . '.' . $extension;
+        $fileName = $originalName . '.' . $extension;
 
         $path = $file->storeAs('template_uploads', $fileName);
 
