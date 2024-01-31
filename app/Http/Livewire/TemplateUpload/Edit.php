@@ -22,7 +22,7 @@ class Edit extends Component
 
     public function clearFile()
     {
-        $this->file = null;
+        $this->reset('file');
     }
 
     public function mount($id)

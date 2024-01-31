@@ -52,8 +52,10 @@
     <link type="text/css" href="/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet">
     <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
     <link type="text/css" href="/assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css" rel="stylesheet">
+{{--        <link href="https://unpkg.com/filepond/dist/filepond.css" rel="stylesheet">--}}
 
-    @livewireStyles
+
+        @livewireStyles
 
     @livewireScripts
 
@@ -106,6 +108,7 @@
     <script src="/assets/plugins/datatables-buttons/js/buttons.colVis.js"></script>
     <!-- ChartJS -->
     <script src="/assets/plugins/chart.js/Chart.min.js"></script>
+{{--        <script src="https://unpkg.com/filepond/dist/filepond.js"></script>--}}
 
 
     @if(env('IS_DEMO'))

@@ -21,3 +21,5 @@ class TemplateUpload extends Model
         return $this->belongsTo(TemplateType::class);
     }
 }
+
+
