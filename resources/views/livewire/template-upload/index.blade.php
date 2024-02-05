@@ -45,7 +45,9 @@
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0">Created/Updated By</th>
                         <th class="border-0">Active/Inactive</th>
+                        <th class="border-0 ">Download</th>
                         <th class="border-0 rounded-end">Actions</th>
+
                     </tr>
                     </thead>
                     <tbody>
@@ -100,6 +102,13 @@
                             </td>
 
                             <td class="border-0">
+                                <a class="btn btn-link text-dark" href="{{ route('download-template', $template_upload->id) }}">
+                                    <i class="fa fa-download" aria-hidden="true"></i>
+{{--                                    &nbsp;Download--}}
+                                </a>
+                            </td>
+
+                            <td class="border-0">
                                 <div class="btn-group">
                                     <button class="btn btn-link text-dark dropdown-toggle dropdown-toggle-split m-0 p-0"
                                             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -116,10 +125,10 @@
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('download-template', $template_upload->id) }}">
-                                            <i class="fa fa-download" aria-hidden="true"></i>
-                                            &nbsp;Download
-                                        </a>
+{{--                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('download-template', $template_upload->id) }}">--}}
+{{--                                            <i class="fa fa-download" aria-hidden="true"></i>--}}
+{{--                                            &nbsp;Download--}}
+{{--                                        </a>--}}
                                     </div>
                                 </div>
                             </td>
