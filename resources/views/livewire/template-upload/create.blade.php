@@ -58,7 +58,7 @@
                         <!-- Displaying Name and Description based on selected Template Type -->
 
                         <div class="form-group mt-2">
-                            <label for="description">Form Type Description</label>
+                            <label for="description">Template Type Description</label>
                             <textarea cols="4" rows="2" class="form-control" id="description" wire:model="description" readonly></textarea>
                         </div>
 

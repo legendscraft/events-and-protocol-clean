@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - Show Form Type</title>
+    <title>{{env('APP_NAME')}} - Show Template Type</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,8 +9,8 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Form Types</li>
-                <li class="breadcrumb-item active" aria-current="page">Show Form Type</li>
+                <li class="breadcrumb-item active" aria-current="page">Template Types</li>
+                <li class="breadcrumb-item active" aria-current="page">Show Template Type</li>
             </ol>
         </nav>
         <div>
@@ -22,16 +22,16 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Form Types</h1>
+                <h1 class="h4">Template Types</h1>
                 <p class="mb-0">
-                    Edit Form Type :
+                    Edit Template Type :
                     <span class="text-info">{{$this->template_type->name}}</span>
                 </p>
             </div>
             <div>
                 <a href="{{route('template_type')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View Form Types
+                    &nbsp;View Template Types
                 </a>
             </div>
         </div>
@@ -44,7 +44,7 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="update" autocomplete="off">
                             <div class="form-group">
-                                <label for="name">Form Type</label>
+                                <label for="name">Template Type</label>
                                 <input type="text" class="form-control" id="dept_name" placeholder="E.g. Dress Code" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
@@ -72,8 +72,8 @@
                             </div>
 
                             <div class="mt-3">
-                                {{--<button type="submit" class="btn btn-danger">Edit Form Type</button>--}}
-                                <button type="button" class="btn btn-danger" wire:click="update">Edit Form Type</button>
+                                {{--<button type="submit" class="btn btn-danger">Edit Template Type</button>--}}
+                                <button type="button" class="btn btn-danger" wire:click="update">Edit Template Type</button>
                             </div>
                         </form>
                     </div>

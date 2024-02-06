@@ -9,7 +9,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Form Types</li>
+                <li class="breadcrumb-item active" aria-current="page">Template Types</li>
             </ol>
         </nav>
         <div>
@@ -21,13 +21,13 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Form Types</h1>
-                <p class="mb-0">Create, Edit or Deactivate a Form Type</p>
+                <h1 class="h4">Template Types</h1>
+                <p class="mb-0">Create, Edit or Deactivate a Template Type</p>
             </div>
             <div>
                 <a href="{{route('create-template_type')}}" class="btn btn-danger d-inline-flex align-items-center">
                     <i class="fa fa-plus" aria-hidden="true"></i>
-                    &nbsp;Create a Form Type
+                    &nbsp;Create a Template Type
                 </a>
             </div>
         </div>
@@ -40,8 +40,8 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
-                        <th class="border-0">Form Type Name</th>
-                        <th class="border-0">Form Type Description</th>
+                        <th class="border-0">Template Type Name</th>
+                        <th class="border-0">Template Type Description</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0">Created/Updated By</th>
                         <th class="border-0">Active/Inactive</th>

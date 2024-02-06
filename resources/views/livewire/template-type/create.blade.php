@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - Create Form Type</title>
+    <title>{{env('APP_NAME')}} - Create Template Type</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,19 +9,19 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Form Types</li>
-                <li class="breadcrumb-item active" aria-current="page">Create Form Type</li>
+                <li class="breadcrumb-item active" aria-current="page">Template Types</li>
+                <li class="breadcrumb-item active" aria-current="page">Create Template Type</li>
             </ol>
         </nav>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Form Type</h1>
-                <p class="mb-0">Create a Form Type</p>
+                <h1 class="h4">Template Type</h1>
+                <p class="mb-0">Create a Template Type</p>
             </div>
             <div>
                 <a href="{{route('template_type')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View Form Type
+                    &nbsp;View Template Type
                 </a>
             </div>
         </div>
@@ -34,9 +34,9 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
                             <div class="form-group">
-                                <label for="name">Form Type</label>
-                                <input type="text" class="form-control" id="dept_name" placeholder="E.g. Dressing Code" wire:model="name">
-                                @error('dept_name') <span class="text-danger">{{ $message }}</span> @enderror
+                                <label for="name">Template Type</label>
+                                <input type="text" class="form-control" id="temp_name" placeholder="E.g. Dressing Code" wire:model="name">
+                                @error('temp_name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-group mt-2">
@@ -46,7 +46,7 @@
                             </div>
 
                             <div class="mt-3">
-                                <button type="submit" class="btn btn-info">Save Form Type</button>
+                                <button type="submit" class="btn btn-info">Save Template Type</button>
                             </div>
                         </form>
                     </div>

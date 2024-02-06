@@ -188,7 +188,7 @@
                     <li class="nav-item {{ Request::segment(1) == 'template_type' ? 'active' : '' }}">
                         <a href="{{route('template_type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Form Type List</span>
+                            <span class="sidebar-text">Template Type List</span>
                         </a>
                     </li>
 
