@@ -78,7 +78,7 @@ class Create extends Component
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
 
-        return redirect('template_upload');
+        return redirect('template-upload');
     }
 
     private function getFileValidationRule()

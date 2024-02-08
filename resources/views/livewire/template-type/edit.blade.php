@@ -29,7 +29,7 @@
                 </p>
             </div>
             <div>
-                <a href="{{route('template_type')}}" class="btn btn-warning d-inline-flex align-items-center">
+                <a href="{{route('template-type')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
                     &nbsp;View Template Types
                 </a>

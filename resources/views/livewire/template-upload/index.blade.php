@@ -25,7 +25,7 @@
                 <p class="mb-0">Create, Edit or Deactivate an Uploaded Document</p>
             </div>
             <div>
-                <a href="{{route('create-template_upload')}}" class="btn btn-danger d-inline-flex align-items-center">
+                <a href="{{route('create-template-upload')}}" class="btn btn-danger d-inline-flex align-items-center">
                     <i class="fa fa-plus" aria-hidden="true"></i>
                     &nbsp;Upload a Document
                 </a>
@@ -121,7 +121,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-template_upload', $template_upload->id)}}">
+                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-template-upload', $template_upload->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>

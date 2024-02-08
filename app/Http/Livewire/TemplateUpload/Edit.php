@@ -84,7 +84,7 @@ class Edit extends Component
         session()->flash('alert-class', 'alert-success');
 
         // Redirect back to the edit page
-        return redirect()->route('edit-template_upload', $this->templateUpload->id);
+        return redirect()->route('edit-template-upload', $this->templateUpload->id);
     }
 
 

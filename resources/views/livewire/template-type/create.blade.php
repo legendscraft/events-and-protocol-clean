@@ -19,7 +19,7 @@
                 <p class="mb-0">Create a Template Type</p>
             </div>
             <div>
-                <a href="{{route('template_type')}}" class="btn btn-warning d-inline-flex align-items-center">
+                <a href="{{route('template-type')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
                     &nbsp;View Template Type
                 </a>

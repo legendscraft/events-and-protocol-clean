@@ -39,7 +39,7 @@ class Create extends Component
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
 
-        return redirect('template_type');
+        return redirect('template-type');
     }
 
     public function render()

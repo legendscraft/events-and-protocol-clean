@@ -30,7 +30,7 @@
                 </div>
             </div>
             <div>
-                <a href="{{ route('template_upload') }}" class="btn btn-warning d-inline-flex align-items-center">
+                <a href="{{ route('template-upload') }}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
                    View Uploaded Documents
                 </a>

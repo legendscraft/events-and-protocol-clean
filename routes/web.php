@@ -117,9 +117,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', Profile::class)->name('profile');
 
     # Template Type
-    Route::get('/template_type', \App\Http\Livewire\TemplateType\Index::class)->name('template_type');
-    Route::get('/create-template_type', \App\Http\Livewire\TemplateType\Create::class)->name('create-template_type');
-    Route::get('/edit-template_type/{id}', \App\Http\Livewire\TemplateType\Edit::class)->name('edit-template_type');
+    Route::get('/template-type', \App\Http\Livewire\TemplateType\Index::class)->name('template-type');
+    Route::get('/create-template-type', \App\Http\Livewire\TemplateType\Create::class)->name('create-template-type');
+    Route::get('/edit-template-type/{id}', \App\Http\Livewire\TemplateType\Edit::class)->name('edit-template-type');
     # Template Upload
     Route::get('/template_upload', \App\Http\Livewire\TemplateUpload\Index::class)->name('template_upload');
     Route::get('/create-template_upload', \App\Http\Livewire\TemplateUpload\Create::class)->name('create-template_upload');

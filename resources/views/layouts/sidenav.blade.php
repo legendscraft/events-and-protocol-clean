@@ -179,27 +179,27 @@
         </span>
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
-                    <li class="nav-item {{ Request::segment(1) == 'create-template_type' ? 'active' : '' }}">
-                        <a href="{{route('create-template_type')}}" class="nav-link">
+                    <li class="nav-item {{ Request::segment(1) == 'create-template-type' ? 'active' : '' }}">
+                        <a href="{{route('create-template-type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create</span>
                         </a>
                     </li>
-                    <li class="nav-item {{ Request::segment(1) == 'template_type' ? 'active' : '' }}">
-                        <a href="{{route('template_type')}}" class="nav-link">
+                    <li class="nav-item {{ Request::segment(1) == 'template-type' ? 'active' : '' }}">
+                        <a href="{{route('template-type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Template Type List</span>
                         </a>
                     </li>
 
                     <li class="nav-item {{ Request::segment(1) == 'create-template_upload' ? 'active' : '' }}">
-                        <a href="{{route('create-template_upload')}}" class="nav-link">
+                        <a href="{{route('create-template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Upload Template</span>
                         </a>
                     </li>
                     <li class="nav-item {{ Request::segment(1) == 'template_upload' ? 'active' : '' }}">
-                        <a href="{{route('template_upload')}}" class="nav-link">
+                        <a href="{{route('template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Uploaded Template List</span>
                         </a>
