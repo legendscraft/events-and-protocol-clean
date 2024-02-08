@@ -121,9 +121,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-template-type', \App\Http\Livewire\TemplateType\Create::class)->name('create-template-type');
     Route::get('/edit-template-type/{id}', \App\Http\Livewire\TemplateType\Edit::class)->name('edit-template-type');
     # Template Upload
-    Route::get('/template_upload', \App\Http\Livewire\TemplateUpload\Index::class)->name('template_upload');
-    Route::get('/create-template_upload', \App\Http\Livewire\TemplateUpload\Create::class)->name('create-template_upload');
-    Route::get('/edit-template_upload/{id}', \App\Http\Livewire\TemplateUpload\Edit::class)->name('edit-template_upload');
+    Route::get('/template-upload', \App\Http\Livewire\TemplateUpload\Index::class)->name('template-upload');
+    Route::get('/create-template-upload', \App\Http\Livewire\TemplateUpload\Create::class)->name('create-template-upload');
+    Route::get('/edit-template-upload/{id}', \App\Http\Livewire\TemplateUpload\Edit::class)->name('edit-template-upload');
     Route::get('/download-template/{id}', [TemplateUploadController::class, 'downloadTemplate'])->name('download-template');
 
 
