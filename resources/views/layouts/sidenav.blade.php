@@ -195,13 +195,13 @@
                     <li class="nav-item {{ Request::segment(1) == 'create-template_upload' ? 'active' : '' }}">
                         <a href="{{route('create-template_upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Upload Form</span>
+                            <span class="sidebar-text">Upload Template</span>
                         </a>
                     </li>
                     <li class="nav-item {{ Request::segment(1) == 'template_upload' ? 'active' : '' }}">
                         <a href="{{route('template_upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Uploaded Form List</span>
+                            <span class="sidebar-text">Uploaded Template List</span>
                         </a>
                     </li>
                 </ul>

@@ -57,11 +57,23 @@
                             </div>
 
 
+{{--                            <div class="form-group mt-2">--}}
+{{--                                <label for="file">Uploaded Document</label>--}}
+{{--                                @if ($file)--}}
+{{--                                    <div>--}}
+{{--                                        <span>{{ $file->getClientOriginalName() }}</span>--}}
+{{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
+{{--                                    </div>--}}
+{{--                                @else--}}
+{{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
+{{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
+{{--                                @endif--}}
+{{--                            </div>--}}
                             <div class="form-group mt-2">
-                                <label for="file">Upload Document *</label>
-                                @if ($file)
+                                <label for="file">Uploaded Document</label>
+                                @if ($templateUpload->file_path)
                                     <div>
-                                        <span>{{ $file->getClientOriginalName() }}</span>
+                                        <span>{{ basename($templateUpload->file_path) }}</span>
                                         <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
                                     </div>
                                 @else
@@ -70,7 +82,8 @@
                                 @endif
                             </div>
 
-{{--                            <div class="form-group mt-2">--}}
+
+                            {{--                            <div class="form-group mt-2">--}}
 {{--                                <label for="file">Uploaded Document</label>--}}
 {{--                                @if ($templateUpload->file_path)--}}
 {{--                                    <div>--}}
@@ -78,8 +91,8 @@
 {{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
 {{--                                    </div>--}}
 {{--                                @else--}}
-{{--                                    <input type="file" class="form-control" id="file" wire:model="newFile">--}}
-{{--                                    @error('newFile') <span class="text-danger">{{ $message }}</span> @enderror--}}
+{{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
+{{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
 {{--                                @endif--}}
 {{--                            </div>--}}
 

@@ -4,6 +4,7 @@ namespace App\Http\Livewire\TemplateUpload;
 
 use App\Models\TemplateType;
 use App\Models\TemplateUpload;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -20,10 +21,18 @@ class Edit extends Component
     public $description;
     public $active;
 
-    public function clearFile()
-    {
-        $this->reset('file');
-    }
+//    public function clearFile()
+//    {
+//        // Check if a file is present before attempting to delete
+//        if ($this->file) {
+//            // Delete the file from storage
+//            Storage::delete($this->file);
+//        }
+//
+//        // Reset the file property
+//        $this->reset('file');
+//    }
+
 
     public function mount($id)
     {
@@ -43,12 +52,20 @@ class Edit extends Component
 
     public function update()
     {
-        $validatedData = $this->validate([
+        $rules = [
             'template_type_id' => 'required|exists:template_types,id',
-            'file' => 'nullable|file|mimes:pdf',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
-        ]);
+        ];
+
+        // Add conditional validation for 'file' during update
+        if (!$this->templateUpload->file_path) {
+            $rules['file'] = 'required|file|mimes:pdf';
+        } elseif ($this->file) {
+            $rules['file'] = 'nullable|file|mimes:pdf';
+        }
+
+        $validatedData = $this->validate($rules);
 
         $updateArray = [
             'template_type_id' => $validatedData['template_type_id'],
@@ -69,6 +86,7 @@ class Edit extends Component
         // Redirect back to the edit page
         return redirect()->route('edit-template_upload', $this->templateUpload->id);
     }
+
 
     private function storeFile($file)
     {
