@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
@@ -26,4 +27,8 @@ class Event extends Model
         'facilitator_id',
         'venue',
     ];
+    public function templateUploads(): HasMany
+    {
+        return $this->hasMany(TemplateUpload::class);
+    }
 }

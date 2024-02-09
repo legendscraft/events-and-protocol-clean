@@ -61,7 +61,7 @@ class Edit extends Component
         // Add conditional validation for 'file' during update
         if (!$this->templateUpload->file_path) {
             $rules['file'] = 'required|file|mimes:pdf';
-        } elseif ($this->file) {
+        } elseif ($this->templateUpload->file) {
             $rules['file'] = 'nullable|file|mimes:pdf';
         }
 
@@ -73,7 +73,7 @@ class Edit extends Component
             'description' => $validatedData['description'],
         ];
 
-        if ($validatedData['file']) {
+        if (isset($validatedData['file'])) {
             // Update the file_path with the original filename
             $updateArray['file_path'] = $this->storeFile($validatedData['file']);
         }
@@ -86,7 +86,6 @@ class Edit extends Component
         // Redirect back to the edit page
         return redirect()->route('edit-template-upload', $this->templateUpload->id);
     }
-
 
     private function storeFile($file)
     {

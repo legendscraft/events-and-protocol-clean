@@ -20,6 +20,12 @@ class TemplateUpload extends Model
     {
         return $this->belongsTo(TemplateType::class);
     }
+
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(Event::class);
+    }
+
 }
 
 
