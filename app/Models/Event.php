@@ -31,4 +31,9 @@ class Event extends Model
     {
         return $this->hasMany(TemplateUpload::class);
     }
+
+    public function guests(): HasMany
+    {
+        return $this->hasMany(Guest::class);
+    }
 }

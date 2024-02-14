@@ -62,6 +62,21 @@
                             <textarea cols="4" rows="2" class="form-control" id="description" wire:model="description" readonly></textarea>
                         </div>
 
+                        <!-- Selected event for Template type guest List -->
+                        <div class="form-group mt-2">
+                            @if ($templateTypeId == \App\Models\TemplateType::where('name', 'Guest List')->first()->id)
+                                <label for="eventId">Select Event *</label>
+                                <select wire:model="eventId" class="form-control">
+                                    <option value="">Select Event</option>
+                                    @foreach ($events as $event)
+                                        <option value="{{ $event->id }}">{{ $event->title }}</option>
+                                    @endforeach
+                                </select>
+                                @error('eventId') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
+
+
                         <div class="form-group mt-2">
                             <label for="file">Upload Document *</label>
                             @if ($file)
