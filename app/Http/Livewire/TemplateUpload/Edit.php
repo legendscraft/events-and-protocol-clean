@@ -58,25 +58,8 @@ class Edit extends Component
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
+            'active' => 'required|boolean', // Add 'active' validation rule
         ];
-
-        if($this->active){
-            $validatedData['active'] = 1;
-        }else{
-            $validatedData['active'] = 0;
-        }
-
-        // Add conditional validation for 'file' during update
-        if (!$this->templateUpload->file_path) {
-            // Check if the template type is 'Guest List'
-            $isGuestList = $this->template_type_id == TemplateType::where('name', 'Guest List')->first()->id;
-
-            // Set the file validation rule based on the template type
-            $rules['file'] = $isGuestList ? 'required|file|mimes:xlsx' : 'required|file|mimes:pdf';
-        } elseif ($this->templateUpload->file) {
-            // If there is an existing file, validate it as a PDF
-            $rules['file'] = 'nullable|file|mimes:pdf';
-        }
 
         $validatedData = $this->validate($rules);
 
@@ -85,10 +68,13 @@ class Edit extends Component
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
             'created_by' => auth()->user()->id,
-            'active' => $validatedData['active'],
-            'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
-
+            'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
         ];
+
+        // Add conditional assignment for 'active'
+        if (isset($validatedData['active'])) {
+            $updateArray['active'] = $validatedData['active'] ? 1 : 0;
+        }
 
         if (isset($validatedData['file'])) {
             // Update the file_path with the original filename
