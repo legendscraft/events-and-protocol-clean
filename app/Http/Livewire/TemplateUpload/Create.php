@@ -2,11 +2,13 @@
 
 namespace App\Http\Livewire\TemplateUpload;
 
+use App\Imports\GuestListImport;
 use App\Models\Event;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\TemplateType;
 use App\Models\TemplateUpload;
+use Maatwebsite\Excel\Facades\Excel;
 
 class Create extends Component
 {
@@ -58,46 +60,6 @@ class Create extends Component
             abort(404, 'File not found');
         }
     }
-
-
-//    public function submit()
-//    {
-//        $validatedData = $this->validate([
-//            'templateTypeId' => 'required|exists:template_types,id',
-//            'file' => $this->getFileValidationRule(),
-//            'eventId' => $this->templateTypeId ==
-//            TemplateType::where('name', 'Guest List')->first()->id ? 'required|exists:events,id' : '',
-//        ]);
-//
-//        $templateType = TemplateType::find($validatedData['templateTypeId']);
-//
-//        if ($templateType) {
-//            $templateUpload = new TemplateUpload([
-//                'name' => $templateType->name,
-//                'description' => $templateType->description,
-//                'file_path' => $this->storeFile($validatedData['file']),
-//                'created_by' => auth()->user()->id,
-//            ]);
-//
-//            // If the selected template type is "Guest List", associate the event
-//            if ($templateType->name === 'Guest List') {
-//                $event = Event::find($validatedData['eventId']);
-//                $event->templateUploads()->save($templateUpload);
-//            } else {
-//                $templateType->templateUploads()->save($templateUpload);
-//            }
-//            $message = 'Document Uploaded Successfully ';
-//            $alert_class = 'alert-success';
-//        } else {
-//            $message = 'Document could not be uploaded';
-//            $alert_class = 'alert-danger';
-//        }
-//
-//        session()->flash('message', $message);
-//        session()->flash('alert-class', $alert_class);
-//
-//        return redirect('template-upload');
-//    }
     public function submit()
     {
         $validatedData = $this->validate([
@@ -126,6 +88,8 @@ class Create extends Component
             } else {
                 $templateType->templateUploads()->save($templateUpload);
             }
+
+            Excel::import(new GuestListImport, $this->file);
 
             $message = 'Document Uploaded Successfully ';
             $alert_class = 'alert-success';
@@ -156,14 +120,12 @@ class Create extends Component
     }
 
 
-    private function storeFile($file)
+    private function storeFile()
     {
-        $originalName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-        $extension = $file->getClientOriginalExtension();
-
+        $originalName = pathinfo($this->file->getClientOriginalName(), PATHINFO_FILENAME);
+        $extension = $this->file->getClientOriginalExtension();
         $fileName = $originalName . '.' . $extension;
-
-        $path = $file->storeAs('template_uploads', $fileName);
+        $path = $this->file->storeAs('template_uploads', $fileName);
 
         return $path;
     }

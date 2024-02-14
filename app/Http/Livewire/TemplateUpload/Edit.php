@@ -4,6 +4,7 @@ namespace App\Http\Livewire\TemplateUpload;
 
 use App\Models\TemplateType;
 use App\Models\TemplateUpload;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -17,21 +18,22 @@ class Edit extends Component
     public $template_type_id;
     public $file;
     public $name;
+    public $active;
     public $userName;
     public $description;
-    public $active;
 
-//    public function clearFile()
-//    {
-//        // Check if a file is present before attempting to delete
-//        if ($this->file) {
-//            // Delete the file from storage
-//            Storage::delete($this->file);
-//        }
-//
-//        // Reset the file property
-//        $this->reset('file');
-//    }
+
+    public function clearFile()
+    {
+        // Check if a file is present before attempting to delete
+        if ($this->file) {
+            // Delete the file from storage
+            Storage::delete($this->file);
+        }
+
+        // Reset the file property
+        $this->reset('file');
+    }
 
 
     public function mount($id)
@@ -58,10 +60,21 @@ class Edit extends Component
             'description' => 'nullable|max:255',
         ];
 
+        if($this->active){
+            $validatedData['active'] = 1;
+        }else{
+            $validatedData['active'] = 0;
+        }
+
         // Add conditional validation for 'file' during update
         if (!$this->templateUpload->file_path) {
-            $rules['file'] = 'required|file|mimes:pdf';
+            // Check if the template type is 'Guest List'
+            $isGuestList = $this->template_type_id == TemplateType::where('name', 'Guest List')->first()->id;
+
+            // Set the file validation rule based on the template type
+            $rules['file'] = $isGuestList ? 'required|file|mimes:xlsx' : 'required|file|mimes:pdf';
         } elseif ($this->templateUpload->file) {
+            // If there is an existing file, validate it as a PDF
             $rules['file'] = 'nullable|file|mimes:pdf';
         }
 
@@ -71,6 +84,10 @@ class Edit extends Component
             'template_type_id' => $validatedData['template_type_id'],
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
+            'created_by' => auth()->user()->id,
+            'active' => $validatedData['active'],
+            'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
+
         ];
 
         if (isset($validatedData['file'])) {
@@ -86,6 +103,7 @@ class Edit extends Component
         // Redirect back to the edit page
         return redirect()->route('edit-template-upload', $this->templateUpload->id);
     }
+
 
     private function storeFile($file)
     {

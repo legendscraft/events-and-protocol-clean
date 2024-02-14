@@ -2,27 +2,26 @@
 
 namespace App\Imports;
 
-use Maatwebsite\Excel\Concerns\ToCollection;
-use Illuminate\Support\Collection;
+use Maatwebsite\Excel\Concerns\ToModel;
+use App\Models\Guest;
+use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
-class GuestListImport implements ToCollection
+class GuestListImport implements ToModel, WithHeadingRow
 {
-    public function collection(Collection $rows)
+
+    public function model(array $row)
     {
-        $guestListData = [];
+        // Check if the array key exists before accessing it
+        $event_id = isset($row[6]) ? $row[6] : null;
 
-        foreach ($rows as $row) {
-            $guestListData[] = [
-                'event_id' => $row[0], // Assuming event_id is in the first column
-                'surname' => $row[1],
-                'other_names' => $row[2],
-                'id_passport_number' => $row[3],
-                'phone_number' => $row[4],
-                'vehicle_no_plate' => $row[5],
-                'is_vip' => $row[6],
-            ];
-        }
-
-        return $guestListData;
+        return new Guest([
+            'surname' => $row[0] ?? null,
+            'other_names' => $row[1] ?? null,
+            'id_passport_number' => $row[2] ?? null,
+            'phone_number' => $row[3] ?? null,
+            'vehicle_no_plate' => $row[4] ?? null,
+            'is_vip' => $row[5] ?? null,
+            'event_id' => $event_id,
+        ]);
     }
 }

@@ -24,7 +24,7 @@
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4">Template Documents</h1>
                 <p class="mb-0">
-                    Edit Form Type :
+                    Edit Template Type :
                     <span class="text-info">{{$this->templateUpload->name}}</span>
                 </p>
             </div>
@@ -69,6 +69,13 @@
 {{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
 {{--                                @endif--}}
 {{--                            </div>--}}
+                            <div class="form-group mt-2">
+                                @if($templateUpload->template_type_id == \App\Models\TemplateType::where('name', 'Guest List')->first()->id)
+                                    <label for="eventId">Event Name</label>
+                                    <input type="text" class="form-control" value="{{ $templateUpload->event->title ?? '' }}" readonly>
+                                @endif
+                            </div>
+
                             <div class="form-group mt-2">
                                 <label for="file">Uploaded Document</label>
                                 @if ($templateUpload->file_path)
