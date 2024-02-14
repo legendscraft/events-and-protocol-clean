@@ -29,7 +29,7 @@
                 </p>
             </div>
             <div>
-                <a href="{{route('venue')}}" class="btn btn-warning d-inline-flex align-items-center">
+                <a href="{{route('venues')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
                     &nbsp;View Venues
                 </a>

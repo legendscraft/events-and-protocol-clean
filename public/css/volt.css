@@ -896,6 +896,7 @@ h4, .h4 {
   font-size: calc(1.275rem + 0.3vw); }
   @media (min-width: 1200px) {
     h4, .h4 {
+      margin-left:15px;
       font-size: 1.5rem; } }
 
 h5, .h5 {
@@ -7286,7 +7287,8 @@ textarea.form-control-lg {
   width: 75% !important; }
 
 .w-100 {
-  width: 100% !important; }
+  padding: 5px;
+  width: 98% !important; }
 
 .w-auto {
   width: auto !important; }
@@ -7778,6 +7780,7 @@ textarea.form-control-lg {
   margin-right: 0.25rem !important; }
 
 .me-2 {
+  margin-left:15px;
   margin-right: 0.5rem !important; }
 
 .me-3 {
@@ -14273,6 +14276,7 @@ textarea.form-control-lg {
     animation: hide-navbar-collapse .2s ease forwards; } }
 
 .navbar-dashboard {
+  margin:15px;
   border-radius: 0.5rem; }
 
 .navbar-theme-primary:not(.headroom) {
@@ -14507,7 +14511,7 @@ textarea.form-control-lg {
   @media (min-width: 768px) {
     .sidebar {
       width: 100%;
-      max-width: 260px; } }
+      max-width: 275px; } }
   .sidebar .nav {
     white-space: nowrap; }
   .sidebar .nav-item {
@@ -16112,6 +16116,7 @@ label {
 .breadcrumb-item {
   font-size: 0.75rem; }
   .breadcrumb-item, .breadcrumb-item a {
+    margin-left:15px;
     color: #374151;
     font-weight: 400;
     font-size: 0.75rem; }
