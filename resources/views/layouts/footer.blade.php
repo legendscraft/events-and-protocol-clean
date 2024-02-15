@@ -23,7 +23,7 @@
         </span>
     </div>
 </div>
-<footer class="bg-white rounded shadow p-5 mb-4 mt-4 footer-custom">
+<footer class="bg-white rounded shadow p-5 mb-4 mt-4 footer-custom" style="margin-left: 15px;">
     <div class="row">
         <div class="col-12 col-xl-10 mb-4 mb-md-0">
             <p class="mb-0 text-center text-lg-start h6">
