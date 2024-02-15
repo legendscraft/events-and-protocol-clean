@@ -21,8 +21,8 @@
         </nav>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Facilitators Item</h1>
-                <p class="mb-0">Create a Facilitator Item</p>
+                <h1 class="h4" style="margin-left: 15px">Facilitators Item</h1>
+                <p class="mb-0" style="margin-left: 15px">Create a Facilitator Item</p>
             </div>
             <div>
                 <a href="{{route('facilitator-item')}}" class="btn btn-warning d-inline-flex align-items-center">

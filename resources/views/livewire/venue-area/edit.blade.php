@@ -22,8 +22,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Venue Area</h1>
-                <p class="mb-0">
+                <h1 class="h4" style="margin-left: 15px">Venue Area</h1>
+                <p class="mb-0" style="margin-left: 15px">
                     Venue Areas :
                     <span class="text-info">{{$this->venue_areas->name}}</span>
                 </p>

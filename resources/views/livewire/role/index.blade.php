@@ -21,8 +21,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Roles & Permissions</h1>
-                <p class="mb-0">View Roles & Permissions</p>
+                <h1 class="h4" style="margin-left: 15px">Roles & Permissions</h1>
+                <p class="mb-0" style="margin-left: 15px">View Roles & Permissions</p>
             </div>
             <div>
                 <a href="{{ route('create-role')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>

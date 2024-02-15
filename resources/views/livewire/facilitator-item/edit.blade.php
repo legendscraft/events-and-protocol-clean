@@ -22,8 +22,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Facilitators Item</h1>
-                <p class="mb-0">
+                <h1 class="h4" style="margin-left: 15px">Facilitators Item</h1>
+                <p class="mb-0" style="margin-left: 15px">
                     Edit Facilitator Item:
                     <span class="text-info">{{$this->facilitator_item->name}}</span>
                 </p>

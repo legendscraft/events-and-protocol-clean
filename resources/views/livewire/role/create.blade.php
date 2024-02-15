@@ -15,8 +15,8 @@
         </nav>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Role</h1>
-                <p class="mb-0">Create a Role</p>
+                <h1 class="h4" style="margin-left: 15px">Role</h1>
+                <p class="mb-0" style="margin-left: 15px">Create a Role</p>
             </div>
             <div>
                 <a href="{{route('roles')}}" class="btn btn-warning d-inline-flex align-items-center">

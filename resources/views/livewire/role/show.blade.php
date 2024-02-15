@@ -21,13 +21,13 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">
+                <h1 class="h4" style="margin-left: 15px">
                     <span class="text-info fw-bolder">
                         {{$role->name}}
                     </span>
                     Role Permissions
                 </h1>
-                <p class="mb-0">View Role Permissions</p>
+                <p class="mb-0" style="margin-left: 15px">View Role Permissions</p>
             </div>
             <div>
                 <a href="{{route('roles')}}" class="btn btn-warning d-inline-flex align-items-center">

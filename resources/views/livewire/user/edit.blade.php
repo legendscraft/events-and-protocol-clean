@@ -22,8 +22,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Users</h1>
-                <p class="mb-0">
+                <h1 class="h4" style="margin-left: 15px">Users</h1>
+                <p class="mb-0" style="margin-left: 15px">
                     Edit Users :
                     <span class="text-info">{{$this->user->username}}</span>
                 </p>

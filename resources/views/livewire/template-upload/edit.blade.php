@@ -22,8 +22,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Template Documents</h1>
-                <p class="mb-0">
+                <h1 class="h4" style="margin-left: 15px">Template Documents</h1>
+                <p class="mb-0" style="margin-left: 15px">
                     Edit Template Type :
                     <span class="text-info">{{$this->templateUpload->name}}</span>
                 </p>

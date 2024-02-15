@@ -16,8 +16,8 @@
 
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Upload Document</h1>
-                <p class="mb-0">Upload a document for a specific Template Type</p>
+                <h1 class="h4" style="margin-left: 15px">Upload Document</h1>
+                <p class="mb-0" style="margin-left: 15px">Upload a document for a specific Template Type</p>
             </div>
             <div class="form-group mt-2">
 {{--                <label for="description">Guest List Template</label>--}}
