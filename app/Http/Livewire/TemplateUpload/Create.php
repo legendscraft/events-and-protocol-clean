@@ -89,8 +89,6 @@ class Create extends Component
                 $templateType->templateUploads()->save($templateUpload);
             }
 
-            Excel::import(new GuestListImport, $this->file);
-
             $message = 'Document Uploaded Successfully ';
             $alert_class = 'alert-success';
         } else {
