@@ -41,6 +41,7 @@ class Edit extends Component
         $this->templateUpload = TemplateUpload::find($id);
         $this->templateTypes = TemplateType::all();
         $this->template_type_id = $this->templateUpload->template_type_id;
+        $this->active = $this->templateUpload->active;
 
         // Fetch name and description from the related templateType
         $templateType = $this->templateUpload->templateType;
@@ -48,33 +49,38 @@ class Edit extends Component
         $this->description = $templateType->description;
 
         $this->file = $this->templateUpload->file;
-        $this->active = $this->templateUpload->active;
 
     }
 
     public function update()
     {
-        $rules = [
+
+        $validatedData = $this->validate([
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
-            'active' => 'required|boolean', // Add 'active' validation rule
-        ];
-
-        $validatedData = $this->validate($rules);
+        ]);
+//        $rules = [
+//            'template_type_id' => 'required|exists:template_types,id',
+//            'name' => 'required|min:1|max:255',
+//            'description' => 'nullable|max:255',
+//        ];
+//
+//        $validatedData = $this->validate($rules);
+        if ($this->active) {
+            $validatedData['active'] = 1;
+        } else {
+            $validatedData['active'] = 0;
+        }
 
         $updateArray = [
             'template_type_id' => $validatedData['template_type_id'],
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
             'created_by' => auth()->user()->id,
+            'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
         ];
-
-        // Add conditional assignment for 'active'
-        if (isset($validatedData['active'])) {
-            $updateArray['active'] = $validatedData['active'] ? 1 : 0;
-        }
 
         if (isset($validatedData['file'])) {
             // Update the file_path with the original filename
@@ -107,7 +113,7 @@ class Edit extends Component
 
     public function render()
     {
-        $this->templateTypes = TemplateType::where('active',1)->get();
+//        $this->templateTypes = TemplateType::where('active',1)->get();
         $templateUploads = Create::getAllTemplateUploads();
         return view('livewire.template-upload.edit',compact('templateUploads'));
     }

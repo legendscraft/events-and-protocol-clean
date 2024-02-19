@@ -24,10 +24,11 @@
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4" style="margin-left: 15px">Template Documents</h1>
                 <p class="mb-0" style="margin-left: 15px">
-                    Edit Template Type :
-                    <span class="text-info">{{$this->templateUpload->name}}</span>
+                    Edit Current Uploaded Document :
+                    <span class="text-info">{{ basename($this->templateUpload->file_path) }}</span>
                 </p>
             </div>
+
             <div>
                 <a href="{{route('template-upload')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
@@ -57,18 +58,18 @@
                             </div>
 
 
-{{--                            <div class="form-group mt-2">--}}
-{{--                                <label for="file">Uploaded Document</label>--}}
-{{--                                @if ($file)--}}
-{{--                                    <div>--}}
-{{--                                        <span>{{ $file->getClientOriginalName() }}</span>--}}
-{{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
-{{--                                    </div>--}}
-{{--                                @else--}}
-{{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
-{{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
-{{--                                @endif--}}
-{{--                            </div>--}}
+                            {{--                            <div class="form-group mt-2">--}}
+                            {{--                                <label for="file">Uploaded Document</label>--}}
+                            {{--                                @if ($file)--}}
+                            {{--                                    <div>--}}
+                            {{--                                        <span>{{ $file->getClientOriginalName() }}</span>--}}
+                            {{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
+                            {{--                                    </div>--}}
+                            {{--                                @else--}}
+                            {{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
+                            {{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
+                            {{--                                @endif--}}
+                            {{--                            </div>--}}
                             <div class="form-group mt-2">
                                 @if($templateUpload->template_type_id == \App\Models\TemplateType::where('name', 'Guest List')->first()->id)
                                     <label for="eventId">Event Name</label>
@@ -91,17 +92,17 @@
 
 
                             {{--                            <div class="form-group mt-2">--}}
-{{--                                <label for="file">Uploaded Document</label>--}}
-{{--                                @if ($templateUpload->file_path)--}}
-{{--                                    <div>--}}
-{{--                                        <span>{{ $templateUpload->file_path }}</span>--}}
-{{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
-{{--                                    </div>--}}
-{{--                                @else--}}
-{{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
-{{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
-{{--                                @endif--}}
-{{--                            </div>--}}
+                            {{--                                <label for="file">Uploaded Document</label>--}}
+                            {{--                                @if ($templateUpload->file_path)--}}
+                            {{--                                    <div>--}}
+                            {{--                                        <span>{{ $templateUpload->file_path }}</span>--}}
+                            {{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
+                            {{--                                    </div>--}}
+                            {{--                                @else--}}
+                            {{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
+                            {{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
+                            {{--                                @endif--}}
+                            {{--                            </div>--}}
 
 
 
