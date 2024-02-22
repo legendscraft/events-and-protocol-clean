@@ -7,7 +7,9 @@ use App\Models\Facilitator;
 use App\Models\FacilitatorItem;
 use App\Models\Venue;
 use Carbon\Carbon;
+use DateTime;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Dashboard extends Component
@@ -48,17 +50,49 @@ class Dashboard extends Component
                     'start' => $request->start,
                     'end' => $request->end,
                 ]);*/
+                $start = new DateTime($request->start);
+                $end = new DateTime($request->end);
+
+                if ($start > $end) {
+                    # return response()->json(["response" => "Start is greater than End"]);
+                    return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
+                }
+
+                if ($start == $end) {
+                    # return response()->json(["response" => "Both dates are equal"]);
+                    # return response()->json(["success" => true, "message" => "Event Updated Successfully"]);
+                    return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
+                }
+
                 $event = Event::create([
+                    'uuid' => (string) \Illuminate\Support\Str::uuid(),
                     'title' => $request->title,
                     'purpose' => $request->purpose,
                     'vip_present' => $vip_present,
                     'start' => Carbon::parse($request->start),
                     'end' => Carbon::parse($request->end),
                     'no_of_attendees' => $request->no_of_attendees,
-                    'facilitator_id' => $request->facilitator_id,
                     'venue' => $request->venue,
+                    'external_venue_details' => $request->externalVenueDetails,
                     'created_by' => auth()->user()->id,
                 ]);
+
+                # session()->forget('registeredFacilitator');
+                $registeredFacilitators = array();
+                if(session()->has('registeredFacilitator')){
+                    $registeredFacilitators = session()->get('registeredFacilitator');
+                }
+
+                if(!empty($registeredFacilitators)){
+                    foreach ($registeredFacilitators as $registeredFacilitator){
+                        DB::table('event_facilitator')->insert([
+                            [
+                                'event_id' => $event->id,
+                                'facilitator_id' => $registeredFacilitator,
+                            ],
+                        ]);
+                    }
+                }
 
                 return response()->json($event);
                 break;
@@ -95,6 +129,11 @@ class Dashboard extends Component
         # dd(json_encode($facilitatorItems));
         return response()->json($facilitatorItems,200);
         # return response()->json(['data' => json_encode($facilitatorItems)],200);
+    }
+
+    public function registerFacilitator(Request $request){
+        session()->put('registeredFacilitator',$request->checkedValues);
+        # dd(session()->get('registeredFacilitator'));
     }
 
     public function render()

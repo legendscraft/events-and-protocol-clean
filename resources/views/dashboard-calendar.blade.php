@@ -1,10 +1,38 @@
 <main>
     <title>{{env('APP_NAME')}} - Dashboard</title>
-    {{--<link rel="stylesheet" href="/assets/plugins/full-calendar/css/bootstrap.min.css">--}}
-    {{--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">--}}
     <link rel="stylesheet" href="/assets/plugins/flatpickr/css/flatpickr.min.css">
     <link rel="stylesheet" href="/assets/plugins/full-calendar/css/fullcalendar.css">
     <link rel="stylesheet" href="/assets/plugins/full-calendar/css/toastr.min.css">
+    <style>
+        .multiselect {
+            /*width: 200px;*/
+            width: 100%;
+        }
+        .selectBox {
+            position: relative;
+        }
+        .selectBox select {
+            width: 100%;
+            font-weight: bold;
+        }
+        .overSelect {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+        }
+        #checkboxes {
+            display: none;
+            border: 1px #dadada solid;
+        }
+        #checkboxes label {
+            display: block;
+        }
+        #checkboxes label:hover {
+            background-color: #1e90ff;
+        }
+    </style>
     <div class="py-4">
         <div class="dropdown">
             <!-- Trigger the modal with a button -->
@@ -83,10 +111,16 @@
                                                         <select class="form-control" id="venue" {{--wire:model="venue"--}}>
                                                             <option selected value="">Select...</option>
                                                             @foreach($venues as $venue)
-                                                                <option value="{{$venue->id}}">{{$venue->name.' : '.$venue->venueArea->name}}</option>
+                                                                <option data-location="{{$venue->venueArea->location}}" value="{{$venue->id}}">
+                                                                    {{$venue->name.' ('.$venue->venueArea->name.')'}}
+                                                                </option>
                                                             @endforeach
                                                         </select>
                                                         @error('venue') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                                        <div class="form-group mt-1" id="externalVenueDetailsDiv" style="display: none;">
+                                                            <label for="purpose">External Venue Details</label>
+                                                            <textarea class="form-control" placeholder="Details about the external venue ..." id="externalVenueDetails" rows="1" {{--wire:model="purpose"--}}></textarea>
+                                                        </div>
                                                     </div>
                                                     <div class="col-md-6 mb-1">
                                                         <label for="vip_present">4. Has VIP</label>
@@ -96,9 +130,7 @@
                                                                 Tick here if this event has VIP Guests
                                                             </label>
                                                         </div>
-                                                        {{--@if($this->requires_vip)--}}
                                                             <small class="small text-info" id="vip_feedback"></small>
-                                                        {{--@endif--}}
                                                         @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                     </div>
                                                 </div>
@@ -113,7 +145,7 @@
                                                     </div>
                                                     <div class="col-md-6 mb-1">
                                                         <div class="form-group">
-                                                            <label for="end_date_time">6. Event End Date and Time *</label>
+                                                            <label for="end_date_time text-danger">6. Event End Date and Time *</label>
                                                             <input {{--wire:model="end_date_time"--}} class="form-control border-danger" id="end_date_time" type="text" placeholder="Select Date and Time">
                                                         </div>
                                                         @error('end_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -128,20 +160,33 @@
                                                     </div>
                                                     @error('no_of_attendees') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
+
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="facilitator">8. Facilitator</label>
-                                                    <select class="form-control" id="facilitator" {{--wire:model="event_facilitator"--}}>
-                                                        <option selected value="">Select...</option>
-                                                        @foreach($facilitators as $facilitator)
-                                                            <option value="{{$facilitator->id}}">{{$facilitator->name}}</option>
-                                                        @endforeach
-                                                    </select>
+                                                    <label for="facilitator">8. Facilitator of the Event</label>
+
+                                                    {{-- ------------Multiple Select------------ --}}
+                                                    <div class="multiselect form-group">
+                                                        <div class="selectBox" onclick="showCheckboxes()">
+                                                            <select class="form-control">
+                                                                <option>Select...</option>
+                                                            </select>
+                                                            <div class="overSelect"></div>
+                                                        </div>
+                                                        <div id="checkboxes" class="rounded-bottom">
+                                                            @foreach($facilitators as $facilitator)
+                                                                <label class="m-2 pr-2 rounded" for="{{$facilitator->id}}">
+                                                                    <input class="m-2" type="checkbox" id="{{$facilitator->id}}" />{{$facilitator->name}}
+                                                                </label>
+                                                            @endforeach
+                                                        </div>
+                                                    </div>
+                                                    {{-- ------------Multiple Select------------ --}}
+
                                                     <small class="small text-info">Select if this event requires facilitation</small>
-                                                    @error('facilitator') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                             </div>
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
-                                            <div class="row mb-3 mt-3">
+                                            <div class="row mb-3 mt-3" style="display: none;">
                                                 <div class="col-md-12 mb-1">
                                                     <div class="form-group">
                                                         <label for="no_of_attendees">9. Facilitator Items</label>
@@ -200,7 +245,7 @@
                     <!-- End of Modal Content -->
 
                     <div class="card-body text-center" wire:ignore>
-                        <h1>{{env('APP_NAME')}}</h1>
+                        <h1>{{env('FRONT_PAGE_HEADER')}}</h1>
                         <div id='calendar'></div>
                     </div>
                 </div>
@@ -214,6 +259,66 @@
     <script src="/assets/plugins/full-calendar/js/moment.min.js"></script>
     <script src="/assets/plugins/full-calendar/js/fullcalendar.js"></script>
     <script src="/assets/plugins/full-calendar/js/toastr.min.js"></script>
+    <script>
+        document.getElementById('venue').addEventListener('change', function() {
+            var selectedLocation = this.options[this.selectedIndex].getAttribute('data-location');
+            // Now you can use the selectedLocation value for your JavaScript action
+            console.log('Selected Location:', selectedLocation);
+
+            var externalVenueDetailsDiv = document.getElementById("externalVenueDetailsDiv");
+            if(selectedLocation == 1){
+                externalVenueDetailsDiv.style.display = "block";
+            }else{
+                externalVenueDetailsDiv.style.display = "none";
+            }
+
+        });
+    </script>
+    <script>
+        var expanded = false;
+
+        function showCheckboxes() {
+            var checkboxes = document.getElementById("checkboxes");
+            if (!expanded) {
+                checkboxes.style.display = "block";
+                expanded = true;
+            } else {
+                checkboxes.style.display = "none";
+                expanded = false;
+            }
+        }
+    </script>
+    <script>
+        // Add event listener to handle checkbox changes
+        document.addEventListener('DOMContentLoaded', function () {
+            document.getElementById('checkboxes').addEventListener('change', function (event) {
+                if (event.target.type === 'checkbox') {
+                    var checkedCheckboxes = document.querySelectorAll('#checkboxes input[type="checkbox"]:checked');
+                    var checkedValues = Array.from(checkedCheckboxes).map(checkbox => checkbox.id);
+                    console.log(checkedValues); // Log the IDs of checked checkboxes
+
+                    // Loop through the checkedValues array
+                    checkedValues.forEach(function (value) {
+                        // alert(value);
+                    });
+
+                    var SITEURL = '{{ url('/') }}';
+                    $.ajax({
+                        url: SITEURL + "/register-facilitator",
+                        data: {
+                            "_token": "{{ csrf_token() }}",
+                            checkedValues: checkedValues,
+                        },
+                        type: "POST",
+                        success: function (res) {
+                            console.log(res);
+                        }
+                    });
+
+                }
+            });
+        });
+    </script>
     <script>
         flatpickr("#start_date_time", {
             enableTime: true,
@@ -243,86 +348,8 @@
                 }
             });
 
-            $("#facilitator").change(function() {
-                var facilitator_id = $("#facilitator").val();
-                if(facilitator_id !== ''){
-                    // alert(facilitator_id);
-                    $.ajax({
-                        url: SITEURL + "/fetch-facilitator-items",
-                        data: {
-                            "_token": "{{ csrf_token() }}",
-                            facilitator_id: facilitator_id,
-                        },
-                        type: "POST",
-                        success: function (res) {
-                            console.log(res);
-                            var listFacilitatorItems = document.getElementById("listFacilitatorItems");
-                            document.getElementById("listFacilitatorItems").style.listStyle = "none";
-                            listFacilitatorItems.innerHTML = '';
-                            // var facilitatorItems = res;
-
-                            res.forEach(function(element) {
-                                // listFacilitatorItems
-                                // console.log(element);
-                                // Your code here, using 'element' to access each element
-                                var li = document.createElement('li');
-                                var radio = document.createElement('input');
-
-                                radio.type = "checkbox";
-                                // radio.name = "items";
-                                radio.name = element.name;
-                                radio.value = element.units;
-                                radio.id = element.id;
-
-                                var label = document.createElement('label');
-
-                                // label.htmlFor = "id";
-                                label.htmlFor = element.name;
-
-                                label.appendChild(document.createTextNode("\xa0"+element.name)); // 0xa0 non breaking space in js
-
-                                li.appendChild(radio);
-                                li.appendChild(label);
-                                listFacilitatorItems.appendChild(li);
-
-                            });
-                            var children = listFacilitatorItems.children;
-                            fetchRoomCheckboxes(children, facilitator_id);
-                        }
-                    });
-                }
-            });
-
-            function fetchRoomCheckboxes(children, facilitator_id){
-                var radios = [];
-                for (i = 0; i < children.length; i++){
-                    var radio = children[i].getElementsByTagName('INPUT')[0];
-                    var label = children[i].getElementsByTagName('LABEL')[0];
-
-                    radios.push(radio);
-                    radio.addEventListener("change", function(event){
-                        // manipulateColumns(event, facilitator_id)
-                        // alert('Hit');
-                        var target = event.target;
-                        if(target.checked == true){
-                            console.log(target.id);
-                            console.log(target.name);
-                        }
-                    });
-                }
-            }
-
-            /*$("#requires_vip").change(function() {
-                if(this.checked) {
-                    Swal.fire(
-                        'Please Note!',
-                        'After submitting, you will be redirected to a VIP list upload page',
-                        'info'
-                    )
-                }
-            });*/
-
             var SITEURL = '<?=url('/');?>';
+            var eventColor = '#354f9e';
 
             var calendar = $('#calendar').fullCalendar({
                 events: SITEURL + "/fullcalendar",
@@ -337,36 +364,39 @@
                 allowCalEventOverlap: true,
                 selectable: true,
                 selectHelper: true,
+                // Set start day at 7AM instead of midnight
+                minTime: "07:00:00",
+                maxTime: "31:00:00",
                 // Event properties
                 slotEventOverlap: true,
-                eventBorderColor: 'white',
+                eventBorderColor: '#cba052',
                 eventTextColor: 'white',
                 // eventBackgroundColor: '#ff0000',
                 // On rendering all events
                 eventRender: function (event, element, view) {
-                    // alert(event.title);
+                    // console.log(event.hod_approved);
                     if (event.allDay === 'true') {
                         event.allDay = true;
                     } else {
                         event.allDay = false;
                     }
                 },
+                // eventBackgroundColor: '#ff0000',
+                eventBackgroundColor: eventColor,
                 // Selecting an empty slot on the calendar
                 select: function (start, end, allDay) {
 
                     // Begin the form modal -----------------------------------
                     $('#modal-booking').modal('show');
                     $("#start_date_time").val($.fullCalendar.formatDate(start, "DD-MM-Y HH:mm:ss"));
-                    $("#selected_start_time").html($.fullCalendar.formatDate(end, "DD-MM-Y HH:mm:ss"));
+                    // $("#selected_start_time").html($.fullCalendar.formatDate(end, "DD-MM-Y HH:mm:ss"));
+                    $("#selected_start_time").html($.fullCalendar.formatDate(start, "DD-MM-Y HH:mm:ss"));
 
                     $("#closeBookingModal").click(function(){
                         // calendar.fullCalendar('unselect');
                     });
                     // End the form modal -----------------------------------
 
-                    // var title = prompt('Event Event Title:');
-                    // var title = '';
-                    // if (title) {
                     $("#submitEvent").click(function(){
                         // start = $.fullCalendar.formatDate(start, "Y-MM-DD");
                         // end = $.fullCalendar.formatDate(end, "Y-MM-DD");
@@ -375,32 +405,78 @@
                             url: SITEURL + "/fullcalendarAjax",
                             data: {
                                 "_token": "{{ csrf_token() }}",
-                                /*title: title,
-                                start: start,
-                                end: end,*/
                                 title:$("#title").val(),
                                 purpose: $("#purpose").val(),
                                 venue: $("#venue").val(),
+                                externalVenueDetails: $("#externalVenueDetails").val(), // Optional
                                 vip_present: $("#vip_present").val(),
                                 start: $("#start_date_time").val(),
                                 end: $("#end_date_time").val(),
                                 no_of_attendees: $("#no_of_attendees").val(),
-                                facilitator_id: $("#facilitator").val(),
                                 type: 'add'
                             },
                             type: "POST",
                             success: function (data) {
-                                // alert(data);
-                                displayMessage("Event Created Successfully");
-                                calendar.fullCalendar('renderEvent',
-                                    {
-                                        id: data.id,
-                                        title: title,
-                                        start: start,
-                                        end: end,
-                                        allDay: allDay
-                                    },true);
-                                calendar.fullCalendar('unselect');
+
+                                if (data.error) {
+                                    // Handle error scenario
+                                    console.error("Error:", data.message);
+                                    // displayMessage("Error: " + data.message);
+                                    displayNotification(data.message);
+                                } else {
+                                    // Handle success scenario
+                                    // displayMessage(data.message);
+                                    document.getElementById("submitEvent").style.display = 'none';
+
+                                    // alert(data.uuid);
+
+                                    Swal.fire({
+                                        icon: "success",
+                                        title: 'Success!',
+                                        text: 'Event Created Successfully',
+                                        showCancelButton: false,
+                                        confirmButtonColor: "#3085d6",
+                                        cancelButtonColor: "#d33",
+                                        confirmButtonText: "Ok",
+                                        allowOutsideClick: false, // Prevent clicking outside the popup to close it
+                                        didClose: () => {
+                                            // This callback will be triggered when the popup is closed (including outside clicks)
+                                            // manage-event
+                                            // window.location.href = '<?=url('/');?>';
+                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.uuid;
+                                        }
+                                    }).then((result) => {
+                                        if (!result.isConfirmed) {
+                                            // If the user did not confirm, redirect after 1.5 seconds
+                                            setTimeout(function () {
+                                                // window.location.href = '<?=url('/');?>';
+                                                window.location.href = '<?=url('/');?>'+'/manage-event/'+data.uuid;
+                                            }, 1500);
+                                        } else {
+                                            // If the user confirmed, redirect immediately
+                                            // window.location.href = '<?=url('/');?>';
+                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.uuid;
+                                        }
+                                    });
+
+                                    displayMessage("Event Created Successfully");
+                                    calendar.fullCalendar('renderEvent',
+                                        {
+                                            id: data.id,
+                                            title: title,
+                                            start: start,
+                                            end: end,
+                                            allDay: allDay
+                                        },true);
+                                    calendar.fullCalendar('unselect');
+                                }
+                            },
+                            error: function (error) {
+                                // Handle the error here
+                            },
+                            complete: function () {
+                                // This block will be executed regardless of success or failure
+                                console.log("Request completed");
                             }
                         });
                     })
@@ -469,6 +545,31 @@
 
         function displayMessage(message) {
             toastr.success(message, 'Event');
+        }
+
+        function displayNotification(message){
+            const notyf = new Notyf({
+                position: {
+                    x: 'right',
+                    y: 'top',
+                },
+                types: [
+                    {
+                        type: 'danger',
+                        background: '#ff0505',
+                        icon: {
+                            className: 'fas fa-info-circle',
+                            tagName: 'span',
+                            color: '#fff'
+                        },
+                        dismissible: true
+                    }
+                ]
+            });
+            notyf.open({
+                type: 'danger',
+                message: message
+            });
         }
     </script>
 </main>

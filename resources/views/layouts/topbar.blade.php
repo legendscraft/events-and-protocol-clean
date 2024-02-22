@@ -89,14 +89,15 @@
             </div>
           </div>
         </li>
-        <li class="nav-item dropdown ms-lg-3 p-1 bg-info rounded border border-2 border-white shadow-lg">
+        <li class="nav-item dropdown ms-lg-1 p-1 bg-info rounded border border-2 border-white shadow-lg">
           <a class="nav-link dropdown-toggle pt-1 px-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <div class="media d-flex align-items-center">
-              <div class="media-body ms-2 text-white align-items-center d-none d-lg-block">
-                {{--<img class="avatar rounded-circle mr-2" alt="Image placeholder" src="/assets/img/team/avatar.jpg">--}}
-                <p class="mb-0 font-small fw-bolder text-white">{{auth()->user()->username}}</p>
-                {{--<span class="mb-0 font-small fw-bold text-white">{{  auth()->user()->other_names ? auth()->user()->other_names . ' ' . auth()->user()->last_name : 'User Name'}}</span>--}}
-              </div>
+            <div class="media d-flex text-center">
+                <p class="mb-0 font-small fw-bolder text-white ">{{auth()->user()->username}}</p>
+                  {{--<div class="media-body ms-2 text-white bg-warning d-none d-lg-block">
+                    --}}{{--<img class="avatar rounded-circle mr-2" alt="Image placeholder" src="/assets/img/team/avatar.jpg">--}}{{--
+                    <p class="mb-0 font-small fw-bolder text-white ">{{auth()->user()->username}}</p>
+                    --}}{{--<span class="mb-0 font-small fw-bold text-white">{{  auth()->user()->other_names ? auth()->user()->other_names . ' ' . auth()->user()->last_name : 'User Name'}}</span>--}}{{--
+                  </div>--}}
             </div>
           </a>
           <div class="dropdown-menu dashboard-dropdown dropdown-menu-end mt-2 py-1">

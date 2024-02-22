@@ -15,6 +15,7 @@ class Event extends Model
      * @var array
      */
     protected $fillable = [
+        'uuid',
         'title',
         'purpose',
         'vip_present',
@@ -26,6 +27,7 @@ class Event extends Model
         'created_by',
         'facilitator_id',
         'venue',
+        'external_venue_details',
     ];
     public function templateUploads(): HasMany
     {

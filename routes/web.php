@@ -78,6 +78,7 @@ Route::middleware('auth')->group(function () {
     Route::get('fullcalendar', [Dashboard::class, 'mount']);
     Route::post('fullcalendarAjax', [Dashboard::class, 'ajax']);
     Route::post('fetch-facilitator-items', [Dashboard::class, 'fetchFacilitatorItem']);
+    Route::post('register-facilitator', [Dashboard::class, 'registerFacilitator']);
 
     /*Livewire::component('calendar', Calendar::class);
 
@@ -143,4 +144,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-role', \App\Http\Livewire\Role\Create::class)->name('create-role');
     Route::get('/edit-role/{id}', \App\Http\Livewire\Role\Edit::class)->name('edit-role');
     Route::get('/show-role/{id}', \App\Http\Livewire\Role\Show::class)->name('show-role');
+
+    # Event
+    Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
 });
