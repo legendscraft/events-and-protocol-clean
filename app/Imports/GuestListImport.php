@@ -27,7 +27,7 @@ class GuestListImport implements ToModel, WithHeadingRow, WithValidation
             'id_passport_number' => $row['idpassport_number'],
             'phone_number' => $row['phone_number'],
             'vehicle_no_plate' => $row['vehicle_no_plate'],
-            'is_vip' => strtoupper($row['is_vip_yesno']) == 'YES', // Assuming 'is_vip_yes no' is a boolean field
+            'is_vip' => strtoupper($row['is_vip_yesno']) == 'YES',
             'event_id' => $this->eventId,
         ]);
     }
