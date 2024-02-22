@@ -53,7 +53,7 @@
                             </select>
 
                             <div class="form-group mt-2">
-                                <label for="description">Form Type Description</label>
+                                <label for="description">Description</label>
                                 <textarea cols="4" rows="2" class="form-control" id="description" wire:model="description" readonly></textarea>
                             </div>
 
@@ -67,7 +67,7 @@
                             {{--                                    </div>--}}
                             {{--                                @else--}}
                             {{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
-                            {{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
+                            {{--                                    @error('file') <span class="text-danger">{{ $mess````````````````````````age }}</span> @enderror--}}
                             {{--                                @endif--}}
                             {{--                            </div>--}}
                             <div class="form-group mt-2">

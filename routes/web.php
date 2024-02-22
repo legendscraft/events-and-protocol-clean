@@ -23,6 +23,7 @@ use App\Http\Livewire\Index;
 use App\Http\Livewire\LoginExample;
 use App\Http\Livewire\ProfileExample;
 use App\Http\Livewire\RegisterExample;
+use App\Http\Livewire\TemplateUpload\GuestList;
 use App\Http\Livewire\Transactions;
 use Illuminate\Support\Facades\Route;
 use App\Http\Livewire\ResetPasswordExample;
@@ -125,6 +126,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-template-upload', \App\Http\Livewire\TemplateUpload\Create::class)->name('create-template-upload');
     Route::get('/edit-template-upload/{id}', \App\Http\Livewire\TemplateUpload\Edit::class)->name('edit-template-upload');
     Route::get('/download-template/{id}', [TemplateUploadController::class, 'downloadTemplate'])->name('download-template');
+    Route::get('/guest-list-template-upload', \App\Http\Livewire\TemplateUpload\GuestList::class)->name('guest-list-template-upload');
+
 
 
     #Venues & Venue Areas

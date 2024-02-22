@@ -4,6 +4,7 @@ namespace App\Http\Livewire\TemplateUpload;
 
 use App\Imports\GuestListImport;
 use App\Models\Event;
+use App\Models\Guest;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\TemplateType;
@@ -70,37 +71,68 @@ class Create extends Component
 
         $templateType = TemplateType::find($validatedData['templateTypeId']);
 
-        if ($templateType) {
-            $templateUpload = new TemplateUpload([
-                'name' => $templateType->name,
-                'description' => $templateType->description,
-                'file_path' => $this->storeFile($validatedData['file']),
-                'created_by' => auth()->user()->id,
-            ]);
-
-            // Set the template_type_id based on the selected template type
-            $templateUpload->template_type_id = $templateType->id;
-
-            // If the selected template type is "Guest List", associate the event
-            if ($templateType->name === 'Guest List') {
-                $event = Event::find($validatedData['eventId']);
-                $event->templateUploads()->save($templateUpload);
-            } else {
-                $templateType->templateUploads()->save($templateUpload);
-            }
-
-            $message = 'Document Uploaded Successfully ';
-            $alert_class = 'alert-success';
-        } else {
-            $message = 'Document could not be uploaded';
-            $alert_class = 'alert-danger';
+        if (!$templateType) {
+            session()->flash('message', 'Invalid template type');
+            session()->flash('alert-class', 'alert-danger');
+            return redirect('template-upload');
         }
 
-        session()->flash('message', $message);
-        session()->flash('alert-class', $alert_class);
+        $file = $validatedData['file'];
+
+        // Get the file contents as an array
+        $excelData = Excel::toCollection([], $file)->first();
+
+        // Check if the Excel data is not empty
+        if ($excelData->isNotEmpty()) {
+            // Iterate through each row in the Excel data, skipping the header row
+            foreach ($excelData->skip(1) as $row) {
+                // Create a new Guest model instance with data from the current row
+                $guest = new Guest([
+                    'surname' => $row[0] ?? null,
+                    'other_names' => $row[1] ?? null,
+                    'id_passport_number' => $row[2] ?? null,
+                    'phone_number' => $row[3] ?? null,
+                    'vehicle_no_plate' => $row[4] ?? null,
+                    'is_vip' => strtoupper($row[5] ?? '') == 'YES',
+                    'event_id' => $validatedData['eventId'],
+                ]);
+
+                // Save the Guest model to the database
+                $guest->save();
+            }
+
+
+    }
+
+        // Save the template upload record
+        $templateUpload = new TemplateUpload([
+            'name' => $templateType->name,
+            'description' => $templateType->description,
+            'file_path' => $this->storeFile($file),
+            'created_by' => auth()->user()->id,
+        ]);
+
+        // Set the template_type_id based on the selected template type
+        $templateUpload->template_type_id = $templateType->id;
+
+        // If the selected template type is "Guest List", associate the event
+        if ($templateType->name === 'Guest List') {
+            $event = Event::find($validatedData['eventId']);
+            $event->templateUploads()->save($templateUpload);
+        } else {
+            $templateType->templateUploads()->save($templateUpload);
+        }
+
+        // Show success message
+        session()->flash('message', 'Document Uploaded Successfully');
+        session()->flash('alert-class', 'alert-success');
 
         return redirect('template-upload');
     }
+
+    
+
+
 
 
     private function getFileValidationRule()

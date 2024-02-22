@@ -160,7 +160,7 @@
         </li>
         <!-- End Facilitators Section -->
 
-        <!-- Start Template Type Section -->
+        <!-- Start Template Section -->
         <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
               data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -204,10 +204,16 @@
                             <span class="sidebar-text">Uploaded Template List</span>
                         </a>
                     </li>
+                    <li class="nav-item {{ Request::segment(1) == 'guest-list-template-upload' ? 'active' : '' }}">
+                        <a href="{{ route('guest-list-template-upload') }}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Uploaded Guest Lists</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </li>
-        <!-- End Template Type Section -->
+        <!-- End Template Section -->
 
 
 
