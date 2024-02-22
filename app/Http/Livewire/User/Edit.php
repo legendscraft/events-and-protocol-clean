@@ -107,6 +107,7 @@ class Edit extends Component
 
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
+        return redirect('users');
 //        return back()->with($users);
     }
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application

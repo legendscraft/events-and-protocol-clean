@@ -86,22 +86,22 @@ class Create extends Component
         if ($excelData->isNotEmpty()) {
             // Iterate through each row in the Excel data, skipping the header row
             foreach ($excelData->skip(1) as $row) {
-                // Create a new Guest model instance with data from the current row
-                $guest = new Guest([
-                    'surname' => $row[0],
-                    'other_names' => $row[1],
-                    'id_passport_number' => $row[2],
-                    'phone_number' => $row[3],
-                    'vehicle_no_plate' => $row[4],
-                    'is_vip' => ($row[5] ?? '') == 'YES',
-                    'event_id' => $validatedData['eventId'],
-                ]);
+                if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
+                    // Create a new Guest model instance with data from the current row
+                    $guest = new Guest([
+                        'surname' => $row[0],
+                        'other_names' => $row[1],
+                        'id_passport_number' => $row[2],
+                        'phone_number' => $row[3],
+                        'vehicle_no_plate' => $row[4],
+                        'is_vip' => strtoupper($row[5] ?? '') == 'YES',
+                        'event_id' => $validatedData['eventId'],
+                    ]);
 
-                // Save the Guest model to the database
-                $guest->save();
+                    // Save the Guest model to the database
+                    $guest->save();
+                }
             }
-
-
     }
 
         // Save the template upload record
