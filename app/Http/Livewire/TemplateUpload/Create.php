@@ -130,7 +130,7 @@ class Create extends Component
         return redirect('template-upload');
     }
 
-    
+
 
 
 
