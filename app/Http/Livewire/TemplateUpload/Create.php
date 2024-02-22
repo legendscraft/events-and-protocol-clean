@@ -88,11 +88,11 @@ class Create extends Component
             foreach ($excelData->skip(1) as $row) {
                 // Create a new Guest model instance with data from the current row
                 $guest = new Guest([
-                    'surname' => $row[0] ?? null,
-                    'other_names' => $row[1] ?? null,
-                    'id_passport_number' => $row[2] ?? null,
-                    'phone_number' => $row[3] ?? null,
-                    'vehicle_no_plate' => $row[4] ?? null,
+                    'surname' => $row[0],
+                    'other_names' => $row[1],
+                    'id_passport_number' => $row[2],
+                    'phone_number' => $row[3],
+                    'vehicle_no_plate' => $row[4],
                     'is_vip' => strtoupper($row[5] ?? '') == 'YES',
                     'event_id' => $validatedData['eventId'],
                 ]);
@@ -129,11 +129,6 @@ class Create extends Component
 
         return redirect('template-upload');
     }
-
-
-
-
-
 
     private function getFileValidationRule()
     {
