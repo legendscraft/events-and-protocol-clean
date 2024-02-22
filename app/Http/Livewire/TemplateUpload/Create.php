@@ -61,6 +61,75 @@ class Create extends Component
             abort(404, 'File not found');
         }
     }
+//    public function submit()
+//    {
+//        $validatedData = $this->validate([
+//            'templateTypeId' => 'required|exists:template_types,id',
+//            'file' => $this->getFileValidationRule(),
+//            'eventId' => $this->templateTypeId == TemplateType::where('name', 'Guest List')->first()->id ? 'required|exists:events,id' : '',
+//        ]);
+//
+//        $templateType = TemplateType::find($validatedData['templateTypeId']);
+//
+//        if (!$templateType) {
+//            session()->flash('message', 'Invalid template type');
+//            session()->flash('alert-class', 'alert-danger');
+//            return redirect('template-upload');
+//        }
+//
+//        $file = $validatedData['file'];
+//
+//        // Get the file contents as an array
+//        $excelData = Excel::toCollection([], $file)->first();
+//
+//        // Check if the Excel data is not empty
+//        if ($excelData->isNotEmpty()) {
+//            // Iterate through each row in the Excel data, skipping the header row
+//            foreach ($excelData->skip(1) as $row) {
+//                // Create a new Guest model instance with data from the current row
+//                $guest = new Guest([
+//                    'surname' => $row[0],
+//                    'other_names' => $row[1],
+//                    'id_passport_number' => $row[2],
+//                    'phone_number' => $row[3],
+//                    'vehicle_no_plate' => $row[4],
+//                    'is_vip' => ($row[5] ?? '') == 'YES',
+//                    'event_id' => $validatedData['eventId'],
+//                ]);
+//
+//                // Save the Guest model to the database
+//                $guest->save();
+//            }
+//
+//
+//    }
+//
+//        // Save the template upload record
+//        $templateUpload = new TemplateUpload([
+//            'name' => $templateType->name,
+//            'description' => $templateType->description,
+//            'file_path' => $this->storeFile($file),
+//            'created_by' => auth()->user()->id,
+//        ]);
+//
+//        // Set the template_type_id based on the selected template type
+//        $templateUpload->template_type_id = $templateType->id;
+//
+//        // If the selected template type is "Guest List", associate the event
+//        if ($templateType->name === 'Guest List') {
+//            $event = Event::find($validatedData['eventId']);
+//            $event->templateUploads()->save($templateUpload);
+//        } else {
+//            $templateType->templateUploads()->save($templateUpload);
+//        }
+//
+//        // Show success message
+//        session()->flash('message', 'Excel Uploaded Successfully');
+//        session()->flash('alert-class', 'alert-success');
+//
+//        return redirect('template-upload');
+//    }
+
     public function submit()
     {
         $validatedData = $this->validate([
@@ -71,6 +140,7 @@ class Create extends Component
 
         $templateType = TemplateType::find($validatedData['templateTypeId']);
 
+
         if (!$templateType) {
             session()->flash('message', 'Invalid template type');
             session()->flash('alert-class', 'alert-danger');
@@ -79,30 +149,7 @@ class Create extends Component
 
         $file = $validatedData['file'];
 
-        // Get the file contents as an array
-        $excelData = Excel::toCollection([], $file)->first();
-
-        // Check if the Excel data is not empty
-        if ($excelData->isNotEmpty()) {
-            // Iterate through each row in the Excel data, skipping the header row
-            foreach ($excelData->skip(1) as $row) {
-                if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
-                    // Create a new Guest model instance with data from the current row
-                    $guest = new Guest([
-                        'surname' => $row[0],
-                        'other_names' => $row[1],
-                        'id_passport_number' => $row[2],
-                        'phone_number' => $row[3],
-                        'vehicle_no_plate' => $row[4],
-                        'is_vip' => strtoupper($row[5] ?? '') == 'YES',
-                        'event_id' => $validatedData['eventId'],
-                    ]);
-
-                    // Save the Guest model to the database
-                    $guest->save();
-                }
-            }
-    }
+        $fileExtension = $file->getClientOriginalExtension();
 
         // Save the template upload record
         $templateUpload = new TemplateUpload([
@@ -114,6 +161,27 @@ class Create extends Component
 
         // Set the template_type_id based on the selected template type
         $templateUpload->template_type_id = $templateType->id;
+
+        if ($templateType->name === 'Guest List' && $fileExtension === 'xlsx') {
+            // Process Excel data only for Guest List uploads
+            $excelData = Excel::toCollection([], $file)->first();
+
+            if ($excelData->isNotEmpty()) {
+                foreach ($excelData->skip(1) as $row) {
+                    $guest = new Guest([
+                        'surname' => $row[0],
+                        'other_names' => $row[1],
+                        'id_passport_number' => $row[2],
+                        'phone_number' => $row[3],
+                        'vehicle_no_plate' => $row[4],
+                        'is_vip' =>strtoupper($row[5] ?? '') == 'YES',
+                        'event_id' => $validatedData['eventId'],
+                    ]);
+
+                    $guest->save();
+                }
+            }
+        }
 
         // If the selected template type is "Guest List", associate the event
         if ($templateType->name === 'Guest List') {
