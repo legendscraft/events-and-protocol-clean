@@ -27,7 +27,7 @@
                 <p class="mb-0" style="margin-left: 15px">View Guests for events</p>
             </div>
 
-            <div class="card border-0 shadow">
+            <div class="card border-0 shadow w-100">
                 <div class="card-body">
                     <div class="table-responsive">
                         <table id="guests" class="table table-centered table-nowrap mb-0 rounded table-hover">

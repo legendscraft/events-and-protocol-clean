@@ -93,7 +93,7 @@ class Create extends Component
                     'id_passport_number' => $row[2],
                     'phone_number' => $row[3],
                     'vehicle_no_plate' => $row[4],
-                    'is_vip' => strtoupper($row[5] ?? '') == 'YES',
+                    'is_vip' => ($row[5] ?? '') == 'YES',
                     'event_id' => $validatedData['eventId'],
                 ]);
 
