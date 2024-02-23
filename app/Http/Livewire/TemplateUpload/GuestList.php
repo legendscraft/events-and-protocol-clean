@@ -8,7 +8,9 @@ use Livewire\Component;
 class GuestList extends Component
 {
     public $guests;
+
     public $filterYear;
+
 
     public function mount()
     {
