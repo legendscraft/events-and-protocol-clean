@@ -14,6 +14,17 @@
             </ol>
         </nav>
 
+        <div class="col-2" style="float: right; margin-right: 65px;">
+{{--            <label for="yearFilter" class="form-label">Filter</label>--}}
+            <select id="yearFilter" class="form-select">
+                <option value="">All Years</option>
+                @foreach($years as $year)
+                    <option value="{{ $year }}">{{ $year }}</option>
+                @endforeach
+            </select>
+        </div>
+
+
         <div>
             @if (session()->has('message'))
                 <div class="alert {{session('alert-class')}}">
