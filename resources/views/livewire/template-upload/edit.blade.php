@@ -103,7 +103,7 @@
                                         confirmButtonText: 'Yes, remove it!'
                                     }).then((result) => {
                                         if (result.isConfirmed) {
-                                            // The Livewire method to clears the file
+                                            // The Livewire method to clear the file
                                         @this.call('clearFile');
                                         }
                                     });
