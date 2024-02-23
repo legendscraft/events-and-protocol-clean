@@ -167,7 +167,11 @@ class Create extends Component
             $excelData = Excel::toCollection([], $file)->first();
 
             if ($excelData->isNotEmpty()) {
+
                 foreach ($excelData->skip(1) as $row) {
+                    // Iterate through each row in the Excel data, skipping the header row
+                        if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
+                            // Create a new Guest model instance with data from the current row
                     $guest = new Guest([
                         'surname' => $row[0],
                         'other_names' => $row[1],
@@ -180,6 +184,7 @@ class Create extends Component
 
                     $guest->save();
                 }
+            }
             }
         }
 
