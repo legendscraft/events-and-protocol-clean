@@ -23,17 +23,6 @@ class Edit extends Component
     public $description;
 
 
-    public function clearFile()
-    {
-        // Check if a file is present before attempting to delete
-        if ($this->file) {
-            // Delete the file from storage
-            Storage::delete($this->file);
-        }
-
-        // Reset the file property
-        $this->reset('file');
-    }
 
 
     public function mount($id)
@@ -59,11 +48,14 @@ class Edit extends Component
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
+            'file' => 'nullable|file|max:10240', // Adjust the max file size as needed
         ]);
+
 //        $rules = [
 //            'template_type_id' => 'required|exists:template_types,id',
 //            'name' => 'required|min:1|max:255',
 //            'description' => 'nullable|max:255',
+
 //        ];
 //
 //        $validatedData = $this->validate($rules);
@@ -82,6 +74,7 @@ class Edit extends Component
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
         ];
 
+        // Check if a new file has been uploaded
         if (isset($validatedData['file'])) {
             // Update the file_path with the original filename
             $updateArray['file_path'] = $this->storeFile($validatedData['file']);
@@ -94,6 +87,21 @@ class Edit extends Component
 
         // Redirect back to the edit page
         return redirect()->route('edit-template-upload', $this->templateUpload->id);
+    }
+
+    public function clearFile()
+    {
+        // Remove the uploaded file
+        Storage::delete($this->templateUpload->file_path);
+
+        // Clear the file_path in the database
+        $this->templateUpload->update(['file_path' => null]);
+
+        // Clear the file property in the Livewire component
+        $this->file = null;
+
+        session()->flash('message', 'File removed successfully');
+        session()->flash('alert-class', 'alert-success');
     }
 
 

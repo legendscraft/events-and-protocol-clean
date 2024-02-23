@@ -24,6 +24,7 @@ class Index extends Component
 
 
 
+
     public function render()
     {
         $template_uploads = $this->getAllTemplateUploads();

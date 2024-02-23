@@ -102,11 +102,16 @@
                             </td>
 
                             <td class="border-0">
-                                <a class="btn btn-link text-dark" href="{{ route('download-template', $template_upload->id) }}">
-                                    <i class="fa fa-download" aria-hidden="true"></i>
-{{--                                    &nbsp;Download--}}
-                                </a>
+                                @if($template_upload->file_path)
+                                    <a class="btn btn-link text-dark" href="{{ route('download-template', $template_upload->id) }}">
+                                        <i class="fa fa-download" aria-hidden="true"></i>
+                                        &nbsp;Download
+                                    </a>
+                                @else
+                                    <span class="text-warning">File Not Available</span>
+                                @endif
                             </td>
+
 
                             <td class="border-0">
                                 <div class="btn-group">

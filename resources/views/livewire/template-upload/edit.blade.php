@@ -79,16 +79,38 @@
 
                             <div class="form-group mt-2">
                                 <label for="file">Uploaded Document</label>
+
                                 @if ($templateUpload->file_path)
                                     <div>
                                         <span>{{ basename($templateUpload->file_path) }}</span>
-                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
+                                        <button type="button" class="btn btn-link" onclick="confirmFileRemoval()">Remove</button>
                                     </div>
                                 @else
                                     <input type="file" class="form-control" id="file" wire:model="file">
                                     @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                                 @endif
                             </div>
+
+                            <script>
+                                function confirmFileRemoval() {
+                                    Swal.fire({
+                                        title: 'Are you sure?',
+                                        text: 'You won\'t be able to revert this!',
+                                        icon: 'warning',
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#3085d6',
+                                        cancelButtonColor: '#d33',
+                                        confirmButtonText: 'Yes, remove it!'
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            // The Livewire method to clears the file
+                                        @this.call('clearFile');
+                                        }
+                                    });
+                                }
+                            </script>
+
+
 
 
                             {{--                            <div class="form-group mt-2">--}}
@@ -154,7 +176,8 @@
         icon: 'success'
     })
 </script>--}}
-
+<!-- Add this to your HTML file -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     $(document).ready(function() {
         // Javascript method's body can be found in assets/js/demos.js
