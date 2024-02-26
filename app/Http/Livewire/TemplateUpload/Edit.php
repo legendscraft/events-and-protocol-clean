@@ -49,8 +49,7 @@ class Edit extends Component
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
-            'file' => 'nullable|file|max:102400,'
-
+            'file' => $this->getFileValidationRule(),
         ]);
 //        $rules = [
 //            'template_type_id' => 'required|exists:template_types,id',
@@ -88,6 +87,23 @@ class Edit extends Component
 
         // Redirect back to the edit page
         return redirect()->route('edit-template-upload', $this->templateUpload->id);
+    }
+
+    private function getFileValidationRule()
+    {
+        $templateType = TemplateType::find($this->template_type_id);
+
+        if (!$templateType) {
+            return '';
+        }
+
+        if ($templateType->name === 'Guest List') {
+            // Only allow Excel files for the Guest List
+            return 'nullable|file|mimes:xlsx';
+        } else {
+            // Allow PDF files for other template types
+            return 'nullable|file|mimes:pdf';
+        }
     }
 
 
