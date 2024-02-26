@@ -25,6 +25,7 @@ class Edit extends Component
 
 
 
+
     public function mount($id)
     {
         $this->templateUpload = TemplateUpload::find($id);
@@ -48,9 +49,9 @@ class Edit extends Component
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
-            'file' => 'nullable|file|max:10240', // Adjust the max file size as needed
-        ]);
+            'file' => 'nullable|file|max:102400,'
 
+        ]);
 //        $rules = [
 //            'template_type_id' => 'required|exists:template_types,id',
 //            'name' => 'required|min:1|max:255',
@@ -89,6 +90,8 @@ class Edit extends Component
         return redirect()->route('edit-template-upload', $this->templateUpload->id);
     }
 
+
+
     public function clearFile()
     {
         // Remove the uploaded file
@@ -100,7 +103,6 @@ class Edit extends Component
         // Clear the file property in the Livewire component
         $this->file = null;
 
-        session()->flash('message', 'File removed successfully');
         session()->flash('alert-class', 'alert-success');
     }
 

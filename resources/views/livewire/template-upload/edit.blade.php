@@ -44,13 +44,15 @@
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="update" autocomplete="off">
-                            <label for="description">Template Type Name</label>
-                            <select wire:model="template_type_id" class="form-control">7
-                                <option value="">Select Template Type</option>
-                                @foreach ($templateTypes as $templateType)
-                                    <option value="{{ $templateType->id }}">{{ $templateType->name }}</option>
-                                @endforeach
-                            </select>
+                            <label for="description">Template Type Name </label>
+                            <textarea cols="4" rows="1" class="form-control" id="name" wire:model="name" readonly></textarea>
+
+{{--                            <select wire:model="template_type_id" class="form-control" >--}}
+{{--                                <option value="">Select Template Type</option>--}}
+{{--                                @foreach ($templateTypes as $templateType)--}}
+{{--                                    <option value="{{ $templateType->id }}">{{ $templateType->name }}</option>--}}
+{{--                                @endforeach--}}
+{{--                            </select>--}}
 
                             <div class="form-group mt-2">
                                 <label for="description">Description</label>
@@ -90,43 +92,6 @@
                                     @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                                 @endif
                             </div>
-
-                            <script>
-                                function confirmFileRemoval() {
-                                    Swal.fire({
-                                        title: 'Are you sure?',
-                                        text: 'You won\'t be able to revert this!',
-                                        icon: 'warning',
-                                        showCancelButton: true,
-                                        confirmButtonColor: '#3085d6',
-                                        cancelButtonColor: '#d33',
-                                        confirmButtonText: 'Yes, remove it!'
-                                    }).then((result) => {
-                                        if (result.isConfirmed) {
-                                            // The Livewire method to clear the file
-                                        @this.call('clearFile');
-                                        }
-                                    });
-                                }
-                            </script>
-
-
-
-
-                            {{--                            <div class="form-group mt-2">--}}
-                            {{--                                <label for="file">Uploaded Document</label>--}}
-                            {{--                                @if ($templateUpload->file_path)--}}
-                            {{--                                    <div>--}}
-                            {{--                                        <span>{{ $templateUpload->file_path }}</span>--}}
-                            {{--                                        <button type="button" class="btn btn-link" wire:click="clearFile">Remove</button>--}}
-                            {{--                                    </div>--}}
-                            {{--                                @else--}}
-                            {{--                                    <input type="file" class="form-control" id="file" wire:model="file">--}}
-                            {{--                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
-                            {{--                                @endif--}}
-                            {{--                            </div>--}}
-
-
 
                             <div class="form-group mt-2">
                                 <div class="mb-3">
@@ -176,8 +141,29 @@
         icon: 'success'
     })
 </script>--}}
-<!-- Add this to your HTML file -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function confirmFileRemoval() {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'You won\'t be able to revert this!',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, remove it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // The Livewire method to clear the file
+            @this.call('clearFile');
+                Swal.fire({
+                    title: "Your file has been removed!",
+                    icon: "success"
+                });
+            }
+        });
+    }
+</script>
 <script>
     $(document).ready(function() {
         // Javascript method's body can be found in assets/js/demos.js
