@@ -10,7 +10,7 @@
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Roles</li>
-                <li class="breadcrumb-item active" aria-current="page">Show roles</li>
+                <li class="breadcrumb-item active" aria-current="page">Show Roles</li>
             </ol>
         </nav>
         <div>
@@ -31,7 +31,7 @@
             <div>
                 <a href="{{route('roles')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View roles
+                    &nbsp;View Roles
                 </a>
             </div>
         </div>
@@ -62,7 +62,7 @@
 
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Department</button>--}}
-                                <button type="button" class="btn btn-danger" wire:click="update">Edit Venue Area</button>
+                                <button type="button" class="btn btn-danger" wire:click="update">Edit Role</button>
                             </div>
                         </form>
                     </div>

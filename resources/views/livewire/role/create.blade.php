@@ -50,7 +50,7 @@
                             </div>
 
                             <div class="mt-3">
-                                <button type="submit" class="btn btn-info">Save Department</button>
+                                <button type="submit" class="btn btn-info">Save Role</button>
                             </div>
                         </form>
                     </div>

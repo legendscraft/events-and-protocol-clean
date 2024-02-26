@@ -27,7 +27,7 @@
             <div>
                 <a href="{{ route('create-role')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
                     <i class="fa fa-plus" aria-hidden="true"></i>
-                    &nbsp;Create Role and add Permission
+                    &nbsp;Create Role & Add Permission
                 </a>
             </div>
         </div>
