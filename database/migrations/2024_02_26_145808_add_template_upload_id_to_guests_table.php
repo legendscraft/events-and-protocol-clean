@@ -13,7 +13,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('guests', function (Blueprint $table) {
-            $table->foreign('template_upload_id')->references('id')->on('template_uploads')->onDelete('cascade');
+//            $table->foreign('template_upload_id')->references('id')->on('template_uploads');
+            $table->foreignIdFor(TemplateUpload::class)->nullable();
+
         });
     }
 
