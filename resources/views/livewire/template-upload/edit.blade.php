@@ -87,11 +87,20 @@
                                         <span>{{ basename($templateUpload->file_path) }}</span>
                                         <button type="button" class="btn btn-link" onclick="confirmFileRemoval()">Remove</button>
                                     </div>
+
+                                    {{-- Display notification for Guest List templates --}}
+                                    @if($templateUpload->templateType->name === 'Guest List')
+                                        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
+                                            <strong>Warning! </strong> Removing this file will also delete associated guests, and it is not reversible.
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        </div>
+                                    @endif
                                 @else
                                     <input type="file" class="form-control" id="file" wire:model="file" required>
                                     @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                                 @endif
                             </div>
+
 
                             <div class="form-group mt-2">
                                 <div class="mb-3">
@@ -146,31 +155,33 @@
     function confirmFileRemoval() {
         Swal.fire({
             title: 'Are you sure?',
-            text: 'This will delete the document along with its associated guests.',
+            text: "You won't be able to revert this! ",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, remove it!'
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: "No, cancel!",
         }).then((result) => {
             if (result.isConfirmed) {
                 // Trigger the Livewire method to clear the file and delete guests
             @this.call('clearFile');
                 Swal.fire({
                     title: 'Deleted!',
-                    text: 'The document and its guests have been deleted.',
+                    text: 'The document has been deleted.',
                     icon: 'success'
                 });
             } else if (result.isDismissed) {
                 Swal.fire({
                     title: 'Cancelled',
-                    text: 'Your document and its guests are safe :)',
+                    text: 'Your document is safe :)',
                     icon: 'error'
                 });
             }
         });
     }
 </script>
+
 
 <script>
     $(document).ready(function() {
