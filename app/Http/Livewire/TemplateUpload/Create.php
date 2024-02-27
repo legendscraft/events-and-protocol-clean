@@ -93,13 +93,14 @@ class Create extends Component
 
         // Set the template_type_id based on the selected template type
         $templateUpload->template_type_id = $templateType->id;
+        $templateUpload->save();
+
 
         if ($templateType->name === 'Guest List' && $fileExtension === 'xlsx') {
             // Process Excel data only for Guest List uploads
             $excelData = Excel::toCollection([], $file)->first();
 
             if ($excelData->isNotEmpty()) {
-
                 foreach ($excelData->skip(1) as $row) {
                     // Iterate through each row in the Excel data, skipping the header row
                         if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
@@ -112,10 +113,11 @@ class Create extends Component
                         'vehicle_no_plate' => $row[4],
                         'is_vip' =>strtoupper($row[5] ?? '') == 'YES',
                         'event_id' => $validatedData['eventId'],
+                        'template_upload_id' => $templateUpload->id,
                     ]);
 
                     $guest->save();
-                }
+                        }
             }
             }
         }

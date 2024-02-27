@@ -2,12 +2,16 @@
 
 namespace App\Http\Livewire\TemplateUpload;
 
+use App\Models\Guest;
 use App\Models\TemplateType;
 use App\Models\TemplateUpload;
 use Carbon\Carbon;
+use Exception;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Maatwebsite\Excel\Facades\Excel;
 
 class Edit extends Component
 {
@@ -42,23 +46,16 @@ class Edit extends Component
 
     }
 
+
     public function update()
     {
-
         $validatedData = $this->validate([
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
             'file' => $this->getFileValidationRule(),
         ]);
-//        $rules = [
-//            'template_type_id' => 'required|exists:template_types,id',
-//            'name' => 'required|min:1|max:255',
-//            'description' => 'nullable|max:255',
 
-//        ];
-//
-//        $validatedData = $this->validate($rules);
         if ($this->active) {
             $validatedData['active'] = 1;
         } else {
@@ -76,18 +73,57 @@ class Edit extends Component
 
         // Check if a new file has been uploaded
         if (isset($validatedData['file'])) {
+
             // Update the file_path with the original filename
             $updateArray['file_path'] = $this->storeFile($validatedData['file']);
+
+
+            // Process Excel data for Guest List uploads
+            $this->processExcelData($validatedData['file']);
         }
+
+
 
         $this->templateUpload->update($updateArray);
 
-        session()->flash('message', 'Template Upload Updated Successfully');
+        session()->flash('message', 'Document Updated Successfully');
         session()->flash('alert-class', 'alert-success');
 
         // Redirect back to the edit page
         return redirect()->route('edit-template-upload', $this->templateUpload->id);
     }
+
+    private function processExcelData($file)
+    {
+        $templateType = TemplateType::find($this->template_type_id);
+
+        if ($templateType && $templateType->name === 'Guest List') {
+            // Process Excel data only for Guest List uploads
+            $excelData = Excel::toCollection([], $file)->first();
+
+            if ($excelData->isNotEmpty()) {
+                foreach ($excelData->skip(1) as $row) {
+                    // Iterate through each row in the Excel data, skipping the header row
+                    if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
+                        // Create a new Guest model instance with data from the current row
+                        $guest = new Guest([
+                            'surname' => $row[0],
+                            'other_names' => $row[1],
+                            'id_passport_number' => $row[2],
+                            'phone_number' => $row[3],
+                            'vehicle_no_plate' => $row[4],
+                            'is_vip' => strtoupper($row[5] ?? '') == 'YES',
+                            'event_id' => $this->templateUpload->event_id,
+                            'template_upload_id' => $this->templateUpload->id,
+                        ]);
+
+                        $guest->save();
+                    }
+                }
+            }
+        }
+    }
+
 
     private function getFileValidationRule()
     {
@@ -99,14 +135,28 @@ class Edit extends Component
 
         if ($templateType->name === 'Guest List') {
             // Only allow Excel files for the Guest List
-            return 'nullable|file|mimes:xlsx';
+            return 'required|nullable|file|mimes:xlsx';
         } else {
             // Allow PDF files for other template types
-            return 'nullable|file|mimes:pdf';
+            return 'required|nullable|file|mimes:pdf';
         }
     }
 
 
+
+//    public function clearFile()
+//    {
+//        // Remove the uploaded file
+//        Storage::delete($this->templateUpload->file_path);
+//
+//        // Clear the file_path in the database
+//        $this->templateUpload->update(['file_path' => null]);
+//
+//        // Clear the file property in the Livewire component
+//        $this->file = null;
+//
+//        session()->flash('alert-class', 'alert-success');
+//    }
 
     public function clearFile()
     {
@@ -118,6 +168,13 @@ class Edit extends Component
 
         // Clear the file property in the Livewire component
         $this->file = null;
+
+        try {
+            $this->templateUpload->guests()->delete();
+        } catch (Exception $e) {
+            Log::error($e);
+        }
+
 
         session()->flash('alert-class', 'alert-success');
     }

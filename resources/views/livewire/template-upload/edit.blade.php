@@ -88,7 +88,7 @@
                                         <button type="button" class="btn btn-link" onclick="confirmFileRemoval()">Remove</button>
                                     </div>
                                 @else
-                                    <input type="file" class="form-control" id="file" wire:model="file">
+                                    <input type="file" class="form-control" id="file" wire:model="file" required>
                                     @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                                 @endif
                             </div>
@@ -146,7 +146,7 @@
     function confirmFileRemoval() {
         Swal.fire({
             title: 'Are you sure?',
-            text: 'You won\'t be able to revert this!',
+            text: 'This will delete the document along with its associated guests.',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
@@ -154,16 +154,24 @@
             confirmButtonText: 'Yes, remove it!'
         }).then((result) => {
             if (result.isConfirmed) {
-                // The Livewire method to clear the file
+                // Trigger the Livewire method to clear the file and delete guests
             @this.call('clearFile');
                 Swal.fire({
-                    title: "Your file has been removed!",
-                    icon: "success"
+                    title: 'Deleted!',
+                    text: 'The document and its guests have been deleted.',
+                    icon: 'success'
+                });
+            } else if (result.isDismissed) {
+                Swal.fire({
+                    title: 'Cancelled',
+                    text: 'Your document and its guests are safe :)',
+                    icon: 'error'
                 });
             }
         });
     }
 </script>
+
 <script>
     $(document).ready(function() {
         // Javascript method's body can be found in assets/js/demos.js
