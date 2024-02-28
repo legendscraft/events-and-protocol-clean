@@ -66,9 +66,20 @@
                                 </a>
                             </td>
 
+                            {{--                            <td class="border-0">--}}
+                            {{--                                <a href="#" class="d-flex align-items-center">--}}
+                            {{--                                    <div><span class="h6">{{$template_upload->description}}</span></div>--}}
+                            {{--                                </a>--}}
+                            {{--                            </td>--}}
+
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$template_upload->description}}</span></div>
+                                    <div>
+                                        @if($template_upload->templateType->name == 'Guest List' && $template_upload->event)
+                                            <span class="h6">{{ $template_upload->event->title }}</span><br>
+                                        @endif
+                                        <span class="text-muted">{{ $template_upload->templateType->description }}</span>
+                                    </div>
                                 </a>
                             </td>
 
@@ -101,17 +112,27 @@
                                 </div>
                             </td>
 
-                            <td class="border-0">
-                                @if($template_upload->file_path)
-                                    <a class="btn btn-link text-dark" href="{{ route('download-template', $template_upload->id) }}">
-                                        <i class="fa fa-download" aria-hidden="true"></i>
-                                        &nbsp;Download
-                                    </a>
-                                @else
-                                    <span class="text-warning">File Not Available</span>
-                                @endif
-                            </td>
+{{--                            <td class="border-0">--}}
+{{--                                @if($template_upload->file_path)--}}
+{{--                                    <a class="btn btn-link text-dark" href="{{ route('download-template', $template_upload->id) }}">--}}
+{{--                                        <i class="fa fa-download" aria-hidden="true"></i>--}}
+{{--                                        &nbsp;Download--}}
+{{--                                    </a>--}}
+{{--                                @else--}}
+{{--                                    <span class="text-warning">File Not Available</span>--}}
+{{--                                @endif--}}
+{{--                            </td>--}}
 
+                                                        <td class="border-0">
+                                                            @if($template_upload->file_path)
+                                                                <a class="btn btn-link text-dark" onclick="downloadWithNotification('{{ route('download-template', $template_upload->id) }}')">
+                                                                    <i class="fa fa-download" aria-hidden="true"></i>
+                                                                    &nbsp;Download
+                                                                </a>
+                                                            @else
+                                                                <span class="text-warning">File Not Available</span>
+                                                            @endif
+                                                        </td>
 
                             <td class="border-0">
                                 <div class="btn-group">
@@ -126,14 +147,10 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-template-upload', $template_upload->id)}}">
+                                        <a class="dropdown-item d-flex align-items-cente    r text-info" href="{{route('edit-template-upload', $template_upload->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
-{{--                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('download-template', $template_upload->id) }}">--}}
-{{--                                            <i class="fa fa-download" aria-hidden="true"></i>--}}
-{{--                                            &nbsp;Download--}}
-{{--                                        </a>--}}
                                     </div>
                                 </div>
                             </td>
@@ -146,6 +163,24 @@
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function downloadWithNotification(downloadUrl) {
+        var link = document.createElement('a');
+        link.href = downloadUrl;
+        link.click();
+
+        // Show SweetAlert notification after successful download
+        Swal.fire({
+            icon: 'success',
+            title: 'Download Successful!',
+            text: 'Your file has been downloaded.',
+            showConfirmButton: false,
+            timer: 1500 // 2 seconds
+        });
+    }
+</script>
+
 <script>
     $("#template_uploads").DataTable({
         "responsive": true, "lengthChange": false, "autoWidth": false,

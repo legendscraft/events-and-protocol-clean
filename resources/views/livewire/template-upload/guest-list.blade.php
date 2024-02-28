@@ -57,8 +57,11 @@
                             </tr>
                             </thead>
                             <tbody>
-                            @php $count = 0; @endphp
+                            @php
+                                $count = 0;
+                            @endphp
                             @foreach($guests as $guest)
+
                                 <tr>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
