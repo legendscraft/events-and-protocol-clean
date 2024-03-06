@@ -9,6 +9,7 @@ use Livewire\Component;
 
 class EventDepartment extends Component
 {
+    public $selectedYear;
     public function render()
     {
         $departmentEvents = DB::table('user_department')
@@ -28,5 +29,9 @@ class EventDepartment extends Component
             'labels' => $labels,
             'data' => $data,
         ]);
+    }
+    public function updatedSelectedYear()
+    {
+        $this->emit('filterUpdated', ['selectedYear' => $this->selectedYear]);
     }
 }

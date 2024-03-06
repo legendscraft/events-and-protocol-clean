@@ -7,6 +7,8 @@ use Livewire\Component;
 
 class EventLocation extends Component
 {
+    public $selectedYear;
+
     public $internalEventsCount;
     public $externalEventsCount;
 
@@ -28,5 +30,10 @@ class EventLocation extends Component
             'internalEventsCount' => $this->internalEventsCount,
             'externalEventsCount' => $this->externalEventsCount,
         ]);
+    }
+
+    public function updatedSelectedYear()
+    {
+        $this->emit('filterUpdated', ['selectedYear' => $this->selectedYear]);
     }
 }
