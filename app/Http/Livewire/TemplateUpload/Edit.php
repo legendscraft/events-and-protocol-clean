@@ -49,50 +49,52 @@ class Edit extends Component
 
     public function update()
     {
-        $validatedData = $this->validate([
+        $rules = [
             'template_type_id' => 'required|exists:template_types,id',
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
-            'file' => $this->getFileValidationRule(),
-        ]);
-
+        ];
+    
+        // Conditionally include file validation rule
+        if ($this->file) {
+            $rules['file'] = $this->getFileValidationRule();
+        }
+    
+        $validatedData = $this->validate($rules);
+    
         if ($this->active) {
             $validatedData['active'] = 1;
         } else {
             $validatedData['active'] = 0;
         }
-
+    
         $updateArray = [
             'template_type_id' => $validatedData['template_type_id'],
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
             'created_by' => auth()->user()->id,
             'active' => $validatedData['active'],
-            'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            'updated_at' => Carbon::now(),
         ];
-
+    
         // Check if a new file has been uploaded
-        if (isset($validatedData['file'])) {
-
+        if ($this->file) {
             // Update the file_path with the original filename
-            $updateArray['file_path'] = $this->storeFile($validatedData['file']);
-
-
+            $updateArray['file_path'] = $this->storeFile($this->file);
+    
             // Process Excel data for Guest List uploads
-            $this->processExcelData($validatedData['file']);
+            $this->processExcelData($this->file);
         }
-
-
-
+    
         $this->templateUpload->update($updateArray);
-
+    
         session()->flash('message', 'Document Updated Successfully');
         session()->flash('alert-class', 'alert-success');
-
+    
         // Redirect back to the edit page
-        return redirect()->route('edit-template-upload', $this->templateUpload->id);
+        return redirect()->route('template-upload', $this->templateUpload->id);
     }
-
+    
     private function processExcelData($file)
     {
         $templateType = TemplateType::find($this->template_type_id);

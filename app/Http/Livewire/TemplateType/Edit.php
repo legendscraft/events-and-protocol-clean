@@ -65,7 +65,7 @@ class Edit extends Component
 
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
-        return back()->with($template_types);
+        return redirect('template-type');
     }
 
     public function render()

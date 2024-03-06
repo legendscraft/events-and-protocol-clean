@@ -88,7 +88,7 @@ class Edit extends Component
         session()->flash('alert-class', $alert_class);
 
         // Redirect back to the edit page
-        return redirect()->route('edit-facilitator-item', $this->facilitator_item->id);
+        return redirect()->route('facilitator-item', $this->facilitator_item->id);
     }
 
     public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|Factory|\Illuminate\Contracts\Foundation\Application

@@ -15,6 +15,7 @@ class TemplateUpload extends Model
         'template_type_id',
         'created_by',
         'file_path',
+        'active'
     ];
 
     public function templateType(): BelongsTo
