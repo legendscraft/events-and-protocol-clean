@@ -1,0 +1,65 @@
+<div>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held for {{ $currentYear }}</h5>
+                    <p class="card-text h2">{{ $eventCount }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-users"></i> Total Guests Hosted for {{ $currentYear }}</h5>
+                    <p class="card-text h2">{{ $totalGuests }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-user-circle"></i> Current Active Users</h5>
+                    <p class="card-text h2">{{ $activeUsers }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Internal & External events</h5>
+                    <div class="mb-4">
+                        <livewire:report.event-location />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Events per Department</h5>
+                    <div class="mb-6">
+                        <livewire:report.event-department />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Events per Venue</h5>
+                    <div class="mb-6">
+                        <livewire:report.event-venue />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />

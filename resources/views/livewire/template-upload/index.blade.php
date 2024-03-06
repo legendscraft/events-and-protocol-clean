@@ -85,7 +85,7 @@
 
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($template_upload->created_at))}}</span></div>
+                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($template_upload->updated_at))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -174,13 +174,12 @@
         Swal.fire({
             icon: 'success',
             title: 'Download Successful!',
-            text: 'Your file has been downloaded.',
+            text: 'Your file has been successfully downloaded.',
             showConfirmButton: false,
-            timer: 1500 // 2 seconds
+            timer: 2000 // 2 seconds
         });
     }
 </script>
-
 <script>
     $("#template_uploads").DataTable({
         "responsive": true, "lengthChange": false, "autoWidth": false,

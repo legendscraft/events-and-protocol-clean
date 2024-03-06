@@ -128,6 +128,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/edit-template-upload/{id}', \App\Http\Livewire\TemplateUpload\Edit::class)->name('edit-template-upload');
     Route::get('/download-template/{id}', [TemplateUploadController::class, 'downloadTemplate'])->name('download-template');
     Route::get('/guest-list-template-upload', \App\Http\Livewire\TemplateUpload\GuestList::class)->name('guest-list-template-upload');
+    # Report
+    Route::get('/event-location', \App\Http\Livewire\Report\EventLocation::class)->name('event-location');
+    Route::get('/event-department', \App\Http\Livewire\Report\EventDepartment::class)->name('event-department');
+    Route::get('/event-venue', \App\Http\Livewire\Report\EventVenue::class)->name('event-venue');
+    Route::get('/combined-report', \App\Http\Livewire\Report\CombinedReport::class)->name('combined-report');
+
 
 
 
