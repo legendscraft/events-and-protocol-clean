@@ -30,17 +30,6 @@
         <div class="col-md-6 mb-6">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title text-primary">Internal & External events</h5>
-                    <div class="mb-4">
-                        <livewire:report.event-location />
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 mb-6">
-            <div class="card">
-                <div class="card-body">
                     <h5 class="card-title text-primary">Events per Department</h5>
                     <div class="mb-6">
                         <livewire:report.event-department />
@@ -60,6 +49,20 @@
             </div>
         </div>
 
+        <div class="col-md-6 mb-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Internal & External events</h5>
+                    <div class="mb-4">
+                        <livewire:report.event-location />
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+
+
 </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+

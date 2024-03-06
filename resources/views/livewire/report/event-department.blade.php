@@ -4,6 +4,7 @@
     <div id="bar-chart"></div>
 </div>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts" />
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script>
     var labels = @json($labels);
@@ -15,13 +16,17 @@
             height: 400,
             foreColor: '#354f9e',
         },
+
         plotOptions: {
             bar: {
-                horizontal: true,
+                horizontal: false,
             }
         },
         xaxis: {
             categories: labels,
+            labels: {
+                show: true,
+            }
         },
         series: [{
             name: 'Events Held',

@@ -13,7 +13,7 @@
     var options = {
         chart: {
             type: 'pie',
-            width: '80%',
+            width: '70%',
         },
         labels: ['Internal Events', 'External Events'],
         series: [internalCount, externalCount],

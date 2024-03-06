@@ -18,17 +18,21 @@
         },
         plotOptions: {
             bar: {
-                horizontal: true,
+                horizontal: false,
             }
         },
+
         xaxis: {
             categories: labels,
+            labels: {
+                show: true,
+            },
         },
         series: [{
             name: 'Events Held',
             data: data,
         }],
-        colors: ['#354f9e'],
+        colors: ['#354f9e','#ff9900', '#33cc33', '#9933cc', '#ff6666', '#0099cc', '#ffcc00', '#669900', '#cc33ff', '#ff5050'],
     };
 
     var chart = new ApexCharts(document.querySelector("#chart"), options);
