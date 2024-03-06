@@ -10,7 +10,7 @@
         <div class="col-md-4 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
-                    <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held for {{ $currentYear }}</h5>
+                    <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
                     <p class="card-text h2">{{ $eventCount }}</p>
                 </div>
             </div>
@@ -19,7 +19,7 @@
         <div class="col-md-4 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
-                    <h5 class="card-title text-primary"><i class="fas fa-users"></i> Total Guests Hosted for {{ $currentYear }}</h5>
+                    <h5 class="card-title text-primary"><i class="fas fa-users"></i> Total Guests Hosted</h5>
                     <p class="card-text h2">{{ $totalGuests }}</p>
                 </div>
             </div>
