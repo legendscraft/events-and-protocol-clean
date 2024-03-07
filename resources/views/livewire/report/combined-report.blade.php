@@ -1,13 +1,23 @@
 <div>
-    <div class="col-md-4 mb-4" >
+    {{-- <div class="col-md-4 mb-4" >
         <select wire:model="selectedYear" id="selectedYear" name="selectedYear" class="form-control">
             @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)
                 <option value="{{ $year }}">{{ $year }}</option>
             @endfor
         </select>
-    </div>
-    <div class="row">
-        <div class="col-md-4 mb-4">
+    </div> --}}
+    <div class="col-2" style="float: right; margin-right: 20px;">
+        {{--            <label for="yearFilter" class="form-label">Filter</label>--}}
+        <select wire:model="selectedYear" id="selectedYear" name="selectedYear" class="form-control">
+                   <label for="yearFilter" class="form-label">Filter</label>
+
+            @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)
+                <option value="{{ $year }}">{{ $year }}</option>
+            @endfor
+        </select>
+    </div><br><br>
+    <div class="row" style="margin-left:10px;">
+        <div class="col-md-4 mb-4" style="width:33%">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
@@ -16,7 +26,7 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4" style="width:33%">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-users"></i> Total Guests Hosted</h5>
@@ -25,7 +35,7 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4">
+        <div class="col-md-4 mb-4" style="width:33%">
             <div class="card border-0 shadow">
                 <diav class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-user-circle"></i> Current Active Users</h5>
@@ -34,7 +44,7 @@
             </div>
         </div>
 
-        <div class="col-md-6 mb-6">
+        <div class="col-md-6 mb-6" style="width:49.5%">
             <div class="card">
                 <div class="card-body">
                     <h5 class="card-title text-primary">Events per Department</h5>
@@ -45,7 +55,7 @@
             </div>
         </div>
 
-        <div class="col-md-6 mb-6">
+        <div class="col-md-6 mb-6" style="width:49.5%">
             <div class="card">
                 <div class="card-body">
                     <h5 class="card-title text-primary">Events per Venue</h5>
@@ -56,7 +66,7 @@
             </div>
         </div>
 
-        <div class="col-md-6 mb-6">
+        <div class="col-md-6 mb-6" style="width:49.5%">
             <div class="card">
                 <div class="card-body">
                     <h5 class="card-title text-primary">Internal & External events</h5>
