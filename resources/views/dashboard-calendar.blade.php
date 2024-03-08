@@ -34,7 +34,7 @@
         }
     </style>
     <div class="py-4">
-        <div class="dropdown">
+        <div class="dropdown" style="margin-left:5px;">
             <!-- Trigger the modal with a button -->
             <button class="btn btn-info d-inline-flex align-items-center me-2" id="displayModalBtn" data-toggle="modal" data-target="#modal-notification">
                 How do I create an event?
@@ -42,7 +42,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="margin-left:10px; width:99%">
         <div class="col-12 col-xl-12">
             <div class="mb-4">
                 <div class="card border-0 shadow">
@@ -244,7 +244,7 @@
                     </div>
                     <!-- End of Modal Content -->
 
-                    <div class="card-body text-center" wire:ignore>
+                    <div class="card-body text-center" style="margin-left:15px;" wire:ignore>
                         <h1>{{env('FRONT_PAGE_HEADER')}}</h1>
                         <div id='calendar'></div>
                     </div>

@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <div class="card border-0 shadow">
+    <div class="card border-0 shadow" style="margin-left:15px;">
         <div class="card-body">
             <div class="table-responsive">
                 <table id="template_uploads" class="table table-centered table-nowrap mb-0 rounded table-hover">

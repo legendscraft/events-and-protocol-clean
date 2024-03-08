@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="margin-left:10px; width:99%">
         <div class="col-12 col-sm-6 col-xl-12 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">

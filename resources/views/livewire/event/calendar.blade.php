@@ -13,7 +13,7 @@
     </style>
 
     <div>
-        <div id='calendar-container' class="row" wire:ignore>
+        <div id='calendar-container' class="row" style="margin-left:15px " wire:ignore>
             <div id='calendar' class="border border-2 col-12 col-xl-12 rounded rounded-3"></div>
         </div>
     </div>

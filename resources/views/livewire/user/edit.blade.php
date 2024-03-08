@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="margin-left:15px; width:99%;">
         <div class="col-12 col-sm-6 col-xl-12 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
@@ -45,6 +45,7 @@
                         <form wire:submit.prevent="update" autocomplete="off">
                             <div class="col-12 col-xl-12">
                                 <div class="card card-body border-0 shadow mb-4">
+                                    <h2 class="h5 my-4">Personal Information</h2>
                                     <div class="row">
                                         <div class="col-md-6 mb-3">
                                             <div class="form-group">
@@ -99,6 +100,8 @@
                                             @error('user_type') <span class="text-danger float-right">{{ $message }}</span> @enderror
                                         </div>
                                     </div>
+                                </div>
+                                <div class="card card-body border-0 shadow mb-4">
                                     <h2 class="h5 my-4">Address & Contact Information</h2>
                                     <div class="row">
                                         <div class="col-sm-6 mb-3">
@@ -133,7 +136,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-12 col-xl-4">
+                                <div class="col-12 col-xl-12">
                                     <div class="row">
                                         <div class="col-12 mb-4">
                                             <div class="card shadow border-0 p-0">
@@ -145,7 +148,7 @@
                                                         <h5 class="fw-normal">Edit System Role / Group</h5>
                                                     </div>
                                                     <div class="row">
-                                                        <div class="col-6 col-xl-4 p-4">
+                                                        <div class="col-12 col-xl-12 p-4">
                                                             <h4 class="h5">Select Role</h4>
                                                             @foreach($roles as $role)
                                                                 <div class="form-check">
