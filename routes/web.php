@@ -133,6 +133,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/event-department', \App\Http\Livewire\Report\EventDepartment::class)->name('event-department');
     Route::get('/event-venue', \App\Http\Livewire\Report\EventVenue::class)->name('event-venue');
     Route::get('/combined-report', \App\Http\Livewire\Report\CombinedReport::class)->name('combined-report');
+    Route::get('/download/report', [\App\Http\Controllers\ReportController::class, 'downloadreport'])->name('download-report');
+
 
 
 
@@ -155,5 +157,4 @@ Route::middleware('auth')->group(function () {
     Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
 
 
-    Route::get('/download/report', [\App\Http\Controllers\ReportController::class, 'downloadreport'])->name('download-report');
 });
