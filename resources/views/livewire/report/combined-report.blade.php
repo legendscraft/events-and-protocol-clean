@@ -5,8 +5,8 @@
 
     <div>
         <div class="col-2" style="float: left; margin-left: 15px;">
-        <button class="btn btn-primary" wire:click="downloadTemplate">
-            <a href="{{ route('download-report') }}" class="text-light" download>
+        <button class="btn btn-primary">
+            <a onclick="downloadWithNotification('{{ route('download-report') }}')" class="text-light" download>
             <i class="fa fa-download" aria-hidden="true"></i> Download Report
         </a>
         </button>
@@ -266,6 +266,21 @@
 
             const chart = new ApexCharts(document.querySelector("#approvedVsUnapprovedChart"), options);
             chart.render();
+        }
+
+        function downloadWithNotification(downloadUrl) {
+            var link = document.createElement('a');
+            link.href = downloadUrl;
+            link.click();
+
+            // Show SweetAlert notification after successful download
+            Swal.fire({
+                icon: 'success',
+                title: 'Download Successful!',
+                text: 'The report has been successfully downloaded.',
+                showConfirmButton: false,
+                timer: 2000 // 2 seconds
+            });
         }
     </script>
 </div>
