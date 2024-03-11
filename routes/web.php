@@ -153,4 +153,7 @@ Route::middleware('auth')->group(function () {
 
     # Event
     Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
+
+
+    Route::get('/download/report', [\App\Http\Controllers\ReportController::class, 'downloadreport'])->name('download-report');
 });

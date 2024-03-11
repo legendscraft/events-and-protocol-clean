@@ -9,6 +9,7 @@ use App\Models\Guest;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 use Livewire\Component;
 
 class CombinedReport extends Component
@@ -38,6 +39,7 @@ class CombinedReport extends Component
     public function onYearChanged()
     {
         $this->emit('filterUpdated', ['selectedYear' => $this->selectedYear]);
+        Session::put('yearChanged', $this->selectedYear);
     }
 
     public function loadData()

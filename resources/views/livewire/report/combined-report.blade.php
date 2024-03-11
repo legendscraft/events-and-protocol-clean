@@ -2,23 +2,38 @@
     <div wire:loading>
         Loading...
     </div>
-    {{-- <div class="col-md-4 mb-4">
-        <select wire:model="selectedYear" id="selectedYear" name="selectedYear" wire:change="onYearChanged" class="form-control">
-            @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)
-                <option value="{{ $year }}">{{ $year }}</option>
-            @endfor
-        </select>
-    </div> --}}
-    <div class="col-2" style="float: right; margin-right: 20px;">
-        {{--            <label for="yearFilter" class="form-label">Filter</label>--}}
+
+    <div>
+        <div class="col-2" style="float: left; margin-left: 15px;">
+        <button class="btn btn-primary" wire:click="downloadTemplate">
+            <a href="{{ route('download-report') }}" class="text-light" download>
+            <i class="fa fa-download" aria-hidden="true"></i> Download Report
+        </a>
+        </button>
+        </div>
+
+        <div class="col-2" style="float: right; margin-right: 20px;">
         <select wire:model="selectedYear" id="selectedYear" name="selectedYear" class="form-control">
-                   <label for="yearFilter" class="form-label">Filter</label>
+            <label for="yearFilter" class="form-label">Filter</label>
 
             @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)
                 <option value="{{ $year }}">{{ $year }}</option>
             @endfor
         </select>
-    </div><br><br>
+    </div>
+    </div>
+    <br><br>
+
+{{--    <div class="col-2" style="float: right; margin-right: 20px;">--}}
+{{--        --}}{{--            <label for="yearFilter" class="form-label">Filter</label>--}}
+{{--        <select wire:model="selectedYear" id="selectedYear" name="selectedYear" class="form-control">--}}
+{{--            <label for="yearFilter" class="form-label">Filter</label>--}}
+
+{{--            @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)--}}
+{{--                <option value="{{ $year }}">{{ $year }}</option>--}}
+{{--            @endfor--}}
+{{--        </select>--}}
+{{--    </div><br><br>--}}
     <div class="row" style="margin-left:10px;">
         <div class="col-md-4 mb-4" style="width:33%">
             <div class="card border-0 shadow">
@@ -61,7 +76,7 @@
                         <!-- Render the chart if there is data -->
                         <div id="eventsPerDepartmentChart"></div>
                     @endif
-                </div>
+                 </div>
             </div>
         </div>
         <!-- End Total Events per Department-->
@@ -107,7 +122,7 @@
         <!-- End Event Types Donut Graph -->
 
         <!-- Start Approved vs Unapproved Events Pie Chart -->
-        <div class="col-md-6 mb-4" style="width:49.5%">
+        <div class="col-md-6 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-chart-pie"></i> Approved vs Unapproved Events</h5>
