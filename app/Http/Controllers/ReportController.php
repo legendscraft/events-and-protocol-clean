@@ -11,6 +11,7 @@ class ReportController extends Controller
 {
     public function downloadreport()
     {
+        $selectedYear = request()->query('year', now()->year);
 
         $pdf = app(PDF::class);
 
@@ -19,7 +20,7 @@ class ReportController extends Controller
             ->join('user_department', 'users.id', '=', 'user_department.user_id')
             ->join('departments', 'user_department.department_id', '=', 'departments.id')
             ->select('departments.dept_abbr', 'departments.dept_name', DB::raw('COUNT(events.id) as event_count'))
-            ->whereYear('events.created_at',  session('yearChanged') ??  now()->year)
+            ->whereYear('events.created_at', $selectedYear)
 //            ->where('events.hod_approved', 1)
 //            ->where('events.event_admin_approved', 1)
             ->groupBy('departments.dept_abbr')
@@ -31,7 +32,7 @@ class ReportController extends Controller
         $venueEvents = DB::table('events')
             ->join('venues', 'events.venue', '=', 'venues.id')
             ->select('venues.name as venue_name', DB::raw('COUNT(events.id) as event_count'))
-            ->whereYear('events.created_at', session('yearChanged') ??  now()->year)
+            ->whereYear('events.created_at', $selectedYear)
 //            ->where('events.hod_approved', 1)
 //            ->where('events.event_admin_approved', 1)
             ->groupBy('venues.name')
@@ -41,20 +42,20 @@ class ReportController extends Controller
 
         $eventTypes = DB::table('events')
             ->select(DB::raw('IF(external_venue_details IS NULL, "Internal", "External") as event_type'), DB::raw('COUNT(id) as event_count'))
-            ->whereYear('created_at', session('yearChanged') ??  now()->year)
+            ->whereYear('events.created_at', $selectedYear)
             ->groupBy('event_type')
             ->get();
 
         // Approved vs Unapproved Events Query
         $approvedVsUnapprovedEvents = DB::table('events')
             ->select(DB::raw('IF(hod_approved = 1 AND event_admin_approved = 1, "Approved", "Unapproved") as approval_status'), DB::raw('COUNT(id) as event_count'))
-            ->whereYear('created_at', session('yearChanged') ??  now()->year)
+            ->whereYear('events.created_at', $selectedYear)
             ->groupBy('approval_status')
             ->get();
 
         $data = [
             'title' => 'Events and protocol report',
-            'year' => session('yearChanged') ??  now()->year,
+            'year' => $selectedYear,
             'departmentEvents' => $departmentEvents,
             'venueEvents' => $venueEvents,
             'eventTypes' => $eventTypes,

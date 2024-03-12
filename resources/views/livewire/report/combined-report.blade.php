@@ -5,11 +5,11 @@
 
     <div>
         <div class="col-2" style="float: left; margin-left: 15px;">
-        <button class="btn btn-primary">
-            <a onclick="downloadWithNotification('{{ route('download-report') }}')" class="text-light" download>
-            <i class="fa fa-download" aria-hidden="true"></i> Download Report
-        </a>
-        </button>
+            <button class="btn btn-primary">
+                <a onclick="downloadWithNotification('{{ route('download-report') }}?year={{ $selectedYear }}')" class="text-light" download>
+                    <i class="fa fa-download" aria-hidden="true"></i> Download Report
+                </a>
+            </button>
         </div>
 
         <div class="col-2" style="float: right; margin-right: 20px;">
