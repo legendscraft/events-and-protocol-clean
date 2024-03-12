@@ -25,9 +25,6 @@ class CombinedReport extends Component
 
     public $eventTypes;
 
-    public $refresh = true;
-
-
 
     public function mount()
     {
@@ -97,7 +94,9 @@ class CombinedReport extends Component
             'venueNames' => $this->venueEvents->pluck('venue_name')->toArray(),
             'eventTypes' => $this->eventTypes->pluck('event_count')->toArray(),
             'eventTypeLabels' => $this->eventTypes->pluck('event_type')->toArray(),
-            'approvedVsUnapprovedEvents' => $this->approvedVsUnapprovedEvents,
+            'eventApprovalsLabels' => $this->approvedVsUnapprovedEvents->pluck('approval_status'),
+            'approvedVsUnapprovedEventsCount' => $this->approvedVsUnapprovedEvents->pluck('event_count'),
+            'selectedYear' => $this->selectedYear,
 
         ]);
         $this->emit('$refresh');

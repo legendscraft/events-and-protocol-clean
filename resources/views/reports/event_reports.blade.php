@@ -14,26 +14,30 @@
 
     </div>
 
-    {{--    Start Events per depertment--}}
-
+    {{-- Start Events per department --}}
     <h1>Events count per department</h1>
     @if(count($departmentEvents) > 0)
-
         <table class="data-table" style="page-break-after: always;">
             <thead>
             <tr>
                 <th>#</th>
                 <th>Departments</th>
                 <th>Event Count</th>
+                <th>Event Titles</th>
             </tr>
             </thead>
             <tbody>
-            @foreach($departmentEvents as $k=>$departmentEvent)
-                {{--                    {{ dd($departmentEvent)  }}--}}
+            @foreach($departmentEvents as $k => $departmentEvent)
                 <tr>
                     <td>{{ ++$k }}</td>
-                    <td>{{ $departmentEvent?->dept_name }}</td>
-                    <td>{{ $departmentEvent?->event_count }}</td>
+                    <td>{{ $departmentEvent->dept_abbr }}</td>
+                    <td>{{ $departmentEvent->event_count }}</td>
+                    <td>
+                        {{-- Retrieve unique event titles for the department --}}
+                        @foreach($departmentEvent->events->unique('title') as $event)
+                            {{ $event->title }}<br>
+                        @endforeach
+                    </td>
                 </tr>
             @endforeach
             </tbody>
@@ -44,7 +48,8 @@
             No data available
         </div>
     @endif
-    {{--    End Events per depertment--}}
+    {{-- End Events per department --}}
+
 
     {{--    Start Events per Venue--}}
 

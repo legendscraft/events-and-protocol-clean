@@ -1,7 +1,7 @@
 <div>
-    <div wire:loading>
-        Loading...
-    </div>
+{{--    <div wire:loading>--}}
+{{--        Loading...--}}
+{{--    </div>--}}
 
     <div>
         <div class="col-2" style="float: left; margin-left: 15px;">
@@ -146,13 +146,14 @@
     <script>
         document.addEventListener('livewire:load', function () {
             Livewire.on('chartDataUpdated', (data) => {
+                // console.log(data);
                 updateDepartmentChart(data);
                 updateVenueChart(data);
                 updateEventTypeChart(data);
                 updateApprovedVsUnapprovedChart(data);
 
             });
-
+             // Convert variable to string
             // Check if initial department data is available
             const initialDepartmentData = @json($departmentEvents);
             if (initialDepartmentData.length > 0) {
@@ -166,7 +167,7 @@
             const initialVenueData = @json($venueEvents);
             if (initialVenueData.length > 0) {
                 updateVenueChart({
-                    eventCounts: initialVenueData.map(item => item.event_count),
+                    venueEventCounts: initialVenueData.map(item => item.event_count),
                     venueNames: initialVenueData.map(item => item.venue_name),
                 });
             }
@@ -184,8 +185,8 @@
             const initialApprovedVsUnapprovedData = @json($approvedVsUnapprovedEvents);
             if (initialApprovedVsUnapprovedData.length > 0) {
                 updateApprovedVsUnapprovedChart({
-                    eventCounts: initialApprovedVsUnapprovedData.map(item => item.event_count),
-                    approvalStatusLabels: initialApprovedVsUnapprovedData.map(item => item.approval_status),
+                    approvedVsUnapprovedEventsCount: initialApprovedVsUnapprovedData.map(item => item.event_count),
+                    eventApprovalsLabels: initialApprovedVsUnapprovedData.map(item => item.approval_status),
                 });
             }
         });
@@ -218,7 +219,7 @@
                 },
                 series: [{
                     name: 'Events',
-                    data: data.eventCounts,
+                    data: data.venueEventCounts,
                 }],
                 xaxis: {
                     categories: data.venueNames,
@@ -231,7 +232,6 @@
         }
 
         function updateEventTypeChart(data) {
-
             const options = {
                 chart: {
                     type: 'donut',
@@ -259,10 +259,11 @@
                     type: 'pie',
                     height: 350,
                 },
-                series: data.eventCounts,
-                labels: data.approvalStatusLabels,
+                series: data.approvedVsUnapprovedEventsCount,
+                labels: data.eventApprovalsLabels,
                 colors: ['#008000', '#8b0000'], // Green for Approved, Red for Unapproved
             };
+
 
             const chart = new ApexCharts(document.querySelector("#approvedVsUnapprovedChart"), options);
             chart.render();

@@ -15,18 +15,40 @@ class ReportController extends Controller
 
         $pdf = app(PDF::class);
 
+//        $departmentEvents = DB::table('events')
+//            ->join('users', 'events.created_by', '=', 'users.id')
+//            ->join('user_department', 'users.id', '=', 'user_department.user_id')
+//            ->join('departments', 'user_department.department_id', '=', 'departments.id')
+//            ->select('departments.dept_abbr', 'departments.dept_name', DB::raw('COUNT(events.id) as event_count'))
+//            ->whereYear('events.created_at', $selectedYear)
+////            ->where('events.hod_approved', 1)
+////            ->where('events.event_admin_approved', 1)
+//            ->groupBy('departments.dept_abbr')
+//            ->orderByDesc('event_count')
+//            ->limit(10)
+//            ->get();
         $departmentEvents = DB::table('events')
             ->join('users', 'events.created_by', '=', 'users.id')
             ->join('user_department', 'users.id', '=', 'user_department.user_id')
             ->join('departments', 'user_department.department_id', '=', 'departments.id')
             ->select('departments.dept_abbr', 'departments.dept_name', DB::raw('COUNT(events.id) as event_count'))
             ->whereYear('events.created_at', $selectedYear)
-//            ->where('events.hod_approved', 1)
-//            ->where('events.event_admin_approved', 1)
             ->groupBy('departments.dept_abbr')
             ->orderByDesc('event_count')
             ->limit(10)
             ->get();
+
+        foreach ($departmentEvents as $departmentEvent) {
+            $departmentEvent->events = DB::table('events')
+                ->join('users', 'events.created_by', '=', 'users.id')
+                ->join('user_department', 'users.id', '=', 'user_department.user_id')
+                ->join('departments', 'user_department.department_id', '=', 'departments.id')
+                ->select('events.title')
+                ->where('departments.dept_abbr', $departmentEvent->dept_abbr)
+                ->whereYear('events.created_at', $selectedYear)
+                ->get();
+        }
+
 
         // Venue Events Query
         $venueEvents = DB::table('events')
