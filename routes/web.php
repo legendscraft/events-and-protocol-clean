@@ -153,6 +153,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/edit-role/{id}', \App\Http\Livewire\Role\Edit::class)->name('edit-role');
     Route::get('/show-role/{id}', \App\Http\Livewire\Role\Show::class)->name('show-role');
 
+    #Permisssions
+    Route::get('/permissions', \App\Http\Livewire\Permissions\Index::class)->name('permissions');
+    Route::get('/create-permissions', \App\Http\Livewire\Permissions\Create::class)->name('create-permissions');
+    Route::get('/edit-permissions/{id}', \App\Http\Livewire\Permissions\Edit::class)->name('edit-permissions');
+    
     # Event
     Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
 

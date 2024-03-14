@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Role;
 
 use App\Models\Role;
+use App\Models\Permission;
 use Livewire\Component;
 
 class Create extends Component
@@ -10,6 +11,8 @@ class Create extends Component
     public $name;
     public $display_name;
     public $description;
+    public $selectedPermissions = [];
+
     public function submit()
     {
         $validatedData = $this->validate([
@@ -23,7 +26,13 @@ class Create extends Component
         $message = 'Failed to Create Role';
         $alert_class = 'alert-danger';
 
-        if(Role::create($validatedData)){
+        $role = Role::create($validatedData);
+
+        if($role) {
+            // Attach selected permissions to the role
+            // dd($role->permissions()->sync($this->selectedPermissions));
+            $role->permissions()->sync($this->selectedPermissions);
+
             $message = 'Role Created Successfully';
             $alert_class = 'alert-success';
         }
@@ -33,8 +42,12 @@ class Create extends Component
 
         return redirect('roles');
     }
+
     public function render()
     {
-        return view('livewire.role.create');
+        // Fetch permissions to populate the multi-select dropdown
+        $permissions = Permission::all();
+        
+        return view('livewire.role.create', ['permissions' => $permissions]);
     }
 }

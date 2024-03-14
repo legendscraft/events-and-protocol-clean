@@ -47,6 +47,20 @@ class EntrustSetupTables extends Migration
             $table->string('description')->nullable();
             $table->timestamps();
         });
+                // Retrieve existing records
+                $records = DB::table('permissions')->get();
+
+                foreach ($records as $record) {
+                    // Generate a unique UUID for each record
+                    $uuid = (string) \Illuminate\Support\Str::uuid();
+        
+                    // Update the record with the generated UUID
+                    DB::table('permissions')->where('id', $record->id)->update(['uuid' => $uuid]);
+                }
+        
+                Schema::table('permissions', function (Blueprint $table) {
+                    $table->uuid('uuid')->unique()->change();
+                });
 
         // Create table for associating permissions to roles (Many-to-Many)
         Schema::create('permission_role', function (Blueprint $table) {

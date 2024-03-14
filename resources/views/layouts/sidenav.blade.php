@@ -15,6 +15,7 @@
             {{env('TAG_LINE')}}
           </p>--}}
       </li>
+      {{-- @if (Gate::allows('permission','manage-dashboard')) --}}
       <li class="nav-item {{ Request::segment(1) == 'dashboard' ? 'active' : '' }}">
         <a href="/dashboard" class="nav-link">
           <span class="sidebar-icon"> <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
@@ -25,7 +26,7 @@
           <span class="sidebar-text">Dashboard</span>
         </a>
       </li>
-
+      {{-- @endif --}}
         <!-- start Departments Section -->
         <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
@@ -330,6 +331,20 @@
               </a>
             </li>
           </ul>
+          <ul class="flex-column nav">
+            <li class="nav-item {{ Request::segment(1) == 'create-permissions' ? 'active' : '' }}">
+              <a href="{{route('create-permissions')}}" class="nav-link">
+                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                <span class="sidebar-text">Create Permission</span>
+              </a>
+            </li>
+            <li class="nav-item {{ Request::segment(1) == 'permissions' ? 'active' : '' }}">
+              <a href="{{route('permissions')}}" class="nav-link">
+                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                <span class="sidebar-text">Permission List</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </li>
         <!-- End Roles & Permissions Section -->
@@ -367,3 +382,4 @@
     </ul>
   </div>
 </nav>
+@endif

@@ -1,5 +1,9 @@
 <div>
     <title>{{env('APP_NAME')}} - Create Role</title>
+    {{-- <head>
+        <!-- Include Select2 CSS -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    </head> --}}
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -28,7 +32,7 @@
     </div>
 
     <div class="row" style="margin-left:10px; width:99%">
-        <div class="col-12 col-sm-6 col-xl-12 mb-4">
+        <div class="col-12 col-sm-12 col-xl-12 mb-6">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -49,6 +53,27 @@
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
+                            <div wire:ignore class="form-group">
+                                <label for="permissions">Permissions</label>
+                                <select class="form-control" id="permissions" multiple wire:model="selectedPermissions">
+                                    @foreach($permissions as $permission)
+                                        <option value="{{ $permission->id }}">{{ $permission->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('selectedPermissions') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
+                            {{-- <div class="form-group">
+                                <label for="permissions">Permissions</label><br>
+                                @foreach($permissions as $permission)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="permission_{{ $permission->id }}" value="{{ $permission->id }}" wire:model="selectedPermissions">
+                                        <label class="form-check-label" for="permission_{{ $permission->id }}">{{ $permission->name }}</label>
+                                    </div>
+                                @endforeach
+                                @error('selectedPermissions') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div> --}}
+
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Role</button>
                             </div>
@@ -58,21 +83,29 @@
             </div>
         </div>
 
-        {{-- <div class="col-12 col-sm-6 col-xl-7 mb-4">
-            <div class="card border-0 shadow">
-                <div class="card-body">
-                    <div class="row d-block d-xl-flex align-items-center">
-                        <div class="chart-area" wire:ignore>
-                            <canvas id="departmentsBreakdownChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div> --}}
-
     </div>
 </div>
+@livewireScripts
 
+<script type="text/javascript">
+    document.addEventListener('livewire:load', function () {
+        $('#permissions').select2({
+            theme: 'bootstrap4'
+        }).on('change', function () {
+            @this.set('selectedPermissions', $(this).val());
+        });
+    });
+</script>
+
+
+ {{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script> --}}
+{{-- <script type="text/javascript">
+    $(document).ready(function() {
+      // $('#department_id').select2();
+      $('#permissions').select2();
+    
+    }); --}}
+    </script>
 {{--<script type="text/javascript">
     window.$wireui.notify({
         title: 'Profile saved!',

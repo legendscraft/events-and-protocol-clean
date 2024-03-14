@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Role;
 
 use App\Models\Role;
+use App\Models\Permission;
 use Carbon\Carbon;
 use Livewire\Component;
 
@@ -12,6 +13,7 @@ class Edit extends Component
     public $name;
     public $description;
     public $display_name;
+    public $selectedPermissions = []; // Add this property
 
     public function mount($id)
     {
@@ -19,6 +21,7 @@ class Edit extends Component
         $this->name = $this->role->name;
         $this->display_name = $this->role->display_name;
         $this->description = $this->role->description;
+        $this->selectedPermissions = $this->role->permissions->pluck('id')->toArray(); // Populate selected permissions
     }
 
     public function update()
@@ -46,6 +49,9 @@ class Edit extends Component
         $alert_class = 'alert-danger';
 
         if (Role::where('id', $this->role->id)->update($updateArray)) {
+            // Update selected permissions for the role
+            $this->role->permissions()->sync($this->selectedPermissions);
+
             $message = 'Role Updated Successfully';
             $alert_class = 'alert-success';
         }
@@ -54,8 +60,12 @@ class Edit extends Component
         session()->flash('alert-class', $alert_class);
         return redirect('roles');
     }
+
     public function render()
     {
-        return view('livewire.role.edit');
+        // Fetch all permissions to populate the multi-select dropdown
+        $permissions = Permission::all();
+
+        return view('livewire.role.edit', ['permissions' => $permissions]);
     }
 }

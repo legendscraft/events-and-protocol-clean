@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - Show Venue Area</title>
+    <title>{{env('APP_NAME')}} - Edit Roles</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -58,7 +58,16 @@
                                 <input type="text" class="form-control" id="description" placeholder="Administrator Role" wire:model="description">
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-
+                            
+                            <div wire:ignore class="form-group">
+                                <label for="permissions">Permissions</label>
+                                <select class="form-control" id="permissions" multiple wire:model="selectedPermissions">
+                                    @foreach($permissions as $permission)
+                                        <option value="{{ $permission->id }}">{{ $permission->display_name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('selectedPermissions') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>                            
 
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Department</button>--}}
@@ -84,6 +93,18 @@
 
     </div>
 </div>
+
+@livewireScripts
+
+<script type="text/javascript">
+    document.addEventListener('livewire:load', function () {
+        $('#permissions').select2({
+            theme: 'bootstrap4'
+        }).on('change', function () {
+            @this.set('selectedPermissions', $(this).val());
+        });
+    });
+</script>
 
 {{--<script type="text/javascript">
     window.$wireui.notify({
