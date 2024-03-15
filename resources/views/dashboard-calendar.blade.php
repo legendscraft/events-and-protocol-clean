@@ -43,7 +43,7 @@
         </div>
         <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center" role="alert">
         <span>
-            Please note: When selecting date and time for your event, remember to account for set up and set down time.
+            Please note: When selecting time for your event, remember to account for set up and set down time.
         </span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -144,7 +144,7 @@
                                                 </div>
                                                 <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                             <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                                                Please note: When selecting dates and times for your event, remember to account for set up and set down time.
+                                                Please note: When selecting time for your event, remember to account for set up and set down time.
                                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                             </div>
                                             <div class="row mb-3 mt-3">
