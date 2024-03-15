@@ -33,14 +33,22 @@
             background-color: #1e90ff;
         }
     </style>
-    <div class="py-4">
+
+    <div class="py-4 d-flex align-items-center">
         <div class="dropdown" style="margin-left:5px;">
             <!-- Trigger the modal with a button -->
             <button class="btn btn-info d-inline-flex align-items-center me-2" id="displayModalBtn" data-toggle="modal" data-target="#modal-notification">
                 How do I create an event?
             </button>
         </div>
+        <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center" role="alert">
+        <span>
+            Please note: When selecting date and time for your event, remember to account for set up and set down time.
+        </span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
     </div>
+
 
     <div class="row" style="margin-left:10px; width:99%">
         <div class="col-12 col-xl-12">
@@ -135,22 +143,27 @@
                                                     </div>
                                                 </div>
                                                 <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
-                                                <div class="row mb-3 mt-3">
-                                                    <div class="col-md-6 mb-1">
-                                                        <div class="form-group">
-                                                            <label for="start_date_time">5. Event Start Date and Time *</label>
-                                                            <input {{--wire:model="start_date_time"--}} class="form-control border-success" id="start_date_time" type="text" placeholder="Select Date and Time" disabled>
-                                                        </div>
-                                                        @error('start_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                                Please note: When selecting dates and times for your event, remember to account for set up and set down time.
+                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                            </div>
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <div class="form-group">
+                                                        <label for="start_date_time">5. Event Start Date and Time *</label>
+                                                        <input {{--wire:model="start_date_time"--}} class="form-control border-success" id="start_date_time" type="text" placeholder="Select Date and Time" disabled>
                                                     </div>
-                                                    <div class="col-md-6 mb-1">
-                                                        <div class="form-group">
-                                                            <label for="end_date_time text-danger">6. Event End Date and Time *</label>
-                                                            <input {{--wire:model="end_date_time"--}} class="form-control border-danger" id="end_date_time" type="text" placeholder="Select Date and Time">
-                                                        </div>
-                                                        @error('end_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                                    </div>
+                                                    @error('start_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <div class="form-group">
+                                                        <label for="end_date_time text-danger">6. Event End Date and Time *</label>
+                                                        <input {{--wire:model="end_date_time"--}} class="form-control border-danger" id="end_date_time" type="text" placeholder="Select Date and Time">
+                                                    </div>
+                                                    @error('end_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                                </div>
+                                            </div>
+
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
@@ -207,12 +220,12 @@
 
                                 </div>
                                 <div class="modal-footer">
+                                    <button type="button" class="btn btn-sm btn-danger text-white me-auto" data-bs-dismiss="modal" id="closeBookingModal">Close</button>
                                     @if($venues->isEmpty())
                                         <button type="button" class="btn btn-sm btn-success text-white" id="submitEvent" disabled>Submit</button>
                                     @else
-                                        <button type="button" class="btn btn-sm btn-success text-white " id="submitEvent">Submit</button>
+                                        <button type="button" class="btn btn-sm btn-success text-white" id="submitEvent">Submit</button>
                                     @endif
-                                    <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal" id="closeBookingModal">Close</button>
                                 </div>
                             </div>
                         </div>

@@ -1,4 +1,4 @@
-<div>
+\<div>
     <title>{{env('APP_NAME')}} - Event Management</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
