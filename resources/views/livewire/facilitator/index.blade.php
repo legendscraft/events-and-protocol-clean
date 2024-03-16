@@ -111,7 +111,6 @@
                                     @endif
                                 </div>
                             </td>
-
                             <td class="border-0">
                                 <div class="btn-group">
                                     <button class="btn btn-link text-dark dropdown-toggle dropdown-toggle-split m-0 p-0"
@@ -125,13 +124,16 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
+                                        @if (Gate::allows('permission','edit-facilitator'))  
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator', $facilitator->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
+                            
                         </tr>
                         <!-- End of Item -->
                     @endforeach

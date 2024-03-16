@@ -46,7 +46,7 @@ class Edit extends Component
         $this->city = $this->user->city;
         $this->user_type = $this->user->user_type;
         $this->ZIP = $this->user->ZIP;
-        $this->selected_role = $this->user->roles->first()->id;
+        $this->selected_role = $this->user->roles->first()?->id;
 
     }
 

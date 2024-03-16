@@ -147,10 +147,12 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
+                                        @if (Gate::allows('permission','edit-template-upload'))  
                                         <a class="dropdown-item d-flex align-items-cente    r text-info" href="{{route('edit-template-upload', $template_upload->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>

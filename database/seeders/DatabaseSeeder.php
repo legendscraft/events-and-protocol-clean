@@ -23,6 +23,8 @@ class DatabaseSeeder extends Seeder
             DepartmentsSeeder::class,
             VenueAreaSeeder::class,
             VenueSeeder::class,
+            PermissionsTableSeeder::class,
+            PermissionRoleTableSeeder::class,
 
         ]);
     }

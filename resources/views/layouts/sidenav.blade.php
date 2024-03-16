@@ -15,7 +15,7 @@
             {{env('TAG_LINE')}}
           </p>--}}
       </li>
-      {{-- @if (Gate::allows('permission','manage-dashboard')) --}}
+      @if (Gate::allows('permission','manage-dashboard'))
       <li class="nav-item {{ Request::segment(1) == 'dashboard' ? 'active' : '' }}">
         <a href="/dashboard" class="nav-link">
           <span class="sidebar-icon"> <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
@@ -26,135 +26,162 @@
           <span class="sidebar-text">Dashboard</span>
         </a>
       </li>
-      {{-- @endif --}}
+      @endif
         <!-- start Departments Section -->
+        @if (Gate::allows('permission','manage-departments'))  
         <li class="nav-item">
-        <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-              data-bs-target="#submenu-laravel" aria-expanded="true">
-          <span>
-            <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">Departments</span>
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+              <span class="sidebar-text">Departments</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
           </span>
-          <span class="link-arrow">
-            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clip-rule="evenodd">
-              </path>
-            </svg>
-          </span>
-        </span>
-            <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
-                <ul class="flex-column nav">
-                    <li class="nav-item {{ Request::segment(1) == 'create-department' ? 'active' : '' }}">
-                        <a href="{{route('create-department')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Create</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ Request::segment(1) == 'department' ? 'active' : '' }}">
-                        <a href="{{route('department')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Departments List</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
+        @endif  
+          <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
+              <ul class="flex-column nav">
+                @if (Gate::allows('permission','add-department'))
+                  <li class="nav-item {{ Request::segment(1) == 'create-department' ? 'active' : '' }}">
+                      <a href="{{route('create-department')}}" class="nav-link">
+                          <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                          <span class="sidebar-text">Create</span>
+                      </a>
+                  </li>
+                @endif
+                @if (Gate::allows('permission','view-department-list'))  
+                  <li class="nav-item {{ Request::segment(1) == 'department' ? 'active' : '' }}">
+                      <a href="{{route('department')}}" class="nav-link">
+                          <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                          <span class="sidebar-text">Departments List</span>
+                      </a>
+                  </li>
+                @endif
+              </ul>
+          </div>
         </li>
+
         {{-- Venues and Venue Areas List --}}
+        @if (Gate::allows('permission','manage-venue'))  
         <li class="nav-item">
-        <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-              data-bs-target="#submenu-laravel" aria-expanded="true">
-          <span>
-            <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">Venues</span>
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+              <span class="sidebar-text">Venues</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
           </span>
-          <span class="link-arrow">
-            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clip-rule="evenodd">
-              </path>
-            </svg>
-          </span>
-        </span>
+        @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
+                  @if (Gate::allows('permission','add-venue'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-venues' ? 'active' : '' }}">
                         <a href="{{route('create-venues')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','view-venue-list'))  
                     <li class="nav-item {{ Request::segment(1) == 'venues' ? 'active' : '' }}">
                         <a href="{{route('venues')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Venue List</span>
                         </a>
                     </li>
+                  @endif
                 </ul>
                 <ul class="flex-column nav">
+                  @if (Gate::allows('permission','add-venue-type'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-venue-areas' ? 'active' : '' }}">
                         <a href="{{route('create-venue-areas')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create Venue Area</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','view-venue-type-list'))  
                     <li class="nav-item {{ Request::segment(1) == 'venue-areas' ? 'active' : '' }}">
                         <a href="{{route('venue-areas')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Venue Area List</span>
                         </a>
                     </li>
+                  @endif
                 </ul>
             </div>
         </li>
         <!-- End Venue & Venue Area Section -->
 
         <!-- Start Facilitators Section -->
+        @if (Gate::allows('permission','manage-facilitator'))  
         <li class="nav-item">
-        <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-              data-bs-target="#submenu-laravel" aria-expanded="true">
-          <span>
-            <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">Facilitators</span>
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+              <span class="sidebar-text">Facilitators</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
           </span>
-          <span class="link-arrow">
-            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clip-rule="evenodd">
-              </path>
-            </svg>
-          </span>
-        </span>
+        @endif  
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
+                  @if (Gate::allows('permission','add-facilitator'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-facilitator' ? 'active' : '' }}">
                         <a href="{{route('create-facilitator')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','view-facilitator-list'))  
                     <li class="nav-item {{ Request::segment(1) == 'facilitator' ? 'active' : '' }}">
                         <a href="{{route('facilitator')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Facilitators List</span>
                         </a>
                     </li>
+                  @endif
                     <!-- Start Facilitator Item Section -->
+                  @if (Gate::allows('permission','add-facilitation-item'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-facilitator-item' ? 'active' : '' }}">
                         <a href="{{route('create-facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create Facilitator Item</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','view-facilitation-item-list'))  
                     <li class="nav-item {{ Request::segment(1) == 'facilitator-item' ? 'active' : '' }}">
                         <a href="{{route('facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Facilitators Item List</span>
                         </a>
                     </li>
+                  @endif
                     <!-- End Facilitator Item Section -->
                 </ul>
             </div>
@@ -162,77 +189,90 @@
         <!-- End Facilitators Section -->
 
         <!-- Start Template Section -->
+        @if (Gate::allows('permission','manage-template'))  
         <li class="nav-item">
-        <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-              data-bs-target="#submenu-laravel" aria-expanded="true">
-          <span>
-            <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">Template & Forms</span>
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+              <span class="sidebar-text">Template & Forms</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
           </span>
-          <span class="link-arrow">
-            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clip-rule="evenodd">
-              </path>
-            </svg>
-          </span>
-        </span>
+          @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
+                  @if (Gate::allows('permission','add-template'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-template-type' ? 'active' : '' }}">
                         <a href="{{route('create-template-type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','view-template-list'))  
                     <li class="nav-item {{ Request::segment(1) == 'template-type' ? 'active' : '' }}">
                         <a href="{{route('template-type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Template Type List</span>
                         </a>
                     </li>
-
+                  @endif
+                  @if (Gate::allows('permission','add-template'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-template_upload' ? 'active' : '' }}">
                         <a href="{{route('create-template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Upload Template</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','upload-template'))  
                     <li class="nav-item {{ Request::segment(1) == 'template_upload' ? 'active' : '' }}">
                         <a href="{{route('template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Uploaded Template List</span>
                         </a>
                     </li>
+                  @endif
+                  @if (Gate::allows('permission','view-uploaded-template-list'))  
                     <li class="nav-item {{ Request::segment(1) == 'guest-list-template-upload' ? 'active' : '' }}">
                         <a href="{{ route('guest-list-template-upload') }}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Uploaded Guest Lists</span>
                         </a>
                     </li>
+                  @endif
                 </ul>
             </div>
         </li>
         <!-- End Template Section -->
 
         <!-- Start Reports Section -->
+        @if (Gate::allows('permission','manage-report'))  
         <li class="nav-item">
-        <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-              data-bs-target="#submenu-laravel" aria-expanded="true">
-          <span>
-            <span class="sidebar-icon"><i class="fa fa-file me-2"></i></span>
-            <span class="sidebar-text">Reports</span>
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-file me-2"></i></span>
+              <span class="sidebar-text">Reports</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
           </span>
-          <span class="link-arrow">
-            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clip-rule="evenodd">
-              </path>
-            </svg>
-          </span>
-        </span>
+          @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
 {{--        <li class="nav-item {{ Request::segment(1) == 'event-location' ? 'active' : '' }}">--}}
@@ -253,53 +293,63 @@
 {{--                <span class="sidebar-text">Event Venue</span>--}}
 {{--            </a>--}}
 {{--        </li>--}}
-        <li class="nav-item {{ Request::segment(1) == 'combined-report' ? 'active' : '' }}">
-            <a href="{{ route('combined-report') }}" class="nav-link">
-                <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                <span class="sidebar-text">All Report</span>
-            </a>
-        </li>
+
+                @if (Gate::allows('permission','view-report'))
+                  <li class="nav-item {{ Request::segment(1) == 'combined-report' ? 'active' : '' }}">
+                      <a href="{{ route('combined-report') }}" class="nav-link">
+                          <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                          <span class="sidebar-text">All Report</span>
+                      </a>
+                  </li>
+                @endif
                 </ul>
             </div>
         <!-- End reports Section -->
 
           <!-- Start Users Section -->
+      @if (Gate::allows('permission','manage-users'))  
       <li class="nav-item">
-        <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-          data-bs-target="#submenu-laravel" aria-expanded="true">
-          <span>
-            <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-            <span class="sidebar-text">Users</span>
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+            data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+              <span class="sidebar-text">Users</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                  d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                  clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
           </span>
-          <span class="link-arrow">
-            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-              <path fill-rule="evenodd"
-                d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                clip-rule="evenodd">
-              </path>
-            </svg>
-          </span>
-        </span>
-        <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
-          <ul class="flex-column nav">
+      @endif
+      <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
+        <ul class="flex-column nav">
+          @if (Gate::allows('permission','add-user'))  
             <li class="nav-item {{ Request::segment(1) == 'create-user' ? 'active' : '' }}">
               <a href="{{route('create-user')}}" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                 <span class="sidebar-text">Create</span>
               </a>
             </li>
+          @endif
+          @if (Gate::allows('permission','view-user-list'))  
             <li class="nav-item {{ Request::segment(1) == 'users' ? 'active' : '' }}">
               <a href="/users" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                 <span class="sidebar-text">Users List</span>
               </a>
             </li>
-          </ul>
-        </div>
-      </li>
+          @endif
+        </ul>
+      </div>
+    </li>
         <!-- End Users Section -->
 
         <!-- Start Roles and Permissions Section -->
+      @if (Gate::allows('permission','manage-role'))  
       <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
           data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -316,34 +366,43 @@
             </svg>
           </span>
         </span>
+        @endif
         <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
           <ul class="flex-column nav">
-            <li class="nav-item {{ Request::segment(1) == 'create-role' ? 'active' : '' }}">
-              <a href="{{route('create-role')}}" class="nav-link">
-                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                <span class="sidebar-text">Create</span>
-              </a>
-            </li>
-            <li class="nav-item {{ Request::segment(1) == 'roles' ? 'active' : '' }}">
-              <a href="{{route('roles')}}" class="nav-link">
-                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                <span class="sidebar-text">Roles List</span>
-              </a>
-            </li>
-          </ul>
+            @if (Gate::allows('permission','add-role'))  
+              <li class="nav-item {{ Request::segment(1) == 'create-role' ? 'active' : '' }}">
+                <a href="{{route('create-role')}}" class="nav-link">
+                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                  <span class="sidebar-text">Create</span>
+                </a>
+              </li>
+            @endif
+            @if (Gate::allows('permission','view-role-list'))  
+              <li class="nav-item {{ Request::segment(1) == 'roles' ? 'active' : '' }}">
+                <a href="{{route('roles')}}" class="nav-link">
+                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                  <span class="sidebar-text">Roles List</span>
+                </a>
+              </li>
+            @endif
+            </ul>
           <ul class="flex-column nav">
-            <li class="nav-item {{ Request::segment(1) == 'create-permissions' ? 'active' : '' }}">
-              <a href="{{route('create-permissions')}}" class="nav-link">
-                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                <span class="sidebar-text">Create Permission</span>
-              </a>
-            </li>
-            <li class="nav-item {{ Request::segment(1) == 'permissions' ? 'active' : '' }}">
-              <a href="{{route('permissions')}}" class="nav-link">
-                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                <span class="sidebar-text">Permission List</span>
-              </a>
-            </li>
+            @if (Gate::allows('permission','add-permission'))  
+              <li class="nav-item {{ Request::segment(1) == 'create-permissions' ? 'active' : '' }}">
+                <a href="{{route('create-permissions')}}" class="nav-link">
+                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                  <span class="sidebar-text">Create Permission</span>
+                </a>
+              </li>
+            @endif
+            @if (Gate::allows('permission','view-permission-list'))  
+              <li class="nav-item {{ Request::segment(1) == 'permissions' ? 'active' : '' }}">
+                <a href="{{route('permissions')}}" class="nav-link">
+                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                  <span class="sidebar-text">Permission List</span>
+                </a>
+              </li>
+            @endif
           </ul>
         </div>
       </li>

@@ -1,0 +1,118 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Permission;
+use Illuminate\Support\Str;
+use Illuminate\Database\Seeder;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+class PermissionsTableSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $permissions = [
+            // User permissions
+            ['id' => 1,'uuid' => Str::uuid(),'name' => 'manage-dashboard','display_name'=>'manage-dashboard','description'=>'manage dashboard'],
+
+            ['id' => 2,'uuid' => Str::uuid(),'name' => 'manage-users','display_name'=>'manage-users','description'=>'manage-users'],
+            ['id' => 3,'uuid' => Str::uuid(),'name' => 'add-user','display_name'=>'add-user','description'=>'add user'],
+            ['id' => 4,'uuid' => Str::uuid(),'name' => 'edit-user','display_name'=>'edit-user','description'=>'edit user'],
+            ['id' => 5,'uuid' => Str::uuid(),'name' => 'delete-user','display_name'=>'delete-user','description'=>'delete user'],
+            ['id' => 6,'uuid' => Str::uuid(),'name' => 'view-user-list','display_name'=>'view-user-list','description'=>'view-user-list'],
+            
+            // Event request permissions
+            ['id' => 7,'uuid' => Str::uuid(),'name' => 'create-event-request','display_name'=>'create-event-request','description'=>'create event request'],
+            ['id' => 8,'uuid' => Str::uuid(),'name' => 'edit-event-request','display_name'=>'edit-event-request','description'=>'edit event request'],
+            ['id' => 9,'uuid' => Str::uuid(),'name' => 'delete-event-request','display_name'=>'delete-event-request','description'=>'delete event request'],
+            ['id' => 10,'uuid' => Str::uuid(),'name' => 'approve-event-request','display_name'=>'approve-event-request','description'=>'approve event request'],
+            ['id' => 11,'uuid' => Str::uuid(),'name' => 'decline-event-request','display_name'=>'decline-event-request','description'=>'decline event request'],
+            ['id' => 12,'uuid' => Str::uuid(),'name' => 'approve-department-event','display_name'=>'approve-department-event','description'=>'approve department event'],
+            ['id' => 13,'uuid' => Str::uuid(),'name' => 'decline-department-event','display_name'=>'decline-department-event','description'=>'decline department event'],
+            
+            // Calendar event permissions
+            ['id' => 14,'uuid' => Str::uuid(),'name' => 'add-calendar-event','display_name'=>'add-calendar-event','description'=>'add calendar event'],
+            ['id' => 15,'uuid' => Str::uuid(),'name' => 'edit-calendar-event','display_name'=>'edit-calendar-event','description'=>'edit calendar event'],
+            ['id' => 16,'uuid' => Str::uuid(),'name' => 'delete-calendar-event','display_name'=>'delete-calendar-event','description'=>'delete calendar event'],
+            
+            // Venue type permissions
+            ['id' => 17,'uuid' => Str::uuid(),'name' => 'add-venue-type','display_name'=>'add-venue-type','description'=>'add venue type'],
+            ['id' => 18,'uuid' => Str::uuid(),'name' => 'edit-venue-type','display_name'=>'edit-venue-type','description'=>'edit venue type'],
+            ['id' => 19,'uuid' => Str::uuid(),'name' => 'delete-venue-type','display_name'=>'delete-venue-type','description'=>'delete venue type'],
+            ['id' => 20,'uuid' => Str::uuid(),'name' => 'view-venue-type-list','display_name'=>'view-venue-type-list','description'=>'view venue type list'],
+            
+            // Venue permissions
+            ['id' => 21,'uuid' => Str::uuid(),'name' => 'manage-venue','display_name'=>'manage-venue','description'=>'manage venue'],
+            ['id' => 22,'uuid' => Str::uuid(),'name' => 'add-venue','display_name'=>'add-venue','description'=>'add venue'],
+            ['id' => 23,'uuid' => Str::uuid(),'name' => 'edit-venue','display_name'=>'edit-venue','description'=>'edit venue'],
+            ['id' => 24,'uuid' => Str::uuid(),'name' => 'delete-venue','display_name'=>'delete-venue','description'=>'delete venue'],
+            ['id' => 25,'uuid' => Str::uuid(),'name' => 'view-venue-list','display_name'=>'view-venue-list','description'=>'view venue list'],
+            
+            // Event type permissions
+            ['id' => 26,'uuid' => Str::uuid(),'name' => 'add-event-type','display_name'=>'add-event-type','description'=>'add event type'],
+            ['id' => 27,'uuid' => Str::uuid(),'name' => 'edit-event-type','display_name'=>'edit-event-type','description'=>'edit event type'],
+            ['id' => 28,'uuid' => Str::uuid(),'name' => 'delete-event-type','display_name'=>'delete-event-type','description'=>'delete event type'],
+            
+            // Role permissions
+            ['id' => 29,'uuid' => Str::uuid(),'name' => 'manage-role','display_name'=>'manage-role','description'=>'manage role'],
+            ['id' => 30,'uuid' => Str::uuid(),'name' => 'add-role','display_name'=>'add-role','description'=>'add role'],
+            ['id' => 31,'uuid' => Str::uuid(),'name' => 'edit-role','display_name'=>'edit-role','description'=>'edit role'],
+            ['id' => 32,'uuid' => Str::uuid(),'name' => 'delete-role','display_name'=>'delete-role','description'=>'delete role'],
+            ['id' => 33,'uuid' => Str::uuid(),'name' => 'view-role-list','display_name'=>'view-role-list','description'=>'view role list'],
+            
+            // Permission 
+            ['id' => 34,'uuid' => Str::uuid(),'name' => 'add-permission','display_name'=>'add-permission','description'=>'add permission'],
+            ['id' => 35,'uuid' => Str::uuid(),'name' => 'edit-permission','display_name'=>'edit-permission','description'=>'edit permission'],
+            ['id' => 36,'uuid' => Str::uuid(),'name' => 'delete-permission','display_name'=>'delete-permission','description'=>'delete permission'],
+            ['id' => 37,'uuid' => Str::uuid(),'name' => 'view-permission-list','display_name'=>'view-permission-list','description'=>'view permission list'],
+
+            // template 
+            ['id' => 38,'uuid' => Str::uuid(),'name' => 'manage-template','display_name'=>'manage-template','description'=>'manage template'],
+            ['id' => 39,'uuid' => Str::uuid(),'name' => 'add-template','display_name'=>'add-template','description'=>'add template'],
+            ['id' => 40,'uuid' => Str::uuid(),'name' => 'edit-template','display_name'=>'edit-template','description'=>'edit-template'],
+            ['id' => 41,'uuid' => Str::uuid(),'name' => 'delete-template','display_name'=>'delete-template','description'=>'delete template'],
+            ['id' => 42,'uuid' => Str::uuid(),'name' => 'view-template-list','display_name'=>'view-template-list','description'=>'view template list'],
+
+            // template upload
+            ['id' => 43,'uuid' => Str::uuid(),'name' => 'upload-template','display_name'=>'upload-template','description'=>'upload template'],
+            ['id' => 44,'uuid' => Str::uuid(),'name' => 'edit-template-upload','display_name'=>'edit-template-upload','description'=>'edit-template-upload'],
+            ['id' => 45,'uuid' => Str::uuid(),'name' => 'delete-template-upload','display_name'=>'delete-template-upload','description'=>'delete template upload'],
+            ['id' => 46,'uuid' => Str::uuid(),'name' => 'view-uploaded-template-list','display_name'=>'view-uploaded-template-list','description'=>'view uploaded template list'],
+            
+            // template upload
+            ['id' => 47,'uuid' => Str::uuid(),'name' => 'manage-report','display_name'=>'manage-report','description'=>'manage-report'],
+            ['id' => 48,'uuid' => Str::uuid(),'name' => 'view-report','display_name'=>'view-report','description'=>'view report'],
+
+            // Department permissions
+            ['id' => 49,'uuid' => Str::uuid(),'name' => 'manage-department','display_name'=>'manage-department','description'=>'manage department'],
+            ['id' => 50,'uuid' => Str::uuid(),'name' => 'add-department','display_name'=>'add-department','description'=>'add department'],
+            ['id' => 51,'uuid' => Str::uuid(),'name' => 'edit-department','display_name'=>'edit-department','description'=>'edit department'],
+            ['id' => 52,'uuid' => Str::uuid(),'name' => 'delete-department','display_name'=>'delete-department','description'=>'delete department'],
+            ['id' => 53,'uuid' => Str::uuid(),'name' => 'view-department-list','display_name'=>'view-department-list','description'=>'view department list'],
+            
+            // Facilitator permissions
+            ['id' => 54,'uuid' => Str::uuid(),'name' => 'manage-facilitator','display_name'=>'manage-facilitator','description'=>'manage facilitator'],
+            ['id' => 55,'uuid' => Str::uuid(),'name' => 'add-facilitator','display_name'=>'add-facilitator','description'=>'add facilitator'],
+            ['id' => 56,'uuid' => Str::uuid(),'name' => 'edit-facilitator','display_name'=>'edit-facilitator','description'=>'edit facilitator'],
+            ['id' => 57,'uuid' => Str::uuid(),'name' => 'delete-facilitator','display_name'=>'delete-facilitator','description'=>'delete facilitator'],
+            ['id' => 58,'uuid' => Str::uuid(),'name' => 'view-facilitator-list','display_name'=>'view-facilitator-list','description'=>'view facilitator list'],
+            
+            // Facilitation item permissions
+            ['id' => 59,'uuid' => Str::uuid(),'name' => 'add-facilitation-item','display_name'=>'add-facilitation-item','description'=>'add facilitation item'],
+            ['id' => 60,'uuid' => Str::uuid(),'name' => 'edit-facilitation-item','display_name'=>'edit-facilitation-item','description'=>'edit facilitation item'],
+            ['id' => 61,'uuid' => Str::uuid(),'name' => 'delete-facilitation-item','display_name'=>'delete-facilitation-item','description'=>'delete facilitation item'],
+            ['id' => 62,'uuid' => Str::uuid(),'name' => 'view-facilitation-item-list','display_name'=>'view-facilitation-item-list','description'=>'view facilitation item list'],
+            
+            // Confirm facilitator availability
+            ['id' => 63,'uuid' => Str::uuid(),'name' => 'confirm-facilitator-availability','display_name'=>'confirm-facilitator-availability','description'=>'confirm facilitator availability'],
+        ];
+
+        foreach ($permissions as &$permission) {
+            $permission['uuid'] = Str::uuid();
+        }
+        Permission::insert($permissions);
+    }
+}
