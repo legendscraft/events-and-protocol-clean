@@ -50,15 +50,19 @@ class ManageEvent extends Component
         $thisEvent = Event::find($this->eventId);
         $existingItem = $thisEvent->facilitatorItems()->where('facilitator_item_id', $itemId)->first();
 
+        $message = 'Failed to store the requested units';
+        $alert_class = 'alert-danger';
         if ($existingItem) {
             $existingItem->pivot->update(['requested_units' => intval($validatedData["requestedUnits"][$itemId])]);
-            session()->flash('alert-class', 'alert-success');
-            session()->flash('message', 'Facilitator item with requested units has been successfully updated.');
+            $message = 'Facilitator item with requested units has been successfully updated.';
+            $alert_class = 'alert-success';
         } else {
             $thisEvent->facilitatorItems()->attach($itemId, ['requested_units' => intval($validatedData["requestedUnits"][$itemId])]);
-            session()->flash('alert-class', 'alert-success');
-            session()->flash('message', 'Facilitator item with requested units has been successfully stored.');
+            $message = 'Facilitator item with requested units has been successfully stored.';
+            $alert_class = 'alert-success';
         }
+        session()->flash('message', $message);
+        session()->flash('alert-class', $alert_class);
 
         $this->emit('facilitatorItemStored');
     }
@@ -81,7 +85,7 @@ class ManageEvent extends Component
     
         // Optionally, you can provide a success message
         session()->flash('alert-class', 'alert-success');
-        session()->flash('message', 'Data transferred successfully.');
+        session()->flash('message', 'Event Created Successfully.');
     
         return redirect()->route('event-details');
     }

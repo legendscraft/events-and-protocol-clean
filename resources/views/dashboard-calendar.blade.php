@@ -117,8 +117,15 @@
                                                 <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                                 <div class="row mb-3 mt-3">
                                                     <div class="col-md-6 mb-1">
+                                                        <label for="venue">Venue Type</label>
+                                                        <select class="form-control" id="venueType" onchange="filterVenues()">
+                                                            <option selected value="">Select...</option>
+                                                            <option value="0">Internal</option>
+                                                            <option value="1">External</option>
+                                                        </select>
+                                                    
                                                         <label for="venue">3. Venue *</label>
-                                                        <select class="form-control" id="venue" {{--wire:model="venue"--}}>
+                                                        <select class="form-control mt-1" id="venue" style="display: none;"> <!-- Initially hidden -->
                                                             <option selected value="">Select...</option>
                                                             @foreach($venues as $venue)
                                                                 <option data-location="{{$venue->venueArea->location}}" value="{{$venue->id}}">
@@ -127,10 +134,6 @@
                                                             @endforeach
                                                         </select>
                                                         @error('venue') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                                        <div class="form-group mt-1" id="externalVenueDetailsDiv" style="display: none;">
-                                                            <label for="purpose">External Venue Details</label>
-                                                            <textarea class="form-control" placeholder="Details about the external venue ..." id="externalVenueDetails" rows="1" {{--wire:model="purpose"--}}></textarea>
-                                                        </div>
                                                     </div>
                                                     <div class="col-md-6 mb-1">
                                                         <label for="vip_present">4. Has VIP</label>
@@ -294,6 +297,29 @@
 
         });
     </script>
+<script>
+    function filterVenues() {
+        var selectedLocation = document.getElementById('venueType').value;
+        var venueDropdown = document.getElementById('venue');
+        var venueOptions = venueDropdown.getElementsByTagName('option');
+
+        if (selectedLocation !== '') {
+            venueDropdown.style.display = 'block'; 
+        } else {
+            venueDropdown.style.display = 'none'; 
+            return; 
+        }
+
+        for (var i = 0; i < venueOptions.length; i++) {
+            var location = venueOptions[i].getAttribute('data-location');
+            if (location !== selectedLocation) {
+                venueOptions[i].style.display = 'none';
+            } else {
+                venueOptions[i].style.display = 'block';
+            }
+        }
+    }
+</script>
     <script>
         var expanded = false;
 
