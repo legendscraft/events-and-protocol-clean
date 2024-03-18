@@ -87,7 +87,7 @@ class PermissionsTableSeeder extends Seeder
             ['id' => 48,'uuid' => Str::uuid(),'name' => 'view-report','display_name'=>'view-report','description'=>'view report'],
 
             // Department permissions
-            ['id' => 49,'uuid' => Str::uuid(),'name' => 'manage-department','display_name'=>'manage-department','description'=>'manage department'],
+            ['id' => 49,'uuid' => Str::uuid(),'name' => 'manage-departments','display_name'=>'manage-departments','description'=>'manage departments'],
             ['id' => 50,'uuid' => Str::uuid(),'name' => 'add-department','display_name'=>'add-department','description'=>'add department'],
             ['id' => 51,'uuid' => Str::uuid(),'name' => 'edit-department','display_name'=>'edit-department','description'=>'edit department'],
             ['id' => 52,'uuid' => Str::uuid(),'name' => 'delete-department','display_name'=>'delete-department','description'=>'delete department'],

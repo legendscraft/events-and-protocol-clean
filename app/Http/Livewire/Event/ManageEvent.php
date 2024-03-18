@@ -3,14 +3,26 @@
 namespace App\Http\Livewire\Event;
 
 use App\Models\Event;
-use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use App\Models\Facilitator;
+use Illuminate\Support\Facades\DB;
+use App\Models\TemporaryEventFacilitatorItem;
 
 class ManageEvent extends Component
 {
     public $eventId, $facilitators, $event;
+    public $requestedUnits = [];
     public function mount($uuid){
             $this->eventId = Event::where('uuid',$uuid)->value('id');
+            $thisEvent = Event::find($this->eventId);
+
+        // Check if the item already exists for this event
+            $items = $thisEvent->facilitatorItems()->get();
+            if ($items != null) {
+                foreach($items as $item){
+                    $this->requestedUnits[$item->id] = $item->pivot->requested_units;
+                }
+            }
             $this->event = Event::where('uuid',$uuid)->get();
             $this->facilitators = DB::table('event_facilitator')
                 ->join('facilitators','facilitators.id','=','event_facilitator.facilitator_id')
@@ -29,6 +41,53 @@ class ManageEvent extends Component
             # dd($this->facilitators);
     }
 
+    public function storeFacilitatorItems($itemId)
+    {
+        $validatedData = $this->validate([
+            "requestedUnits.$itemId" => 'required|numeric|min:0',
+        ]);
+
+        $thisEvent = Event::find($this->eventId);
+        $existingItem = $thisEvent->facilitatorItems()->where('facilitator_item_id', $itemId)->first();
+
+        if ($existingItem) {
+            $existingItem->pivot->update(['requested_units' => intval($validatedData["requestedUnits"][$itemId])]);
+            session()->flash('alert-class', 'alert-success');
+            session()->flash('message', 'Facilitator item with requested units has been successfully updated.');
+        } else {
+            $thisEvent->facilitatorItems()->attach($itemId, ['requested_units' => intval($validatedData["requestedUnits"][$itemId])]);
+            session()->flash('alert-class', 'alert-success');
+            session()->flash('message', 'Facilitator item with requested units has been successfully stored.');
+        }
+
+        $this->emit('facilitatorItemStored');
+    }
+
+    public function submitData()
+    {
+        $temporaryItems = DB::table('temporary_event_facilitator_items')->where('event_id', $this->eventId)->get();
+    
+        foreach ($temporaryItems as $item) {
+            DB::table('event_facilitator_items')->insert([
+                'event_id' => $item->event_id,
+                'facilitator_item_id' => $item->facilitator_item_id,
+                'requested_units' => $item->requested_units,
+                'created_at' => now(), 
+                'updated_at' => now()  
+            ]);
+        }
+    
+        DB::table('temporary_event_facilitator_items')->where('event_id', $this->eventId)->delete();
+    
+        // Optionally, you can provide a success message
+        session()->flash('alert-class', 'alert-success');
+        session()->flash('message', 'Data transferred successfully.');
+    
+        return redirect()->route('event-details');
+    }
+    
+
+    
     public function render()
     {
         return view('livewire.event.manage-event');

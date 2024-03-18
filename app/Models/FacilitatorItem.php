@@ -28,4 +28,9 @@ class FacilitatorItem extends Model
     {
         return $this->belongsTo('App\Models\User', "created_by", "id");
     }
+    // public function events()
+    // {
+    //     return $this->belongsToMany(Event::class, 'temporary_event_facilitator_items', 'facilitator_item_id', 'event_id')
+    //                 ->withPivot('requested_units');
+    // }
 }

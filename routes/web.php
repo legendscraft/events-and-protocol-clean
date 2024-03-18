@@ -160,6 +160,8 @@ Route::middleware('auth')->group(function () {
     
     # Event
     Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
-
+    Route::post('/manage-event/{uuid}/store-facilitator-items', [\App\Http\Livewire\Event\ManageEvent::class, 'storeFacilitatorItems'])->name('storeFacilitatorItems');
+    Route::post('/manage-event/{uuid}/submit-data', [\App\Http\Livewire\Event\ManageEvent::class, 'submitData'])->name('submitData');
+    Route::get('/event-details', \App\Http\Livewire\Event\Index::class)->name('event-details');
 
 });

@@ -133,12 +133,13 @@
                                             <i class="fa fa-trash" aria-hidden="true"></i>
                                             &nbsp;Delete
                                         </a>
+                                        @endif 
                                     </div>
                                 </div>
                             </td>
                         </tr>
                         <!-- End of Item -->
-                    @endforeach
+                        @endforeach <!-- Add this line -->
                     </tbody>
                 </table>
             </div>

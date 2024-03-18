@@ -2,10 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\FacilitatorItem;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Event extends Model
 {
@@ -44,4 +45,19 @@ class Event extends Model
     {
         return $this->belongsTo(Department::class);
     }
+    public function facilitators(): BelongsTo
+    {
+        return $this->belongsTo(Facilitator::class);
+    }
+    public function facilitatorItems()
+    {
+        return $this->belongsToMany(FacilitatorItem::class, 'temporary_event_facilitator_items', 'event_id', 'facilitator_item_id')
+                    ->withPivot('requested_units');
+    }
+    public function eventFacilitatorItems()
+    {
+        return $this->belongsToMany(FacilitatorItem::class, 'event_facilitator_items', 'event_id', 'facilitator_item_id')
+                    ->withPivot('requested_units');
+    }
+
 }

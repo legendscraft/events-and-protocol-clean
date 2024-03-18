@@ -1,4 +1,4 @@
-\<div>
+<div>
     <title>{{env('APP_NAME')}} - Event Management</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
@@ -45,7 +45,7 @@
     </div>
 
     <div class="card border-0 shadow">
-        <div class="card-body">
+        <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-9 bg-transparent border-0">
                     <div class="card-header bg-gray-50">
@@ -60,21 +60,26 @@
                             <th>Action</th>
                             <tbody>
                             @php $count = 0; @endphp
-                            @foreach($this->facilitators as $facilitator)
-                                <tr>
-                                    <td>{{++$count}}</td>
-                                    <td>{{$facilitator->name}}</td>
-                                    <td>{{$facilitator->item_name}}</td>
-                                    <td>
-                                        <input class="form-control border-warning" id="item_{{$facilitator->item_id}}" type="text" placeholder="Your quantity requested">
-                                    </td>
-                                    <td>
-                                        <button class="btn btn-xs btn-info text-white">
-                                            Add
-                                        </button>
-                                    </td>
-                                </tr>
+                                @foreach($this->facilitators as $facilitator)
+                                @if(is_object($facilitator)) {{-- Check if $facilitator is an object --}}
+                                    <tr>
+                                        <td>{{ ++$count }}</td>
+                                        <td>{{ $facilitator->name }}</td>
+                                        <td>{{ $facilitator->item_name }}</td>
+                                        <td>
+                                            <input class="form-control border-warning" type="number" wire:model.defer="requestedUnits.{{ $facilitator->item_id }}" placeholder="Your quantity requested">
+                                            @error("requestedUnits.$facilitator->item_id") <span class="text-danger">{{ $message }}</span> @enderror
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-mb btn-info text-white" wire:click.prevent="storeFacilitatorItems('{{ $facilitator->item_id }}')">
+                                                <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                Add
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endif
                             @endforeach
+                        
                             </tbody>
                         </table>
                     </div>
@@ -94,6 +99,10 @@
                 </div>
             </div>
         </div>
+        
+    </div><br>
+    <div class="mb-3 text-center">
+        <button class="btn btn-primary" wire:click="submitData">Submit</button>
     </div>
 </div>
 <script>
@@ -102,3 +111,5 @@
         "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
     }).buttons().container().appendTo('#facilitators_wrapper .col-md-6:eq(0)');
 </script>
+
+
