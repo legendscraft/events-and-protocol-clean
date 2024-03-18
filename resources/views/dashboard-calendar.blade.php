@@ -41,12 +41,14 @@
                 How do I create an event?
             </button>
         </div>
-        <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center" role="alert">
+        <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
         <span>
-            Please note: When selecting time for your event, remember to account for set up and set down time.
+            <strong>Please note: </strong>
+             When selecting time for your event, remember to account for set up and set down time.
         </span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
+
     </div>
 
 
@@ -143,8 +145,13 @@
                                                     </div>
                                                 </div>
                                                 <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
-                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                                                Please note: When selecting time for your event, remember to account for set up and set down time.
+{{--                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">--}}
+{{--                                                Please note: When selecting time for your event, remember to account for set up and set down time.--}}
+{{--                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>--}}
+{{--                                            </div>--}}
+                                            <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
+                                                <strong>Please note: </strong>
+                                                 When selecting time for your event, remember to account for set up and set down time.
                                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                             </div>
                                             <div class="row mb-3 mt-3">
