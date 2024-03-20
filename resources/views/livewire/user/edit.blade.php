@@ -144,33 +144,37 @@
                                             </h4>
                                             <h5 class="fw-normal">Edit System Role / Group</h5>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-12 col-xl-12 p-4">
-                                                <h4 class="h5">Select Role</h4>
-                                                @foreach($roles as $role)
-                                                    <div class="form-check">
-                                                        <input class="form-check-input"
-                                                                wire:model="selected_role"
-                                                                type="radio"
-                                                                name="exampleRadios"
-                                                                id="rolesRadios{{$role->id}}"
-                                                                value="{{$role->id}}"
-                                                                @if($user->hasRole($role->name)) checked @endif>
-                                                        <label class="form-check-label" for="rolesRadios{{$role->id}}">
-                                                            <span class="mr-3">{{$role->name}}</span>
+                                        <div class="accordion" id="rolesAccordion">
+                                            @foreach($roles as $role)
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header" id="heading{{$role->id}}">
+                                                        <label class="accordion-button collapsed" for="role{{$role->id}}" data-bs-toggle="collapse" data-bs-target="#collapse{{$role->id}}" aria-expanded="true" aria-controls="collapse{{$role->id}}">
+                                                           <input class="form-check-input"
+                                                            wire:model="selected_role"
+                                                            type="radio"
+                                                            name="exampleRadios"
+                                                            id="rolesRadios{{$role->id}}"
+                                                            value="{{$role->id}}"
+                                                            style="margin-right:5px;"
+                                                            @if($user->hasRole($role->name)) checked @endif>
+                                                                {{$role->name}}
                                                         </label>
+                                                    </h2>
+                                                    <div id="collapse{{$role->id}}" class="accordion-collapse collapse" aria-labelledby="heading{{$role->id}}" data-bs-parent="#rolesAccordion">
+                                                        <div class="accordion-body">
+                                                            {{ implode(', ', $role->permissions->pluck('name')->toArray()) }}
+                                                        </div>
                                                     </div>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                            <div class="row">
-                                                <div class="col-12 col-xl-12 p-2">
-                                                    @error('selected_role')
-                                                    <div class="alert alert-danger" role="alert">
-                                                        <span class="text-danger">{{ $message }}</span>
-                                                    </div>
-                                                    @enderror
                                                 </div>
+                                            @endforeach
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12 col-xl-12 p-2">
+                                                @error('selected_role')
+                                                <div class="alert alert-danger" role="alert">
+                                                    <span class="text-danger">{{ $message }}</span>
+                                                </div>
+                                                @enderror
                                             </div>
                                         </div>
                                     </div>

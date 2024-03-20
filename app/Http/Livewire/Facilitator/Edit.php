@@ -77,7 +77,7 @@ class Edit extends Component
 
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
-        return back()->with($facilitators);
+        return redirect('facilitator');
     }
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {

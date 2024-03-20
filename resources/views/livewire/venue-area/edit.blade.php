@@ -56,12 +56,7 @@
                             </div>
 
                             <div class="form-group mt-2">
-                                <div class="mb-3">
-                                    <span class="h6 fw-bold">Internal/External</span>
-                                </div>
-
-                                
-                                <div class="form-check form-switch">
+                                {{-- <div class="form-check form-switch">
                                     <span class="h6 fw-bold"></span>
 
                                     @if($this->location == 1)
@@ -72,6 +67,20 @@
                                         <label class="form-check-label" for="flexSwitchCheckChecked">External?</label>
                                     @endif
                                     @error('location') <span class="text-danger">{{ $message }}</span> @enderror
+                                </div> --}}
+
+                                <div class="form-group mt-2">
+                                    <div class="mb-3">
+                                        <span class="h6 fw-bold">Internal/External</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <select class="form-control" wire:model="location">
+                                            <option value="">Select Venue Area</option>
+                                            <option value="0">Internal</option>
+                                            <option value="1">External</option>
+                                        </select>                            
+                                        @error('location') <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
                                 </div>
                             </div>
 

@@ -54,19 +54,17 @@
                                 <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Document informs visitors on dress code" wire:model="description"></textarea>
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-
+                            
                             <div class="form-group mt-2">
                                 <div class="mb-3">
                                     <span class="h6 fw-bold">Active/Inactive</span>
                                 </div>
-                                <div class="form-check form-switch">
-                                    @if($this->active == 1)
-                                        <input class="form-check-input" wire:model="active" value="0" type="checkbox" id="flexSwitchCheckChecked" checked>
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Deactivate?</label>
-                                    @else
-                                        <input class="form-check-input" wire:model="active" value="1" type="checkbox" id="flexSwitchCheckChecked">
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Activate?</label>
-                                    @endif
+                                <div class="form-group">
+                                    <select class="form-control" wire:model="active">
+                                        <option value="">Select Status</option>
+                                        <option value="1">Active</option>
+                                        <option value="0">Inactive </option>
+                                    </select>                            
                                     @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
