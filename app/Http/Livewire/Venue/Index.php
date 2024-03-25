@@ -15,7 +15,7 @@ class Index extends Component
     public static function getAllVenues()
     {
         return Venue::leftJoin('users', 'users.id', '=', 'venues.created_by')
-            ->where('venues.delete_status', '=', 0) 
+            // ->where('venues.delete_status', '=', 0) 
             ->get(['venues.*', 'users.other_names']);
     }
     

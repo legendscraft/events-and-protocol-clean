@@ -23,7 +23,7 @@ return new class extends Migration
 
             // Foreign key constraints
             $table->foreign('approver_id')->references('id')->on('approvers')->onDelete('cascade');
-            $table->foreign('request_ulid')->references('ulid')->on('event_requests')->onDelete('cascade');
+            $table->foreign('request_ulid')->references('ulid')->on('events')->onDelete('cascade');
             $table->foreign('approval_level_id')->references('id')->on('approval_levels')->onDelete('cascade');
         });
     }

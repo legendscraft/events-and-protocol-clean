@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             TemplateTypesTableSeeder::class,
             DepartmentsSeeder::class,
-            VenueAreaSeeder::class,
+            // VenueAreaSeeder::class,
             VenueSeeder::class,
             PermissionsTableSeeder::class,
             PermissionRoleTableSeeder::class,

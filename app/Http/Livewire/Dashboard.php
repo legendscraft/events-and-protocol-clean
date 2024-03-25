@@ -140,8 +140,8 @@ class Dashboard extends Component
     {
         # return view('dashboard');
         # return view('fullcalender');
-        $venues = Venue::with('venueArea')->where('delete_status',0)->get();
-        $facilitators = Facilitator::where('active',1)->get();
+        $venues = Venue::with('venueArea')->get();
+        $facilitators = Facilitator::all();
         return view('dashboard-calendar',compact('venues','facilitators'));
     }
 }
