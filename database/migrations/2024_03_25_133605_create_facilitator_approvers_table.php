@@ -12,7 +12,6 @@ return new class extends Migration
     public function up()
     {
         Schema::create('facilitator_approvers', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('facilitator_id');
             $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('approver_id');
@@ -20,6 +19,7 @@ return new class extends Migration
             $table->timestamps();
             $table->foreign('facilitator_id')->references('id')->on('facilitators');
             $table->foreign('approver_id')->references('id')->on('users');
+            $table->primary(['facilitator_id', 'approver_id']); 
         });
     }
 

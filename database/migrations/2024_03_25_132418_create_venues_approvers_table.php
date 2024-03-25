@@ -12,13 +12,14 @@ return new class extends Migration
     public function up()
     {
         Schema::create('venue_approvers', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('venue_id');
             $table->unsignedBigInteger('approver_id');
             $table->boolean('active')->nullable();
             $table->timestamps();
             $table->foreign('venue_id')->references('id')->on('venues');
             $table->foreign('approver_id')->references('id')->on('users');
+            $table->primary(['venue_id', 'approver_id']); 
+
         });
     }
 
