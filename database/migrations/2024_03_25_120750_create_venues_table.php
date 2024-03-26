@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->unsignedBigInteger('venue_area')->nullable();
             $table->foreign('venue_area')->references('id')->on('venue_areas');
+            $table->integer('capacity')->nullable();
             $table->boolean('requires_approval')->nullable();
             $table->boolean('active')->nullable();
             $table->timestamps();

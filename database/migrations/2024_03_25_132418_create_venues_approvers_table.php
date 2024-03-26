@@ -18,7 +18,6 @@ return new class extends Migration
             $table->timestamps();
             $table->foreign('venue_id')->references('id')->on('venues');
             $table->foreign('approver_id')->references('id')->on('users');
-            $table->primary(['venue_id', 'approver_id']); 
 
         });
     }

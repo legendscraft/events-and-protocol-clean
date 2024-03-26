@@ -13,11 +13,13 @@ return new class extends Migration
     {
         Schema::create('venue_types', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('campus');
             $table->ulid('ulid')->unique();
             $table->string('name')->nullable();
             $table->string('description')->nullable();
             $table->boolean('active')->nullable();
             $table->timestamps();
+            $table->foreign('campus')->references('id')->on('campuses');
         });
     }
 
