@@ -25,7 +25,11 @@ class DatabaseSeeder extends Seeder
             VenueSeeder::class,
             PermissionsTableSeeder::class,
             PermissionRoleTableSeeder::class,
-
+            ApprovalLevelsSeeder::class,
+            ApprovalLevelStatusesSeeder::class,
+            EventCategoriesSeeder::class,
+            EventSubCategoriesSeeder::class,
+            EventTypesSeeder::class,
         ]);
     }
 }

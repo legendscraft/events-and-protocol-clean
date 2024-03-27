@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
-            $table->char('ulid', 26)->unique();
+            $table->char('ulid', 36)->unique();
             $table->string('title');
             $table->dateTime('start');
             $table->dateTime('end');
