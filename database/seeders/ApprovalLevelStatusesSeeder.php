@@ -17,14 +17,14 @@ class ApprovalLevelStatusesSeeder extends Seeder
         $statuses = [
             [
                 'id'=>1,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'status' => 'Decline',
                 'approval_level_id' => 1,
                 'active' => true,
             ],
             [
                 'id'=>2,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'status' => 'Approve',
                 'approval_level_id' => 1,
                 'active' => true,

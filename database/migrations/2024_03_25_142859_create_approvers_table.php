@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('approvers', function (Blueprint $table) {
             $table->id();
-            $table->char('ulid', 26)->unique();
+            $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('approval_level_id');
             $table->unsignedBigInteger('user_id');
             $table->boolean('active')->default(true);

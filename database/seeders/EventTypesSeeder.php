@@ -17,14 +17,14 @@ class EventTypesSeeder extends Seeder
         $eventTypes = [
             [
                 'id'=>1,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'name' => 'Full Day',
                 'description' => 'Event lasting for a full day',
                 'active' => true,
             ],
             [
                 'id'=>2,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'name' => 'Half Day',
                 'description' => 'Event lasting for half a day',
                 'active' => true,

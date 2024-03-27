@@ -18,37 +18,37 @@ class ApprovalLevelsSeeder extends Seeder
         $approvalLevels = [
             [
                 'id'=>1,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'level' => 'Level 1',
                 'active' => true,
             ],
             [
                 'id'=>2,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'level' => 'Level 2',
                 'active' => true,
             ],
             [
                 'id'=>3,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'level' => 'Level 3',
                 'active' => true,
             ],
             [
                 'id'=>4,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'level' => 'Level 4',
                 'active' => true,
             ],
             [
                 'id'=>5,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'level' => 'Level 5',
                 'active' => true,
             ],
             [
                 'id'=>6,
-                'ulid' => (new Ulid())->toRfc4122(),
+                'ulid' => Ulid::generate(),
                 'level' => 'Level 6',
                 'active' => true,
             ],

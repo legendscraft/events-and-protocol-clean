@@ -15,4 +15,5 @@ class EventType extends Model
         'description',
         'active',
     ];
+
 }

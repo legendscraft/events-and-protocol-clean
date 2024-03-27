@@ -15,4 +15,5 @@ class ApprovalLevelStatus extends Model
         'approval_level_id',
         'active',
     ];
+
 }

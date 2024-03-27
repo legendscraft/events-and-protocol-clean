@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('approval_workflows', function (Blueprint $table) {
             $table->id();
-            $table->char('ulid', 26)->unique();
+            $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('approver_id');
             $table->char('request_ulid', 26);
             $table->unsignedBigInteger('approval_level_id');
