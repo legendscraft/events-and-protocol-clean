@@ -5,13 +5,16 @@ namespace App\Http\Livewire\VenueArea;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\VenueArea;
+use App\Models\VenueType;
 
 class Edit extends Component
 {
+    public $venueTypes;
+    public $venue_type;
     public $venue_areas;
     public $name;
     public $description;
-    public $location;
+    public $active;
     public $status;
 
     public function mount($id)
@@ -19,7 +22,9 @@ class Edit extends Component
         $this->venue_areas = VenueArea::find($id);
         $this->name = $this->venue_areas->name;
         $this->description = $this->venue_areas->description;
-        $this->location = $this->venue_areas->location;
+        $this->venueTypes = VenueType::Where('active',1)->get();
+        $this->venue_type = $this->venue_areas->id;
+        $this->active = $this->venue_areas->active;
     }
 
     public function update()
@@ -28,17 +33,22 @@ class Edit extends Component
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         $validatedData = $this->validate([
+            'venue_type' => 'required',
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
         ]);
 
-        // No need to toggle the location property as it's handled directly in the Blade view
+        if ($this->active) {
+            $validatedData['active'] = 1;
+        } else {
+            $validatedData['active'] = 0;
+        }
 
         $updateArray = [
+            'venue_type' => $validatedData['venue_type'],
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
-            'location' => $this->location,
-            'created_by' => auth()->user()->id,
+            'active' => $this->active,
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 
@@ -58,7 +68,9 @@ class Edit extends Component
     public function render()
     {
         $VenueAreas = Create::getAllVenueAreas();
-        return view('livewire.venue-area.edit', compact('VenueAreas'));
+        $venueTypes = VenueType::all()->where('active', '=' , 0 );
+
+        return view('livewire.venue-area.edit', compact('VenueAreas','venueTypes'));
     }
 
 }

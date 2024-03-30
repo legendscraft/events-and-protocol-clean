@@ -44,43 +44,41 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="update" autocomplete="off">
                             <div class="form-group">
-                                <label for="dept_name">Name</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. Information and Communication Technology Services" wire:model="name">
+                                <label for="active">Venue Type</label>
+                                <select class="form-control" id="status" wire:model="venue_type">
+                                    <option value="">Select Venue Type</option>
+                                    @foreach($venueTypes as $venueType)
+                                        <option value="{{$venueType->id}}">{{ $venueType->name }}</option>
+                                    @endforeach
+                                    
+                                </select>
+                                @error('venue_type') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g STMB" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
-                            <div class="form-group mt-2">
+                            <div class="form-group">
                                 <label for="description">Description</label>
-                                <input type="text" class="form-control" id="description" placeholder="E.g. ICTS" wire:model="description">
+                                <input type="text" class="form-control" id="description" placeholder="E.g. Sir Thomas Moore Building" wire:model="description">
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
+
                             <div class="form-group mt-2">
-                                {{-- <div class="form-check form-switch">
-                                    <span class="h6 fw-bold"></span>
-
-                                    @if($this->location == 1)
-                                        <input class="form-check-input" wire:model="location" value="0" type="checkbox" id="flexSwitchCheckChecked" checked>
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Internal?</label>
-                                    @else
-                                        <input class="form-check-input" wire:model="location" value="1" type="checkbox" id="flexSwitchCheckChecked">
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">External?</label>
-                                    @endif
-                                    @error('location') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div> --}}
-
-                                <div class="form-group mt-2">
-                                    <div class="mb-3">
-                                        <span class="h6 fw-bold">Internal/External</span>
-                                    </div>
-                                    <div class="form-group">
-                                        <select class="form-control" wire:model="location">
-                                            <option value="">Select Venue Area</option>
-                                            <option value="0">Internal</option>
-                                            <option value="1">External</option>
-                                        </select>                            
-                                        @error('location') <span class="text-danger">{{ $message }}</span> @enderror
-                                    </div>
+                                <div class="mb-3">
+                                    <span class="h6 fw-bold">Status</span>
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control" wire:model="active">
+                                        <option value="">Select Status</option>
+                                        <option value="1">Active</option>
+                                        <option value="0">Inactive</option>
+                                    </select>                            
+                                    @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
 

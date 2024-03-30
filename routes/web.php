@@ -135,9 +135,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/combined-report', \App\Http\Livewire\Report\CombinedReport::class)->name('combined-report');
     Route::get('/download/report', [\App\Http\Controllers\ReportController::class, 'downloadreport'])->name('download-report');
 
+    #Campuses
+    Route::get('/campus', \App\Http\Livewire\Campus\Index::class)->name('campus');
+    Route::get('/create-campus', \App\Http\Livewire\Campus\Create::class)->name('create-campus');
+    Route::get('/edit-campus/{id}', \App\Http\Livewire\Campus\Edit::class)->name('edit-campus');
 
-
-
+    #Venue Type
+    Route::get('/venueType', \App\Http\Livewire\VenueType\Index::class)->name('venueType');
+    Route::get('/create-venueType', \App\Http\Livewire\VenueType\Create::class)->name('create-venueType');
+    Route::get('/edit-venueType/{id}', \App\Http\Livewire\VenueType\Edit::class)->name('edit-venueType');
 
     #Venues & Venue Areas
     Route::get('/venue', \App\Http\Livewire\Venue\Index::class)->name('venues');

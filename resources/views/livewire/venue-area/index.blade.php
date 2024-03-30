@@ -40,11 +40,12 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
+                        <th class="border-0">Venue Type</th>
                         <th class="border-0">Name</th>
                         <th class="border-0">Description</th>
-                        <th class="border-0">Location</th>
+                        <th class="border-0">Status</th>
                         <th class="border-0">Date Created/Updated</th>
-                        <th class="border-0">Created/Updated By</th>
+                        {{-- <th class="border-0">Created/Updated By</th> --}}
                         {{-- <th class="border-0">Active/Inactive</th> --}}
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -61,6 +62,11 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{$venueArea->venue_name}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{$venueArea->name}}</span></div>
                                 </a>
                             </td>
@@ -71,30 +77,16 @@
                             </td>
                             <td class="border-0">
                                 <div class="d-flex align-items-center">
-                                    @if($venueArea->location == 0)
-                                    <span class="h6 text-success">Internal</span>
+                                    @if($venueArea->active == 1)
+                                    <span class="h6 text-success">Active</span>
                                 @else
-                                    <span class="h6 text-danger">External</span>
+                                    <span class="h6 text-danger">Inactive</span>
                                 @endif
                                 </div>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($venueArea->created_at))}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div>
-                                        @if(is_null($venueArea->created_by))
-                                            <span class="h6">
-                                            <i class="fa fa-cog" aria-hidden="true"></i>
-                                            System
-                                        </span>
-                                        @else
-                                            <span class="h6">{{$venueArea->other_names}}</span>
-                                        @endif
-                                    </div>
                                 </a>
                             </td>
                             {{-- <td class="border-0">
@@ -126,12 +118,12 @@
                                             &nbsp;Edit
                                         </a>
                                         @endif
-                                        @if (Gate::allows('permission','edit-venue-type'))  
+                                        {{-- @if (Gate::allows('permission','edit-venue-type'))  
                                         <a class="dropdown-item d-flex align-items-center text-info" wire:click="deleteVenueArea({{ $venueArea->id }})">
                                             <i class="fa fa-trash" aria-hidden="true"></i>
                                             &nbsp;Delete
                                         </a>
-                                        @endif
+                                        @endif --}}
                                     </div>                                    
                                 </div>
                             </td>

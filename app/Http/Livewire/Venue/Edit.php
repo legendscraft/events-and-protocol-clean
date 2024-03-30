@@ -11,20 +11,25 @@ class Edit extends Component
 {
 
     public $venues;
-    public $venue_area_id;
+    public $venueAreas;
+    public $venue_area;
     public $name;
     public $description;
-    public $charges;
     public $capacity;
+    public $requires_approval;
+    public $active;
+
 
     public function mount($id)
     {
         $this->venues = Venue::find($id);
-        $this->venue_area_id = $this->venues->venue_area_id;
+        $this->venue_area = $this->venues->venue_area;
         $this->name = $this->venues->name;
         $this->description = $this->venues->description;
         $this->capacity = $this->venues->capacity;
-        $this->charges = $this->venues->charges;
+        $this->active = $this->venues->active;
+        $this->requires_approval = $this->venues->requires_approval;
+        $this->venueAreas = VenueArea::Where('active',1)->get();
     }
 
     public function update()
@@ -36,19 +41,20 @@ class Edit extends Component
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
             'capacity' => 'required|max:15',
-            'charges' => 'required|max:15',
-            'venue_area_id' => 'required|exists:venue_areas,id',
+            'requires_approval' => 'required|max:15',
+            'venue_area' => 'required',
+            'active' => 'required',
         ]);
 
         // No need to toggle the location property as it's handled directly in the Blade view
 
         $updateArray = [
             'name' => $validatedData['name'],
-            'venue_area_id' => $validatedData['venue_area_id'],
+            'venue_area' => $validatedData['venue_area'],
             'description' => $validatedData['description'],
             'capacity' => $validatedData['capacity'],
-            'charges' => $validatedData['charges'],
-            'created_by' => auth()->user()->id,
+            'requires_approval' => $validatedData['requires_approval'],
+            'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 
@@ -68,7 +74,7 @@ class Edit extends Component
     public function render()
     {
         $Venues = Create::getAllVenues();
-        $venueAreas = VenueArea::all()->where('delete_status', '=' , 0 );
+        $venueAreas = VenueArea::all()->where('active', '=' , 1 );
         return view('livewire.venue.edit',compact('Venues','venueAreas'));
     }
 }

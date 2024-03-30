@@ -40,12 +40,13 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
+                        <th class="border-0">Venue Area Name</th>
                         <th class="border-0">Name</th>
                         <th class="border-0">Venue Description</th>
                         <th class="border-0">Venue Capacity</th>
-                        <th class="border-0">Venue Charges</th>
+                        <th class="border-0">Requires Approval</th>
+                        <th class="border-0">Status</th>
                         <th class="border-0">Date Created/Updated</th>
-                        <th class="border-0">Created/Updated By</th>
                         {{-- <th class="border-0">Active/Inactive</th> --}}
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -58,6 +59,11 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{++$count}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{$venue->v_area_name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -76,27 +82,26 @@
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$venue->charges}}</span></div>
-                                </a>
+                                <div class="d-flex align-items-center">
+                                    @if($venue->requires_approval == 1)
+                                    <span class="h6 text-success">Yes</span>
+                                @else
+                                    <span class="h6 text-danger">No</span>
+                                @endif
+                                </div>
+                            </td>
+                            <td class="border-0">
+                                <div class="d-flex align-items-center">
+                                    @if($venue->active == 1)
+                                    <span class="h6 text-success">Active</span>
+                                @else
+                                    <span class="h6 text-danger">Inactive</span>
+                                @endif
+                                </div>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($venue->created_at))}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div>
-                                        @if(is_null($venue->created_by))
-                                            <span class="h6">
-                                            <i class="fa fa-cog" aria-hidden="true"></i>
-                                            System
-                                        </span>
-                                        @else
-                                            <span class="h6">{{$venue->other_names}}</span>
-                                        @endif
-                                    </div>
                                 </a>
                             </td>
                             {{-- <td class="border-0">
@@ -128,12 +133,12 @@
                                             &nbsp;Edit
                                         </a>
                                         @endif
-                                        @if (Gate::allows('permission','delete-venue'))  
+                                        {{-- @if (Gate::allows('permission','delete-venue'))  
                                         <a class="dropdown-item d-flex align-items-center text-info" wire:click="deleteVenue({{ $venue->id }})">
                                             <i class="fa fa-trash" aria-hidden="true"></i>
                                             &nbsp;Delete
                                         </a>
-                                        @endif 
+                                        @endif  --}}
                                     </div>
                                 </div>
                             </td>

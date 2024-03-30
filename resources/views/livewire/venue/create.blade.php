@@ -33,41 +33,70 @@
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
+                            {{-- <div class="form-group">
+                                <label for="active">Venue Type</label>
+                                <select class="form-control" id="status" wire:model="venue_area">
+                                    <option value="">Select Venue Type</option>
+                                    @foreach($venueAreas as $venueArea)
+                                        <option value="{{$venueArea->id}}">{{ $venueArea->name }}</option>
+                                    @endforeach
+                                    
+                                </select>
+                                @error('campus') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div> --}}
                             <div class="form-group">
                                 <label for="name"> Venue Name</label>
                                 <input type="text" class="form-control" id="name" placeholder="E.g STMB" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
+                            </div><br>
                         
                             <div class="form-group">
                                 <label for="description">Venue Description</label>
                                 <input type="text" class="form-control" id="description" placeholder="E.g. Sir Thomas Moore Building" wire:model="description">
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div> 
+                            </div> <br>
                             
                             <div class="form-group">
                                 <label for="Capacity">Venue Capacity</label>
                                 <input type="text" class="form-control" id="capacity" placeholder="500" wire:model="capacity">
                                 @error('capacity') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
+                            </div><br>
                             
                             <div class="form-group">
-                                <label for="charges">Venue Charge</label>
-                                <input type="text" class="form-control" id="charges" placeholder="50000" wire:model="charges">
-                                @error('charges') <span class="text-danger">{{ $message }}</span> @enderror
+                                <label for="requires_approval">Requires Approval?</label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="requires_approval" wire:model="requires_approval" checked>
+                                    <label class="form-check-label" for="requires_approval">Yes</label>
+                                </div>
+                                @error('requires_approval') 
+                                    <span class="text-danger">{{ $message }}</span> 
+                                @enderror
                             </div>
+                            
                         
                             <div class="form-group">
                                 <label for="venue_area_id">Select Venue Area</label>
-                                <select class="form-control" id="venue_area_id" wire:model="venue_area_id">
+                                <select class="form-control" id="venue_area_id" wire:model="venue_area">
                                     <option value="">Select Venue Area</option>
                                     @foreach($venueAreas as $venueArea)
                                         <option value="{{ $venueArea->id }}">{{ $venueArea->name }}</option>
                                     @endforeach
                                 </select>
-                                @error('venue_area_id') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('venue_area') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-                        
+                            <div class="form-group mt-2">
+                                <div class="mb-3">
+                                    <span class="h6 fw-bold">Status</span>
+                                </div>
+                                <div class="form-group">
+                                    <select class="form-control" wire:model="active">
+                                        <option value="">Select Status</option>
+                                        <option value="1">Active</option>
+                                        <option value="0">Inactive</option>
+                                    </select>                            
+                                    @error('active') <span class="text-danger">{{ $message }}</span> @enderror
+                                </div>
+                            </div>
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Venue Area</button>
                             </div>

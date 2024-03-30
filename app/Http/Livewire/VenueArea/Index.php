@@ -14,24 +14,23 @@ class Index extends Component
     }
     public static function getAllVenueAreas()
     {
-        return VenueArea::leftJoin('users', 'users.id', '=', 'venue_areas.created_by') 
-            ->where('venue_areas.delete_status' , '=' , 0)
-            ->get(['venue_areas.*','users.other_names']);
+        return VenueArea::leftJoin('venue_types', 'venue_types.id', '=', 'venue_areas.venue_type') 
+            ->get(['venue_areas.*','venue_types.name as venue_name']);
     }
-    public function deleteVenueArea($id)
-    {
-        $venueArea = VenueArea::find($id);
+    // public function deleteVenueArea($id)
+    // {
+    //     $venueArea = VenueArea::find($id);
 
-        if ($venueArea) {
-            $venueArea->delete_status = 1;
-            $venueArea->save();
+    //     if ($venueArea) {
+    //         $venueArea->delete_status = 1;
+    //         $venueArea->save();
 
-            session()->flash('message', 'Venue Area deleted successfully');
-            session()->flash('alert-class', 'alert-success');
-        } else {
-            session()->flash('message', 'Failed to delete Venue Area');
-            session()->flash('alert-class', 'alert-danger');
-        }
-    }
+    //         session()->flash('message', 'Venue Area deleted successfully');
+    //         session()->flash('alert-class', 'alert-success');
+    //     } else {
+    //         session()->flash('message', 'Failed to delete Venue Area');
+    //         session()->flash('alert-class', 'alert-danger');
+    //     }
+    // }
 
 }

@@ -2,24 +2,28 @@
 
 namespace App\Http\Livewire\VenueArea;
 
-use App\Models\VenueArea;
 use Livewire\Component;
+use App\Models\VenueArea;
+use App\Models\VenueType;
+use Symfony\Component\Uid\Ulid;
 
 class Create extends Component
 {
+    public $venue_type;
+    public $venueTypes;
     public $name;
     public $description;
-    public $location = 0; // Initialize $location to 0
+    public $active; 
 
     public function submit()
     {
         $validatedData = $this->validate([
+            'venue_type' => 'required',
             'name' => 'required|min:1|max:255',
-            'description' => 'required|max:255'
+            'description' => 'required|max:255',
+            'active' => 'required',
         ]);
-
-        $validatedData['created_by'] = auth()->user()->id;
-        $validatedData['location'] = $this->location; // Set the location value
+        $validatedData['ulid'] = Ulid::generate();
 
         $message = 'Failed to Create Venue Area';
         $alert_class = 'alert-danger';
@@ -37,14 +41,15 @@ class Create extends Component
 
     public function render()
     {
+        $this->venueTypes = VenueType::where('active',1)->get();
         $VenueAreas = Create::getAllVenueAreas();
         return view('livewire.venue-area.create', compact('VenueAreas'));
     }
 
     public static function getAllVenueAreas()
     {
-        $activeVenueAreas = VenueArea::where('delete_status', '=', 0)->count();
-        $inactiveVenueAreas = VenueArea::where('delete_status', '=', 1)->count();
+        $activeVenueAreas = VenueArea::where('active', '=', 1)->count();
+        $inactiveVenueAreas = VenueArea::where('active', '=', 0)->count();
         $VenueAreas['Active_VenueAreas'] = $activeVenueAreas;
         $VenueAreas['Inactive_VenueAreas'] = $inactiveVenueAreas;
 

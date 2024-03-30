@@ -78,7 +78,7 @@
           </div>
         </li>
 
-        {{-- Venues and Venue Areas List --}}
+        {{-- Campus, Venues and Venue Areas List --}}
         @if (Gate::allows('permission','manage-venue'))  
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
@@ -99,6 +99,18 @@
         @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
+                  <li class="nav-item {{ Request::segment(1) == 'campus' ? 'active' : '' }}">
+                    <a href="{{route('campus')}}" class="nav-link">
+                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                        <span class="sidebar-text">Campus List</span>
+                    </a>
+                  </li>
+                  <li class="nav-item {{ Request::segment(1) == 'venueType' ? 'active' : '' }}">
+                    <a href="{{route('venueType')}}" class="nav-link">
+                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                        <span class="sidebar-text">Venue Type List</span>
+                    </a>
+                  </li>
                   @if (Gate::allows('permission','add-venue'))  
                     <li class="nav-item {{ Request::segment(1) == 'create-venues' ? 'active' : '' }}">
                         <a href="{{route('create-venues')}}" class="nav-link">

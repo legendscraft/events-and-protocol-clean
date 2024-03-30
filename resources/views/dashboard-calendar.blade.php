@@ -124,7 +124,7 @@
                                                             <option value="1">External</option>
                                                         </select>
                                                     
-                                                        <label for="venue">3. Venue *</label>
+                                                        {{-- <label for="venue">3. Venue *</label>
                                                         <select class="form-control mt-1" id="venue" style="display: none;"> <!-- Initially hidden -->
                                                             <option selected value="">Select...</option>
                                                             @foreach($venues as $venue)
@@ -133,7 +133,7 @@
                                                                 </option>
                                                             @endforeach
                                                         </select>
-                                                        @error('venue') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                                        @error('venue') <div class="invalid-feedback">{{ $message }}</div> @enderror --}}
                                                     </div>
                                                     <div class="col-md-6 mb-1">
                                                         <label for="vip_present">4. Has VIP</label>
