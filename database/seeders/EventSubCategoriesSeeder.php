@@ -15,40 +15,37 @@ class EventSubCategoriesSeeder extends Seeder
     public function run(): void
     {
         $subCategories = [
-            ['id'=>1,'name' => 'Graduation', 'description' => 'Event related to graduation ceremonies.', 'active' => true],
-            ['id'=>2,'name' => 'Convocation', 'description' => 'Event related to convocation ceremonies.', 'active' => true],
-            ['id'=>3,'name' => 'Induction', 'description' => 'Event related to induction ceremonies.', 'active' => true],
-            ['id'=>4,'name' => 'Career Day', 'description' => 'Event related to career guidance.', 'active' => true],
-            ['id'=>5,'name' => 'Open Day', 'description' => 'Event related to open days for students.', 'active' => true],
-            ['id'=>6,'name' => 'Conference', 'description' => 'Conference event .', 'active' => true],
-            ['id'=>7,'name' => 'Symposium', 'description' => 'Symposium event.', 'active' => true],
-            ['id'=>8,'name' => 'Guest lecture', 'description' => 'Guest lecture event.', 'active' => true],
-            ['id'=>9,'name' => 'Breakfast', 'description' => 'Breakfast event .', 'active' => true],
-            ['id'=>10,'name' => 'Launch', 'description' => 'Event related to product launches.', 'active' => true],
-            ['id'=>11,'name' => 'Lunch', 'description' => 'Lunch event.', 'active' => true],
-            ['id'=>12,'name' => 'Dinner', 'description' => 'Dinner event.', 'active' => true],
-            ['id'=>13,'name' => 'Cocktail', 'description' => 'Cocktail event.', 'active' => true],
-            ['id'=>14,'name' => 'Special university event', 'description' => 'Special event organized by the university.', 'active' => true],
-            ['id'=>15,'name' => 'Benchmarking', 'description' => 'Benchmarking event.', 'active' => true],
-            ['id'=>16,'name' => 'Courtesy Call', 'description' => 'Courtesy call event.', 'active' => true],
-            ['id'=>17,'name' => 'Party', 'description' => 'Party event.', 'active' => true],
-            ['id'=>18,'name' => 'Sports', 'description' => 'Sports event.', 'active' => true],
-            ['id'=>19,'name' => 'Seminar', 'description' => 'Seminar event.', 'active' => true],
-            ['id'=>20,'name' => 'Webinar', 'description' => 'Webinar event.', 'active' => true],
+            ['name' => 'Graduation', 'description' => 'Event related to graduation ceremonies.', 'active' => true],
+            ['name' => 'Convocation', 'description' => 'Event related to convocation ceremonies.', 'active' => true],
+            ['name' => 'Induction', 'description' => 'Event related to induction ceremonies.', 'active' => true],
+            ['name' => 'Career Day', 'description' => 'Event related to career guidance.', 'active' => true],
+            ['name' => 'Open Day', 'description' => 'Event related to open days for students.', 'active' => true],
+            ['name' => 'Conference', 'description' => 'Conference event .', 'active' => true],
+            ['name' => 'Symposium', 'description' => 'Symposium event.', 'active' => true],
+            ['name' => 'Guest lecture', 'description' => 'Guest lecture event.', 'active' => true],
+            ['name' => 'Breakfast', 'description' => 'Breakfast event .', 'active' => true],
+            ['name' => 'Launch', 'description' => 'Event related to product launches.', 'active' => true],
+            ['name' => 'Lunch', 'description' => 'Lunch event.', 'active' => true],
+            ['name' => 'Dinner', 'description' => 'Dinner event.', 'active' => true],
+            ['name' => 'Cocktail', 'description' => 'Cocktail event.', 'active' => true],
+            ['name' => 'Special university event', 'description' => 'Special event organized by the university.', 'active' => true],
+            ['name' => 'Benchmarking', 'description' => 'Benchmarking event.', 'active' => true],
+            ['name' => 'Courtesy Call', 'description' => 'Courtesy call event.', 'active' => true],
+            ['name' => 'Party', 'description' => 'Party event.', 'active' => true],
+            ['name' => 'Sports', 'description' => 'Sports event.', 'active' => true],
+            ['name' => 'Seminar', 'description' => 'Seminar event.', 'active' => true],
+            ['name' => 'Webinar', 'description' => 'Webinar event.', 'active' => true],
         ];
 
-        $categories = EventCategory::all();
-        // Loop through the categories
-        foreach ($categories as $category) {
-            EventSubCategory::insert(array_map(function($subCategory) use ($category) {
-                return [
-                    'ulid' => Ulid::generate(),
-                    'event_category_id' => $category->id,
-                    'name' => $subCategory['name'],
-                    'description' => $subCategory['description'],
-                    'active' => $subCategory['active'],
-                ];
-            }, $subCategories));
+        // Insert all subcategories
+        foreach ($subCategories as $subCategory) {
+            EventSubCategory::create([
+                'ulid' => Ulid::generate(),
+                'event_category_id' => EventCategory::all()->random()->id,
+                'name' => $subCategory['name'],
+                'description' => $subCategory['description'],
+                'active' => $subCategory['active'],
+            ]);
         }
     }
 }

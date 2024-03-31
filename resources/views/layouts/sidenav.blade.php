@@ -37,8 +37,92 @@
           <span class="sidebar-text">Events</span>
         </a>
       </li>
+
+        <!-- Start Event Details Section -->
+        @if (Gate::allows('permission','manage-event-classification'))
+            <li class="nav-item">
+          <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+              <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+              <span class="sidebar-text">Event Classification</span>
+            </span>
+            <span class="link-arrow">
+              <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+              </svg>
+            </span>
+          </span>
+                @endif
+                <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
+                    <ul class="flex-column nav">
+
+                        <!-- Start Event Type Section-->
+                        @if (Gate::allows('permission','add-event-type'))
+                            <li class="nav-item {{ Request::segment(1) == 'create-event-type' ? 'active' : '' }}">
+                                <a href="{{route('create-event-type')}}" class="nav-link">
+                                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                    <span class="sidebar-text">Create Event Type</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if (Gate::allows('permission','view-event-type-list'))
+                            <li class="nav-item {{ Request::segment(1) == 'event-type' ? 'active' : '' }}">
+                                <a href="{{route('event-type')}}" class="nav-link">
+                                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                    <span class="sidebar-text">Event Type List</span>
+                                </a>
+                            </li>
+                        @endif
+                            <!-- End Event Type Section -->
+
+                            <!-- Start Event Category Section-->
+                            @if (Gate::allows('permission','add-event-category'))
+                                <li class="nav-item {{ Request::segment(1) == 'create-event-category' ? 'active' : '' }}">
+                                    <a href="{{route('create-event-category')}}" class="nav-link">
+                                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                        <span class="sidebar-text">Create Event Category</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (Gate::allows('permission','view-event-category-list'))
+                                <li class="nav-item {{ Request::segment(1) == 'event-category' ? 'active' : '' }}">
+                                    <a href="{{route('event-category')}}" class="nav-link">
+                                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                        <span class="sidebar-text">Event Category List</span>
+                                    </a>
+                                </li>
+                            @endif
+                            <!-- End Event Category Section -->
+
+                            <!-- Start Event Subcategory Section-->
+                            @if (Gate::allows('permission','add-event-subcategory'))
+                                <li class="nav-item {{ Request::segment(1) == 'create-event-subcategory' ? 'active' : '' }}">
+                                    <a href="{{route('create-event-subcategory')}}" class="nav-link">
+                                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                        <span class="sidebar-text">Create Event Subcategory</span>
+                                    </a>
+                                </li>
+                            @endif
+                            @if (Gate::allows('permission','view-event-subcategory-list'))
+                                <li class="nav-item {{ Request::segment(1) == 'event-subcategory' ? 'active' : '' }}">
+                                    <a href="{{route('event-subcategory')}}" class="nav-link">
+                                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                        <span class="sidebar-text">Event Subcategory List</span>
+                                    </a>
+                                </li>
+                            @endif
+                            <!-- End Event Subcategory Section -->
+                    </ul>
+                </div>
+            </li>
+            <!-- End Event Details Section -->
+
         <!-- start Departments Section -->
-        @if (Gate::allows('permission','manage-departments'))  
+        @if (Gate::allows('permission','manage-departments'))
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -55,7 +139,7 @@
               </svg>
             </span>
           </span>
-        @endif  
+        @endif
           <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
               <ul class="flex-column nav">
                 @if (Gate::allows('permission','add-department'))
@@ -66,7 +150,7 @@
                       </a>
                   </li>
                 @endif
-                @if (Gate::allows('permission','view-department-list'))  
+                @if (Gate::allows('permission','view-department-list'))
                   <li class="nav-item {{ Request::segment(1) == 'department' ? 'active' : '' }}">
                       <a href="{{route('department')}}" class="nav-link">
                           <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -79,7 +163,8 @@
         </li>
 
         {{-- Campus, Venues and Venue Areas List --}}
-        @if (Gate::allows('permission','manage-venue'))  
+        {{-- Venues and Venue Areas List --}}
+        @if (Gate::allows('permission','manage-venue'))
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -111,7 +196,7 @@
                         <span class="sidebar-text">Venue Type List</span>
                     </a>
                   </li>
-                  @if (Gate::allows('permission','add-venue'))  
+                  @if (Gate::allows('permission','add-venue'))
                     <li class="nav-item {{ Request::segment(1) == 'create-venues' ? 'active' : '' }}">
                         <a href="{{route('create-venues')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -119,7 +204,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-venue-list'))  
+                  @if (Gate::allows('permission','view-venue-list'))
                     <li class="nav-item {{ Request::segment(1) == 'venues' ? 'active' : '' }}">
                         <a href="{{route('venues')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -129,7 +214,7 @@
                   @endif
                 </ul>
                 <ul class="flex-column nav">
-                  @if (Gate::allows('permission','add-venue-type'))  
+                  @if (Gate::allows('permission','add-venue-type'))
                     <li class="nav-item {{ Request::segment(1) == 'create-venue-areas' ? 'active' : '' }}">
                         <a href="{{route('create-venue-areas')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -137,7 +222,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-venue-type-list'))  
+                  @if (Gate::allows('permission','view-venue-type-list'))
                     <li class="nav-item {{ Request::segment(1) == 'venue-areas' ? 'active' : '' }}">
                         <a href="{{route('venue-areas')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -150,8 +235,9 @@
         </li>
         <!-- End Venue & Venue Area Section -->
 
+
         <!-- Start Facilitators Section -->
-        @if (Gate::allows('permission','manage-facilitator'))  
+        @if (Gate::allows('permission','manage-facilitator'))
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -168,10 +254,10 @@
               </svg>
             </span>
           </span>
-        @endif  
+        @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
-                  @if (Gate::allows('permission','add-facilitator'))  
+                  @if (Gate::allows('permission','add-facilitator'))
                     <li class="nav-item {{ Request::segment(1) == 'create-facilitator' ? 'active' : '' }}">
                         <a href="{{route('create-facilitator')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -179,7 +265,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-facilitator-list'))  
+                  @if (Gate::allows('permission','view-facilitator-list'))
                     <li class="nav-item {{ Request::segment(1) == 'facilitator' ? 'active' : '' }}">
                         <a href="{{route('facilitator')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -188,7 +274,7 @@
                     </li>
                   @endif
                     <!-- Start Facilitator Item Section -->
-                  @if (Gate::allows('permission','add-facilitation-item'))  
+                  @if (Gate::allows('permission','add-facilitation-item'))
                     <li class="nav-item {{ Request::segment(1) == 'create-facilitator-item' ? 'active' : '' }}">
                         <a href="{{route('create-facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -196,7 +282,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-facilitation-item-list'))  
+                  @if (Gate::allows('permission','view-facilitation-item-list'))
                     <li class="nav-item {{ Request::segment(1) == 'facilitator-item' ? 'active' : '' }}">
                         <a href="{{route('facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -211,7 +297,7 @@
         <!-- End Facilitators Section -->
 
         <!-- Start Template Section -->
-        @if (Gate::allows('permission','manage-template'))  
+        @if (Gate::allows('permission','manage-template'))
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -231,7 +317,7 @@
           @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
-                  @if (Gate::allows('permission','add-template'))  
+                  @if (Gate::allows('permission','add-template'))
                     <li class="nav-item {{ Request::segment(1) == 'create-template-type' ? 'active' : '' }}">
                         <a href="{{route('create-template-type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -239,7 +325,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-template-list'))  
+                  @if (Gate::allows('permission','view-template-list'))
                     <li class="nav-item {{ Request::segment(1) == 'template-type' ? 'active' : '' }}">
                         <a href="{{route('template-type')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -247,7 +333,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','add-template'))  
+                  @if (Gate::allows('permission','add-template'))
                     <li class="nav-item {{ Request::segment(1) == 'create-template_upload' ? 'active' : '' }}">
                         <a href="{{route('create-template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -255,7 +341,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','upload-template'))  
+                  @if (Gate::allows('permission','upload-template'))
                     <li class="nav-item {{ Request::segment(1) == 'template_upload' ? 'active' : '' }}">
                         <a href="{{route('template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -263,7 +349,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-uploaded-template-list'))  
+                  @if (Gate::allows('permission','view-uploaded-template-list'))
                     <li class="nav-item {{ Request::segment(1) == 'guest-list-template-upload' ? 'active' : '' }}">
                         <a href="{{ route('guest-list-template-upload') }}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -277,7 +363,7 @@
         <!-- End Template Section -->
 
         <!-- Start Reports Section -->
-        @if (Gate::allows('permission','manage-report'))  
+        @if (Gate::allows('permission','manage-report'))
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -329,7 +415,7 @@
         <!-- End reports Section -->
 
           <!-- Start Users Section -->
-      @if (Gate::allows('permission','manage-users'))  
+      @if (Gate::allows('permission','manage-users'))
       <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
             data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -349,7 +435,7 @@
       @endif
       <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
         <ul class="flex-column nav">
-          @if (Gate::allows('permission','add-user'))  
+          @if (Gate::allows('permission','add-user'))
             <li class="nav-item {{ Request::segment(1) == 'create-user' ? 'active' : '' }}">
               <a href="{{route('create-user')}}" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -357,7 +443,7 @@
               </a>
             </li>
           @endif
-          @if (Gate::allows('permission','view-user-list'))  
+          @if (Gate::allows('permission','view-user-list'))
             <li class="nav-item {{ Request::segment(1) == 'users' ? 'active' : '' }}">
               <a href="/users" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -371,7 +457,7 @@
         <!-- End Users Section -->
 
         <!-- Start Roles and Permissions Section -->
-      @if (Gate::allows('permission','manage-role'))  
+      @if (Gate::allows('permission','manage-role'))
       <li class="nav-item">
         <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
           data-bs-target="#submenu-laravel" aria-expanded="true">
@@ -391,7 +477,7 @@
         @endif
         <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
           <ul class="flex-column nav">
-            @if (Gate::allows('permission','add-role'))  
+            @if (Gate::allows('permission','add-role'))
               <li class="nav-item {{ Request::segment(1) == 'create-role' ? 'active' : '' }}">
                 <a href="{{route('create-role')}}" class="nav-link">
                     <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -399,7 +485,7 @@
                 </a>
               </li>
             @endif
-            @if (Gate::allows('permission','view-role-list'))  
+            @if (Gate::allows('permission','view-role-list'))
               <li class="nav-item {{ Request::segment(1) == 'roles' ? 'active' : '' }}">
                 <a href="{{route('roles')}}" class="nav-link">
                     <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -409,7 +495,7 @@
             @endif
             </ul>
           <ul class="flex-column nav">
-            @if (Gate::allows('permission','add-permission'))  
+            @if (Gate::allows('permission','add-permission'))
               <li class="nav-item {{ Request::segment(1) == 'create-permissions' ? 'active' : '' }}">
                 <a href="{{route('create-permissions')}}" class="nav-link">
                     <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -417,7 +503,7 @@
                 </a>
               </li>
             @endif
-            @if (Gate::allows('permission','view-permission-list'))  
+            @if (Gate::allows('permission','view-permission-list'))
               <li class="nav-item {{ Request::segment(1) == 'permissions' ? 'active' : '' }}">
                 <a href="{{route('permissions')}}" class="nav-link">
                     <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>

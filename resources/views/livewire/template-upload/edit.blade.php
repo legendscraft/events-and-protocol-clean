@@ -1,3 +1,4 @@
+@php use App\Models\TemplateType; @endphp
 <div>
     <title>{{env('APP_NAME')}} - Show Template Documents</title>
     <div class="py-4">
@@ -5,7 +6,11 @@
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
                 <li class="breadcrumb-item">
                     <a href="#">
-                        <svg class="icon icon-xxs" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        <svg class="icon icon-xxs" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
@@ -45,18 +50,20 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="update" autocomplete="off">
                             <label for="description">Template Type Name </label>
-                            <textarea cols="4" rows="1" class="form-control" id="name" wire:model="name" readonly></textarea>
+                            <textarea cols="4" rows="1" class="form-control" id="name" wire:model="name"
+                                      readonly></textarea>
 
-{{--                            <select wire:model="template_type_id" class="form-control" >--}}
-{{--                                <option value="">Select Template Type</option>--}}
-{{--                                @foreach ($templateTypes as $templateType)--}}
-{{--                                    <option value="{{ $templateType->id }}">{{ $templateType->name }}</option>--}}
-{{--                                @endforeach--}}
-{{--                            </select>--}}
+                            {{--                            <select wire:model="template_type_id" class="form-control" >--}}
+                            {{--                                <option value="">Select Template Type</option>--}}
+                            {{--                                @foreach ($templateTypes as $templateType)--}}
+                            {{--                                    <option value="{{ $templateType->id }}">{{ $templateType->name }}</option>--}}
+                            {{--                                @endforeach--}}
+                            {{--                            </select>--}}
 
                             <div class="form-group mt-2">
                                 <label for="description">Description</label>
-                                <textarea cols="4" rows="2" class="form-control" id="description" wire:model="description" readonly></textarea>
+                                <textarea cols="4" rows="2" class="form-control" id="description"
+                                          wire:model="description" readonly></textarea>
                             </div>
 
 
@@ -73,9 +80,10 @@
                             {{--                                @endif--}}
                             {{--                            </div>--}}
                             <div class="form-group mt-2">
-                                @if($templateUpload->template_type_id == \App\Models\TemplateType::where('name', 'Guest List')->first()->id)
+                                @if($templateUpload->template_type_id == TemplateType::where('name', 'Guest List')->first()->id)
                                     <label for="eventId">Event Name</label>
-                                    <input type="text" class="form-control" value="{{ $templateUpload->event->title ?? '' }}" readonly>
+                                    <input type="text" class="form-control"
+                                           value="{{ $templateUpload->event->title ?? '' }}" readonly>
                                 @endif
                             </div>
 
@@ -85,14 +93,19 @@
                                 @if ($templateUpload->file_path)
                                     <div>
                                         <span>{{ basename($templateUpload->file_path) }}</span>
-                                        <button type="button" class="btn btn-link" onclick="confirmFileRemoval()">Remove</button>
+                                        <button type="button" class="btn btn-link" onclick="confirmFileRemoval()">
+                                            Remove
+                                        </button>
                                     </div>
 
                                     {{-- Display notification for Guest List templates --}}
                                     @if($templateUpload->templateType->name === 'Guest List')
-                                        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
-                                            <strong>Warning! </strong> Removing this file will also delete associated guests, and it is not reversible.
-                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert"
+                                             style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
+                                            <strong>Warning! </strong> Removing this file will also delete associated
+                                            guests, and it is not reversible.
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                                    aria-label="Close"></button>
                                         </div>
                                     @endif
                                 @else
@@ -108,10 +121,12 @@
                                 </div>
                                 <div class="form-check form-switch">
                                     @if($this->active == 1)
-                                        <input class="form-check-input" wire:model="active" value="0" type="checkbox" id="flexSwitchCheckChecked" checked>
+                                        <input class="form-check-input" wire:model="active" value="0" type="checkbox"
+                                               id="flexSwitchCheckChecked" checked>
                                         <label class="form-check-label" for="flexSwitchCheckChecked">Deactivate?</label>
                                     @else
-                                        <input class="form-check-input" wire:model="active" value="1" type="checkbox" id="flexSwitchCheckChecked">
+                                        <input class="form-check-input" wire:model="active" value="1" type="checkbox"
+                                               id="flexSwitchCheckChecked">
                                         <label class="form-check-label" for="flexSwitchCheckChecked">Activate?</label>
                                     @endif
                                     @error('active') <span class="text-danger">{{ $message }}</span> @enderror
@@ -120,7 +135,9 @@
 
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Template Documents</button>--}}
-                                <button type="button" class="btn btn-danger" wire:click="update">Edit Template Documents</button>
+                                <button type="button" class="btn btn-danger" wire:click="update">Edit Template
+                                    Documents
+                                </button>
                             </div>
                         </form>
                     </div>
@@ -165,7 +182,8 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 // Trigger the Livewire method to clear the file and delete guests
-            @this.call('clearFile');
+            @this.call('clearFile')
+                ;
                 Swal.fire({
                     title: 'Deleted!',
                     text: 'The document has been deleted.',
@@ -184,15 +202,16 @@
 
 
 <script>
-    $(document).ready(function() {
+    $(document).ready(function () {
         // Javascript method's body can be found in assets/js/demos.js
         demo.initDashboardPageCharts();
     });
 </script>
 <script>
-    $(document).ready(function(){
+    $(document).ready(function () {
         initChartJs()
     });
+
     function initChartJs() {
         var labels = [];
         var data = [];
@@ -209,7 +228,7 @@
             'rgba(255, 206, 86, 1)',
             'rgba(75, 192, 192, 1)'
         ];
-        const templateUploads = JSON.parse('<?php print_r($templateUploads);?>');
+        const templateUploads = JSON.parse('<?php print_r($templateUploads); ?>');
         for (const [key, value] of Object.entries(templateUploads)) {
             labels.push(key.split('_').join(' '));
             data.push(value);
@@ -229,13 +248,13 @@
                 {
                     label: 'Active vs Inactive Template Documents',
                     data: data,
-                    backgroundColor : backgroundColor,
+                    backgroundColor: backgroundColor,
                 }
             ]
         }
         var donutOptions = {
-            maintainAspectRatio : true,
-            responsive : true,
+            maintainAspectRatio: true,
+            responsive: true,
             locale: 'en-US'
         }
         // Create pie, bar or donut chart

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class EventCategory extends Model
 {
@@ -17,9 +17,9 @@ class EventCategory extends Model
         'active',
     ];
 
-    public function eventSubCategories(): HasMany
-    {
-        return $this->hasMany(EventSubCategory::class);
-    }
+//    public function eventSubcategories(): BelongsToMany
+//    {
+//        return $this->belongsToMany(EventSubCategory::class, 'event_sub_categories', 'event_category_id', 'id');
+//    }
 
 }

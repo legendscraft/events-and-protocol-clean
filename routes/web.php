@@ -163,11 +163,26 @@ Route::middleware('auth')->group(function () {
     Route::get('/permissions', \App\Http\Livewire\Permissions\Index::class)->name('permissions');
     Route::get('/create-permissions', \App\Http\Livewire\Permissions\Create::class)->name('create-permissions');
     Route::get('/edit-permissions/{id}', \App\Http\Livewire\Permissions\Edit::class)->name('edit-permissions');
-    
+
     # Event
     Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
     Route::post('/manage-event/{uuid}/store-facilitator-items', [\App\Http\Livewire\Event\ManageEvent::class, 'storeFacilitatorItems'])->name('storeFacilitatorItems');
     Route::post('/manage-event/{uuid}/submit-data', [\App\Http\Livewire\Event\ManageEvent::class, 'submitData'])->name('submitData');
     Route::get('/event-details', \App\Http\Livewire\Event\Index::class)->name('event-details');
+
+    #Event Types
+    Route::get('/event-type', \App\Http\Livewire\EventType\Index::class)->name('event-type');
+    Route::get('/create-event-type', \App\Http\Livewire\EventType\Create::class)->name('create-event-type');
+    Route::get('/edit-event-type/{id}', \App\Http\Livewire\EventType\Edit::class)->name('edit-event-type');
+
+    #Event Categories
+    Route::get('/event-category', \App\Http\Livewire\EventCategory\Index::class)->name('event-category');
+    Route::get('/create-event-category', \App\Http\Livewire\EventCategory\Create::class)->name('create-event-category');
+    Route::get('/edit-event-category/{id}', \App\Http\Livewire\EventCategory\Edit::class)->name('edit-event-category');
+
+    #Event Subcategories
+    Route::get('/event-subcategory', \App\Http\Livewire\EventSubCategory\Index::class)->name('event-subcategory');
+    Route::get('/create-event-subcategory', \App\Http\Livewire\EventSubCategory\Create::class)->name('create-event-subcategory');
+    Route::get('/edit-event-subcategory/{id}', \App\Http\Livewire\EventSubCategory\Edit::class)->name('edit-event-subcategory');
 
 });
