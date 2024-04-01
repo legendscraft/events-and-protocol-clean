@@ -37,7 +37,7 @@ class Create extends Component
     public function render()
     {
         $Campus = Create::getAllCampuses();
-        $campuses = Campus::all()->where('active', '=' , 0 );
+        $campuses = Campus::all()->where('active', '=' , 1 );
         return view('livewire.campus.create',compact('Campus','campuses'));
     }
 

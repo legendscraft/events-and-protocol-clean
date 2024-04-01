@@ -40,7 +40,7 @@ class Create extends Component
     }
     public function render()
     {
-        $this->campuses = Campus::where('active',0)->get();
+        $this->campuses = Campus::where('active',1)->get();
         $venueType = Create::getAllVenueTypes();
         $venueTypes = VenueType::all()->where('active', '=' , 1 );
         return view('livewire.venue-type.create',compact('venueType','venueTypes'));
