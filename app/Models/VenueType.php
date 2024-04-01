@@ -13,10 +13,17 @@ class VenueType extends Model
     protected $fillable = [
         'campus','ulid', 'name', 'description', 'active'
     ];
-    public function campus()
+
+    /*public function campus()
     {
-        return $this->belongsTo(Campus::class);
+        return $this->belongsTo(Campus::class;
+    }*/
+
+    public function campus() {
+
+        return $this->belongsTo(Campus::class, "campus", "id");
     }
+
     public function venueArea()
     {
         return $this->hasMany(VenueArea::class);

@@ -2,10 +2,16 @@
 
 namespace App\Http\Livewire;
 
+use App\Models\Campus;
 use App\Models\Event;
+use App\Models\EventCategory;
+use App\Models\EventSubCategory;
+use App\Models\EventType;
 use App\Models\Facilitator;
 use App\Models\FacilitatorItem;
 use App\Models\Venue;
+use App\Models\VenueArea;
+use App\Models\VenueType;
 use Carbon\Carbon;
 use DateTime;
 use Illuminate\Http\Request;
@@ -140,8 +146,42 @@ class Dashboard extends Component
     {
         # return view('dashboard');
         # return view('fullcalender');
-        $venues = Venue::with('venueArea')->get();
+        $venueAreas = VenueArea::where('active',1)->get();
+        $venues = Venue::where('active', 1)->get();
         $facilitators = Facilitator::all();
-        return view('dashboard-calendar',compact('venues','facilitators'));
+        $eventTypes = EventType::where('active', 1)->get();
+        $eventCategories = EventCategory::where('active', 1)->get();
+        $eventSubCategories = EventSubCategory::where('active', 1)->get();
+        $campuses = Campus::where('active', 1)->get();
+        $venueTypes = Campus::with('venueTypes')->where('active', 1)->get();
+
+        /*foreach($venueTypes as $venueType){
+            foreach($venueType->venueTypes as $venueT){
+                var_dump($venueType->name.': '.$venueT->name);
+            }
+        }
+        dd($venueTypes);*/
+
+        $eventRequesterDepartments = DB::table('event_requesters_departments')
+            ->where(['event_requesters_departments.active' => 1, 'event_requesters_departments.user_id' => auth()->user()->id, 'departments.active' => 1])
+            ->join('departments','departments.id','=','event_requesters_departments.department_id')
+            ->get(array(
+                    'departments.id',
+                    'departments.dept_abbr',
+                    'departments.dept_name',
+                )
+            );
+
+        return view('dashboard-calendar',compact(
+            'campuses',
+            'venues',
+            'facilitators',
+            'venueAreas',
+            'venueTypes',
+            'eventTypes',
+            'eventCategories',
+            'eventSubCategories',
+            'eventRequesterDepartments',
+        ));
     }
 }

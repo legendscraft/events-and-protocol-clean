@@ -34,21 +34,23 @@
         }
     </style>
 
-    <div class="py-4 d-flex align-items-center">
+    <div class="py-2 d-flex align-items-center">
         <div class="dropdown" style="margin-left:5px;">
             <!-- Trigger the modal with a button -->
             <button class="btn btn-info d-inline-flex align-items-center me-2" id="displayModalBtn" data-toggle="modal" data-target="#modal-notification">
                 How do I create an event?
             </button>
         </div>
-        <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
-        <span>
-            <strong>Please note: </strong>
-             When selecting time for your event, remember to account for set up and set down time.
-        </span>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    <div class="row mb-2" style="margin-left:10px; width:99%">
+        <div class="col-12 col-xl-12">
+            <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center border border-warning border-2" role="alert" style="color: #8a6d3b;">
+                    <span>
+                        <strong>Please note: </strong>When selecting time for your event, remember to account for <span class="text-secondary">set up and set down</span> time.
+                    </span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
         </div>
-
     </div>
 
 
@@ -94,64 +96,143 @@
                                 <div class="modal-body">
 
                                     <div class="col-lg-12 my-3 my-lg-0 bg-white shadow border-0 rounded p-2 p-lg-2">
-                                        <p class="text-center h5 text-info">The selected event start date/time is: <span id="selected_start_time">Time</span></p>
+                                        <p class="text-center h5 text-info">You selected the event start date/time as: <span id="selected_start_time">Time</span></p>
                                         @if($venues->isEmpty()) <p class="text-center h4 text-danger">Please add a venue first to proceed</p> @endif
                                         <div class="chart-area" id="eventDiv" @if($venues->isEmpty()) style="display: none !important;" @endif>
                                             {{--<form wire:submit.prevent="submit" autocomplete="off">--}}
-                                                <div class="row mb-3 mt-3">
-                                                    <div class="col-md-6 mb-1">
-                                                        <div class="form-group">
-                                                            <label for="title">1. Event Name *</label>
-                                                            <input {{--wire:model="title"--}} class="form-control" id="title" type="text" placeholder="Event Name">
-                                                        </div>
-                                                        @error('title') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                                    </div>
-                                                    <div class="col-md-6 mb-1">
-                                                        <div class="form-group">
-                                                            <label for="purpose">2. Event Purpose</label>
-                                                            <textarea class="form-control" placeholder="Purpose..." id="purpose" rows="1" {{--wire:model="purpose"--}}></textarea>
-                                                        </div>
-                                                        @error('purpose') <span class="text-danger">{{ $message }}</span> @enderror
-                                                    </div>
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">1. Select Campus</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($campuses as $campus)
+                                                            <option data-location="{{$campus->id}}" value="{{$campus->id}}">
+                                                                {{$campus->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
                                                 </div>
-                                                <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
-                                                <div class="row mb-3 mt-3">
-                                                    <div class="col-md-6 mb-1">
-                                                        <label for="venue">Venue Type</label>
-                                                        <select class="form-control" id="venueType" onchange="filterVenues()">
-                                                            <option selected value="">Select...</option>
-                                                            <option value="0">Internal</option>
-                                                            <option value="1">External</option>
-                                                        </select>
-                                                    
-                                                        {{-- <label for="venue">3. Venue *</label>
-                                                        <select class="form-control mt-1" id="venue" style="display: none;"> <!-- Initially hidden -->
-                                                            <option selected value="">Select...</option>
-                                                            @foreach($venues as $venue)
-                                                                <option data-location="{{$venue->venueArea->location}}" value="{{$venue->id}}">
-                                                                    {{$venue->name.' ('.$venue->venueArea->name.')'}}
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">2. Select Venue Type</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($venueTypes as $venueType)
+                                                            @foreach($venueType->venueTypes as $venue_type)
+                                                                <option data-location="{{$venue_type->id}}" value="{{$venue_type->id}}">
+                                                                    {{$venue_type->name.' Venue, Campus: '.$venueType->name}}
                                                                 </option>
                                                             @endforeach
-                                                        </select>
-                                                        @error('venue') <div class="invalid-feedback">{{ $message }}</div> @enderror --}}
-                                                    </div>
-                                                    <div class="col-md-6 mb-1">
-                                                        <label for="vip_present">4. Has VIP</label>
-                                                        <div class="form-check">
-                                                            <input class="form-check-input border-dark" {{--wire:model="vip_present"--}} type="checkbox" name="vip_present" id="vip_present" value="">
-                                                            <label class="form-check-label" for="vip_present">
-                                                                Tick here if this event has VIP Guests
-                                                            </label>
-                                                        </div>
-                                                            <small class="small text-info" id="vip_feedback"></small>
-                                                        @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                                    </div>
+                                                        @endforeach
+                                                    </select>
                                                 </div>
-                                                <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
-{{--                                            <div class="alert alert-warning alert-dismissible fade show" role="alert">--}}
-{{--                                                Please note: When selecting time for your event, remember to account for set up and set down time.--}}
-{{--                                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>--}}
-{{--                                            </div>--}}
+                                            </div>
+
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">3. Select Event Type</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($eventTypes as $eventType)
+                                                            <option data-location="{{$eventType->id}}" value="{{$eventType->id}}">
+                                                                {{$eventType->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">4. Select Event Category</label>
+                                                    <select class="form-control mt-1" id="event_category">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($eventCategories as $eventCategory)
+                                                            <option data-location="{{$eventCategory->id}}" value="{{$eventCategory->id}}">
+                                                                {{$eventCategory->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">5. Select Venue Area</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($venueAreas as $venueArea)
+                                                            <option data-location="{{$venueArea->id}}" value="{{$venueArea->id}}">
+                                                                {{$venueArea->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">6. Select Venue</label>
+                                                    <select class="form-control mt-1" id="event_category">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($venues as $venue)
+                                                            <option data-location="{{$venue->id}}" value="{{$venue->id}}">
+                                                                {{$venue->name.' | Capacity'.$venue->capacity}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">7. Select Event Subcategory</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($eventSubCategories as $eventSubCategorie)
+                                                            <option data-location="{{$eventSubCategorie->id}}" value="{{$eventSubCategorie->id}}">
+                                                                {{$eventSubCategorie->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">8. Select Event Owning Department</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($eventRequesterDepartments as $eventRequesterDepartment)
+                                                            <option data-location="{{$eventRequesterDepartment->id}}" value="{{$eventRequesterDepartment->id}}">
+                                                                {{$eventRequesterDepartment->dept_name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <div class="form-group">
+                                                        <label for="title">9. Event Name *</label>
+                                                        <input {{--wire:model="title"--}} class="form-control" id="title" type="text" placeholder="Event Name">
+                                                    </div>
+                                                    @error('title') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                                </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <div class="form-group">
+                                                        <label for="purpose">10. Event Purpose</label>
+                                                        <textarea class="form-control" placeholder="Purpose..." id="purpose" rows="1" {{--wire:model="purpose"--}}></textarea>
+                                                    </div>
+                                                    @error('purpose') <span class="text-danger">{{ $message }}</span> @enderror
+                                                </div>
+                                            </div>
+                                            <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="vip_present">4. Has VIP</label>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input border-dark" {{--wire:model="vip_present"--}} type="checkbox" name="vip_present" id="vip_present" value="">
+                                                        <label class="form-check-label" for="vip_present">
+                                                            Tick here if this event has VIP Guests
+                                                        </label>
+                                                    </div>
+                                                        <small class="small text-info" id="vip_feedback"></small>
+                                                    @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                                </div>
+                                            </div>
+                                            <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                             <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
                                                 <strong>Please note: </strong>
                                                  When selecting time for your event, remember to account for set up and set down time.
@@ -304,10 +385,10 @@
         var venueOptions = venueDropdown.getElementsByTagName('option');
 
         if (selectedLocation !== '') {
-            venueDropdown.style.display = 'block'; 
+            venueDropdown.style.display = 'block';
         } else {
-            venueDropdown.style.display = 'none'; 
-            return; 
+            venueDropdown.style.display = 'none';
+            return;
         }
 
         for (var i = 0; i < venueOptions.length; i++) {

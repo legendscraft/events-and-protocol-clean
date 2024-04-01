@@ -14,8 +14,12 @@ class Campus extends Model
         'ulid', 'name', 'description', 'active'
     ];
 
-    public function venueTypes()
+    /*public function venueTypes()
     {
-        return $this->hasMany(VenueType::class);
+        return $this->hasMany(VenueType::class, 'campus');
+    }*/
+
+    public function venueTypes() {
+        return $this->hasMany(VenueType::class,"campus", "id");
     }
 }
