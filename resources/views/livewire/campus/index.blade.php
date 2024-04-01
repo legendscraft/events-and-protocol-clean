@@ -24,12 +24,14 @@
                 <h1 class="h4" style="margin-left: 15px">Campus</h1>
                 <p class="mb-0" style="margin-left: 15px">View Campus</p>
             </div>
+            @if (Gate::allows('permission','add-campus'))  
             <div>
                 <a href="{{ route('create-campus')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
                     <i class="fa fa-plus" aria-hidden="true"></i>
                     &nbsp;Create Campus
                 </a>
             </div>
+            @endif
         </div>
     </div>
 
@@ -95,16 +97,16 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        {{-- @if (Gate::allows('permission','edit-permission'))   --}}
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('create-campus')}}">
+                                        @if (Gate::allows('permission','edit-campus'))  
+                                        {{-- <a class="dropdown-item d-flex align-items-center text-info" href="{{route('create-campus')}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Create
-                                        </a>
+                                        </a> --}}
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-campus', $campus->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
-                                        {{-- @endif --}}
+                                        @endif
                                     </div>
                                 </div>
                             </td>

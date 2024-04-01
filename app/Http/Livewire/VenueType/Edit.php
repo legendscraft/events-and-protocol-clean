@@ -74,7 +74,7 @@ class Edit extends Component
     public function render()
     {
         $venueType = Create::getAllVenueTypes();
-        $venueTypes = VenueType::all()->where('active', '=' , 0 );
+        $venueTypes = VenueType::all()->where('active', '=' , 1 );
         return view('livewire.venue-type.edit',compact('venueType','venueTypes'));
     }
 

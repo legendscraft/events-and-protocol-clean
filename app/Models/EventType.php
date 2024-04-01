@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\VenueCharge;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class EventType extends Model
 {
@@ -15,5 +16,8 @@ class EventType extends Model
         'description',
         'active',
     ];
-
+    public function venueCharge()
+    {
+        return $this->hasMany(VenueCharge::class);
+    }
 }

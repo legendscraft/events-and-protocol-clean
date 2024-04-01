@@ -144,6 +144,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/venueType', \App\Http\Livewire\VenueType\Index::class)->name('venueType');
     Route::get('/create-venueType', \App\Http\Livewire\VenueType\Create::class)->name('create-venueType');
     Route::get('/edit-venueType/{id}', \App\Http\Livewire\VenueType\Edit::class)->name('edit-venueType');
+    
+    #Venue Charge
+    Route::get('/venueCharge', \App\Http\Livewire\VenueCharge\Index::class)->name('venueCharge');
+    Route::get('/create-venueCharge', \App\Http\Livewire\VenueCharge\Create::class)->name('create-venueCharge');
+    Route::get('/edit-venueCharge/{id}', \App\Http\Livewire\VenueCharge\Edit::class)->name('edit-venueCharge');
 
     #Venues & Venue Areas
     Route::get('/venue', \App\Http\Livewire\Venue\Index::class)->name('venues');

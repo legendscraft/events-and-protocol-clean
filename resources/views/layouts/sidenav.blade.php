@@ -184,18 +184,38 @@
         @endif
             <div class="multi-level collapse show" role="list" id="submenu-laravel" aria-expanded="false">
                 <ul class="flex-column nav">
+                  {{-- @if (Gate::allows('permission','add-venue-charge'))
+                  <li class="nav-item {{ Request::segment(1) == 'create-venueCharge' ? 'active' : '' }}">
+                    <a href="{{route('create-venueCharge')}}" class="nav-link">
+                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                        <span class="sidebar-text">Create Venue Charge</span>
+                    </a>
+                  </li>
+                  @endif --}}
+                  @if (Gate::allows('permission','view-venue-charge'))
+                  <li class="nav-item {{ Request::segment(1) == 'venueCharge' ? 'active' : '' }}">
+                    <a href="{{route('venueCharge')}}" class="nav-link">
+                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                        <span class="sidebar-text">Venue Charge List</span>
+                    </a>
+                  </li> 
+                  @endif  
+                  @if (Gate::allows('permission','view-campus'))
                   <li class="nav-item {{ Request::segment(1) == 'campus' ? 'active' : '' }}">
                     <a href="{{route('campus')}}" class="nav-link">
                         <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                         <span class="sidebar-text">Campus List</span>
                     </a>
                   </li>
+                  @endif
+                  @if (Gate::allows('permission','view-venue-type'))
                   <li class="nav-item {{ Request::segment(1) == 'venueType' ? 'active' : '' }}">
                     <a href="{{route('venueType')}}" class="nav-link">
                         <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                         <span class="sidebar-text">Venue Type List</span>
                     </a>
                   </li>
+                  @endif
                   @if (Gate::allows('permission','add-venue'))
                     <li class="nav-item {{ Request::segment(1) == 'create-venues' ? 'active' : '' }}">
                         <a href="{{route('create-venues')}}" class="nav-link">
@@ -214,7 +234,7 @@
                   @endif
                 </ul>
                 <ul class="flex-column nav">
-                  @if (Gate::allows('permission','add-venue-type'))
+                  @if (Gate::allows('permission','add-venue-area'))
                     <li class="nav-item {{ Request::segment(1) == 'create-venue-areas' ? 'active' : '' }}">
                         <a href="{{route('create-venue-areas')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -222,7 +242,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-venue-type-list'))
+                  @if (Gate::allows('permission','view-venue-area-list'))
                     <li class="nav-item {{ Request::segment(1) == 'venue-areas' ? 'active' : '' }}">
                         <a href="{{route('venue-areas')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>

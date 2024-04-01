@@ -42,7 +42,7 @@ class PermissionsTableSeeder extends Seeder
             ['id' => 17,'uuid' => Str::uuid(),'name' => 'add-venue-type','display_name'=>'add-venue-type','description'=>'add venue type'],
             ['id' => 18,'uuid' => Str::uuid(),'name' => 'edit-venue-type','display_name'=>'edit-venue-type','description'=>'edit venue type'],
             ['id' => 19,'uuid' => Str::uuid(),'name' => 'delete-venue-type','display_name'=>'delete-venue-type','description'=>'delete venue type'],
-            ['id' => 20,'uuid' => Str::uuid(),'name' => 'view-venue-type-list','display_name'=>'view-venue-type-list','description'=>'view venue type list'],
+            ['id' => 20,'uuid' => Str::uuid(),'name' => 'view-venue-type','display_name'=>'view-venue-type-list','description'=>'view venue type list'],
 
             // Venue permissions
             ['id' => 21,'uuid' => Str::uuid(),'name' => 'manage-venue','display_name'=>'manage-venue','description'=>'manage venue'],
@@ -126,6 +126,15 @@ class PermissionsTableSeeder extends Seeder
 
             // Confirm facilitator availability
             ['id' => 73,'uuid' => Str::uuid(),'name' => 'confirm-facilitator-availability','display_name'=>'confirm-facilitator-availability','description'=>'confirm facilitator availability'],
+            ['id' => 74,'uuid' => Str::uuid(),'name' => 'view-venue-area-list','display_name'=>'view-venue-area-list','description'=>'view venue area list'],
+            ['id' => 75,'uuid' => Str::uuid(),'name' => 'add-venue-area','display_name'=>'add-venue-area','description'=>'add venue area'],
+            ['id' => 76,'uuid' => Str::uuid(),'name' => 'edit-venue-area','display_name'=>'edit-venue-area','description'=>'edit venue area'],
+            ['id' => 77,'uuid' => Str::uuid(),'name' => 'view-campus','display_name'=>'view-campus','description'=>'view campus'],
+            ['id' => 78,'uuid' => Str::uuid(),'name' => 'add-campus','display_name'=>'add-campus','description'=>'add campus'],
+            ['id' => 79,'uuid' => Str::uuid(),'name' => 'edit-campus','display_name'=>'edit-campus','description'=>'edit campus'],
+            ['id' => 80,'uuid' => Str::uuid(),'name' => 'view-venue-charge','display_name'=>'view-venue-charge','description'=>'view venue charge'],
+            ['id' => 81,'uuid' => Str::uuid(),'name' => 'add-venue-charge','display_name'=>'add-venue-charge','description'=>'add venue charge'],
+            ['id' => 82,'uuid' => Str::uuid(),'name' => 'edit-venue-charge','display_name'=>'edit-venue-charge','description'=>'edit venue charge'],
         ];
 
         foreach ($permissions as &$permission) {

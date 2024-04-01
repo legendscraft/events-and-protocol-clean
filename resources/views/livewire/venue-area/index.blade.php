@@ -112,7 +112,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-venue-type'))  
+                                        @if (Gate::allows('permission','edit-venue-area'))  
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('edit-venue-areas', $venueArea->id) }}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
