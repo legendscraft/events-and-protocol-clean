@@ -103,7 +103,7 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <label for="purpose">1. Select Campus</label>
-                                                    <select class="form-control mt-1" id="event_type">
+                                                    <select class="form-control mt-1" id="campus">
                                                         <option selected value="">Select...</option>
                                                         @foreach($campuses as $campus)
                                                             <option data-location="{{$campus->id}}" value="{{$campus->id}}">
@@ -111,10 +111,14 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
+                                                    <small class="small text-danger" id="campus_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
                                                     <label for="purpose">2. Select Venue Type</label>
                                                     <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                    </select>
+                                                    {{--<select class="form-control mt-1" id="event_type">
                                                         <option selected value="">Select...</option>
                                                         @foreach($venueTypes as $venueType)
                                                             @foreach($venueType->venueTypes as $venue_type)
@@ -123,24 +127,43 @@
                                                                 </option>
                                                             @endforeach
                                                         @endforeach
-                                                    </select>
+                                                    </select>--}}
                                                 </div>
                                             </div>
 
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">3. Select Event Type</label>
-                                                    <select class="form-control mt-1" id="event_type">
+                                                    <label for="purpose">3. Select Venue Area</label>
+                                                    <select class="form-control mt-1" id="venue_area">
                                                         <option selected value="">Select...</option>
-                                                        @foreach($eventTypes as $eventType)
-                                                            <option data-location="{{$eventType->id}}" value="{{$eventType->id}}">
-                                                                {{$eventType->name}}
+                                                        @foreach($venueAreas as $venueArea)
+                                                            <option data-location="{{$venueArea->id}}" value="{{$venueArea->id}}">
+                                                                {{$venueArea->name}}
                                                             </option>
                                                         @endforeach
                                                     </select>
+                                                    <small class="small text-danger" id="venue_area_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">4. Select Event Category</label>
+                                                    <label for="purpose">4. Select Venue</label>
+                                                    <select class="form-control mt-1" id="venue">
+                                                        <option selected value="">Select...</option>
+                                                    </select>
+                                                    <small class="small text-danger" id="venue_feedback" style="display: none;"></small>
+                                                    {{--<select class="form-control mt-1" id="venue">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($venues as $venue)
+                                                            <option data-location="{{$venue->id}}" value="{{$venue->id}}">
+                                                                {{$venue->name.' | Capacity'.$venue->capacity}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>--}}
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">5. Select Event Category</label>
                                                     <select class="form-control mt-1" id="event_category">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventCategories as $eventCategory)
@@ -149,42 +172,32 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
+                                                    <small class="small text-danger" id="event_category_feedback" style="display: none;"></small>
                                                 </div>
-                                            </div>
-
-                                            <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">5. Select Venue Area</label>
-                                                    <select class="form-control mt-1" id="event_type">
+                                                    <label for="purpose">6. Select Event Subcategory</label>
+                                                    <select class="form-control mt-1" id="event_sub_category">
                                                         <option selected value="">Select...</option>
-                                                        @foreach($venueAreas as $venueArea)
-                                                            <option data-location="{{$venueArea->id}}" value="{{$venueArea->id}}">
-                                                                {{$venueArea->name}}
-                                                            </option>
-                                                        @endforeach
                                                     </select>
-                                                </div>
-                                                <div class="col-md-6 mb-1">
-                                                    <label for="purpose">6. Select Venue</label>
-                                                    <select class="form-control mt-1" id="event_category">
-                                                        <option selected value="">Select...</option>
-                                                        @foreach($venues as $venue)
-                                                            <option data-location="{{$venue->id}}" value="{{$venue->id}}">
-                                                                {{$venue->name.' | Capacity'.$venue->capacity}}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-
-                                            <div class="row mb-3 mt-3">
-                                                <div class="col-md-6 mb-1">
-                                                    <label for="purpose">7. Select Event Subcategory</label>
-                                                    <select class="form-control mt-1" id="event_type">
+                                                    {{--<select class="form-control mt-1" id="event_sub_category">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventSubCategories as $eventSubCategorie)
                                                             <option data-location="{{$eventSubCategorie->id}}" value="{{$eventSubCategorie->id}}">
                                                                 {{$eventSubCategorie->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>--}}
+                                                </div>
+                                            </div>
+
+                                            <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="purpose">7. Select Event Type</label>
+                                                    <select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($eventTypes as $eventType)
+                                                            <option data-location="{{$eventType->id}}" value="{{$eventType->id}}">
+                                                                {{$eventType->name}}
                                                             </option>
                                                         @endforeach
                                                     </select>
@@ -363,6 +376,138 @@
     <script src="/assets/plugins/full-calendar/js/moment.min.js"></script>
     <script src="/assets/plugins/full-calendar/js/fullcalendar.js"></script>
     <script src="/assets/plugins/full-calendar/js/toastr.min.js"></script>
+    {{-- Select child based on the selected parent --}}
+    <script>
+        document.getElementById('campus').addEventListener('change', function() {
+            var selectedCampus = this.options[this.selectedIndex].getAttribute('data-location');
+            fetchChildren(selectedCampus, 1);
+        });
+
+        document.getElementById('venue_area').addEventListener('change', function() {
+            var selectedCampus = this.options[this.selectedIndex].getAttribute('data-location');
+            fetchChildren(selectedCampus, 2);
+        });
+
+        document.getElementById('event_category').addEventListener('change', function() {
+            var selectedCampus = this.options[this.selectedIndex].getAttribute('data-location');
+            fetchChildren(selectedCampus, 3);
+        });
+
+        function fetchChildren(parent, type){
+            $.ajax({
+                url: '/fetch-children',
+                type: 'POST',
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    parent: parent,
+                    type: type,
+                },
+                success: function(response) {
+                    // Handle the responses
+                    // If the parent is a campus
+                    if(type == 1){
+                        var selectList = document.getElementById("event_type");
+                        if(response.status == 0){
+                            // Clear the existing options in the select list
+                            selectList.innerHTML = '';
+
+                            document.getElementById('campus_feedback').style.display = 'block';
+                            document.getElementById('campus_feedback').innerHTML = response.message;
+                        }else{
+                            var data = JSON.parse(response.message);
+
+                            // Clear the existing options in the select list
+                            selectList.innerHTML = '';
+
+                            data.forEach(function(item) {
+                                var option = document.createElement("option");
+                                option.value = item.id;
+                                option.text = item.name;
+                                selectList.appendChild(option);
+                            });
+                            document.getElementById('campus_feedback').style.display = 'none';
+                            document.getElementById('campus_feedback').innerHTML = '';
+                        }
+                    }
+
+                    // If the parent is a venue area
+                    if(type == 2){
+                        var selectList = document.getElementById("venue");
+                        if(response.status == 0){
+                            // Clear the existing options in the select list
+                            selectList.innerHTML = '';
+
+                            document.getElementById('venue_area_feedback').style.display = 'block';
+                            document.getElementById('venue_area_feedback').innerHTML = response.message;
+                        }else{
+                            var data = JSON.parse(response.message);
+
+                            // Clear the existing options in the select list
+                            selectList.innerHTML = '';
+
+                            data.forEach(function(item) {
+                                var option = document.createElement("option");
+                                option.value = item.id;
+                                option.text = item.name;
+                                selectList.appendChild(option);
+
+                                // Info about capacity and approval requirements
+                                var requires_approval = 'No';
+                                if(item.requires_approval == 1){
+                                    requires_approval = 'Yes';
+                                }
+                                document.getElementById('venue_feedback').style.display = 'block';
+                                document.getElementById('venue_feedback').innerHTML = 'Capacity: '+item.capacity+' | Requires Approval: '+requires_approval;
+                            });
+                            document.getElementById('venue_area_feedback').style.display = 'none';
+                            document.getElementById('venue_area_feedback').innerHTML = '';
+                        }
+                    }
+
+                    // If the parent is an event category
+                    if(type == 3){
+                        var selectList = document.getElementById("event_sub_category");
+                        if(response.status == 0){
+                            // Clear the existing options in the select list
+                            selectList.innerHTML = '';
+
+                            document.getElementById('event_category_feedback').style.display = 'block';
+                            document.getElementById('event_category_feedback').innerHTML = response.message;
+                        }else{
+                            var data = JSON.parse(response.message);
+
+                            // Clear the existing options in the select list
+                            selectList.innerHTML = '';
+
+                            data.forEach(function(item) {
+                                var option = document.createElement("option");
+                                option.value = item.id;
+                                option.text = item.name;
+                                selectList.appendChild(option);
+                            });
+                            document.getElementById('event_category_feedback').style.display = 'none';
+                            document.getElementById('event_category_feedback').innerHTML = '';
+                        }
+                    }
+
+                },
+                error: function(xhr, status, error) {
+                    // Handle errors
+                    /*console.log('Status:', status); // Log the status of the error
+                    console.log('Error:', error);   // Log the error message
+                    console.log('Response Text:', xhr.responseText); // Log the response text
+                    console.log('Response Text:', xhr.responseJSON.message); // Log the response text
+
+                    document.getElementById('feedbackDiv').style.display = 'block';
+                    document.getElementById('feedbackMessage').innerHTML = error+' : '+xhr.responseJSON.message;
+                    document.getElementById('feedbackDiv').classList.add('alert-danger');*/
+                }
+            }).done(function() {
+                //
+            });
+        }
+    </script>
+    {{-- Select child based on the selected parent --}}
     <script>
         document.getElementById('venue').addEventListener('change', function() {
             var selectedLocation = this.options[this.selectedIndex].getAttribute('data-location');
@@ -378,29 +523,29 @@
 
         });
     </script>
-<script>
-    function filterVenues() {
-        var selectedLocation = document.getElementById('venueType').value;
-        var venueDropdown = document.getElementById('venue');
-        var venueOptions = venueDropdown.getElementsByTagName('option');
+    <script>
+        function filterVenues() {
+            var selectedLocation = document.getElementById('venueType').value;
+            var venueDropdown = document.getElementById('venue');
+            var venueOptions = venueDropdown.getElementsByTagName('option');
 
-        if (selectedLocation !== '') {
-            venueDropdown.style.display = 'block';
-        } else {
-            venueDropdown.style.display = 'none';
-            return;
-        }
-
-        for (var i = 0; i < venueOptions.length; i++) {
-            var location = venueOptions[i].getAttribute('data-location');
-            if (location !== selectedLocation) {
-                venueOptions[i].style.display = 'none';
+            if (selectedLocation !== '') {
+                venueDropdown.style.display = 'block';
             } else {
-                venueOptions[i].style.display = 'block';
+                venueDropdown.style.display = 'none';
+                return;
+            }
+
+            for (var i = 0; i < venueOptions.length; i++) {
+                var location = venueOptions[i].getAttribute('data-location');
+                if (location !== selectedLocation) {
+                    venueOptions[i].style.display = 'none';
+                } else {
+                    venueOptions[i].style.display = 'block';
+                }
             }
         }
-    }
-</script>
+    </script>
     <script>
         var expanded = false;
 

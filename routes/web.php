@@ -64,6 +64,8 @@ Route::middleware('auth')->group(function () {
     # -------------------------------------- System routes --------------------------------------
     # Dashboard
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
+    // Route::post('/fetch-children', Dashboard::class,'fetchChildren');
+    Route::post('/fetch-children', [Dashboard::class, 'fetchChildren']);
     // Calendar
     # Livewire::component('calendar', Calendar::class);
     Route::get('/', function(){
@@ -144,7 +146,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/venueType', \App\Http\Livewire\VenueType\Index::class)->name('venueType');
     Route::get('/create-venueType', \App\Http\Livewire\VenueType\Create::class)->name('create-venueType');
     Route::get('/edit-venueType/{id}', \App\Http\Livewire\VenueType\Edit::class)->name('edit-venueType');
-    
+
     #Venue Charge
     Route::get('/venueCharge', \App\Http\Livewire\VenueCharge\Index::class)->name('venueCharge');
     Route::get('/create-venueCharge', \App\Http\Livewire\VenueCharge\Create::class)->name('create-venueCharge');

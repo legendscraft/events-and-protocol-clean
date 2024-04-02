@@ -184,4 +184,41 @@ class Dashboard extends Component
             'eventRequesterDepartments',
         ));
     }
+
+    public function fetchChildren(Request $request)
+    {
+        //----------------------Set the Default Time Zone
+        date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
+
+        # If selected type is campus
+        if(request()->get('type') == 1){
+            $venueTypes =  VenueType::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+            if(empty($venueTypes)){
+                return response()->json(['message' => 'There are no venue types for the selected campus', 'status' => 0],200);
+            }else{
+                return response()->json(['message' => json_encode($venueTypes), 'status' => 1],200);
+            }
+        }
+
+        # If selected type is venue area
+        if(request()->get('type') == 2){
+            $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+            if(empty($venues)){
+                return response()->json(['message' => 'There are no venues for the selected venue area', 'status' => 0],200);
+            }else{
+                return response()->json(['message' => json_encode($venues), 'status' => 1],200);
+            }
+        }
+
+        # If selected type is an event category
+        if(request()->get('type') == 3){
+            $eventSubCategories =  EventSubCategory::where(['event_category_id' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+            if(empty($eventSubCategories)){
+                return response()->json(['message' => 'There are no event sub-categories for the selected event category', 'status' => 0],200);
+            }else{
+                return response()->json(['message' => json_encode($eventSubCategories), 'status' => 1],200);
+            }
+        }
+
+    }
 }
