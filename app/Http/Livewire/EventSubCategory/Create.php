@@ -19,8 +19,6 @@ class Create extends Component
             'description' => 'required|max:255',
         ]);
 
-        $validatedData['ulid'] = (string) Str::ulid();
-
         $message = 'Failed to Create Event SubCategory';
         $alert_class = 'alert-danger';
 

@@ -40,7 +40,6 @@ class EventSubCategoriesSeeder extends Seeder
         // Insert all subcategories
         foreach ($subCategories as $subCategory) {
             EventSubCategory::create([
-                'ulid' => Ulid::generate(),
                 'event_category_id' => EventCategory::all()->random()->id,
                 'name' => $subCategory['name'],
                 'description' => $subCategory['description'],

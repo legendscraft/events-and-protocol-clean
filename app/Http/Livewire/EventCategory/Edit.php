@@ -82,7 +82,7 @@ class Edit extends Component
     public function render()
     {
         $event_categories = Create::getAllEventCategories();
-        $event_subcategories = EventSubCategory::distinct()->get(['id', 'name', 'description']);
+        $event_subcategories = EventSubCategory::orderBy('name')->distinct()->get(['id', 'name', 'description']);
         return view('livewire.event-category.edit', compact('event_categories', 'event_subcategories'));
     }
 }

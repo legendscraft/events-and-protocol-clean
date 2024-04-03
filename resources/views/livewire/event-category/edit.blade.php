@@ -56,19 +56,18 @@
                             </div>
 
                             <!-- Subcategory Selection -->
-                            <div class="form-group">
+                            <div wire:ignore class="form-group">
                                 <label for="subcategories">Subcategories</label><br>
-                            </div>
-                            <div class="border rounded p-3">
-                                @foreach($event_subcategories as $subcategory)
-                                    <div class="form-check form-check-inline">
-                                        <input class="form-check-input" type="checkbox" id="subcategory_{{ $subcategory->id }}" value="{{ $subcategory->id }}" wire:model="selectedSubcategories">
-                                        <label class="form-check-label" for="subcategory_{{ $subcategory->id }}">{{ $subcategory->name }}</label>
+                                <div class="row">
+                                    <div class="col-12">
+                                <select class="form-control" id="subcategories" multiple>
+                                    @foreach($event_subcategories as $subcategory)
+                                        <option value="{{ $subcategory->id }}">{{ $subcategory->name }}</option>
+                                    @endforeach
+                                </select>
                                     </div>
-                                @endforeach
+                                </div>
                             </div>
-                            <!-- Subcategory Selection -->
-
                             <!-- Subcategory Selection -->
 
                             <div class="form-group mt-2">
@@ -118,6 +117,14 @@
 </script>--}}
 
 <script>
+    document.addEventListener('livewire:load', function () {
+        $('#subcategories').select2({
+            theme: 'bootstrap4'
+        }).on('change', function () {
+        @this.set('selectedSubcategories', $(this).val());
+        });
+    });
+
     $(document).ready(function() {
         // Javascript method's body can be found in assets/js/demos.js
         demo.initDashboardPageCharts();

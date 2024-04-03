@@ -46,7 +46,7 @@ class Create extends Component
 
     public function render()
     {
-        $event_subcategories = EventSubCategory::all();
+        $event_subcategories = EventSubCategory::orderBy('name')->get();
         $event_categories = Create::getAllEventCategories();
         return view('livewire.event-category.create', compact('event_categories', 'event_subcategories'));
     }

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('event_items', function (Blueprint $table) {
             $table->id();
-            $table->char('ulid', 26)->unique();
+//            $table->char('ulid', 26)->unique();
             $table->unsignedBigInteger('event_id');
             $table->unsignedBigInteger('facilitator_item_id');
             $table->unsignedBigInteger('added_by');
