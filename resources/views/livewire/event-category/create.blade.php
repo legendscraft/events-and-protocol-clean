@@ -47,7 +47,7 @@
 
                             <!-- Subcategory Selection -->
                             <div wire:ignore class="form-group">
-                                <label for="subcategories">Subcategories</label><br>
+                                <label for="subcategories">Event Subcategories</label><br>
                                 <select class="form-control" id="subcategories" multiple>
                                     @foreach($event_subcategories as $subcategory)
                                         <option value="{{ $subcategory->id }}">{{ $subcategory->name }}</option>
