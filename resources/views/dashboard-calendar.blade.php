@@ -446,18 +446,20 @@
                             selectList.innerHTML = '';
 
                             data.forEach(function(item) {
-                                var option = document.createElement("option");
-                                option.value = item.id;
-                                option.text = item.name;
-                                selectList.appendChild(option);
 
                                 // Info about capacity and approval requirements
                                 var requires_approval = 'No';
                                 if(item.requires_approval == 1){
                                     requires_approval = 'Yes';
                                 }
-                                document.getElementById('venue_feedback').style.display = 'block';
-                                document.getElementById('venue_feedback').innerHTML = 'Capacity: '+item.capacity+' | Requires Approval: '+requires_approval;
+                                // document.getElementById('venue_feedback').style.display = 'block';
+                                // document.getElementById('venue_feedback').innerHTML = 'Capacity: '+item.capacity+' | Requires Approval: '+requires_approval;
+
+                                var option = document.createElement("option");
+                                option.value = item.id;
+                                // option.text = item.name;
+                                option.text = item.name+ ' | Capacity: ' +item.capacity+' | Requires Approval: '+requires_approval;
+                                selectList.appendChild(option);
                             });
                             document.getElementById('venue_area_feedback').style.display = 'none';
                             document.getElementById('venue_area_feedback').innerHTML = '';
