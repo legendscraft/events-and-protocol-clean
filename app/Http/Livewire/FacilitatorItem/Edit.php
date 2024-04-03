@@ -15,9 +15,8 @@ class Edit extends Component
 
     public $facilitator_item;
     public $name;
-    public $units;
+    // public $charges;
     public $description;
-    public $active;
     public $facilitators;
     public $facilitator_id;
 
@@ -29,9 +28,8 @@ class Edit extends Component
 
         $this->facilitator_item = FacilitatorItem::find($id);
         $this->name = $this->facilitator_item->name;
-        $this->units = $this->facilitator_item->units;
+        // $this->charges = $this->facilitator_item->charges;
         $this->description = $this->facilitator_item->description;
-        $this->active = $this->facilitator_item->active;
         $this->facilitators = Facilitator::where('active',1)->get();
         # $this->facilitators = Facilitator::all();
         $this->facilitator_id = $this->facilitator_item->facilitator_id;
@@ -46,23 +44,15 @@ class Edit extends Component
         $validatedData = $this->validate([
             'facilitator_id' => 'required',
             'name' => 'required|min:1|max:255',
-            'units' => 'max:255',
+            // 'charges' => 'max:255',
             'description' => 'nullable',
         ]);
-
-        if ($this->active) {
-            $validatedData['active'] = 1;
-        } else {
-            $validatedData['active'] = 0;
-        }
 
         $updateArray = [
             'facilitator_id' => $validatedData['facilitator_id'],
             'name' => $validatedData['name'],
-            'units' => $validatedData['units'],
+            // 'charges' => $validatedData['charges'],
             'description' => $validatedData['description'],
-            'created_by' => auth()->user()->id,
-            'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 
@@ -93,7 +83,7 @@ class Edit extends Component
 
     public function render(): \Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
-        $facilitatorItems = Create::getAllFacilitatorItems();
-        return view('livewire.facilitator-item.edit', compact('facilitatorItems'));
+        // $facilitatorItems = Create::getAllFacilitatorItems();
+        return view('livewire.facilitator-item.edit');
     }
 }

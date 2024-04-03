@@ -23,6 +23,6 @@ class Index extends Component
 
     public static function getAllfacilitators()
     {
-        return \App\Models\Facilitator::leftJoin('users', 'users.id', '=', 'facilitators.created_by') ->get(['facilitators.*','users.other_names']);
+        return \App\Models\Facilitator::all();
     }
 }

@@ -2,21 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\FacilitatorItemCharge;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class FacilitatorItem extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name',
-        'active',
-        'description',
-        'created_by',
+        'ulid',
         'facilitator_id',
-        'units',
-        'created_at',
-        'updated_at',
+        'name',
+        'description',
+        // 'charges',
     ];
 
     public function facilitator()
@@ -28,9 +26,8 @@ class FacilitatorItem extends Model
     {
         return $this->belongsTo('App\Models\User', "created_by", "id");
     }
-    // public function events()
-    // {
-    //     return $this->belongsToMany(Event::class, 'temporary_event_facilitator_items', 'facilitator_item_id', 'event_id')
-    //                 ->withPivot('requested_units');
-    // }
+    public function facilitatorItemCharges()
+    {
+        return $this->hasMany(FacilitatorItemCharge::class, 'facilitator_item_id', 'id');
+    }
 }

@@ -135,6 +135,9 @@ class PermissionsTableSeeder extends Seeder
             ['id' => 80,'uuid' => Str::uuid(),'name' => 'view-venue-charge','display_name'=>'view-venue-charge','description'=>'view venue charge'],
             ['id' => 81,'uuid' => Str::uuid(),'name' => 'add-venue-charge','display_name'=>'add-venue-charge','description'=>'add venue charge'],
             ['id' => 82,'uuid' => Str::uuid(),'name' => 'edit-venue-charge','display_name'=>'edit-venue-charge','description'=>'edit venue charge'],
+            ['id' => 83,'uuid' => Str::uuid(),'name' => 'view-facilitation-item-charge-list','display_name'=>'view-facilitation-item-charge-list','description'=>'view-facilitation item charge list'],
+            ['id' => 84,'uuid' => Str::uuid(),'name' => 'create-facilitation-item-charge','display_name'=>'create-facilitation-item-charge','description'=>'create facilitation item charge'],
+            ['id' => 85,'uuid' => Str::uuid(),'name' => 'edit-facilitation-item-charge','display_name'=>'edit-facilitation-item-charge','description'=>'edit facilitation item charge'],
         ];
 
         foreach ($permissions as &$permission) {

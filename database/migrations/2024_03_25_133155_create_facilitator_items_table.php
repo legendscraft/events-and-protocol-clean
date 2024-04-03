@@ -17,7 +17,7 @@ return new class extends Migration
             $table->ulid('ulid')->unique();
             $table->string('name')->nullable();
             $table->text('description')->nullable();
-            $table->decimal('charges', 10, 2)->nullable(); 
+            // $table->decimal('charges', 10, 2)->nullable(); 
             $table->timestamps();
             $table->foreign('facilitator_id')->references('id')->on('facilitators');
         });

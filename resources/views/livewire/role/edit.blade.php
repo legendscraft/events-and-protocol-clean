@@ -38,7 +38,7 @@
     </div>
 
     <div class="row" style="margin-left:10px; width:99%">
-        <div class="col-12 col-sm-6 col-xl-12 mb-4">
+        <div class="col-12 col-xl-12 mb-6">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -59,7 +59,7 @@
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             
-                            <div wire:ignore class="form-group">
+                            <div wire:ignore class="form-group" style="overflow-x: auto;">
                                 <label for="permissions">Permissions</label>
                                 <select class="form-control" id="permissions" multiple wire:model="selectedPermissions">
                                     @foreach($permissions as $permission)
@@ -67,7 +67,8 @@
                                     @endforeach
                                 </select>
                                 @error('selectedPermissions') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>                            
+                            </div>
+                            
 
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Department</button>--}}

@@ -2,15 +2,16 @@
 
 namespace App\Http\Livewire\FacilitatorItem;
 
+use Livewire\Component;
 use App\Models\Facilitator;
 use App\Models\FacilitatorItem;
-use Livewire\Component;
+use Symfony\Component\Uid\Ulid;
 
 class Create extends Component
 {
 
     public $name;
-    public $units;
+    public $charges;
     public $description;
     public $facilitators;
     public $facilitator_id;
@@ -28,11 +29,11 @@ class Create extends Component
         $validatedData = $this->validate([
             'facilitator_id' => 'required',
             'name' => 'required|min:1|max:255',
-            'units' => 'max:255',
+            // 'charges' => 'max:255',
             'description' => 'nullable',
         ]);
 
-        $validatedData['created_by'] = auth()->user()->id;
+        $validatedData['ulid'] = Ulid::generate();
 
         # $facilitatorItem = FacilitatorItem::create($validatedData);
         // Attach the selected facilitator to the facilitator item
@@ -52,21 +53,21 @@ class Create extends Component
         return redirect('facilitator-item');
     }
 
-    public static function getAllFacilitatorItems()
-    {
-        $activeFacilitatorsItem = FacilitatorItem::where('active', 1)->count();
-        $inactiveFacilitatorsItem = FacilitatorItem::where( 'active','=',0)->count();
-        $facilitators_item['Active_Facilitator_items'] = $activeFacilitatorsItem;
-        $facilitators_item['Inactive_Facilitator_items'] = $inactiveFacilitatorsItem;
+    // public static function getAllFacilitatorItems()
+    // {
+    //     $activeFacilitatorsItem = FacilitatorItem::where('active', 1)->count();
+    //     $inactiveFacilitatorsItem = FacilitatorItem::where( 'active','=',0)->count();
+    //     $facilitators_item['Active_Facilitator_items'] = $activeFacilitatorsItem;
+    //     $facilitators_item['Inactive_Facilitator_items'] = $inactiveFacilitatorsItem;
 
-        return json_encode($facilitators_item);
-    }
+    //     return json_encode($facilitators_item);
+    // }
 
     public function render()
     {
         # $this->facilitators = Facilitator::all();
         $this->facilitators = Facilitator::where('active',1)->get();
-        $facilitatorItems = Create::getAllFacilitatorItems();
-        return view('livewire.facilitator-item.create',compact('facilitatorItems'));
+        // $facilitatorItems = Create::getAllFacilitatorItems();
+        return view('livewire.facilitator-item.create');
     }
 }

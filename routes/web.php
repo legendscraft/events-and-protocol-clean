@@ -109,10 +109,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/facilitator', \App\Http\Livewire\Facilitator\Index::class)->name('facilitator');
     Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');
     Route::get('/edit-facilitator/{id}', \App\Http\Livewire\Facilitator\Edit::class)->name('edit-facilitator');
+    
     # Facilitator Item
     Route::get('/facilitator-item', \App\Http\Livewire\FacilitatorItem\Index::class)->name('facilitator-item');
     Route::get('/create-facilitator-item', \App\Http\Livewire\FacilitatorItem\Create::class)->name('create-facilitator-item');
     Route::get('/edit-facilitator-item/{id}', \App\Http\Livewire\FacilitatorItem\Edit::class)->name('edit-facilitator-item');
+
+    # Facilitator Item Charges
+    Route::get('/facilitator-item-charge', \App\Http\Livewire\FacilitatorItemCharges\Index::class)->name('facilitator-item-charge');
+    Route::get('/create-facilitator-item-charge', \App\Http\Livewire\FacilitatorItemCharges\Create::class)->name('create-facilitator-item-charge');
+    Route::get('/edit-facilitator-item-charge/{id}', \App\Http\Livewire\FacilitatorItemCharges\Edit::class)->name('edit-facilitator-item-charge');
 
     # Users
     Route::get('/users', \App\Http\Livewire\User\Index::class)->name('users');

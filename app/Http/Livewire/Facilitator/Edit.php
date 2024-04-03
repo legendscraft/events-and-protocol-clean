@@ -14,9 +14,7 @@ class Edit extends Component
 {
     public $facilitator;
     public $name;
-    public $email;
     public $description;
-    public $contact_person;
     public $active;
 
     public function mount($id)
@@ -27,8 +25,6 @@ class Edit extends Component
 
         $this->facilitator = Facilitator::find($id);
         $this->name = $this->facilitator->name;
-        $this->email = $this->facilitator->email;
-        $this->contact_person = $this->facilitator->contact_person;
         $this->description = $this->facilitator->description;
         $this->active = $this->facilitator->active;
     }
@@ -40,8 +36,6 @@ class Edit extends Component
 
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
-            'email' => 'max:255',
-            'contact_person' => 'required|max:255',
             'description' => 'max:255|nullable'
         ]);
 
@@ -53,10 +47,7 @@ class Edit extends Component
 
         $updateArray = array(
             'name' => $validatedData['name'],
-            'email' => $validatedData['email'],
             'description' => $validatedData['description'],
-            'contact_person' => $validatedData['contact_person'],
-            'created_by' => auth()->user()->id,
             'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         );
@@ -82,7 +73,6 @@ class Edit extends Component
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
         $facilitators = Create::getAllfacilitators();
-        $users = User::where('active',1)->with('departments')->get();
-        return view('livewire.facilitator.edit',compact('facilitators','users'));
+        return view('livewire.facilitator.edit',compact('facilitators'));
     }
 }

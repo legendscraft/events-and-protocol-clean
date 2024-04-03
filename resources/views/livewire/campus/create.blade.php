@@ -52,7 +52,7 @@
                                         <option value="1">Active</option>
                                         <option value="0">Inactive</option>
                                 </select>
-                                @error('venue_area_id') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                         
                             <div class="mt-3">

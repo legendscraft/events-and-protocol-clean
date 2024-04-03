@@ -34,7 +34,7 @@
     </div>
 
     <div class="row" style="margin-left:10px;">
-        <div class="col-12 col-sm-6 col-xl-4 mb-4">
+        <div class="col-12 col-sm-12 col-xl-12 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -52,16 +52,9 @@
                             </div>
 
                             <div class="form-group mt-2">
-                                <label for="name">Facilitator Item Name *</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. Salad" wire:model="name">
+                                <label for="name">Facilitator Package Name *</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g. Salad Package" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="form-group mt-2">
-                                <label for="units">Units</label>
-                                <small class="text-info">- Number only (decimals are also accepted)</small>
-                                <input type="number" class="form-control" id="units" placeholder="E.g. 25" wire:model="units" min="1">
-                                @error('units') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
 
@@ -80,7 +73,7 @@
             </div>
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-7 mb-4">
+        {{-- <div class="col-12 col-sm-6 col-xl-7 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -90,13 +83,13 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
     </div>
 </div>
 
 
-<script>
+{{-- <script>
     $(document).ready(function() {
         // Javascript method's body can be found in assets/js/demos.js
         demo.initDashboardPageCharts();
@@ -157,4 +150,4 @@
         })
     });
 </script>
-
+ --}}

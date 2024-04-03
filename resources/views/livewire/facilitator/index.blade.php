@@ -48,10 +48,8 @@
                     <tr>
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Facilitator Name</th>
-                        <th class="border-0">Facilitator Email</th>
                         <th class="border-0">Facilitator Description</th>
                         <th class="border-0">Date Created/Updated</th>
-                        <th class="border-0">Created/Updated By</th>
                         <th class="border-0">Active/Inactive</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -75,31 +73,12 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitator->email}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{$facilitator->description}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($facilitator->created_at))}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div>
-                                        @if(is_null($facilitator->created_by))
-                                            <span class="h6">
-                                            <i class="fa fa-cog" aria-hidden="true"></i>
-                                            System
-                                        </span>
-                                        @else
-                                            <span class="h6">{{$facilitator->other_names}}</span>
-                                        @endif
-                                    </div>
                                 </a>
                             </td>
                             <td class="border-0">

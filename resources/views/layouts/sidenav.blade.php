@@ -310,6 +310,22 @@
                         </a>
                     </li>
                   @endif
+                  @if (Gate::allows('permission','view-facilitation-item-charge-list'))
+                    <li class="nav-item {{ Request::segment(1) == 'facilitator-item-charge' ? 'active' : '' }}">
+                        <a href="{{route('facilitator-item-charge')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Facilitators Item Charges</span>
+                        </a>
+                    </li>
+                  @endif
+                  {{-- @if (Gate::allows('permission','cre-facilitation-item-charge-list'))
+                    <li class="nav-item {{ Request::segment(1) == 'facilitator-item-charge' ? 'active' : '' }}">
+                        <a href="{{route('facilitator-item-charge')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Facilitators Item List</span>
+                        </a>
+                    </li>
+                  @endif --}}
                     <!-- End Facilitator Item Section -->
                 </ul>
             </div>

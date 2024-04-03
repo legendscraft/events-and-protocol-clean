@@ -2,16 +2,16 @@
 
 namespace App\Http\Livewire\Facilitator;
 
-use App\Models\Facilitator;
 use App\Models\User;
 use Livewire\Component;
+use App\Models\Facilitator;
+use Symfony\Component\Uid\Ulid;
 
 class Create extends Component
 {
     public $name;
-    public $email;
     public $description;
-    public $contact_person;
+    public $active;
 
     public function mount()
     {
@@ -25,13 +25,11 @@ class Create extends Component
     {
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
-            // 'email' => 'required|unique:facilitators|max:255',
-            'email' => 'max:255',
-            'contact_person' => 'required|max:255',
-            'description' => 'max:255|nullable'
+            'description' => 'max:255|nullable',
+            'active' => 'required',
         ]);
 
-        $validatedData['created_by'] = auth()->user()->id;
+        $validatedData['ulid'] = Ulid::generate();
 
         $message = 'Failed to Create facilitator';
         $alert_class = 'alert-danger';
@@ -50,14 +48,7 @@ class Create extends Component
     public function render()
     {
         $facilitators = Create::getAllFacilitators();
-        $users = User::where('active',1)->with('departments')->get();
-        /*foreach($users as $user) {
-            foreach($user->departments as $departments){
-                echo $user->last_name.' : '.$departments->dept_abbr;
-            }
-        }
-        dd($users);*/
-        return view('livewire.facilitator.create' ,compact('facilitators','users'));
+        return view('livewire.facilitator.create' ,compact('facilitators'));
     }
 
     public static function getAllFacilitators()

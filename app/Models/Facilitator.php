@@ -13,19 +13,20 @@ class Facilitator extends Model
 
     # protected $guarded = ['id'];
     protected $fillable = [
+        'ulid',
         'name',
-        'email',
-        'contact_person',
         'description',
         'active',
-        'created_by',
-        'created_at',
-        'updated_at',
     ];
 
     public function facilitatorItems()
     {
         return $this->hasMany(FacilitatorItem::class);
+    }
+    
+    public function facilitatorItemCharge()
+    {
+        return $this->belongsToMany(FacilitatorItem::class);
     }
 
 }

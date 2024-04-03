@@ -48,12 +48,10 @@
                     <tr>
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Facilitator</th>
-                        <th class="border-0">Facilitator Item Name</th>
-                        <th class="border-0">Facilitator Item Units</th>
-                        <th class="border-0">Facilitator Item Description</th>
+                        <th class="border-0">Facilitator Package Name</th>
+                        <th class="border-0">Facilitator Package Description</th>
+                        <th class="border-0">Facilitator Package Charge</th>
                         <th class="border-0">Date Created/Updated</th>
-                        <th class="border-0">Created/Updated By</th>
-                        <th class="border-0">Active/Inactive</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
                     </thead>
@@ -72,7 +70,7 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
-                                    <div><span class="h6">{{$facilitatorItem->facilitator->name}}</span></div>
+                                    <div><span class="h6">{{$facilitatorItem->facilitator_name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -82,41 +80,14 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitatorItem->units}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{$facilitatorItem->description}}</span></div>
                                 </a>
                             </td>
+
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($facilitatorItem->created_at))}}</span></div>
                                 </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div>
-                                        @if(is_null($facilitatorItem->created_by))
-                                            <span class="h6">
-                                                <i class="fa fa-cog" aria-hidden="true"></i>
-                                                System
-                                            </span>
-                                        @else
-                                            <span class="h6">{{$facilitatorItem->user->username}}</span>
-                                        @endif
-                                    </div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <div class="d-flex align-items-center">
-                                    @if($facilitatorItem->active == 1)
-                                        <span class="h6 text-success">Active</span>
-                                    @else
-                                        <span class="h6 text-danger">Inactive</span>
-                                    @endif
-                                </div>
                             </td>
                             <td class="border-0">
                                 <div class="btn-group">

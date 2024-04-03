@@ -38,7 +38,7 @@
     </div>
 
     <div class="row" style="margin-left:10px;">
-        <div class="col-12 col-sm-6 col-xl-4 mb-4">
+        <div class="col-12 col-sm-6 col-xl-12 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -56,37 +56,16 @@
                             </div>
 
                             <div class="form-group mt-2">
-                                <label for="name">Facilitator Item Name</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. Small Bitings" wire:model="name">
+                                <label for="name">Facilitator Package Name *</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g. Salad Package" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
-                            <div class="form-group mt-2">
-                                <label for="units">Units</label>
-                                <input type="number" class="form-control" id="units" placeholder="E.g. 25" wire:model="units" min="0">
-                                @error('units') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
 
                             <div class="form-group mt-2">
                                 <label for="description">Description</label>
-                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Your Order" wire:model="description"></textarea>
+                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Item Description here" wire:model="description"></textarea>
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="form-group mt-2">
-                                <div class="mb-3">
-                                    <span class="h6 fw-bold">Active/Inactive</span>
-                                </div>
-                                <div class="form-check form-switch">
-                                    @if($this->active == 1)
-                                        <input class="form-check-input" wire:model="active" value="0" type="checkbox" id="flexSwitchCheckChecked" checked>
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Deactivate?</label>
-                                    @else
-                                        <input class="form-check-input" wire:model="active" value="1" type="checkbox" id="flexSwitchCheckChecked">
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Activate?</label>
-                                    @endif
-                                    @error('active') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
                             </div>
 
                             <div class="mt-3">
@@ -99,7 +78,7 @@
             </div>
         </div>
 
-        <div class="col-12 col-sm-6 col-xl-7 mb-4">
+        {{-- <div class="col-12 col-sm-6 col-xl-7 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -109,7 +88,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
     </div>
 </div>
@@ -122,7 +101,7 @@
     })
 </script>--}}
 
-<script>
+{{-- <script>
     $(document).ready(function() {
         // Javascript method's body can be found in assets/js/demos.js
         demo.initDashboardPageCharts();
@@ -185,4 +164,4 @@
             options: donutOptions
         })
     }
-</script>
+</script> --}}

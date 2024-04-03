@@ -44,50 +44,25 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="update" autocomplete="off">
                             <div class="form-group mt-2">
-                                <label for="name">Facilitator Name</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. Cafeteria" wire:model="name">
+                                <label for="name">Facilitator name</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g. cafeteria" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-group mt-2">
-                                <label for="contact_person">Contact Person *</label>
-                                <select class="form-control" id="contact_person" wire:model="contact_person">
-                                    <option selected value="">Select...</option>
-                                    @foreach($users as $user)
-                                        @foreach($user->departments as $department)
-                                            <option value="{{$user->id}}">{{$user->last_name.' '.$user->other_names.' : '.$department->dept_abbr}}</option>
-                                        @endforeach
-                                    @endforeach
-                                </select>
-                                @error('contact_person') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                            </div>
-
-                            <div class="form-group mt-2">
-                                <label for="email">Facilitator or Contact Person Email</label>
-                                <input type="text" class="form-control" id="email" placeholder="E.g. cafeteria@strathmore.edu" wire:model="email">
-                                @error('email') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="form-group mt-2">
                                 <label for="description">Description</label>
-                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Your Order" wire:model="description"></textarea>
+                                <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Cafeteria ..." wire:model="description"></textarea>
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-
-                            <div class="form-group mt-2">
-                                <div class="mb-3">
-                                    <span class="h6 fw-bold">Active/Inactive</span>
-                                </div>
-                                <div class="form-group">
-                                    <select class="form-control" wire:model="active">
-                                        <option value="">Select Status</option>
+                            <div class="form-group">
+                                <label for="active">Status</label>
+                                <select class="form-control" id="status" wire:model="active">
+                                    <option value="">Select Status</option>
                                         <option value="1">Active</option>
-                                        <option value="0">Inactive </option>
-                                    </select>                            
-                                    @error('active') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            
+                                        <option value="0">Inactive</option>
+                                </select>
+                                @error('active') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div> 
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Facilitator</button>--}}
                                 <button type="button" class="btn btn-danger" wire:click="update">Edit Facilitator</button>
