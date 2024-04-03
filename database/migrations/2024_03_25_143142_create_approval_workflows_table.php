@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('approver_id');
+            $table->unsignedBigInteger('approval_level_status_id');
             $table->char('request_ulid', 26);
             $table->unsignedBigInteger('approval_level_id');
             $table->string('description')->nullable();

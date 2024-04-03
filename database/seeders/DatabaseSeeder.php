@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             ApprovalLevelStatusesSeeder::class,
             EventCategoriesSeeder::class,
             EventSubCategoriesSeeder::class,
+            EventRequestersDepartmentsTableSeeder::class,
             EventTypesSeeder::class,
         ]);
     }
