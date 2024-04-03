@@ -3,6 +3,8 @@
     <link rel="stylesheet" href="/assets/plugins/flatpickr/css/flatpickr.min.css">
     <link rel="stylesheet" href="/assets/plugins/full-calendar/css/fullcalendar.css">
     <link rel="stylesheet" href="/assets/plugins/full-calendar/css/toastr.min.css">
+    {{--Custom Select--}}
+    <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
     <style>
         .multiselect {
             /*width: 200px;*/
@@ -102,7 +104,7 @@
                                             {{--<form wire:submit.prevent="submit" autocomplete="off">--}}
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">1. Select Campus</label>
+                                                    <label for="campus">1. Select Campus</label>
                                                     <select class="form-control mt-1" id="campus">
                                                         <option selected value="">Select...</option>
                                                         @foreach($campuses as $campus)
@@ -114,7 +116,7 @@
                                                     <small class="small text-danger" id="campus_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">2. Select Venue Type</label>
+                                                    <label for="event_type">2. Select Venue Type</label>
                                                     <select class="form-control mt-1" id="event_type">
                                                         <option selected value="">Select...</option>
                                                     </select>
@@ -133,7 +135,7 @@
 
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">3. Select Venue Area</label>
+                                                    <label for="venue_area">3. Select Venue Area</label>
                                                     <select class="form-control mt-1" id="venue_area">
                                                         <option selected value="">Select...</option>
                                                         @foreach($venueAreas as $venueArea)
@@ -145,11 +147,10 @@
                                                     <small class="small text-danger" id="venue_area_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">4. Select Venue</label>
+                                                    <label for="venue">4. Select Venue</label>
                                                     <select class="form-control mt-1" id="venue">
                                                         <option selected value="">Select...</option>
                                                     </select>
-                                                    <small class="small text-danger" id="venue_feedback" style="display: none;"></small>
                                                     {{--<select class="form-control mt-1" id="venue">
                                                         <option selected value="">Select...</option>
                                                         @foreach($venues as $venue)
@@ -163,7 +164,7 @@
 
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">5. Select Event Category</label>
+                                                    <label for="event_category">5. Select Event Category</label>
                                                     <select class="form-control mt-1" id="event_category">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventCategories as $eventCategory)
@@ -175,7 +176,7 @@
                                                     <small class="small text-danger" id="event_category_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">6. Select Event Subcategory</label>
+                                                    <label for="event_sub_category">6. Select Event Subcategory</label>
                                                     <select class="form-control mt-1" id="event_sub_category">
                                                         <option selected value="">Select...</option>
                                                     </select>
@@ -192,7 +193,7 @@
 
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">7. Select Event Type</label>
+                                                    <label for="event_type">7. Select Event Type</label>
                                                     <select class="form-control mt-1" id="event_type">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventTypes as $eventType)
@@ -203,8 +204,8 @@
                                                     </select>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="purpose">8. Select Event Owning Department</label>
-                                                    <select class="form-control mt-1" id="event_type">
+                                                    <label for="event_owning_department">8. Select Event Owning Department</label>
+                                                    <select class="form-control mt-1 custom-select" id="event_owning_department">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventRequesterDepartments as $eventRequesterDepartment)
                                                             <option data-location="{{$eventRequesterDepartment->id}}" value="{{$eventRequesterDepartment->id}}">
@@ -234,14 +235,14 @@
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="vip_present">4. Has VIP</label>
+                                                    <label for="vip_present">11. Has VIP</label>
                                                     <div class="form-check">
                                                         <input class="form-check-input border-dark" {{--wire:model="vip_present"--}} type="checkbox" name="vip_present" id="vip_present" value="">
                                                         <label class="form-check-label" for="vip_present">
                                                             Tick here if this event has VIP Guests
                                                         </label>
                                                     </div>
-                                                        <small class="small text-info" id="vip_feedback"></small>
+                                                    <small class="small text-info" id="vip_feedback"></small>
                                                     @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                             </div>
@@ -254,14 +255,14 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="start_date_time">5. Event Start Date and Time *</label>
+                                                        <label for="start_date_time">12. Event Start Date and Time *</label>
                                                         <input {{--wire:model="start_date_time"--}} class="form-control border-success" id="start_date_time" type="text" placeholder="Select Date and Time" disabled>
                                                     </div>
                                                     @error('start_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="end_date_time text-danger">6. Event End Date and Time *</label>
+                                                        <label for="end_date_time text-danger">13. Event End Date and Time *</label>
                                                         <input {{--wire:model="end_date_time"--}} class="form-control border-danger" id="end_date_time" type="text" placeholder="Select Date and Time">
                                                     </div>
                                                     @error('end_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -272,14 +273,14 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="no_of_attendees">7. Number of Attendees *</label>
+                                                        <label for="no_of_attendees">14. Number of Attendees *</label>
                                                         <input {{--wire:model="no_of_attendees"--}} class="form-control" id="no_of_attendees" type="number" min="1" placeholder="No of Attendees">
                                                     </div>
                                                     @error('no_of_attendees') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
 
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="facilitator">8. Facilitator of the Event</label>
+                                                    <label for="facilitator">15. Facilitator of the Event</label>
 
                                                     {{-- ------------Multiple Select------------ --}}
                                                     <div class="multiselect form-group">
@@ -306,7 +307,7 @@
                                             <div class="row mb-3 mt-3" style="display: none;">
                                                 <div class="col-md-12 mb-1">
                                                     <div class="form-group">
-                                                        <label for="no_of_attendees">9. Facilitator Items</label>
+                                                        <label for="no_of_attendees">16. Facilitator Items</label>
                                                         <div class="ul-custom">
                                                             <ul id="listFacilitatorItems"></ul>
                                                         </div>
@@ -376,8 +377,15 @@
     <script src="/assets/plugins/full-calendar/js/moment.min.js"></script>
     <script src="/assets/plugins/full-calendar/js/fullcalendar.js"></script>
     <script src="/assets/plugins/full-calendar/js/toastr.min.js"></script>
+    {{--Custom Select--}}
+    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
     {{-- Select child based on the selected parent --}}
     <script>
+
+        $(document).ready(function() {
+            $("#event_owning_department").customselect();
+        });
+
         document.getElementById('campus').addEventListener('change', function() {
             var selectedCampus = this.options[this.selectedIndex].getAttribute('data-location');
             fetchChildren(selectedCampus, 1);
