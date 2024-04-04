@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\VenueArea;
 use App\Models\VenueCharge;
+use App\Models\VenueApproval;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -22,5 +23,15 @@ class Venue extends Model
     {
         return $this->hasMany(VenueCharge::class);
     }
+    
+    public function venueApproval()
+    {
+        return $this->hasMany(VenueApproval::class,'venue_id','id');
+    }
+    public function venueApprovals()
+    {
+        return $this->belongsToMany(User::class,'venue_approvers', 'venue_id', 'approver_id');
+    }
+
 
 }

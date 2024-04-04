@@ -250,6 +250,15 @@
                         </a>
                     </li>
                   @endif
+                  @if (Gate::allows('permission','view-venue-approval'))
+
+                  <li class="nav-item {{ Request::segment(1) == 'venueApproval' ? 'active' : '' }}">
+                    <a href="{{route('venueApproval')}}" class="nav-link">
+                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                        <span class="sidebar-text">Approve Venue</span>
+                    </a>
+                </li>
+                @endif
                 </ul>
             </div>
         </li>

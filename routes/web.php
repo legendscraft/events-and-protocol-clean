@@ -166,6 +166,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-venue-area', \App\Http\Livewire\VenueArea\Create::class)->name('create-venue-areas');
     Route::get('/edit-venues-area/{id}', \App\Http\Livewire\VenueArea\Edit::class)->name('edit-venue-areas');
 
+    #Venue Approval
+    Route::get('/venueApproval', \App\Http\Livewire\VenueApproval\Index::class)->name('venueApproval');
+    
     # Roles
     Route::get('/roles', \App\Http\Livewire\Role\Index::class)->name('roles');
     Route::get('/create-role', \App\Http\Livewire\Role\Create::class)->name('create-role');

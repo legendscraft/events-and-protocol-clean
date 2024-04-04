@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Foundation\Auth\User as Authenticatable;
+use App\Models\VenueApproval;
 use Illuminate\Notifications\Notifiable;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -50,7 +51,10 @@ class User extends Authenticatable
         return $this->belongsToMany('App\Models\Department', 'user_department')->withPivot(['user_id','department_id']);
         # return $this->belongsToMany('App\Models\Role', 'role_user')->withPivot(['user_id','role_id']);
     }
-
+    public function venueApproval()
+    {
+        return $this->hasMany(VenueApproval::class,'approver_id','id');
+    }
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'role_user');
