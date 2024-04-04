@@ -67,9 +67,10 @@ class Edit extends Component
         $alert_class = 'alert-danger';
         $event_categories = Create::getAllEventCategories();
 
-
-
         if(EventCategory::where('id',$this->event_category->id)->update($updateArray)){
+            // Update the associated subcategories
+            $this->event_category->eventSubcategories()->sync($this->selectedSubcategories);
+
             $message = 'Event Category Updated Successfully';
             $alert_class = 'alert-success';
         }

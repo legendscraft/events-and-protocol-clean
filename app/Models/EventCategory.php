@@ -17,9 +17,9 @@ class EventCategory extends Model
         'active',
     ];
 
-//    public function eventSubcategories(): BelongsToMany
-//    {
-//        return $this->belongsToMany(EventSubCategory::class, 'event_sub_categories', 'event_category_id', 'id');
-//    }
+    public function eventSubcategories(): BelongsToMany
+    {
+        return $this->belongsToMany(EventSubCategory::class);
 
+    }
 }

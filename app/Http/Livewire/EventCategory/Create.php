@@ -31,7 +31,7 @@ class Create extends Component
 
         if ($eventCategory) {
             // Attach selected subcategories with the event category
-            $eventCategory->update(['event_sub_category_id' => $this->selectedSubcategories]);
+            $eventCategory->eventSubcategories()->attach($this->selectedSubcategories);
 
             $message = 'Event Category Created Successfully';
             $alert_class = 'alert-success';
