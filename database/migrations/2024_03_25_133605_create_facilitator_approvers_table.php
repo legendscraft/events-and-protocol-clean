@@ -12,9 +12,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('facilitator_approvers', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('facilitator_id');
-            $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('approver_id');
             $table->boolean('active')->nullable();
             $table->timestamps();

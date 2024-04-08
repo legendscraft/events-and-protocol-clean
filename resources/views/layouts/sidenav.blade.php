@@ -327,15 +327,15 @@
                         </a>
                     </li>
                   @endif
-                  {{-- @if (Gate::allows('permission','cre-facilitation-item-charge-list'))
-                    <li class="nav-item {{ Request::segment(1) == 'facilitator-item-charge' ? 'active' : '' }}">
-                        <a href="{{route('facilitator-item-charge')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Facilitators Item List</span>
-                        </a>
-                    </li>
-                  @endif --}}
-                    <!-- End Facilitator Item Section -->
+                  @if (Gate::allows('permission','view-facilitator-approval'))
+
+                  <li class="nav-item {{ Request::segment(1) == 'facilitatorApproval' ? 'active' : '' }}">
+                    <a href="{{route('facilitatorApproval')}}" class="nav-link">
+                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                        <span class="sidebar-text">Approve Facilitator</span>
+                    </a>
+                </li>
+                @endif
                 </ul>
             </div>
         </li>

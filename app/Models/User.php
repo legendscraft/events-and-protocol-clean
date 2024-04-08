@@ -55,6 +55,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(VenueApproval::class,'approver_id','id');
     }
+    public function facilitatorApproval()
+    {
+        return $this->hasMany(FacilitatorApproval::class,'approver_id','id');
+    }
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'role_user');

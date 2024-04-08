@@ -28,5 +28,8 @@ class Facilitator extends Model
     {
         return $this->belongsToMany(FacilitatorItem::class);
     }
-
+    public function facilitatorApprovals()
+    {
+        return $this->belongsToMany(User::class,'facilitator_approvers', 'facilitator_id', 'approver_id');
+    }
 }

@@ -120,6 +120,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-facilitator-item-charge', \App\Http\Livewire\FacilitatorItemCharges\Create::class)->name('create-facilitator-item-charge');
     Route::get('/edit-facilitator-item-charge/{id}', \App\Http\Livewire\FacilitatorItemCharges\Edit::class)->name('edit-facilitator-item-charge');
 
+    #Facilitator Approval
+    Route::get('/faciilitatorApproval', \App\Http\Livewire\FacilitatorApproval\Index::class)->name('facilitatorApproval');
+
     # Users
     Route::get('/users', \App\Http\Livewire\User\Index::class)->name('users');
     Route::get('/create-user', \App\Http\Livewire\User\Create::class)->name('create-user');

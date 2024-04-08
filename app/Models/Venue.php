@@ -16,6 +16,9 @@ class Venue extends Model
         'ulid', 'name', 'description', 'venue_area', 'capacity', 'requires_approval', 'active'
     ];
 
+    public function events(){
+        return $this->hasMany(Event::class);
+    }
     public function VenueArea(){
         return $this->belongsTo(VenueArea::class);
     }
