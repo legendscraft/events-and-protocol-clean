@@ -19,6 +19,9 @@ return new class extends Migration
             $table->dateTime('end');
             $table->text('purpose')->nullable();
             $table->unsignedBigInteger('event_department')->nullable();
+            $table->unsignedBigInteger('venue_type')->nullable();
+            $table->unsignedBigInteger('event_sub_category')->nullable();
+            $table->integer('no_of_attendees')->nullable();
             $table->unsignedBigInteger('event_type')->nullable();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('venue')->nullable();
@@ -29,6 +32,8 @@ return new class extends Migration
             // Foreign key constraints
             $table->foreign('event_department')->references('id')->on('departments')->onDelete('set null');
             $table->foreign('event_type')->references('id')->on('event_types')->onDelete('set null');
+            $table->foreign('event_sub_category')->references('id')->on('event_sub_categories')->onDelete('set null');
+            $table->foreign('venue_type')->references('id')->on('venue_types')->onDelete('set null');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('set null');
             $table->foreign('venue')->references('id')->on('venues')->onDelete('set null');
         });
