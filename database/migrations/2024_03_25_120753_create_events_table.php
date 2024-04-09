@@ -22,6 +22,7 @@ return new class extends Migration
             $table->unsignedBigInteger('venue_type')->nullable();
             $table->unsignedBigInteger('event_sub_category')->nullable();
             $table->integer('no_of_attendees')->nullable();
+            $table->boolean('vip_present')->nullable();
             $table->unsignedBigInteger('event_type')->nullable();
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('venue')->nullable();

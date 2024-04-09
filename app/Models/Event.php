@@ -27,6 +27,7 @@ class Event extends Model
         'venue_type',
         'event_sub_category',
         'no_of_attendees',
+        'vip_present',
         'event_type',
         'user_id',
         'venue',
