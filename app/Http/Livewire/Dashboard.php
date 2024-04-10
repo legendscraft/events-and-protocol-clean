@@ -17,6 +17,7 @@ use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Symfony\Component\Uid\Ulid;
 
 class Dashboard extends Component
 {
@@ -36,7 +37,7 @@ class Dashboard extends Component
         dd($event);*/
         if($request->ajax()) {
             # $data = NewEvent::get(['id', 'title', 'start', 'end']);
-            $data = Event::get(['id', 'title', 'start', 'end']);
+            $data = Event::where('approved',1)->get(['id', 'title', 'start', 'end']);
             // dd($data);
             return response()->json($data);
         }
@@ -46,6 +47,21 @@ class Dashboard extends Component
     {
         switch ($request->type) {
             case 'add':
+                /* -----------------Begin Validation Checks----------------- */
+                if(empty($request->campus)){ return response()->json(["error" => true, "message" => "Error: Campus is a required field"]); }
+                if(empty($request->venue_type)){ return response()->json(["error" => true, "message" => "Error: Venue Type is a required field"]); }
+                if(empty($request->venue_area)){ return response()->json(["error" => true, "message" => "Error: Venue Area is a required field"]); }
+                if(empty($request->venue)){ return response()->json(["error" => true, "message" => "Error: Venue is a required field"]); }
+                if(empty($request->event_category)){ return response()->json(["error" => true, "message" => "Error: Event Category is a required field"]); }
+                if(empty($request->event_sub_category)){ return response()->json(["error" => true, "message" => "Error: Event Subcategory is a required field"]); }
+                if(empty($request->event_type)){ return response()->json(["error" => true, "message" => "Error: Event Type is a required field"]); }
+                if(empty($request->event_owning_department)){ return response()->json(["error" => true, "message" => "Error: Event Owning Department is a required field"]); }
+                if(empty($request->title)){ return response()->json(["error" => true, "message" => "Error: Event Name is a required field"]); }
+                if(empty($request->end)){ return response()->json(["error" => true, "message" => "Error: Event End Date and Time is a required field"]); }
+                if(empty($request->no_of_attendees_value)){ return response()->json(["error" => true, "message" => "Error: Please provide the number of attendees"]); }
+                if($request->no_of_attendees_value > $request->selected_venue_capacity_value){ return response()->json(["error" => true, "message" => "Error: The event attendees exceed the selected venue capacity"]); }
+                /* -----------------End Validation Checks----------------- */
+                # dd($request->vip_present);
                 $vip_present = 0;
                 if($request->vip_present){
                     $vip_present = 1;
@@ -71,16 +87,21 @@ class Dashboard extends Component
                 }
 
                 $event = Event::create([
-                    'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                    // 'uuid' => (string) \Illuminate\Support\Str::uuid(),
+                    'ulid' => Ulid::generate(),
                     'title' => $request->title,
-                    'purpose' => $request->purpose,
-                    'vip_present' => $vip_present,
                     'start' => Carbon::parse($request->start),
                     'end' => Carbon::parse($request->end),
-                    'no_of_attendees' => $request->no_of_attendees,
+                    'purpose' => $request->purpose,
+                    'event_department' => $request->event_owning_department,
+                    'venue_type' => $request->venue_type,
+                    'event_sub_category' => $request->event_sub_category,
+                    'no_of_attendees' => $request->no_of_attendees_value,
+                    'vip_present' => $vip_present,
+                    'event_type' => $request->event_type,
+                    'user_id' => auth()->user()->id,
                     'venue' => $request->venue,
-                    'external_venue_details' => $request->externalVenueDetails,
-                    'created_by' => auth()->user()->id,
+                    // 'external_venue_details' => $request->externalVenueDetails,
                 ]);
 
                 # session()->forget('registeredFacilitator');
@@ -91,7 +112,7 @@ class Dashboard extends Component
 
                 if(!empty($registeredFacilitators)){
                     foreach ($registeredFacilitators as $registeredFacilitator){
-                        DB::table('event_facilitator')->insert([
+                        DB::table('event_facilitators')->insert([
                             [
                                 'event_id' => $event->id,
                                 'facilitator_id' => $registeredFacilitator,

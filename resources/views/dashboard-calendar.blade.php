@@ -27,12 +27,17 @@
         #checkboxes {
             display: none;
             border: 1px #dadada solid;
+            /* For the facilitators select list */
+            height: 30% !important;
+            overflow-y: scroll !important;
+            /* For the facilitators select list */
         }
         #checkboxes label {
             display: block;
         }
         #checkboxes label:hover {
-            background-color: #1e90ff;
+            color: #FFFFFF;
+            background-color: #cba052;
         }
     </style>
 
@@ -102,9 +107,10 @@
                                         @if($venues->isEmpty()) <p class="text-center h4 text-danger">Please add a venue first to proceed</p> @endif
                                         <div class="chart-area" id="eventDiv" @if($venues->isEmpty()) style="display: none !important;" @endif>
                                             {{--<form wire:submit.prevent="submit" autocomplete="off">--}}
+                                            <div role="separator" class="dropdown-divider my-1 border border-1 border-danger"></div>
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="campus">1. Select Campus</label>
+                                                    <label for="campus">1. Select Campus *</label>
                                                     <select class="form-control mt-1" id="campus">
                                                         <option selected value="">Select...</option>
                                                         @foreach($campuses as $campus)
@@ -116,10 +122,11 @@
                                                     <small class="small text-danger" id="campus_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_type">2. Select Venue Type</label>
-                                                    <select class="form-control mt-1" id="event_type">
+                                                    <label for="venue_type">2. Select Venue Type *</label>
+                                                    <select class="form-control mt-1" id="venue_type">
                                                         <option selected value="">Select...</option>
                                                     </select>
+                                                    <small class="small text-info">Subject to the selected campus</small>
                                                     {{--<select class="form-control mt-1" id="event_type">
                                                         <option selected value="">Select...</option>
                                                         @foreach($venueTypes as $venueType)
@@ -133,9 +140,11 @@
                                                 </div>
                                             </div>
 
+                                            <div role="separator" class="dropdown-divider border-2 border-warning"></div>
+
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="venue_area">3. Select Venue Area</label>
+                                                    <label for="venue_area">3. Select Venue Area *</label>
                                                     <select class="form-control mt-1" id="venue_area">
                                                         <option selected value="">Select...</option>
                                                         @foreach($venueAreas as $venueArea)
@@ -147,10 +156,11 @@
                                                     <small class="small text-danger" id="venue_area_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="venue">4. Select Venue</label>
+                                                    <label for="venue">4. Select Venue *</label>
                                                     <select class="form-control mt-1" id="venue">
-                                                        <option selected value="">Select...</option>
+                                                        <option selected data-location="" value="">Select...</option>
                                                     </select>
+                                                    <small class="small text-info">Subject to the selected venue area</small>
                                                     {{--<select class="form-control mt-1" id="venue">
                                                         <option selected value="">Select...</option>
                                                         @foreach($venues as $venue)
@@ -162,9 +172,11 @@
                                                 </div>
                                             </div>
 
+                                            <div role="separator" class="dropdown-divider border-2 border-warning"></div>
+
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_category">5. Select Event Category</label>
+                                                    <label for="event_category">5. Select Event Category *</label>
                                                     <select class="form-control mt-1" id="event_category">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventCategories as $eventCategory)
@@ -176,10 +188,11 @@
                                                     <small class="small text-danger" id="event_category_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_sub_category">6. Select Event Subcategory</label>
+                                                    <label for="event_sub_category">6. Select Event Subcategory *</label>
                                                     <select class="form-control mt-1" id="event_sub_category">
                                                         <option selected value="">Select...</option>
                                                     </select>
+                                                    <small class="small text-info">Subject to the selected event category</small>
                                                     {{--<select class="form-control mt-1" id="event_sub_category">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventSubCategories as $eventSubCategorie)
@@ -191,9 +204,11 @@
                                                 </div>
                                             </div>
 
+                                            <div role="separator" class="dropdown-divider border-2 border-warning"></div>
+
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_type">7. Select Event Type</label>
+                                                    <label for="event_type">7. Select Event Type *</label>
                                                     <select class="form-control mt-1" id="event_type">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventTypes as $eventType)
@@ -204,7 +219,7 @@
                                                     </select>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_owning_department">8. Select Event Owning Department</label>
+                                                    <label for="event_owning_department">8. Select Event Owning Department *</label>
                                                     <select class="form-control mt-1 custom-select" id="event_owning_department">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventRequesterDepartments as $eventRequesterDepartment)
@@ -213,14 +228,18 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
+                                                    <small class="small text-info">This is the department that owns the event</small>
                                                 </div>
                                             </div>
+
+                                            <div role="separator" class="dropdown-divider border-2 border-warning"></div>
 
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
                                                         <label for="title">9. Event Name *</label>
-                                                        <input {{--wire:model="title"--}} class="form-control" id="title" type="text" placeholder="Event Name">
+                                                        {{--<input --}}{{--wire:model="title"--}}{{-- class="form-control" id="title" type="text" placeholder="Event Name">--}}
+                                                        <textarea class="form-control" placeholder="Event Name" id="title" rows="1" {{--wire:model="title"--}} ></textarea>
                                                     </div>
                                                     @error('title') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
@@ -242,7 +261,8 @@
                                                             Tick here if this event has VIP Guests
                                                         </label>
                                                     </div>
-                                                    <small class="small text-info" id="vip_feedback"></small>
+                                                    {{--<small class="small text-info" id="vip_feedback"></small>--}}
+                                                    <small class="small text-info">You are required to upload a list of all invited guests.</small>
                                                     @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                             </div>
@@ -274,8 +294,9 @@
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
                                                         <label for="no_of_attendees">14. Number of Attendees *</label>
-                                                        <input {{--wire:model="no_of_attendees"--}} class="form-control" id="no_of_attendees" type="number" min="1" placeholder="No of Attendees">
+                                                        <input {{--wire:model="no_of_attendees"--}} class="form-control" id="no_of_attendees" {{--onkeyup="checkRoomCapacity(this)"--}} type="number" min="1" placeholder="No of Attendees">
                                                     </div>
+                                                    <small class="small text-danger" style="display: none;" id="attendees_feedback"></small>
                                                     @error('no_of_attendees') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
 
@@ -414,7 +435,7 @@
                     // Handle the responses
                     // If the parent is a campus
                     if(type == 1){
-                        var selectList = document.getElementById("event_type");
+                        var selectList = document.getElementById("venue_type");
                         if(response.status == 0){
                             // Clear the existing options in the select list
                             selectList.innerHTML = '';
@@ -466,6 +487,8 @@
                                 var option = document.createElement("option");
                                 option.value = item.id;
                                 // option.text = item.name;
+                                // Set data-location attribute
+                                option.setAttribute('data-location', item.capacity);
                                 option.text = item.name+ ' | Capacity: ' +item.capacity+' | Requires Approval: '+requires_approval;
                                 selectList.appendChild(option);
                             });
@@ -503,14 +526,12 @@
                 },
                 error: function(xhr, status, error) {
                     // Handle errors
-                    /*console.log('Status:', status); // Log the status of the error
+                    /*
+                    console.log('Status:', status); // Log the status of the error
                     console.log('Error:', error);   // Log the error message
                     console.log('Response Text:', xhr.responseText); // Log the response text
                     console.log('Response Text:', xhr.responseJSON.message); // Log the response text
-
-                    document.getElementById('feedbackDiv').style.display = 'block';
-                    document.getElementById('feedbackMessage').innerHTML = error+' : '+xhr.responseJSON.message;
-                    document.getElementById('feedbackDiv').classList.add('alert-danger');*/
+                    */
                 }
             }).done(function() {
                 //
@@ -519,7 +540,44 @@
     </script>
     {{-- Select child based on the selected parent --}}
     <script>
-        document.getElementById('venue').addEventListener('change', function() {
+        // The blur event is triggered when an element loses focus
+        document.getElementById('no_of_attendees').addEventListener('blur', function() {
+            // Number of attendees
+            var noOfAttendees = document.getElementById('no_of_attendees').value;
+            noOfAttendees = parseInt(noOfAttendees);
+            // The selected venue
+            var selectedOption = document.getElementById('venue').querySelector('option:checked');
+            // Get the capacity of the selected venue
+            var selectedVenueCapacity = selectedOption.getAttribute('data-location');
+            // If the venue is not selected
+            if (selectedVenueCapacity.length === 0){
+                document.getElementById('attendees_feedback').style.display = 'block';
+                document.getElementById('attendees_feedback').innerHTML = 'Please select a venue';
+            }
+            else{
+                // Parse the venue capacity value
+                selectedVenueCapacity = parseInt(selectedVenueCapacity);
+                // Check if the number of attendees exceeds the venue capacity
+                if(noOfAttendees > selectedVenueCapacity){
+                    document.getElementById('attendees_feedback').style.display = 'block';
+                    document.getElementById('attendees_feedback').innerHTML = 'The number of attendees exceeds venue capacity.';
+                }else{
+                    // Check if the room utilization is less than 50%
+                    var roomUtilization = (noOfAttendees/selectedVenueCapacity) * 100;
+                    if(roomUtilization < 50){
+                        document.getElementById('attendees_feedback').style.display = 'block';
+                        document.getElementById('attendees_feedback').innerHTML = 'Your venue utilization is '+roomUtilization.toFixed(2)+'%, consider using a smaller venue.';
+                    }else{
+                        document.getElementById('attendees_feedback').style.display = 'none';
+                        document.getElementById('attendees_feedback').innerHTML = '';
+                    }
+                }
+            }
+        });
+
+
+        // To be removed - 2024-04-07 @lkasera
+        /*document.getElementById('venue').addEventListener('change', function() {
             var selectedLocation = this.options[this.selectedIndex].getAttribute('data-location');
             // Now you can use the selectedLocation value for your JavaScript action
             console.log('Selected Location:', selectedLocation);
@@ -531,7 +589,7 @@
                 externalVenueDetailsDiv.style.display = "none";
             }
 
-        });
+        });*/
     </script>
     <script>
         function filterVenues() {
@@ -683,18 +741,75 @@
                         // start = $.fullCalendar.formatDate(start, "Y-MM-DD");
                         // end = $.fullCalendar.formatDate(end, "Y-MM-DD");
 
+                        var campus = document.getElementById('campus').value;
+                        var venue_type = document.getElementById('venue_type').value;
+
+                        var venue_area = document.getElementById('venue_area').value;
+                        var venue = document.getElementById('venue').value;
+
+                        // The selected venue
+                        var selected_venue_option = document.getElementById('venue').querySelector('option:checked');
+                        // Get the capacity of the selected venue
+                        var selected_venue_capacity = selected_venue_option.getAttribute('data-location');
+                        var selected_venue_capacity_value = 0;
+                        if (selected_venue_capacity.length > 0){
+                            selected_venue_capacity_value = parseInt(selected_venue_capacity);
+                        }
+
+                        var event_category = document.getElementById('event_category').value;
+                        var event_sub_category = document.getElementById('event_sub_category').value;
+
+                        var event_type = document.getElementById('event_type').value;
+                        var event_owning_department = document.getElementById('event_owning_department').value;
+
+                        var title = document.getElementById('title').value;
+                        var purpose = document.getElementById('purpose').value;
+
+                        var vip_present = 0;
+                        if (document.getElementById('vip_present').checked) {
+                            vip_present = 1;
+                        }
+
+                        var start = document.getElementById('start_date_time').value;
+                        var end = document.getElementById('end_date_time').value;
+
+                        var no_of_attendees = document.getElementById('no_of_attendees').value;
+                        var no_of_attendees_value = 0;
+                        if (no_of_attendees.length > 0){
+                            no_of_attendees_value = parseInt(no_of_attendees);
+                        }
+
                         $.ajax({
                             url: SITEURL + "/fullcalendarAjax",
                             data: {
                                 "_token": "{{ csrf_token() }}",
-                                title:$("#title").val(),
+                                /*title:$("#title").val(),
                                 purpose: $("#purpose").val(),
                                 venue: $("#venue").val(),
                                 externalVenueDetails: $("#externalVenueDetails").val(), // Optional
                                 vip_present: $("#vip_present").val(),
                                 start: $("#start_date_time").val(),
                                 end: $("#end_date_time").val(),
-                                no_of_attendees: $("#no_of_attendees").val(),
+                                no_of_attendees: $("#no_of_attendees").val(),*/
+
+                                /*--------revamped---------*/
+                                campus: campus,
+                                venue_type: venue_type,
+                                venue_area: venue_area,
+                                venue: venue,
+                                event_category: event_category,
+                                event_sub_category: event_sub_category,
+                                event_type: event_type,
+                                event_owning_department: event_owning_department,
+                                title: title,
+                                purpose: purpose,
+                                vip_present: vip_present,
+                                start: start,
+                                end: end,
+                                no_of_attendees_value: no_of_attendees_value,
+                                selected_venue_capacity_value: selected_venue_capacity_value,
+                                /*--------revamped---------*/
+
                                 type: 'add'
                             },
                             type: "POST",
@@ -725,19 +840,19 @@
                                             // This callback will be triggered when the popup is closed (including outside clicks)
                                             // manage-event
                                             // window.location.href = '<?=url('/');?>';
-                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.uuid;
+                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
                                         }
                                     }).then((result) => {
                                         if (!result.isConfirmed) {
                                             // If the user did not confirm, redirect after 1.5 seconds
                                             setTimeout(function () {
                                                 // window.location.href = '<?=url('/');?>';
-                                                window.location.href = '<?=url('/');?>'+'/manage-event/'+data.uuid;
+                                                window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
                                             }, 1500);
                                         } else {
                                             // If the user confirmed, redirect immediately
                                             // window.location.href = '<?=url('/');?>';
-                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.uuid;
+                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
                                         }
                                     });
 

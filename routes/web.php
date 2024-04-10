@@ -109,7 +109,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/facilitator', \App\Http\Livewire\Facilitator\Index::class)->name('facilitator');
     Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');
     Route::get('/edit-facilitator/{id}', \App\Http\Livewire\Facilitator\Edit::class)->name('edit-facilitator');
-    
+
     # Facilitator Item
     Route::get('/facilitator-item', \App\Http\Livewire\FacilitatorItem\Index::class)->name('facilitator-item');
     Route::get('/create-facilitator-item', \App\Http\Livewire\FacilitatorItem\Create::class)->name('create-facilitator-item');
@@ -171,7 +171,7 @@ Route::middleware('auth')->group(function () {
 
     #Venue Approval
     Route::get('/venueApproval', \App\Http\Livewire\VenueApproval\Index::class)->name('venueApproval');
-    
+
     # Roles
     Route::get('/roles', \App\Http\Livewire\Role\Index::class)->name('roles');
     Route::get('/create-role', \App\Http\Livewire\Role\Create::class)->name('create-role');
@@ -184,9 +184,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/edit-permissions/{id}', \App\Http\Livewire\Permissions\Edit::class)->name('edit-permissions');
 
     # Event
-    Route::get('/manage-event/{uuid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
-    Route::post('/manage-event/{uuid}/store-facilitator-items', [\App\Http\Livewire\Event\ManageEvent::class, 'storeFacilitatorItems'])->name('storeFacilitatorItems');
-    Route::post('/manage-event/{uuid}/submit-data', [\App\Http\Livewire\Event\ManageEvent::class, 'submitData'])->name('submitData');
+    Route::get('/manage-event/{ulid}', \App\Http\Livewire\Event\ManageEvent::class)->name('manage-event');
+    Route::post('/manage-event/{ulid}/store-facilitator-items', [\App\Http\Livewire\Event\ManageEvent::class, 'storeFacilitatorItems'])->name('storeFacilitatorItems');
+    Route::post('/manage-event/{ulid}/submit-data', [\App\Http\Livewire\Event\ManageEvent::class, 'submitData'])->name('submitData');
+    Route::post('/add-facilitator-item/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'addFacilitatorItemToCart']);
+    // Route::post('/add-facilitator-item/ulid', [\App\Http\Livewire\Event\ManageEvent::class, 'addFacilitatorItemToCart']);
     Route::get('/event-details', \App\Http\Livewire\Event\Index::class)->name('event-details');
 
     #Event Types

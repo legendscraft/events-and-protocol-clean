@@ -67,7 +67,7 @@
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6 fw-bolder">{{$permission->display_name}}</span></div>
                                 </a>
-                            </td> 
+                            </td>
                            <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6 fw-bolder">{{$permission->description}}</span></div>
@@ -91,7 +91,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-permission'))  
+                                        @if (Gate::allows('permission','edit-permission'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-permissions', $permission->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
@@ -126,5 +126,5 @@
     $("#permissions").DataTable({
         "responsive": true, "lengthChange": false, "autoWidth": false,
         "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-    }).buttons().container().appendTo('#roles_wrapper .col-md-6:eq(0)');
+    }).buttons().container().appendTo('#permissions_wrapper .col-md-6:eq(0)');
 </script>
