@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Database\Seeders\VenueSeeder;
 use Database\Seeders\VenueAreaSeeder;
+use Database\Seeders\FacilitatorItemCharge;
 
 class DatabaseSeeder extends Seeder
 {
@@ -35,6 +36,7 @@ class DatabaseSeeder extends Seeder
             EventTypesSeeder::class,
             FacilitatorSeeder::class,
             FacilitatorItemSeeder::class,
+            FacilitatorItemCharge::class,
 
         ]);
     }
