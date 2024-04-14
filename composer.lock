@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "eb42b57d315818ff08b699e74a8b5915",
+    "content-hash": "63330a16a9660184e89d5e7f498cb7c7",
     "packages": [
         {
             "name": "arielmejiadev/larapex-charts",

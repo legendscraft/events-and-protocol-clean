@@ -144,6 +144,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="card col-md-3 border-2 border-gray-100 shadow-lg">
                     <div class="card-header bg-gray-50">
                         <h4>Upload Guest List</h4>
@@ -152,26 +153,97 @@
                         <div class="mb-3 text-center">
                             <button class="btn btn-gray-300" wire:click="downloadGuestListTemplate">
                                 <i class="fa fa-download" aria-hidden="true"></i>
-                                Download Template
+                                Download Guest List Template
                             </button>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-    </div><br>
+{{--                        <div class="card-header bg-gray-100   shadow-lg rounded border border-3 border-warning p-2" >--}}
+{{--                            <div class="mb-3 text-center">--}}
+{{--                                <label for="file" style="font-size: 18px; color: black;">Upload Document</label>--}}
+{{--                                <input type="file" wire:model="file"  class="custom-file-input" id="file" accept=".xlsx">--}}
+{{--                                @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
+{{--                            </div>--}}
+
+{{--                            <div class="mb-3">--}}
+{{--                                <label for="comment" style="font-size: 16px; color: black;">Comment:</label>--}}
+{{--                                <textarea wire:model="comment" class="form-control" id="comment" rows="3"></textarea>--}}
+{{--                            </div>--}}
+
+{{--                            <div class="mb-3 text-center">--}}
+{{--                                <button class="btn btn-primary" wire:click="uploadDocument">--}}
+{{--                                    <i class="fa fa-upload" aria-hidden="true"></i>--}}
+{{--                                    Upload Document--}}
+{{--                                </button>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+
+                        <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2"  >
+                            <div class="mb-3 text-center">
+                                <label for="file" style="font-size: 18px; color: black;">Upload Document</label>
+                                <!--  wire:model directive to bind the file input to the Livewire property -->
+                                <input type="file" id="file" class="custom-file-input" wire:model="file" accept=".xlsx" wire:loading.attr="disabled" wire:change="fileChanged">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="comment" style="font-size: 16px; color: black;">Comment:</label>
+                                <textarea id="comment" class="form-control" wire:model.defer="comment" rows="3"></textarea>
+                                <!-- wire:model.defer to avoid immediate synchronization -->
+                            </div>
+
+                            <div class="mb-3 text-center">
+                                <!--  wire:loading to show loading indicator during file upload -->
+                                <button wire:click="uploadDocument" class="btn btn-mb btn-info text-white add-item-btn" wire:loading.attr="disabled">
+                                    <i class="fa fa-upload" aria-hidden="true"></i>
+                                    Upload Document
+                                </button>
+                                <!--  wire:loading.remove to prevent component reset during file upload -->
+                                <div wire:loading.remove>
+                                    @if ($file)
+                                        <span class="text-muted">File Selected: {{ $file->getClientOriginalName() }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+            </div><br>
     <div class="mb-3 text-center">
         <button class="btn btn-primary" wire:click="submitData">Submit</button>
     </div>
 </div>
-<script>
+            <script>
+                document.addEventListener('livewire:load', function () {
+                    const commentInput = document.getElementById('comment');
+                    const fileInput = document.getElementById('file');
+                    const uploadBtn = document.getElementById('uploadBtn');
+
+                    let tempComment = '';
+                    let tempFile = null;
+
+                    commentInput.addEventListener('input', function (event) {
+                        tempComment = event.target.value;
+                    });
+
+                    fileInput.addEventListener('change', function (event) {
+                        tempFile = event.target.files[0];
+                    });
+
+                    uploadBtn.addEventListener('click', function () {
+                        Livewire.emit('tempCommentUpdated', tempComment);
+                        Livewire.emit('tempFileUpdated', tempFile);
+                    });
+                });
+            </script>
+            <script>
     $("#facilitator_items").DataTable({
         "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,
         // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
         "buttons": [""]
     }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');
 </script>
+
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -255,6 +327,15 @@
             message: message
         });
     }
+
+    document.getElementById('file').addEventListener('change', function() {
+        var fileName = this.files[0].name.replace(/\.[^/.]+$/, ''); // Remove extension
+        var alertBox = document.getElementById('fileName');
+        var alertText = alertBox.querySelector('span');
+        alertText.innerText = fileName + ' chosen! On its way to upload 🚀';
+        alertBox.style.display = 'block'; // Show the alert box
+    });
+
 </script>
 
 

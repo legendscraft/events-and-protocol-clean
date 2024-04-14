@@ -15,6 +15,7 @@ class Create extends Component
 {
     use WithFileUploads;
 
+
     public $templateTypeId;
     public $templateTypes;
     public $name;
@@ -35,6 +36,7 @@ class Create extends Component
     {
         $this->reset('file');
     }
+
 
     public function updatedTemplateTypeId()
     {

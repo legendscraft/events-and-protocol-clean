@@ -9,8 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Guest extends Model
 {
     use HasFactory;
+
+    protected $table = 'event_guests';
+
     protected $fillable = [
-        'surname', 'other_names', 'id_passport_number', 'phone_number', 'vehicle_no_plate', 'is_vip', 'event_id', 'template_upload_id'
+        'event_id', 'ulid', 'last_name', 'first_name', 'phone', 'email', 'is_vip', 'id_passport_no', 'type', 'file_path',
     ];
     public function event(): BelongsTo
     {
