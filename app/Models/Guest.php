@@ -13,7 +13,7 @@ class Guest extends Model
     protected $table = 'event_guests';
 
     protected $fillable = [
-        'event_id', 'ulid', 'last_name', 'first_name', 'phone', 'email', 'is_vip', 'id_passport_no', 'type', 'file_path',
+        'event_id', 'ulid', ' comment','last_name', 'first_name', 'phone', 'email', 'is_vip', 'id_passport_no', 'type', 'file_path',
     ];
     public function event(): BelongsTo
     {

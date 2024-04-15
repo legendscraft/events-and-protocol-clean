@@ -22,10 +22,9 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment = ' ', $file;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment , $file;
     public $selectedFacilitatorItems = [];
 
-    protected $listeners = ['fileChanged' => 'refreshEventDetails'];
 
 
     # public $requestedUnits = [];
@@ -208,42 +207,9 @@ class ManageEvent extends Component
         return view('livewire.event.manage-event');
     }
 
-    public function refreshEventDetails()
-    {
-        $this->eventDetails = Event::where('events.ulid', $this->eventUlid)
-            ->join('departments', 'departments.id', '=', 'events.event_department')
-            ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
-            ->join('campuses', 'campuses.id', '=', 'venue_types.campus')
-            ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
-            ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
-            ->join('event_types', 'event_types.id', '=', 'events.event_type')
-            ->join('venues', 'venues.id', '=', 'events.venue')
-            ->join('users', 'users.id', '=', 'events.user_id')
-            ->select([
-                'events.title',
-                'events.start',
-                'events.end',
-                'events.purpose',
-                'events.no_of_attendees',
-                'events.vip_present',
-                'events.active',
-                'departments.dept_abbr',
-                'departments.dept_name',
-                'venue_types.name as venue_type_name',
-                'campuses.name as campus_name',
-                'event_sub_categories.name as event_sub_category_name',
-                'event_categories.name as event_category_name',
-                'event_types.name as event_type_name',
-                'venues.name as venue_name',
-                DB::raw("CONCAT(users.other_names, ' ', users.last_name) AS created_by"),
-            ])
-            ->get();
-    }
-
     public function downloadGuestListTemplate()
     {
 
-        $this->refreshEventDetails();
 
         $filePath = base_path('public/Event guest list.xlsx');
 
@@ -256,29 +222,14 @@ class ManageEvent extends Component
         }
 
     }
-    public function fileChanged()
-    {
-        // Refresh the event details when a file is selected
-        $this->refreshEventDetails();
-    }
-    public function tempCommentUpdated($comment)
-    {
-        $this->comment = $comment;
-    }
 
-    public function tempFileUpdated($file)
-    {
-        $this->file = $file;
-    }
     public function uploadDocument()
     {
-        $this->refreshEventDetails();
 
         // Validate the uploaded file
         $this->validate([
             'file' => 'required|file|mimes:xlsx',
         ]);
-
         // Retrieve the uploaded file
         $file = $this->file;
 
@@ -287,6 +238,8 @@ class ManageEvent extends Component
 
         // Save the file to a specific directory
         $filePath = $file->storeAs('guestList', $ulid . '.xlsx');
+
+//        dd($filePath);
 
         // Read the content of the Excel file
         $excelData = Excel::toCollection([], $file)->first();
@@ -327,7 +280,8 @@ class ManageEvent extends Component
                         'file_path' => $filePath,
                     ]);
 
-                    // Save the guest to the database
+                    // Save the guest with the comment to the database
+                    $guest->comment = $this->comment;
                     $guest->save();
                 }
             }
