@@ -234,7 +234,7 @@ class ManageEvent extends Component
         $file = $this->file;
 
         // Generate a ULID for the uploaded document
-        $ulid = (string)Ulid::generate();
+        $ulid = Ulid::generate();
 
         // Save the file to a specific directory
         $filePath = $file->storeAs('guestList', $ulid . '.xlsx');
