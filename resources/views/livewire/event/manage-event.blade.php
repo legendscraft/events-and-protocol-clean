@@ -40,7 +40,7 @@
         <div class="mb-2 mb-lg-0">
             <h1 class="h4 text-danger">Finalize your event creation</h1>
 
-            <div class="col-lg-12 p-2">
+            <div class="col-lg-12 p-2" style="margin-left: 15px;">
                 <div class="row">
                     <div class="col-md-4 m-2 shadow-lg rounded border border-3 border-warning p-2">
                         @foreach($eventDetails  as $eventDetail)
@@ -75,7 +75,7 @@
         </div>
     </div>
 
-    <div class="card border-0 shadow">
+    <div class="card border-0 shadow" style="margin-left: 15px;">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-9 bg-transparent border-0">

@@ -192,14 +192,6 @@
                     </a>
                   </li>
                   @endif --}}
-                  @if (Gate::allows('permission','view-venue-charge'))
-                  <li class="nav-item {{ Request::segment(1) == 'venueCharge' ? 'active' : '' }}">
-                    <a href="{{route('venueCharge')}}" class="nav-link">
-                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                        <span class="sidebar-text">Venue Charge List</span>
-                    </a>
-                  </li> 
-                  @endif  
                   @if (Gate::allows('permission','view-campus'))
                   <li class="nav-item {{ Request::segment(1) == 'campus' ? 'active' : '' }}">
                     <a href="{{route('campus')}}" class="nav-link">
@@ -216,8 +208,24 @@
                     </a>
                   </li>
                   @endif
+                  @if (Gate::allows('permission','add-venue-area'))
+                  <li class="nav-item {{ Request::segment(1) == 'create-venue-area' ? 'active' : '' }}">
+                      <a href="{{route('create-venue-areas')}}" class="nav-link">
+                          <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                          <span class="sidebar-text">Create Venue Area</span>
+                      </a>
+                  </li>
+                @endif
+                @if (Gate::allows('permission','view-venue-area-list'))
+                  <li class="nav-item {{ Request::segment(1) == 'venue-area' ? 'active' : '' }}">
+                      <a href="{{route('venue-areas')}}" class="nav-link">
+                          <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                          <span class="sidebar-text">Venue Area List</span>
+                      </a>
+                  </li>
+                @endif
                   @if (Gate::allows('permission','add-venue'))
-                    <li class="nav-item {{ Request::segment(1) == 'create-venues' ? 'active' : '' }}">
+                    <li class="nav-item {{ Request::segment(1) == 'create-venue' ? 'active' : '' }}">
                         <a href="{{route('create-venues')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Create</span>
@@ -225,40 +233,30 @@
                     </li>
                   @endif
                   @if (Gate::allows('permission','view-venue-list'))
-                    <li class="nav-item {{ Request::segment(1) == 'venues' ? 'active' : '' }}">
+                    <li class="nav-item {{ Request::segment(1) == 'venue' ? 'active' : '' }}">
                         <a href="{{route('venues')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Venue List</span>
                         </a>
                     </li>
                   @endif
-                </ul>
-                <ul class="flex-column nav">
-                  @if (Gate::allows('permission','add-venue-area'))
-                    <li class="nav-item {{ Request::segment(1) == 'create-venue-areas' ? 'active' : '' }}">
-                        <a href="{{route('create-venue-areas')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Create Venue Area</span>
-                        </a>
-                    </li>
-                  @endif
-                  @if (Gate::allows('permission','view-venue-area-list'))
-                    <li class="nav-item {{ Request::segment(1) == 'venue-areas' ? 'active' : '' }}">
-                        <a href="{{route('venue-areas')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Venue Area List</span>
-                        </a>
-                    </li>
-                  @endif
-                  @if (Gate::allows('permission','view-venue-approval'))
-
-                  <li class="nav-item {{ Request::segment(1) == 'venueApproval' ? 'active' : '' }}">
-                    <a href="{{route('venueApproval')}}" class="nav-link">
+                  @if (Gate::allows('permission','view-venue-charge'))
+                  <li class="nav-item {{ Request::segment(1) == 'venueCharge' ? 'active' : '' }}">
+                    <a href="{{route('venueCharge')}}" class="nav-link">
                         <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                        <span class="sidebar-text">Approve Venue</span>
+                        <span class="sidebar-text">Venue Charge List</span>
                     </a>
-                </li>
-                @endif
+                  </li> 
+                  @endif  
+                @if (Gate::allows('permission','view-venue-approval'))
+
+                <li class="nav-item {{ Request::segment(1) == 'venueApproval' ? 'active' : '' }}">
+                  <a href="{{route('venueApproval')}}" class="nav-link">
+                      <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                      <span class="sidebar-text">Approve Venue</span>
+                  </a>
+              </li>
+              @endif
                 </ul>
             </div>
         </li>
@@ -379,7 +377,7 @@
                     </li>
                   @endif
                   @if (Gate::allows('permission','add-template'))
-                    <li class="nav-item {{ Request::segment(1) == 'create-template_upload' ? 'active' : '' }}">
+                    <li class="nav-item {{ Request::segment(1) == 'create-template-upload' ? 'active' : '' }}">
                         <a href="{{route('create-template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Upload Template</span>
@@ -387,7 +385,7 @@
                     </li>
                   @endif
                   @if (Gate::allows('permission','upload-template'))
-                    <li class="nav-item {{ Request::segment(1) == 'template_upload' ? 'active' : '' }}">
+                    <li class="nav-item {{ Request::segment(1) == 'template-upload' ? 'active' : '' }}">
                         <a href="{{route('template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Uploaded Template List</span>
