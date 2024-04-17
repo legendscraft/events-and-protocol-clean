@@ -34,6 +34,8 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
+                        <th class="border-0">Event Title</th>
+                        <th class="border-0">No. of Attendees</th>
                         <th class="border-0">Venue Name</th>
                         <th class="border-0">Venue Capacity</th>
                         <th class="border-0">Requires Approval</th>
@@ -53,6 +55,18 @@
                                     <div><span class="h6">{{ ++$count }}</span></div>
                                 </a>
                             </td>
+                            @foreach($venueApprover->events as $event)
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{ $event->title }}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{ $event->no_of_attendees }}</span></div>
+                                </a>
+                            </td>   
+                            @endforeach
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{ $venueApprover->name }}</span></div>

@@ -17,7 +17,7 @@ class Venue extends Model
     ];
 
     public function events(){
-        return $this->hasMany(Event::class);
+        return $this->hasMany(Event::class,'venue');
     }
     public function VenueArea(){
         return $this->belongsTo(VenueArea::class);
