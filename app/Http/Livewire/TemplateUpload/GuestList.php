@@ -26,7 +26,13 @@ class GuestList extends Component
         }
     }
 
-    public function render()
+    public function getGuests() {
+        $guests = Guest::with('event')
+        ->get()
+            ->groupBy('event.title');
+
+        return view('your-view', ['guests' => $guests]);
+    }    public function render()
     {
         $years = Guest::selectRaw('YEAR(created_at) year')->distinct()->orderBy('year', 'desc')->pluck('year');
 

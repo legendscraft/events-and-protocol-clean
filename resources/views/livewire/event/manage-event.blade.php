@@ -156,27 +156,39 @@
                                 Download Guest List Template
                             </button>
                         </div>
-                                                <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2" >
-                                                    <div class="mb-3 text-center">
-                                                        <label for="file" style="font-size: 18px; color: black;">Upload Document</label>
-                                                        <input type="file" wire:model="file"  class="custom-file-input" id="file" accept=".xlsx">
-                                                        @error('file') <span class="text-danger">{{ $message }}</span> @enderror
-                                                    </div>
+{{--                                                <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2" >--}}
+{{--                                                    <div class="mb-3 text-center">--}}
+{{--                                                        <label for="file" style="font-size: 18px; color: black;">Upload Document</label>--}}
+{{--                                                        <input type="file" wire:model="file"  class="custom-file-input" id="file" accept=".xlsx">--}}
+{{--                                                        @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
+{{--                                                    </div>--}}
+                        <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2" >
+                            <div class="mb-3 text-center">
+                                <label for="file">Upload Document *</label>
+                                    <div >
+                                        <span id="fileName" style="font-size:  16px"></span>
+                                        <button id="rm-btn" style="display: none;" type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
+                                    </div>
+                                    <input type="file" class="form-control" id="file"  wire:model="file" @if($file ) style="display: none;" @endif>
+                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
 
-                                                    <div class="mb-3">
-                                                        <label for="comment" style="font-size: 16px; color: black;">Comment:</label>
-                                                        <textarea wire:model="comment" class="form-control" id="comment" rows="3"></textarea>
-                                                    </div>
+                            <div class="mb-3">
+                                <label for="comment" style="font-size: 16px; color: black;">Comment:</label>
+                                <textarea wire:model="comment" class="form-control" id="comment" rows="3"></textarea>
+                            </div>
 
-                                                    <div class="mb-3 text-center">
-                                                        <button class="btn btn-primary" wire:click="uploadDocument">
-                                                            <i class="fa fa-upload" aria-hidden="true"></i>
-                                                            Upload Document
-                                                        </button>
-                                                    </div>
-                                                </div>
-
+                            <div class="mb-3 text-center">
+                                <button class="btn btn-primary" wire:click="uploadDocument">
+                                    <i class="fa fa-upload" aria-hidden="true"></i>
+                                    Upload Document
+                                </button>
+                            </div>
+                        </div>
                     </div>
+                </div>
+            </div>
+        </div>
 
 
             </div><br>
@@ -194,6 +206,25 @@
 
 
 <script>
+    // document.addEventListener('livewire:load', function () {
+    //     Livewire.on('hide-input', () => {
+    //         alert("Hello");
+    //         document.querySelector('input[type="file"]').style.display = 'none';
+    //     });
+    // });
+    window.addEventListener('hide-input', event => {
+        document.querySelector('input[type="file"]').style.display = 'none';
+        document.getElementById('fileName').innerText = event.detail.fileName;
+        document.getElementById('rm-btn').removeAttribute('style') ;
+    });
+    window.addEventListener('clear-file', evt =>  {
+        document.querySelector('input[type="file"]').style.display = 'block';
+        document.getElementById('fileName').innerText = ' ';
+        document.getElementById('rm-btn').style.display = 'none'; // Hide the Remove button
+
+        // Reset the value of the file input field to clear the selected file
+        document.getElementById('file').value = '';
+    });
     document.addEventListener('DOMContentLoaded', function() {
         // Add click event listener to all buttons with the class 'add-item-btn'
         document.querySelectorAll('.add-item-btn').forEach(function(btn) {
@@ -275,15 +306,6 @@
             message: message
         });
     }
-
-    // document.getElementById('file').addEventListener('change', function() {
-    //     var fileName = this.files[0].name.replace(/\.[^/.]+$/, ''); // Remove extension
-    //     var alertBox = document.getElementById('fileName');
-    //     var alertText = alertBox.querySelector('span');
-    //     alertText.innerText = fileName + ' chosen! On its way to upload 🚀';
-    //     alertBox.style.display = 'block'; // Show the alert box
-    // });
-
 </script>
 
 

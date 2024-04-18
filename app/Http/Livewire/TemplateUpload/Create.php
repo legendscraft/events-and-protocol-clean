@@ -10,6 +10,7 @@ use Livewire\WithFileUploads;
 use App\Models\TemplateType;
 use App\Models\TemplateUpload;
 use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\Uid\Ulid;
 
 class Create extends Component
 {
@@ -55,10 +56,10 @@ class Create extends Component
 
     public function downloadTemplate()
     {
-        $filePath = base_path('public/guest_list.xlsx');
+        $filePath = base_path('public/Event guest list.xlsx');
 
         if (file_exists($filePath)) {
-            return response()->download($filePath, 'guest_list.xlsx');
+            return response()->download($filePath, 'Event guest list.xlsx');
         } else {
             abort(404, 'File not found');
         }
@@ -102,20 +103,24 @@ class Create extends Component
             // Process Excel data only for Guest List uploads
             $excelData = Excel::toCollection([], $file)->first();
 
+            // Generate a ULID for the guest
+            $guestUlid = (string)Ulid::generate();
+
             if ($excelData->isNotEmpty()) {
                 foreach ($excelData->skip(1) as $row) {
                     // Iterate through each row in the Excel data, skipping the header row
                         if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
                             // Create a new Guest model instance with data from the current row
                     $guest = new Guest([
-                        'surname' => $row[0],
-                        'other_names' => $row[1],
-                        'id_passport_number' => $row[2],
-                        'phone_number' => $row[3],
-                        'vehicle_no_plate' => $row[4],
-                        'is_vip' =>strtoupper($row[5] ?? '') == 'YES',
-                        'event_id' => $validatedData['eventId'],
-                        'template_upload_id' => $templateUpload->id,
+                        'ulid' => $guestUlid,
+                        'last_name' => $row[0],
+                        'first_name' => $row[1],
+                        'phone' => $row[2],
+                        'email' => $row[3],
+                        'is_vip' => strtoupper($row[4] ?? '') == 'YES',
+                        'id_passport_no' => $row[5],
+                        'type' => $row[6],
+                        'event_id' => $this->eventId,
                     ]);
 
                     $guest->save();

@@ -37,7 +37,6 @@
                 <h1 class="h4" style="margin-left: 15px">Guests</h1>
                 <p class="mb-0" style="margin-left: 15px">View Guests for events</p>
             </div>
-
             <div class="card border-0 shadow w-100" style="margin-left:15px;">
                 <div class="card-body">
                     <div class="table-responsive">
@@ -45,12 +44,13 @@
                             <thead class="thead-light">
                             <tr>
                                 <th class="border-0 rounded-start">#</th>
-                                <th class="border-0">Surname</th>
-                                <th class="border-0">Other Names</th>
-                                <th class="border-0">ID/Passport Number</th>
+                                <th class="border-0">Last Name</th>
+                                <th class="border-0">First Name</th>
                                 <th class="border-0">Phone Number</th>
-                                <th class="border-0">Vehicle No Plate</th>
+                                <th class="border-0">Email</th>
                                 <th class="border-0">Is VIP</th>
+                                <th class="border-0">ID/Passport No</th>
+                                <th class="border-0">Guest Type</th>
                                 <th class="border-0">Event Name</th>
                                 <th class="border-0">Created At</th>
                                 <th class="border-0">Updated At</th>
@@ -61,7 +61,6 @@
                                 $count = 0;
                             @endphp
                             @foreach($guests as $guest)
-
                                 <tr>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
@@ -70,32 +69,45 @@
                                     </td>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
-                                            <div><span class="h6">{{ $guest->surname}}</span></div>
+                                            <div><span class="h6">{{ $guest-> last_name}}</span></div>
                                         </a>
                                     </td>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
-                                            <div><span class="h6">{{$guest->other_names}}</span></div>
+                                            <div><span class="h6">{{$guest->first_name}}</span></div>
                                         </a>
                                     </td>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
-                                            <div><span class="h6">{{$guest->id_passport_number}}</span></div>
+                                            <div><span class="h6">{{$guest->phone}}</span></div>
                                         </a>
                                     </td>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
-                                            <div><span class="h6">{{$guest->phone_number}}</span></div>
-                                        </a>
-                                    </td>
-                                    <td class="border-0">
-                                        <a href="#" class="d-flex align-items-center">
-                                            <div><span class="h6">{{$guest->vehicle_no_plate}}</span></div>
+                                            <div><span class="h6">{{$guest->email}}</span></div>
                                         </a>
                                     </td>
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
                                             <div><span class="h6">{{ $guest->is_vip == 1 ? 'Yes' : 'No'}}</span></div>
+                                        </a>
+                                    </td>
+                                    <td class="border-0">
+                                        <a href="#" class="d-flex align-items-center">
+                                            <div><span class="h6">{{$guest->id_passport_no}}</span></div>
+                                        </a>
+                                    </td>
+                                    <td class="border-0">
+                                        <a href="#" class="d-flex align-items-center">
+                                            <div>
+                                                @if($guest->type == 'Staff')
+                                                    <span class="badge" style="background-color: #f3c78e; font-size: 1.1em;">{{ $guest->type }}</span>
+                                                @elseif($guest->type == 'Student')
+                                                    <span class="badge" style="background-color: #4786de; font-size: 1em;">{{ $guest->type }}</span>
+                                                @elseif($guest->type == 'External')
+                                                    <span class="badge" style="background-color: #c1c7cf; font-size: 1em;">{{ $guest->type }}</span>
+                                                @endif
+                                            </div>
                                         </a>
                                     </td>
                                     <td class="border-0">

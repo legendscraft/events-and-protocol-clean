@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\Uid\Ulid;
 
 class Edit extends Component
 {
@@ -54,20 +55,20 @@ class Edit extends Component
             'name' => 'required|min:1|max:255',
             'description' => 'nullable|max:255',
         ];
-    
+
         // Conditionally include file validation rule
         if ($this->file) {
             $rules['file'] = $this->getFileValidationRule();
         }
-    
+
         $validatedData = $this->validate($rules);
-    
+
         if ($this->active) {
             $validatedData['active'] = 1;
         } else {
             $validatedData['active'] = 0;
         }
-    
+
         $updateArray = [
             'template_type_id' => $validatedData['template_type_id'],
             'name' => $validatedData['name'],
@@ -76,25 +77,25 @@ class Edit extends Component
             'active' => $validatedData['active'],
             'updated_at' => Carbon::now(),
         ];
-    
+
         // Check if a new file has been uploaded
         if ($this->file) {
             // Update the file_path with the original filename
             $updateArray['file_path'] = $this->storeFile($this->file);
-    
+
             // Process Excel data for Guest List uploads
             $this->processExcelData($this->file);
         }
-    
+
         $this->templateUpload->update($updateArray);
-    
+
         session()->flash('message', 'Document Updated Successfully');
         session()->flash('alert-class', 'alert-success');
-    
+
         // Redirect back to the edit page
         return redirect()->route('template-upload', $this->templateUpload->id);
     }
-    
+
     private function processExcelData($file)
     {
         $templateType = TemplateType::find($this->template_type_id);
@@ -103,20 +104,23 @@ class Edit extends Component
             // Process Excel data only for Guest List uploads
             $excelData = Excel::toCollection([], $file)->first();
 
+            $guestUlid = (string)Ulid::generate();
+
             if ($excelData->isNotEmpty()) {
                 foreach ($excelData->skip(1) as $row) {
                     // Iterate through each row in the Excel data, skipping the header row
                     if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
                         // Create a new Guest model instance with data from the current row
                         $guest = new Guest([
-                            'surname' => $row[0],
-                            'other_names' => $row[1],
-                            'id_passport_number' => $row[2],
-                            'phone_number' => $row[3],
-                            'vehicle_no_plate' => $row[4],
-                            'is_vip' => strtoupper($row[5] ?? '') == 'YES',
-                            'event_id' => $this->templateUpload->event_id,
-                            'template_upload_id' => $this->templateUpload->id,
+                            'ulid' => $guestUlid,
+                            'last_name' => $row[0],
+                            'first_name' => $row[1],
+                            'phone' => $row[2],
+                            'email' => $row[3],
+                            'is_vip' => strtoupper($row[4] ?? '') == 'YES',
+                            'id_passport_no' => $row[5],
+                            'type' => $row[6],
+                            'event_id' => $this->eventId,
                         ]);
 
                         $guest->save();

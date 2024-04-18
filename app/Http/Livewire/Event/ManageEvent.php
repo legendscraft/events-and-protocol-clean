@@ -7,6 +7,7 @@ use App\Models\Guest;
 
 // use http\Env\Request;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Livewire\Component;
 use App\Models\Facilitator;
 use Illuminate\Support\Facades\DB;
@@ -22,10 +23,10 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment , $file;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment, $file;
     public $selectedFacilitatorItems = [];
 
-
+    protected $listeners = ['refresh' => '$refresh'];
 
     # public $requestedUnits = [];
     public function mount($ulid)
@@ -107,6 +108,7 @@ class ManageEvent extends Component
         // dd($this->facilitators);
 
         $this->selectedFacilitatorItems = session()->get('selectedFacilitatorItems', []);
+
     }
 
     public function addFacilitatorItemToCart(Request $request)
@@ -148,6 +150,14 @@ class ManageEvent extends Component
             return response()->json(["error" => false, "message" => "Success: item added successfully."]);
         } else {
             return response()->json(["error" => true, "message" => "Error: Could not add item to cart."]);
+        }
+    }
+
+    public function updatedFile($value)
+    {
+        if ($value) {
+//            dd($value->getClientOriginalName());
+            $this->dispatchBrowserEvent('hide-input', ['fileName' => $value->getClientOriginalName()]);
         }
     }
 
@@ -223,6 +233,14 @@ class ManageEvent extends Component
 
     }
 
+    public function clearFile()
+    {
+        $this->file = null;
+        $this->dispatchBrowserEvent('clear-file');
+        $this->emitSelf('refresh');
+        $this->reset('file');
+    }
+
     public function uploadDocument()
     {
 
@@ -232,6 +250,8 @@ class ManageEvent extends Component
         ]);
         // Retrieve the uploaded file
         $file = $this->file;
+
+//        dump($this->file);
 
         // Generate a ULID for the uploaded document
         $ulid = Ulid::generate();
