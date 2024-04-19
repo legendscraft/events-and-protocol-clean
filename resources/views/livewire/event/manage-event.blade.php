@@ -87,10 +87,10 @@
                                 <h4 class="small">Use the search bar to find additional items</h4>
                             </div>
                             <div class="col-md-4 p-2">
-                                <button class="btn btn-mb btn-info text-white">
+                                <a href="#basketItems" class="btn btn-mb btn-info text-white" id="viewBasketBtn">
                                     <i class="fa fa-shopping-basket" aria-hidden="true"></i>
                                     View Basket
-                                </button>
+                                </a>
                             </div>
                         </div>
 
@@ -189,14 +189,42 @@
                 </div>
             </div>
         </div>
+    </div>
 
+    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
 
-            </div><br>
+    {{-- Begin Basket --}}
+    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+        <div class="card-body" wire:ignore>
+            <div class="row">
+                <div class="card col-md-12 bg-transparent border-0">
+                    <div class="card-header bg-gray-200 shadow-lg">
+
+                        <div class="row col-md-12 p-2 bg-transparent">
+                            <div class="col-md-12">
+                                <h3><i class="fa fa-shopping-basket" aria-hidden="true"> Items in my basket</i></h3>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <div class="items-in-cart-list shadow-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- End Basket --}}
+
+    {{--<br>
     <div class="mb-3 text-center">
         <button class="btn btn-primary" wire:click="submitData">Submit</button>
-    </div>
+    </div>--}}
 </div>
-            <script>
+<script>
     $("#facilitator_items").DataTable({
         "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,
         // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
@@ -206,12 +234,6 @@
 
 
 <script>
-    // document.addEventListener('livewire:load', function () {
-    //     Livewire.on('hide-input', () => {
-    //         alert("Hello");
-    //         document.querySelector('input[type="file"]').style.display = 'none';
-    //     });
-    // });
     window.addEventListener('hide-input', event => {
         document.querySelector('input[type="file"]').style.display = 'none';
         document.getElementById('fileName').innerText = event.detail.fileName;
@@ -306,6 +328,102 @@
             message: message
         });
     }
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        var SITEURL = '{{ url('/') }}';
+        var eventUlid = '<?=$eventUlid;?>';
+        var eventId = '<?=$eventId;?>';
+        console.log('Event ID:', eventUlid);
+
+        $.ajax({
+            url: SITEURL + "/get-cart-items/"+eventUlid,
+            data: {
+                "_token": "{{ csrf_token() }}",
+                eventUlid: eventUlid,
+                eventId: eventId,
+            },
+            type: "POST",
+            success: function (data) {
+                if (data.error) {
+                    // Handle error scenario
+                    console.error("Error:", data.message);
+                    // displayMessage("Error: " + data.message);
+                    // displayNotification(data.message, 0);
+                }else{
+                    // Parse the JSON response
+                    var cartItems = JSON.parse(data.message);
+
+                    // Example: Accessing individual items
+                    if (cartItems.length > 0) {
+
+                        var tableHtml = '<table class="table table-responsive table-hover" id="cart_items"><thead><tr>' +
+                            '<th>Facilitator Name</th>' +
+                            '<th>Item Name</th>' +
+                            '<th>Units</th>' +
+                            '<th>Charges</th>' +
+                            '<th>Added By</th>' +
+                            '<th>Action</th>' +
+                            '</tr></thead><tbody>';
+
+                        // Loop through cart items and generate table rows
+                        cartItems.forEach(function(item) {
+                            tableHtml += '<tr>' +
+                                '<td>' + item.facilitator_name + '</td>' +
+                                '<td>' + item.item_name + '</td>' +
+                                '<td>' + item.units + '</td>' +
+                                '<td>' + item.charges + '</td>' +
+                                '<td>' + item.created_by + '</td>' +
+                                '<td> <button class="btn btn-mb btn-danger text-white remove-item-btn" onclick="removeCartItem(this)">' +
+                                '<i class="fa fa-shopping-cart" aria-hidden="true"></i>' +
+                                '  Remove </button> </td>' +
+                                '</tr>';
+                        });
+
+                        tableHtml += '</tbody></table>';
+
+                        // Append the generated list to the table-responsive div
+                        $('.items-in-cart-list').append(tableHtml);
+
+
+                        // Accessing the first item
+                        /*var firstCartItem = cartItems[0];
+                        console.log('First Cart Item:', firstCartItem);*/
+
+                        // Accessing specific properties of an item
+                        /*var itemName = firstCartItem.item_name;
+                        var facilitatorName = firstCartItem.facilitator_name;
+                        var createdByName = firstCartItem.created_by;
+                        console.log('Item Name:', itemName);
+                        console.log('Facilitator Name:', facilitatorName);
+                        console.log('Created By:', createdByName);*/
+
+                        $("#cart_items").DataTable({
+                            "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,
+                            // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+                            "buttons": [""]
+                        }).buttons().container().appendTo('#cart_items_wrapper .col-md-6:eq(0)');
+                    }else{
+                        // Handle case when there are no cart items
+                        $('.items-in-cart-list').append('<p>No items in the cart</p>');
+                    }
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                // Display error message in the table-responsive div
+                $('.items-in-cart-list').html('<p>Error fetching cart items</p>');
+            },
+            complete: function () {
+                // This block will be executed regardless of success or failure
+                console.log("Request completed");
+            }
+        });
+
+
+    });
 </script>
 
 

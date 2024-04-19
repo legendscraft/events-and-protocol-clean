@@ -90,7 +90,6 @@ class ManageEvent extends Component
                 'facilitator_item_charges.event_type_id as event_type_charged',
             ))->get();
 
-
         /*$this->facilitators = DB::table('event_facilitators')
             ->join('facilitators','facilitators.id','=','event_facilitators.facilitator_id')
             ->join('facilitator_items', 'facilitator_items.facilitator_id','=','facilitators.id')
@@ -107,7 +106,19 @@ class ManageEvent extends Component
             ))->get();*/
         // dd($this->facilitators);
 
-        $this->selectedFacilitatorItems = session()->get('selectedFacilitatorItems', []);
+        # $this->selectedFacilitatorItems = session()->get('selectedFacilitatorItems', []);
+        $this->selectedFacilitatorItems = DB::table('event_items')->where('event_items.event_id', $this->eventId)
+            ->join('users', 'users.id', '=', 'event_items.added_by')
+            ->join('facilitator_items', 'facilitator_items.id', '=', 'event_items.facilitator_item_id')
+            ->join('facilitators', 'facilitators.id', '=', 'facilitator_items.facilitator_id')
+            ->select(array(
+                'event_items.*',
+                'facilitators.name as facilitator_name',
+                'facilitator_items.name as item_name',
+                DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
+            ))->get();
+
+        # dd($this->selectedFacilitatorItems);
 
         $this->comment = session()->get('comment', '');
         $this->filePath = session()->get('filePath');
@@ -153,6 +164,25 @@ class ManageEvent extends Component
         } else {
             return response()->json(["error" => true, "message" => "Error: Could not add item to cart."]);
         }
+    }
+
+    public function getCartItems(Request $request){
+
+        $this->selectedFacilitatorItems = DB::table('event_items')->where('event_items.event_id', $request->get('eventId'))
+            ->join('users', 'users.id', '=', 'event_items.added_by')
+            ->join('facilitator_items', 'facilitator_items.id', '=', 'event_items.facilitator_item_id')
+            ->join('facilitators', 'facilitators.id', '=', 'facilitator_items.facilitator_id')
+            ->select(array(
+                'event_items.*',
+                'facilitators.name as facilitator_name',
+                'facilitator_items.name as item_name',
+                DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
+            ))->get();
+
+        $cartItems = json_encode($this->selectedFacilitatorItems);
+
+        return response()->json(["error" => false, "message" => $cartItems]);
+
     }
 
 //    public function updatedFile($value)
