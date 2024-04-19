@@ -23,7 +23,7 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment, $file;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment, $file, $filePath;
     public $selectedFacilitatorItems = [];
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -109,6 +109,8 @@ class ManageEvent extends Component
 
         $this->selectedFacilitatorItems = session()->get('selectedFacilitatorItems', []);
 
+        $this->comment = session()->get('comment', '');
+        $this->filePath = session()->get('filePath');
     }
 
     public function addFacilitatorItemToCart(Request $request)
@@ -153,11 +155,26 @@ class ManageEvent extends Component
         }
     }
 
+//    public function updatedFile($value)
+//    {
+//        if ($value) {
+//            $this->filePath = $this->file->store('guestList');
+//            session()->put('filePath', $this->filePath);
+////            dd($value->getClientOriginalName());
+//            $this->dispatchBrowserEvent('hide-input', ['fileName' => $value->getClientOriginalName()]);
+//        }
+//
+//    }
+
     public function updatedFile($value)
     {
         if ($value) {
-//            dd($value->getClientOriginalName());
-            $this->dispatchBrowserEvent('hide-input', ['fileName' => $value->getClientOriginalName()]);
+            // Store the file path in the session
+            $this->filePath = $this->file->store('guestList', 'public');
+            session()->put('filePath', $this->filePath);
+
+            // Dispatch a browser event to update UI if needed
+            $this->dispatchBrowserEvent('hide-input', ['fileName' => $this->file->getClientOriginalName()]);
         }
     }
 
@@ -208,7 +225,11 @@ class ManageEvent extends Component
         session()->flash('alert-class', 'alert-success');
         session()->flash('message', 'Event Created Successfully.');
 
+        session()->forget('comment');
+        session()->forget('file');
+
         return redirect()->route('event-details');
+
     }
 
 
@@ -243,15 +264,13 @@ class ManageEvent extends Component
 
     public function uploadDocument()
     {
-
         // Validate the uploaded file
         $this->validate([
             'file' => 'required|file|mimes:xlsx',
         ]);
+
         // Retrieve the uploaded file
         $file = $this->file;
-
-//        dump($this->file);
 
         // Generate a ULID for the uploaded document
         $ulid = Ulid::generate();
@@ -259,56 +278,90 @@ class ManageEvent extends Component
         // Save the file to a specific directory
         $filePath = $file->storeAs('guestList', $ulid . '.xlsx');
 
-//        dd($filePath);
+        $this->filePath = $filePath;
+
 
         // Read the content of the Excel file
         $excelData = Excel::toCollection([], $file)->first();
 
+        // Check if Excel data is empty or null
+        if (!$excelData || $excelData->isEmpty()) {
+            session()->flash('alert-class', 'alert-warning');
+            session()->flash('message', 'Warning: Uploaded file is empty.');
+            return;
+        }
+
+        // Get the header row (first row)
+        $headerRow = $excelData->shift();
+
+        // Process the guest list and save guests to the database
+        $guestCount = 0;
+        foreach ($excelData as $row) {
+            // Check if all values in the row are null or empty strings
+            $isEmptyRow = true;
+            foreach ($row as $value) {
+                if (!is_null($value) && $value !== '') {
+                    $isEmptyRow = false;
+                    break;
+                }
+            }
+
+            // Skip processing if the row is empty
+            if ($isEmptyRow) {
+                continue;
+            }
+
+            // Increment guest count
+            $guestCount++;
+
+            // Validate required fields for each guest
+            $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number', 'Type (Staff, Student, External)'];
+            foreach ($requiredFields as $index => $field) {
+                if (empty($row[$index])) {
+                    session()->flash('alert-class', 'alert-warning');
+                    session()->flash('message', 'Warning: Required fields are missing in the uploaded file.');
+                    return;
+                }
+            }
+
+            // Generate a ULID for the guest
+            $guestUlid = Ulid::generate();
+
+            // Create a new Guest model instance with data from the current row
+            $guest = new Guest([
+                'ulid' => $guestUlid,
+                'last_name' => $row[0],
+                'first_name' => $row[1],
+                'phone' => $row[2],
+                'email' => $row[3],
+                'is_vip' => strtoupper($row[4]) == 'YES',
+                'id_passport_no' => $row[5],
+                'type' => $row[6],
+                'event_id' => $this->eventId,
+                'file_path' => $filePath,
+            ]);
+
+            // Save the guest with the comment to the database
+            $guest->comment = $this->comment;
+            $guest->save();
+        }
+
         // Retrieve the total number of attendees stated during event creation
         $totalAttendees = Event::find($this->eventId)->no_of_attendees;
 
-        // Calculate the total number of guests in the uploaded file (excluding the header row)
-        $totalGuests = $excelData->count() - 1;
-
-        // Ensure that the total number of guests matches the total attendees
-        if ($totalGuests !== $totalAttendees) {
+        // Check if the number of uploaded guests matches the total attendees
+        if ($guestCount !== $totalAttendees) {
             session()->flash('alert-class', 'alert-warning');
             session()->flash('message', 'Warning: The number of guests in the uploaded file does not match the total number of attendees stated during event creation. Please recheck the file you are uploading.');
             return;
         }
 
-        // Process the guest list and save guests to the database
-        if ($excelData->isNotEmpty()) {
-            foreach ($excelData->skip(1) as $row) {
-                // Iterate through each row in the Excel data, skipping the header row
-                if (!empty($row[0]) && !empty($row[1]) && !empty($row[2]) && !empty($row[3]) && !empty($row[4])) {
-
-                    // Generate a ULID for the guest
-                    $guestUlid = (string)Ulid::generate();
-
-                    // Create a new Guest model instance with data from the current row
-                    $guest = new Guest([
-                        'ulid' => $guestUlid,
-                        'last_name' => $row[0],
-                        'first_name' => $row[1],
-                        'phone' => $row[2],
-                        'email' => $row[3],
-                        'is_vip' => strtoupper($row[4] ?? '') == 'YES',
-                        'id_passport_no' => $row[5],
-                        'type' => $row[6],
-                        'event_id' => $this->eventId,
-                        'file_path' => $filePath,
-                    ]);
-
-                    // Save the guest with the comment to the database
-                    $guest->comment = $this->comment;
-                    $guest->save();
-                }
-            }
-        }
-
-        // Flash a success message if the guest list is uploaded and processed successfully
+        // Flash a success message if the guest list is uploaded successfully
         session()->flash('alert-class', 'alert-success');
-        session()->flash('message', 'Guest list uploaded and processed successfully.');
+        session()->flash('message', 'Guest list uploaded successfully.');
+
+        session()->put('comment', $this->comment);
+        session()->put('filePath', $this->filePath);
+
     }
 }
