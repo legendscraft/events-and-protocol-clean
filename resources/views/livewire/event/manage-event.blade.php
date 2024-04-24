@@ -206,6 +206,31 @@
                         <div class="table-responsive">
                             <div class="items-in-cart-list shadow-lg">
                             </div>
+                            <div role="separator" class="dropdown-divider border-1 border-warning col-md-12"></div>
+                            <div class="shadow-lg">
+                                <table class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th class="border-0">Facilitator Name</th>
+                                            <th class="border-0">Item Name (Venue)</th>
+                                            <th class="border-0">Units</th>
+                                            <th class="border-0">Charges</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Admin</td>
+                                            <td>
+                                                @foreach($eventDetails as $eventDetail)
+                                                   {{$eventDetail->venue_name}}
+                                                @endforeach
+                                            </td>
+                                            <td>1</td>
+                                            <td>25,000</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -213,6 +238,19 @@
         </div>
     </div>
     {{-- End Basket --}}
+
+    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
+
+    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+        <div class="card-body" wire:ignore>
+            <div class="row">
+                <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
+                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                    Submit For Approval(s)
+                </a>
+            </div>
+        </div>
+    </div>
 
     {{--<br>
     <div class="mb-3 text-center">
@@ -281,6 +319,9 @@
                         }else{
                             displayNotification(data.message, 1);
                             // window.reload();
+                            setTimeout(function (){
+                                location.reload();
+                            }, 1500);
                         }
                     },
                     error: function (error) {

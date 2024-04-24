@@ -191,6 +191,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/get-cart-items/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'getCartItems']);
     // Route::post('/add-facilitator-item/ulid', [\App\Http\Livewire\Event\ManageEvent::class, 'addFacilitatorItemToCart']);
     Route::get('/event-details', \App\Http\Livewire\Event\Index::class)->name('event-details');
+    Route::get('/event-approval/{ulid}', \App\Http\Livewire\Event\EventApproval::class)->name('event-approval');
 
     #Event Types
     Route::get('/event-type', \App\Http\Livewire\EventType\Index::class)->name('event-type');

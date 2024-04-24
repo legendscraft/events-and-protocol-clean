@@ -859,9 +859,9 @@
 
                                     Swal.fire({
                                         icon: "success",
-                                        title: 'Event Details Entered Successfully!',
+                                        title: 'Event Details Saved Successfully!',
                                         html: `  <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
-                                                      <strong>Please note: </strong> Submitting your event details is the first step, but it does not guarantee booking. Your request will undergo further approvals.</div>`,
+                                                      <strong>Please note: </strong> Submitting your event details is the first step, and it DOES NOT guarantee or imply a successful booking. Further approval steps will be taken as required for your request.</div>`,
                                         showCancelButton: false,
                                         confirmButtonColor: "#3085d6",
                                         cancelButtonColor: "#d33",
