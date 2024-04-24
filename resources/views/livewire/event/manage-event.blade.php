@@ -286,6 +286,7 @@
                             displayNotification(data.message, 0);
                         }else{
                             displayNotification(data.message, 1);
+                            // window.reload();
                         }
                     },
                     error: function (error) {
