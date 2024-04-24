@@ -100,11 +100,11 @@
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
                                             <div>
-                                                @if($guest->type == 'Staff')
+                                                @if(strtoupper($guest->type) == 'STAFF')
                                                     <span class="badge" style="background-color: #f3c78e; font-size: 1.1em;">{{ $guest->type }}</span>
-                                                @elseif($guest->type == 'Student')
+                                                @elseif(strtoupper($guest->type) == 'STUDENT')
                                                     <span class="badge" style="background-color: #4786de; font-size: 1em;">{{ $guest->type }}</span>
-                                                @elseif($guest->type == 'External')
+                                                @elseif(strtoupper($guest->type) == 'EXTERNAL')
                                                     <span class="badge" style="background-color: #c1c7cf; font-size: 1em;">{{ $guest->type }}</span>
                                                 @endif
                                             </div>

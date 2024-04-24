@@ -120,8 +120,8 @@ class ManageEvent extends Component
 
         # dd($this->selectedFacilitatorItems);
 
+        $this->file = session()->get('file');
         $this->comment = session()->get('comment', '');
-        $this->filePath = session()->get('filePath');
     }
 
     public function addFacilitatorItemToCart(Request $request)
@@ -366,7 +366,7 @@ class ManageEvent extends Component
                 'email' => $row[3],
                 'is_vip' => strtoupper($row[4]) == 'YES',
                 'id_passport_no' => $row[5],
-                'type' => $row[6],
+                'type' => strtoupper($row[6]) ,
                 'event_id' => $this->eventId,
                 'file_path' => $filePath,
             ]);
@@ -391,7 +391,7 @@ class ManageEvent extends Component
         session()->flash('message', 'Guest list uploaded successfully.');
 
         session()->put('comment', $this->comment);
-        session()->put('filePath', $this->filePath);
+        session()->put('file', $this->file);
 
     }
 }

@@ -156,14 +156,9 @@
                                 Download Guest List Template
                             </button>
                         </div>
-{{--                                                <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2" >--}}
-{{--                                                    <div class="mb-3 text-center">--}}
-{{--                                                        <label for="file" style="font-size: 18px; color: black;">Upload Document</label>--}}
-{{--                                                        <input type="file" wire:model="file"  class="custom-file-input" id="file" accept=".xlsx">--}}
-{{--                                                        @error('file') <span class="text-danger">{{ $message }}</span> @enderror--}}
-{{--                                                    </div>--}}
                         <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2" >
                             <div class="mb-3 text-center">
+
                                 <label for="file">Upload Document *</label>
                                     <div >
                                         <span id="fileName" style="font-size:  16px"></span>
@@ -231,7 +226,6 @@
         "buttons": [""]
     }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');
 </script>
-
 
 <script>
     window.addEventListener('hide-input', event => {

@@ -39,6 +39,30 @@
             color: #FFFFFF;
             background-color: #cba052;
         }
+
+         .info {
+             display: inline-block;
+             border: 1px solid #000;
+             border-radius: 50%;
+             width: 15px;
+             height: 15px;
+             text-align: center;
+             line-height: 15px;
+             cursor: pointer;
+             position: relative;
+         }
+
+        .info:hover::after {
+            content: "Events lasting between 1 and 4 hours are considered half-day events, while events lasting 4 to 15 hours are considered full-day events.";
+            position: absolute;
+            left: 20px;
+            width: 200px;
+            padding: 10px;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            z-index: 1;
+        }
     </style>
 
     <div class="py-2 d-flex align-items-center">
@@ -122,9 +146,9 @@
                                                     <small class="small text-danger" id="campus_feedback" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="venue_type">2. Select Venue Type *</label>
+                                                    <label for="venue_type">2.  Event Location*</label>
                                                     <select class="form-control mt-1" id="venue_type">
-                                                        <option selected value="">Select...</option>
+                                                        <option selected value="">Location...</option>
                                                     </select>
                                                     <small class="small text-info">Subject to the selected campus</small>
                                                     {{--<select class="form-control mt-1" id="event_type">
@@ -208,7 +232,7 @@
 
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_type">7. Select Event Type *</label>
+                                                    <label for="event_type">7. Select Event Timing *</label>
                                                     <select class="form-control mt-1" id="event_type">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventTypes as $eventType)
@@ -217,7 +241,9 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
+                                                    <small class="small text-info">What is a half day or full day event?</small>  <span class="info">i</span>
                                                 </div>
+
                                                 <div class="col-md-6 mb-1">
                                                     <label for="event_owning_department">8. Select Event Owning Department *</label>
                                                     <select class="form-control mt-1 custom-select" id="event_owning_department">
@@ -829,8 +855,9 @@
 
                                     Swal.fire({
                                         icon: "success",
-                                        title: 'Success!',
-                                        text: 'Event Created Successfully',
+                                        title: 'Event Details Entered Successfully!',
+                                        html: `  <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
+                                                      <strong>Please note: </strong> Submitting your event details is the first step, but it does not guarantee booking. Your request will undergo further approvals.</div>`,
                                         showCancelButton: false,
                                         confirmButtonColor: "#3085d6",
                                         cancelButtonColor: "#d33",
