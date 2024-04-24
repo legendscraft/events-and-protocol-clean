@@ -704,9 +704,9 @@
                 allowCalEventOverlap: true,
                 selectable: true,
                 selectHelper: true,
-                // Set start day at 7AM instead of midnight
-                minTime: "07:00:00",
-                maxTime: "31:00:00",
+                // Set start day at 6AM instead of midnight
+                minTime: "06:00:00",
+                maxTime: "22:15:00",
                 // Event properties
                 slotEventOverlap: true,
                 eventBorderColor: '#cba052',
