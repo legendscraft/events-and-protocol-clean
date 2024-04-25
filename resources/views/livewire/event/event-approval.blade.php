@@ -267,7 +267,7 @@
 
                                                 <div role="separator" class="dropdown-divider border-1 border-warning col-md-12"></div>
 
-                                                <p class="h6 text-gray-500">Venue Type: <span class="text-info">{{$eventDetail->venue_type_name}}</span></p>
+                                                <p class="h6 text-gray-500">Location: <span class="text-info">{{$eventDetail->venue_type_name}}</span></p>
                                                 <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
                                                 <p class="h6 text-gray-500">Venue: <span class="text-info">{{$eventDetail->venue_name}}</span></p>
 
@@ -292,7 +292,88 @@
         </div>
     </div>
     {{-- End Event Details --}}
+    <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
 
+    {{-- Facilitator items --}}
+    <div class="card border-1 border-danger shadow" style="margin-left: 15px;" id="eventDetails">
+        <div class="card-body" wire:ignore>
+            <div class="row">
+                <div class="card col-md-12 bg-transparent border-0">
+                    <div class="card-header bg-gray-200 shadow-lg">
 
+                        <div class="row col-md-12 p-2 bg-transparent">
+                            <div class="col-md-12">
+                                <h3><i class="fa fa-list" aria-hidden="true"> All Facilitator Items Details</i></h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                        <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="border-0 rounded-start">#</th>
+                                    <th class="border-0">Facilitator Name</th>
+                                    <th class="border-0">Item Name</th>
+                                    <th class="border-0">Units</th>
+                                    <th class="border-0">Charges (KSh)</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @php $count = 0; @endphp
+                            @foreach($eventFacilitationDetails as $eventFacilitationDetail)
+                            <tr>
+                                <td class="border-0">
+                                    <a href="#" class="d-flex align-items-center">
+                                        <div><span class="h6">{{++$count}}</span></div>
+                                    </a>
+                                </td>
+                                <td class="border-0">
+                                    <a href="#" class="d-flex align-items-center">
+                                        <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->name}}</span></div>
+                                    </a>
+                                </td>
+                            
+                                <td class="border-0">
+                                    <a href="#" class="d-flex align-items-center">
+                                        <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->item_name}}</span></div>
+                                    </a>
+                                </td>
+                                <td class="border-0">
+                                    <a href="#" class="d-flex align-items-center">
+                                        <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->units}}</span></div>
+                                    </a>
+                                </td> 
+                                <td class="border-0">
+                                    <a href="#" class="d-flex align-items-center">
+                                        <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->charges}}</span></div>
+                                    </a>
+                                </td> 
+                            </tr>
+                            @endforeach
+                            <tr>
+                                <td><b>Grand Total</b></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <b>Ksh
+                                        <?php
+                                        $grandTotal = 0;
+                                        foreach ($eventFacilitationDetails as $eventFacilitationDetail) {
+                                            $grandTotal += $eventFacilitationDetail->units * $eventFacilitationDetail->charges;
+                                       
+                                        }
+                                        echo $grandTotal;
+                                        ?>
+                                    </b>
+                                </td>
+                            </tr>
+                        </table>                     
+                </div>
+            </div>
+        </div>
+    </div>
 
 </div>

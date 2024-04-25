@@ -2,14 +2,14 @@
 
 namespace App\Http\Livewire\Event;
 
-use App\Models\ApprovalLevelStatus;
 use App\Models\Event;
-use Illuminate\Support\Facades\DB;
 use Livewire\Component;
+use Illuminate\Support\Facades\DB;
+use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalLevelStatuses;
+    public $eventId, $eventUlid, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails;
     public function mount($ulid)
     {
         $this->eventUlid = $ulid;
@@ -47,6 +47,21 @@ class EventApproval extends Component
             ))->get();
 
         $this->approvalLevelStatuses = ApprovalLevelStatus::where('active', 1)->get();
+
+        $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
+            ->join('event_items','event_items.event_id','=','events.id')
+            // ->join('events', 'events.id', '=', 'event_items.event_id')
+            ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
+            ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
+            ->join('facilitator_item_charges','facilitator_item_charges.facilitator_item_id','=','facilitator_items.id')
+            ->select(array(
+                'facilitator_items.id as item_id',
+                'facilitators.name as name',
+                'facilitator_items.name as item_name',
+                'event_items.units as units',
+                'facilitator_item_charges.charges as charges',
+
+            ))->get();
     }
 
     public function render()

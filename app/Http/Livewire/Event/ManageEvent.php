@@ -23,7 +23,7 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment, $file, $filePath;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment, $file, $filePath, $eventItemTotals;
     public $selectedFacilitatorItems = [];
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -89,6 +89,22 @@ class ManageEvent extends Component
                 'facilitator_item_charges.charges as item_charge',
                 'facilitator_item_charges.event_type_id as event_type_charged',
             ))->get();
+            
+            $this->eventItemTotals = Event::where('events.ulid', $ulid)
+            ->join('event_items','event_items.event_id','=','events.id')
+            // ->join('events', 'events.id', '=', 'event_items.event_id')
+            ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
+            ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
+            ->join('facilitator_item_charges','facilitator_item_charges.facilitator_item_id','=','facilitator_items.id')
+            ->select(array(
+                'facilitator_items.id as item_id',
+                'facilitators.name as name',
+                'facilitator_items.name as item_name',
+                'event_items.units as units',
+                'facilitator_item_charges.charges as charges',
+
+            ))->get();
+            
 
         /*$this->facilitators = DB::table('event_facilitators')
             ->join('facilitators','facilitators.id','=','event_facilitators.facilitator_id')

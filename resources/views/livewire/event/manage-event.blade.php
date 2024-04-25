@@ -233,6 +233,28 @@
                             </div>
                         </div>
                     </div>
+                    <table class="table table-centered table-nowrap mb-0 rounded table-hover">
+                        <tbody>
+                            <tr>
+                                <td><b>Grand Total</b></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <b>Ksh
+                                        <?php
+                                        $grandTotal = 0;
+                                        foreach ($eventItemTotals as $eventItemTotal) {
+                                            $grandTotal += $eventItemTotal->units * $eventItemTotal->charges;
+                                        }
+                                        echo number_format($grandTotal + 25000, 2); // Adding additional charge of 25000
+                                        ?>
+                                    </b>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
                 </div>
             </div>
         </div>
@@ -246,7 +268,7 @@
             <div class="row">
                 <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                    Request For Approval(s)
+                    Submit For Approval(s)
                 </a>
             </div>
         </div>
