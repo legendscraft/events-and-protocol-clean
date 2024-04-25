@@ -246,7 +246,7 @@
             <div class="row">
                 <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                    Submit For Approval(s)
+                    Request For Approval(s)
                 </a>
             </div>
         </div>
