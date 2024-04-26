@@ -85,6 +85,7 @@
                             <div class="col-md-4 p-2">
                                 <h4 class="text-left">Add Facilitator Items</h4>
                                 <h4 class="small">Use the search bar to find additional items</h4>
+                                <h4 class="small text-info">Click on an item to see more details.</h4>
                             </div>
                             <div class="col-md-4 p-2">
                                 <a href="#basketItems" class="btn btn-mb btn-info text-white" id="viewBasketBtn">
