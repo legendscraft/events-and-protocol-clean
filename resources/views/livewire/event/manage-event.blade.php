@@ -106,6 +106,7 @@
                                         <th class="border-0">Item Name</th>
                                         <th class="border-0">Charges (KSh)</th>
                                         <th class="border-0">Units</th>
+                                        <th hidden>Description</th>
                                         <th class="border-0">Action</th>
                                     </tr>
                                 </thead>
@@ -125,6 +126,7 @@
                                                     @error("requestedUnits.$eventFacilitationDetail->item_id") <span class="text-danger">{{ $message }}</span> @enderror--}}
                                                     <input class="form-control border-warning item-units" type="number" min="1" placeholder="Quantity requested">
                                                 </td>
+                                                <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
                                                 <td>
                                                     {{--<button class="btn btn-mb btn-info text-white" wire:click.prevent="storeFacilitatorItems('{{ $eventFacilitationDetail->item_id }}')">
                                                         <i class="fa fa-shopping-cart" aria-hidden="true"></i>
@@ -254,7 +256,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    
+
                 </div>
             </div>
         </div>
@@ -279,12 +281,47 @@
         <button class="btn btn-primary" wire:click="submitData">Submit</button>
     </div>--}}
 </div>
+{{--<script>--}}
+{{--    $("#facilitator_items").DataTable({--}}
+{{--        "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,--}}
+{{--        // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]--}}
+{{--        "buttons": [""]--}}
+{{--    }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');--}}
+{{--</script>--}}
+
 <script>
-    $("#facilitator_items").DataTable({
-        "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,
-        // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-        "buttons": [""]
-    }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');
+    $(document).ready(function() {
+        var table = $("#facilitator_items").DataTable({
+            "responsive": true,
+            "lengthChange": false,
+            "autoWidth": false,
+            "pageLength": 5,
+            "buttons": [""]
+        });
+
+        table.buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');
+
+        // Add click event listener to table rows
+        $('#facilitator_items tbody').on('click', 'tr', function(event) {
+            // Check if the click target is not the action button or the units input field
+            if (!$(event.target).hasClass('add-item-btn') && !$(event.target).hasClass('item-units')) {
+                // Check if the click target is one of the specific columns
+                if ($(event.target).closest('td').index() === 1 || $(event.target).closest('td').index() === 2 ||
+                    $(event.target).closest('td').index() === 3 || $(event.target).closest('td').index() === 4) {
+                    var data = table.row(this).data();
+                    // Parse description into a comma-separated string
+                    var items = data[6].split(',').map(item => item.trim()).join(', ');
+                    // Display data in SweetAlert with comma-separated string
+                    Swal.fire({
+                        title: data[3],
+                        text: items,
+                        icon: 'info',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            }
+        });
+    });
 </script>
 
 <script>

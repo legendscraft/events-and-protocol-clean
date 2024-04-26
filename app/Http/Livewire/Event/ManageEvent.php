@@ -3,11 +3,13 @@
 namespace App\Http\Livewire\Event;
 
 use App\Models\Event;
+use App\Models\FacilitatorItem;
 use App\Models\Guest;
 
 // use http\Env\Request;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Response;
 use Livewire\Component;
 use App\Models\Facilitator;
 use Illuminate\Support\Facades\DB;
@@ -86,10 +88,11 @@ class ManageEvent extends Component
                 'facilitators.name',
                 'facilitator_items.id as item_id',
                 'facilitator_items.name as item_name',
+                'facilitator_items.description as item_description',
                 'facilitator_item_charges.charges as item_charge',
                 'facilitator_item_charges.event_type_id as event_type_charged',
             ))->get();
-            
+
             $this->eventItemTotals = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
             // ->join('events', 'events.id', '=', 'event_items.event_id')
@@ -104,7 +107,7 @@ class ManageEvent extends Component
                 'facilitator_item_charges.charges as charges',
 
             ))->get();
-            
+
 
         /*$this->facilitators = DB::table('event_facilitators')
             ->join('facilitators','facilitators.id','=','event_facilitators.facilitator_id')
