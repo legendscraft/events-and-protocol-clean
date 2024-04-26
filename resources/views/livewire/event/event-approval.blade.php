@@ -247,7 +247,14 @@
 
                                 <div class="col-lg-10 p-2" >
                                     <div class="row">
-                                        <div class="col-md-8 m-2 shadow-lg rounded border border-3 border-info p-2">
+                                        <div class="col-md-10 m-2 shadow-lg rounded border border-3 border-info p-2">
+                                            @foreach($eventDetails  as $eventDetail)
+                                            <h4>Event Description</h4>
+                                            <p class="h6 text-gray-500" style="margin-left: 15px">{{$eventDetail->purpose}}</p>
+
+                                            @endforeach
+                                        </div>
+                                        <div class="col-md-10 m-2 shadow-lg rounded border border-3 border-info p-2">
                                             @foreach($eventDetails  as $eventDetail)
                                                 <p class="h6 text-gray-500">Event Name: <span class="text-info">{{$eventDetail->title}}</span></p>
                                                 <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
@@ -303,7 +310,7 @@
 
                         <div class="row col-md-12 p-2 bg-transparent">
                             <div class="col-md-12">
-                                <h3><i class="fa fa-list" aria-hidden="true"> All Facilitator Items Details</i></h3>
+                                <h3><i class="fa fa-list" aria-hidden="true"> Facilitator Item Details</i></h3>
                             </div>
                         </div>
 

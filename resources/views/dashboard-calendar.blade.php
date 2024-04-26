@@ -265,7 +265,7 @@
                                             <div role="separator" class="dropdown-divider border-2 border-warning"></div>
 
                                             <div class="row mb-3 mt-3">
-                                                <div class="col-md-6 mb-1">
+                                                <div class="col-md-12 mb-1">
                                                     <div class="form-group">
                                                         <label for="title">9. Event Name *</label>
                                                         {{--<input --}}{{--wire:model="title"--}}{{-- class="form-control" id="title" type="text" placeholder="Event Name">--}}
@@ -273,10 +273,10 @@
                                                     </div>
                                                     @error('title') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
-                                                <div class="col-md-6 mb-1">
+                                                <div class="col-md-12 mb-1">
                                                     <div class="form-group">
                                                         <label for="purpose">10. Event Purpose</label>
-                                                        <textarea class="form-control" placeholder="Purpose..." id="purpose" rows="1" {{--wire:model="purpose"--}}></textarea>
+                                                        <textarea class="form-control" placeholder="Purpose..." id="purpose" rows="3" {{--wire:model="purpose"--}}></textarea>
                                                     </div>
                                                     @error('purpose') <span class="text-danger">{{ $message }}</span> @enderror
                                                 </div>
@@ -725,6 +725,11 @@
                 events: SITEURL + "/fullcalendar",
                 // General properties
                 defaultView: 'agendaWeek', // agendaDay
+                header: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'month,agendaWeek,agendaDay' 
+                },
                 titleFormat: 'ddd, Do MMM YYYY',
                 slotDuration: '00:05:00',
                 timezone: 'local',
