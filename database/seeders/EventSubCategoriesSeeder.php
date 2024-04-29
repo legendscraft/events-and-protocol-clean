@@ -14,6 +14,9 @@ class EventSubCategoriesSeeder extends Seeder
      */
     public function run(): void
     {
+
+        $eventCategories = EventCategory::all();
+
         $subCategories = [
             ['name' => 'Graduation', 'description' => 'Event related to graduation ceremonies.', 'active' => true],
             ['name' => 'Convocation', 'description' => 'Event related to convocation ceremonies.', 'active' => true],
@@ -39,12 +42,19 @@ class EventSubCategoriesSeeder extends Seeder
 
         // Insert all subcategories
         foreach ($subCategories as $subCategory) {
-            EventSubCategory::create([
-                'event_category_id' => EventCategory::all()->random()->id,
+            // Randomly select an event category
+            $randomEventCategory = $eventCategories->random();
+
+            // Create the event subcategory
+            $eventSubCategory = EventSubCategory::create([
+                'event_category_id' => $randomEventCategory->id,
                 'name' => $subCategory['name'],
                 'description' => $subCategory['description'],
                 'active' => $subCategory['active'],
             ]);
+
+            // Attach the event subcategory to the event category
+            $randomEventCategory->eventSubcategories()->attach($eventSubCategory);
         }
     }
 }

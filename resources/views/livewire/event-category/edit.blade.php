@@ -60,15 +60,16 @@
                                 <label for="subcategories">Subcategories</label><br>
                                 <div class="row">
                                     <div class="col-12">
-                                <select class="form-control" id="subcategories" multiple>
-                                    @foreach($event_subcategories as $subcategory)
-                                        <option value="{{ $subcategory->id }}">{{ $subcategory->name }}</option>
-                                    @endforeach
-                                </select>
+                                        <select class="form-control" id="subcategories" multiple>
+                                            @foreach($event_subcategories as $subcategory)
+                                                <option value="{{ $subcategory->id }}" {{ in_array($subcategory->id, $selectedSubcategories) ? 'selected' : '' }}>{{ $subcategory->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                             </div>
                             <!-- Subcategory Selection -->
+
 
                             <div class="form-group mt-2">
                                 <div class="mb-3">

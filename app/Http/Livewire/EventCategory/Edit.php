@@ -10,6 +10,7 @@ use Livewire\Component;
 class Edit extends Component
 {
     public $selectedSubcategories = [];
+//    public $associatedSubcategories = [];
     public $event_category;
     public $name;
     public $description;
@@ -24,13 +25,14 @@ class Edit extends Component
         $this->active =  $this->event_category->active;
 
         // Check if event_category has associated subcategories
-        if ($this->event_category->event_subcategories) {
+        if ($this->event_category->eventSubcategories) {
             // If so, fetch the IDs of associated subcategories
-            $this->selectedSubcategories = $this->event_category->event_subcategories->pluck('id')->toArray();
+            $this->selectedSubcategories = $this->event_category->eventSubcategories->pluck('id')->toArray();
         } else {
             // If not, initialize $selectedSubcategories as an empty array
             $this->selectedSubcategories = [];
         }
+//        dd($this->selectedSubcategories);
     }
 
     public function update()
@@ -83,7 +85,10 @@ class Edit extends Component
     public function render()
     {
         $event_categories = Create::getAllEventCategories();
+        // Fetch all associated subcategories of the event category
+        $associatedSubcategories = $this->event_category->event_subcategories;
+        // Fetch all event subcategories
         $event_subcategories = EventSubCategory::orderBy('name')->distinct()->get(['id', 'name', 'description']);
-        return view('livewire.event-category.edit', compact('event_categories', 'event_subcategories'));
+        return view('livewire.event-category.edit', compact('event_categories', 'event_subcategories', 'associatedSubcategories'));
     }
 }
