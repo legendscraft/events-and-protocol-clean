@@ -198,7 +198,7 @@ class ManageEvent extends Component
             if ($deleted) {
                 return response()->json(["error" => false, "message" => "Success: item removed from cart."]);
             } else {
-                return response()->json(["error" => true, "message" => "Error: Could not remove item from cart."]);
+                return response()->json(["error" => true, "message" => "Oops! Could not remove item from cart."]);
             }
         } catch (\Exception $e) {
             return response()->json(["error" => true, "message" => "Error: " . $e->getMessage()]);
