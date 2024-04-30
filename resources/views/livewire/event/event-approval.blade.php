@@ -358,26 +358,65 @@
                                     </a>
                                 </td> 
                             </tr>
-                            @endforeach
-                            <tr>
-                                <td><b>Grand Total</b></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td>
-                                    <b>Ksh
-                                        <?php
-                                        $grandTotal = 0;
-                                        foreach ($eventFacilitationDetails as $eventFacilitationDetail) {
-                                            $grandTotal += $eventFacilitationDetail->units * $eventFacilitationDetail->charges;
-                                       
-                                        }
-                                        echo $grandTotal;
-                                        ?>
-                                    </b>
-                                </td>
-                            </tr>
-                        </table>                     
+                            @endforeach        
+                        </table> 
+                        <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
+                        <div class="card-body">
+                            <h4>Venue Details</h4>
+                            <div class="table-responsive">
+                                <div class="items-in-cart-list shadow-lg">
+                                </div>
+                                <div role="separator" class="dropdown-divider border-1 border-warning col-md-12"></div>
+                                <div class="shadow-lg">
+                                    <table class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th class="border-0">Event Category</th>
+                                                <th class="border-0">Item Name (Venue)</th>
+                                                <th class="border-0">Event Type</th>
+                                                <th class="border-0">Charges</th>
+                                            </tr>
+                                        </thead>
+                                        @foreach($eventDetails as $eventDetail)
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                       {{$eventDetail->event_category_name}}
+                                                </td>
+                                                <td>
+                                                       {{$eventDetail->venue_name}}
+                                                </td>
+                                                <td>                                                   
+                                                    {{$eventDetail->event_type_name}}
+                                                </td>
+                                                <td>
+                                                    {{$eventDetail->charges}}
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><b>Grand Total</b></td>
+                                                <td></td>
+                                                <td></td>
+                                                <td>
+                                                    <b>Ksh
+                                                        <?php
+                                                        $grandTotal = 0;
+                                                        foreach ($eventFacilitationDetails as $eventFacilitationDetail) {
+                                                            $grandTotal += $eventFacilitationDetail->units * $eventFacilitationDetail->charges;
+                                                       
+                                                        }
+                                                        echo number_format($grandTotal + $eventDetail->charges, 2)                                                        ?>
+                                                    </b>
+                                                </td>
+                                            </tr>
+                
+                                        </tbody>
+                                        @endforeach
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                
                 </div>
             </div>
         </div>

@@ -67,7 +67,7 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6 fw-bolder">{{$event->purpose}}</span></div>
+                                    <div><span class="h6 fw-bolder">{{ mb_strimwidth($event->purpose, 0, 10, '...') }}</span></div>
                                 </a>
                             </td> 
                            <td class="border-0">

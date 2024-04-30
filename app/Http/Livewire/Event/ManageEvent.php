@@ -47,6 +47,7 @@ class ManageEvent extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
+            ->join('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
                 'events.title',
@@ -59,6 +60,7 @@ class ManageEvent extends Component
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
+                'venue_charges.charges as charges',
                 'campuses.name as campus_name',
                 'event_sub_categories.name as event_sub_category_name',
                 'event_categories.name as event_category_name',
@@ -184,6 +186,26 @@ class ManageEvent extends Component
             return response()->json(["error" => true, "message" => "Error: Could not add item to cart."]);
         }
     }
+    public function removeCartItem(Request $request)
+    {
+        $itemId = $request->get('itemId');
+        try {
+            // Check if the cart item exists
+            $deleted = DB::table('event_items')
+                ->where(['id' => $itemId])
+                ->delete();
+    
+            if ($deleted) {
+                return response()->json(["error" => false, "message" => "Success: item removed from cart."]);
+            } else {
+                return response()->json(["error" => true, "message" => "Error: Could not remove item from cart."]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(["error" => true, "message" => "Error: " . $e->getMessage()]);
+        }
+    }
+    
+
 
     public function getCartItems(Request $request){
 

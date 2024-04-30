@@ -114,35 +114,35 @@
                                 <tbody>
                                 @php $count = 0; @endphp
                                 @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
-                                    @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
-                                        @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
-                                            <tr>
-                                                <td>{{ ++$count }}</td>
-                                                <td>{{ $eventFacilitationDetail->name }}</td>
-                                                <td>{{ $eventFacilitationDetail->item_id }}</td>
-                                                <td>{{ $eventFacilitationDetail->item_name }}</td>
-                                                <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
-                                                <td>
-                                                    {{--<input class="form-control border-warning" type="number" wire:model.defer="requestedUnits.{{ $eventFacilitationDetail->item_id }}" placeholder="Your quantity requested">
-                                                    @error("requestedUnits.$eventFacilitationDetail->item_id") <span class="text-danger">{{ $message }}</span> @enderror--}}
-                                                    <input class="form-control border-warning item-units" type="number" min="1" placeholder="Quantity requested">
-                                                </td>
-                                                <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
-                                                <td>
-                                                    {{--<button class="btn btn-mb btn-info text-white" wire:click.prevent="storeFacilitatorItems('{{ $eventFacilitationDetail->item_id }}')">
-                                                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                                        Add
-                                                    </button>--}}
-                                                    <button class="btn btn-mb btn-info text-white add-item-btn">
-                                                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                                        Add
-                                                    </button>
-                                                </td>
-                                            </tr>
-                                        @endif
+                                @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
+                                    @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
+                                        <tr>
+                                            <td>{{ ++$count }}</td>
+                                            <td>{{ $eventFacilitationDetail->name }}</td>
+                                            <td>{{ $eventFacilitationDetail->item_id }}</td>
+                                            <td>{{ $eventFacilitationDetail->item_name }}</td>
+                                            <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
+                            
+                                            @php
+                                                $eventItemTotal = $this->eventItemTotals->where('item_id', $eventFacilitationDetail->item_id)->first();
+                                            @endphp
+                            
+                                            <td>
+                                                <input class="form-control border-warning item-units" type="number" min="1" placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}">
+                                            </td>
+                            
+                                            <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
+                                            <td>
+                                                <button class="btn btn-mb btn-info text-white add-item-btn">
+                                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                    Add
+                                                </button>
+                                            </td>
+                                        </tr>
                                     @endif
-                                @endforeach
-                                </tbody>
+                                @endif
+                            @endforeach
+                            </tbody>
                             </table>
                         </div>
                     </div>
@@ -214,24 +214,30 @@
                                 <table class="table table-centered table-nowrap mb-0 rounded table-hover">
                                     <thead>
                                         <tr>
-                                            <th class="border-0">Facilitator Name</th>
+                                            <th class="border-0">Event Category</th>
                                             <th class="border-0">Item Name (Venue)</th>
-                                            <th class="border-0">Units</th>
+                                            <th class="border-0">Event Type</th>
                                             <th class="border-0">Charges</th>
                                         </tr>
                                     </thead>
+                                    @foreach($eventDetails as $eventDetail)
                                     <tbody>
                                         <tr>
-                                            <td>Admin</td>
                                             <td>
-                                                @foreach($eventDetails as $eventDetail)
-                                                   {{$eventDetail->venue_name}}
-                                                @endforeach
+                                                   {{$eventDetail->event_category_name}}
                                             </td>
-                                            <td>1</td>
-                                            <td>25,000</td>
+                                            <td>
+                                                   {{$eventDetail->venue_name}}
+                                            </td>
+                                            <td>                                                   
+                                                {{$eventDetail->event_type_name}}
+                                            </td>
+                                            <td>
+                                                {{$eventDetail->charges}}
+                                            </td>
                                         </tr>
                                     </tbody>
+                                    @endforeach
                                 </table>
                             </div>
                         </div>
@@ -250,7 +256,7 @@
                                         foreach ($eventItemTotals as $eventItemTotal) {
                                             $grandTotal += $eventItemTotal->units * $eventItemTotal->charges;
                                         }
-                                        echo number_format($grandTotal + 25000, 2); // Adding additional charge of 25000
+                                        echo number_format($grandTotal + $eventDetail->charges, 2); // Adding additional charge of 25000
                                         ?>
                                     </b>
                                 </td>
@@ -427,15 +433,14 @@
 </script>
 
 <script>
+    var SITEURL = '{{ url('/') }}';
+    var eventUlid = '<?=$eventUlid;?>';
+    var eventId = '<?=$eventId;?>';
+
     $(document).ready(function () {
-
-        var SITEURL = '{{ url('/') }}';
-        var eventUlid = '<?=$eventUlid;?>';
-        var eventId = '<?=$eventId;?>';
-        console.log('Event ID:', eventUlid);
-
+        // Retrieve cart items
         $.ajax({
-            url: SITEURL + "/get-cart-items/"+eventUlid,
+            url: SITEURL + "/get-cart-items/" + eventUlid,
             data: {
                 "_token": "{{ csrf_token() }}",
                 eventUlid: eventUlid,
@@ -444,17 +449,10 @@
             type: "POST",
             success: function (data) {
                 if (data.error) {
-                    // Handle error scenario
                     console.error("Error:", data.message);
-                    // displayMessage("Error: " + data.message);
-                    // displayNotification(data.message, 0);
-                }else{
-                    // Parse the JSON response
+                } else {
                     var cartItems = JSON.parse(data.message);
-
-                    // Example: Accessing individual items
                     if (cartItems.length > 0) {
-
                         var tableHtml = '<table class="table table-responsive table-hover" id="cart_items"><thead><tr>' +
                             '<th>Facilitator Name</th>' +
                             '<th>Item Name</th>' +
@@ -464,62 +462,76 @@
                             '<th>Action</th>' +
                             '</tr></thead><tbody>';
 
-                        // Loop through cart items and generate table rows
                         cartItems.forEach(function(item) {
                             tableHtml += '<tr>' +
+                                '<td hidden>' + item.id + '</td>' +
                                 '<td>' + item.facilitator_name + '</td>' +
                                 '<td>' + item.item_name + '</td>' +
                                 '<td>' + item.units + '</td>' +
                                 '<td>' + item.charges + '</td>' +
                                 '<td>' + item.created_by + '</td>' +
-                                '<td> <button class="btn btn-mb btn-danger text-white remove-item-btn" onclick="removeCartItem(this)">' +
+                                '<td> <button class="btn btn-mb btn-danger text-white remove-item-btn">' +
                                 '<i class="fa fa-shopping-cart" aria-hidden="true"></i>' +
                                 '  Remove </button> </td>' +
                                 '</tr>';
                         });
 
                         tableHtml += '</tbody></table>';
-
-                        // Append the generated list to the table-responsive div
                         $('.items-in-cart-list').append(tableHtml);
 
-
-                        // Accessing the first item
-                        /*var firstCartItem = cartItems[0];
-                        console.log('First Cart Item:', firstCartItem);*/
-
-                        // Accessing specific properties of an item
-                        /*var itemName = firstCartItem.item_name;
-                        var facilitatorName = firstCartItem.facilitator_name;
-                        var createdByName = firstCartItem.created_by;
-                        console.log('Item Name:', itemName);
-                        console.log('Facilitator Name:', facilitatorName);
-                        console.log('Created By:', createdByName);*/
-
-                        $("#cart_items").DataTable({
-                            "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,
-                            // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-                            "buttons": [""]
-                        }).buttons().container().appendTo('#cart_items_wrapper .col-md-6:eq(0)');
-                    }else{
-                        // Handle case when there are no cart items
+                        // Attach click event listener to remove buttons
+                        $('.remove-item-btn').click(function() {
+                            var itemId = $(this).closest('tr').find('td:eq(0)').text();
+                            // console.log(itemId);
+                            removeCartItem(itemId);
+                        });
+                    } else {
                         $('.items-in-cart-list').append('<p>No items in the cart</p>');
                     }
                 }
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
-                // Display error message in the table-responsive div
                 $('.items-in-cart-list').html('<p>Error fetching cart items</p>');
+            }
+        });
+    });
+    function removeCartItem(itemId) {
+        var SITEURL = '{{ url('/') }}';
+        var eventUlid = '<?=$eventUlid;?>';
+        var eventId = '<?=$eventId;?>';
+
+        $.ajax({
+            url: SITEURL + "/remove-cart-item/" + eventUlid,
+            method: "POST",
+            data: {
+                "_token": "{{ csrf_token() }}",
+                "itemId": itemId,
+                "eventUlid": eventUlid,
+                "eventId": eventId
+            },
+            success: function (data) {
+                if (data.error) {
+                    // Handle error scenario
+                    console.error("Error:", data.message);
+                    displayNotification(data.message, 0);
+                } else {
+                    displayNotification(data.message, 1);
+                    // Reload the page after successful removal
+                    setTimeout(function (){
+                        location.reload();
+                    }, 1500);
+                }
+            },
+            error: function (error) {
+                // Handle the error here
             },
             complete: function () {
-                // This block will be executed regardless of success or failure
                 console.log("Request completed");
             }
         });
+    }
 
-
-    });
 </script>
 
 
