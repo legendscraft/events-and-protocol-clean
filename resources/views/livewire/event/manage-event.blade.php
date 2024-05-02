@@ -211,35 +211,31 @@
                             </div>
                             <div role="separator" class="dropdown-divider border-1 border-warning col-md-12"></div>
                             <div class="shadow-lg">
+                                @if($eventDetails->isNotEmpty())
                                 <table class="table table-centered table-nowrap mb-0 rounded table-hover">
                                     <thead>
                                         <tr>
                                             <th class="border-0">Event Category</th>
                                             <th class="border-0">Item Name (Venue)</th>
                                             <th class="border-0">Event Type</th>
-                                            <th class="border-0">Charges</th>
+                                            <th class="border-0">Charges (Ksh)</th>
                                         </tr>
                                     </thead>
-                                    @foreach($eventDetails as $eventDetail)
                                     <tbody>
-                                        <tr>
-                                            <td>
-                                                   {{$eventDetail->event_category_name}}
-                                            </td>
-                                            <td>
-                                                   {{$eventDetail->venue_name}}
-                                            </td>
-                                            <td>                                                   
-                                                {{$eventDetail->event_type_name}}
-                                            </td>
-                                            <td>
-                                                {{$eventDetail->charges}}
-                                            </td>
-                                        </tr>
+                                        @foreach($eventDetails as $eventDetail)
+                                            <tr>
+                                                <td>{{$eventDetail->event_category_name}}</td>
+                                                <td>{{$eventDetail->venue_name}}</td>
+                                                <td>{{$eventDetail->event_type_name}}</td>
+                                                <td>{{$eventDetail->charges ?? 0}}</td>
+                                            </tr>
+                                        @endforeach
                                     </tbody>
-                                    @endforeach
                                 </table>
-                            </div>
+                            @else
+                                <p>No event details found.</p>
+                            @endif
+                        </div>
                         </div>
                     </div>
                     <table class="table table-centered table-nowrap mb-0 rounded table-hover">
