@@ -374,7 +374,7 @@
                                                 <th class="border-0">Event Category</th>
                                                 <th class="border-0">Item Name (Venue)</th>
                                                 <th class="border-0">Event Type</th>
-                                                <th class="border-0">Charges</th>
+                                                <th class="border-0">Charges (KSH)</th>
                                             </tr>
                                         </thead>
                                         @foreach($eventDetails as $eventDetail)
@@ -390,7 +390,7 @@
                                                     {{$eventDetail->event_type_name}}
                                                 </td>
                                                 <td>
-                                                    {{$eventDetail->charges}}
+                                                    {{$eventDetail->charges ?? 0}}
                                                 </td>
                                             </tr>
                                             <tr>

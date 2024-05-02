@@ -105,7 +105,7 @@
                                         <th class="border-0">Facilitator</th>
                                         <th class="border-0">Item ID</th>
                                         <th class="border-0">Item Name</th>
-                                        <th class="border-0">Charges (KSh)</th>
+                                        <th class="border-0">Charges (KSH)</th>
                                         <th class="border-0">Units</th>
                                         <th hidden>Description</th>
                                         <th class="border-0">Action</th>
@@ -218,7 +218,7 @@
                                             <th class="border-0">Event Category</th>
                                             <th class="border-0">Item Name (Venue)</th>
                                             <th class="border-0">Event Type</th>
-                                            <th class="border-0">Charges (Ksh)</th>
+                                            <th class="border-0">Charges (KSH)</th>
                                         </tr>
                                     </thead>
                                     <tbody>

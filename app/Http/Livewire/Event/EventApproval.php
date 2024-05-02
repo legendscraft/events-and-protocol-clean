@@ -26,7 +26,7 @@ class EventApproval extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
-            ->join('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
+            ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
                 'events.title',
