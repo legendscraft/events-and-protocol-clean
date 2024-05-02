@@ -114,7 +114,7 @@
                                 <tbody>
                                 @php $count = 0; @endphp
                                 @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
-                                @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
+                                    @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
                                     @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
                                         <tr>
                                             <td>{{ ++$count }}</td>
@@ -122,15 +122,15 @@
                                             <td>{{ $eventFacilitationDetail->item_id }}</td>
                                             <td>{{ $eventFacilitationDetail->item_name }}</td>
                                             <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
-                            
+
                                             @php
                                                 $eventItemTotal = $this->eventItemTotals->where('item_id', $eventFacilitationDetail->item_id)->first();
                                             @endphp
-                            
+
                                             <td>
                                                 <input class="form-control border-warning item-units" type="number" min="1" placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}">
                                             </td>
-                            
+
                                             <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
                                             <td>
                                                 <button class="btn btn-mb btn-info text-white add-item-btn">
@@ -140,9 +140,9 @@
                                             </td>
                                         </tr>
                                     @endif
-                                @endif
-                            @endforeach
-                            </tbody>
+                                    @endif
+                                @endforeach
+                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -163,12 +163,12 @@
                             <div class="mb-3 text-center">
 
                                 <label for="file">Upload Document *</label>
-                                    <div >
-                                        <span id="fileName" style="font-size:  16px"></span>
-                                        <button id="rm-btn" style="display: none;" type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
-                                    </div>
-                                    <input type="file" class="form-control" id="file"  wire:model="file" @if($file ) style="display: none;" @endif>
-                                    @error('file') <span class="text-danger">{{ $message }}</span> @enderror
+                                <div >
+                                    <span id="fileName" style="font-size:  16px"></span>
+                                    <button id="rm-btn" style="display: none;" type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
+                                </div>
+                                <input type="file" class="form-control" id="file"  wire:model="file" @if($file ) style="display: none;" @endif>
+                                @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="mb-3">
@@ -240,13 +240,13 @@
                     </div>
                     <table class="table table-centered table-nowrap mb-0 rounded table-hover">
                         <tbody>
-                            <tr>
-                                <td><b>Grand Total</b></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td>
-                                    <b>Ksh
+                        <tr>
+                            <td><b>Grand Total</b></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>
+                                <b>Ksh
                                         <?php
                                         $grandTotal = 0;
                                         foreach ($eventItemTotals as $eventItemTotal) {
@@ -254,9 +254,9 @@
                                         }
                                         echo number_format($grandTotal + $eventDetail->charges, 2); // Adding additional charge of 25000
                                         ?>
-                                    </b>
-                                </td>
-                            </tr>
+                                </b>
+                            </td>
+                        </tr>
                         </tbody>
                     </table>
 
@@ -284,6 +284,14 @@
         <button class="btn btn-primary" wire:click="submitData">Submit</button>
     </div>--}}
 </div>
+{{--<script>--}}
+{{--    $("#facilitator_items").DataTable({--}}
+{{--        "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,--}}
+{{--        // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]--}}
+{{--        "buttons": [""]--}}
+{{--    }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');--}}
+{{--</script>--}}
+
 {{--<script>--}}
 {{--    $("#facilitator_items").DataTable({--}}
 {{--        "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,--}}

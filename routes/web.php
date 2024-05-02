@@ -194,6 +194,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/event-details', \App\Http\Livewire\Event\Index::class)->name('event-details');
     Route::get('/event-approval/{ulid}', \App\Http\Livewire\Event\EventApproval::class)->name('event-approval');
 
+    // My Events
+    Route::get('/event-requests', \App\Http\Livewire\Event\EventRequests::class)->name('event-requests');
+    Route::get('/my-events', \App\Http\Livewire\Event\MyEvents::class)->name('my-events');
+    Route::get('/event-approval-status/{ulid}', \App\Http\Livewire\Event\EventApprovalStatus::class)->name('event-approval-status');
+
     #Event Types
     Route::get('/event-type', \App\Http\Livewire\EventType\Index::class)->name('event-type');
     Route::get('/create-event-type', \App\Http\Livewire\EventType\Create::class)->name('create-event-type');

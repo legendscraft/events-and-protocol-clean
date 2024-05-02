@@ -341,7 +341,7 @@
                                         <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->name}}</span></div>
                                     </a>
                                 </td>
-                            
+
                                 <td class="border-0">
                                     <a href="#" class="d-flex align-items-center">
                                         <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->item_name}}</span></div>
@@ -351,15 +351,15 @@
                                     <a href="#" class="d-flex align-items-center">
                                         <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->units}}</span></div>
                                     </a>
-                                </td> 
+                                </td>
                                 <td class="border-0">
                                     <a href="#" class="d-flex align-items-center">
                                         <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->charges}}</span></div>
                                     </a>
-                                </td> 
+                                </td>
                             </tr>
-                            @endforeach        
-                        </table> 
+                            @endforeach
+                        </table>
                         <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
                         <div class="card-body">
                             <h4>Venue Details</h4>
@@ -386,7 +386,7 @@
                                                 <td>
                                                        {{$eventDetail->venue_name}}
                                                 </td>
-                                                <td>                                                   
+                                                <td>
                                                     {{$eventDetail->event_type_name}}
                                                 </td>
                                                 <td>
@@ -403,20 +403,20 @@
                                                         $grandTotal = 0;
                                                         foreach ($eventFacilitationDetails as $eventFacilitationDetail) {
                                                             $grandTotal += $eventFacilitationDetail->units * $eventFacilitationDetail->charges;
-                                                       
+
                                                         }
                                                         echo number_format($grandTotal + $eventDetail->charges, 2)                                                        ?>
                                                     </b>
                                                 </td>
                                             </tr>
-                
+
                                         </tbody>
                                         @endforeach
                                     </table>
                                 </div>
                             </div>
                         </div>
-                
+
                 </div>
             </div>
         </div>

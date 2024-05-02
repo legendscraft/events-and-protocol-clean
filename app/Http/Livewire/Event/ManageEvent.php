@@ -25,7 +25,7 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails, $eventDetails, $comment, $file, $filePath, $eventItemTotals;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals;
     public $selectedFacilitatorItems = [];
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -194,7 +194,7 @@ class ManageEvent extends Component
             $deleted = DB::table('event_items')
                 ->where(['id' => $itemId])
                 ->delete();
-    
+
             if ($deleted) {
                 return response()->json(["error" => false, "message" => "Success: item removed from cart."]);
             } else {
@@ -204,7 +204,7 @@ class ManageEvent extends Component
             return response()->json(["error" => true, "message" => "Error: " . $e->getMessage()]);
         }
     }
-    
+
 
 
     public function getCartItems(Request $request){
