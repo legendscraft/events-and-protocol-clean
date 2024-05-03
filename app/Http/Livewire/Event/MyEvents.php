@@ -7,18 +7,20 @@ use Livewire\Component;
 
 class MyEvents extends Component
 {
-    public static function getAllApprovedEvents()
+    public static function getAllApprovedEvents($userId)
     {
         return Event::leftJoin('venues', 'venues.id', '=', 'events.venue')
             ->leftJoin('departments', 'departments.id', '=', 'events.event_department')
             ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
             // Get only approved events
             ->where('approved', 1)
+            ->where('user_id',  $userId)
             ->get();
     }
     public function render()
     {
-        $events = MyEvents::getAllApprovedEvents();
+        $userId = auth()->id();
+        $events = MyEvents::getAllApprovedEvents($userId);
         return view('livewire.event.my-events' , compact('events'));
     }
 }
