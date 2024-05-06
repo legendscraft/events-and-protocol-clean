@@ -5,8 +5,9 @@ namespace App\Http\Livewire\Event;
 use App\Models\Event;
 use Livewire\Component;
 
-class EventRequests extends Component
+class RequesterPendingRequests extends Component
 {
+
     public static function getAllUnapprovedEvents($userId)
     {
         return Event::leftJoin('venues', 'venues.id', '=', 'events.venue')
@@ -21,8 +22,7 @@ class EventRequests extends Component
     public function render()
     {
         $userId = auth()->id();
-        $events = EventRequests::getAllUnapprovedEvents($userId);
-        return view('livewire.event.event-requests', compact('events'));
+        $events = RequesterPendingRequests::getAllUnapprovedEvents($userId);
+        return view('livewire.event.requester-pending-requests' , compact('events'));
     }
 }
-

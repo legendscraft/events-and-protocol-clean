@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - My Events</title>
+    <title>{{env('APP_NAME')}} - My Event Requests</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,7 +9,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">My Events</li>
+                <li class="breadcrumb-item active" aria-current="page">My Event Requests</li>
             </ol>
         </nav>
         <div>
@@ -21,8 +21,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px"> My Events</h1>
-                <p class="mb-0" style="margin-left: 15px">View My Events  <small class="small text-info"> - <strong>Please note: </strong> These are events that have one or more approvals</small> </p>
+                <h1 class="h4" style="margin-left: 15px"> My Event Requests</h1>
+                <p class="mb-0" style="margin-left: 15px">View My Event Requests  <small class="small text-info"> - <strong>Please note: </strong> These are event details entered they are pending approval</small> </p>
             </div>
             <div>
                 <a href="{{ route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
@@ -101,9 +101,9 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        <a  href="{{ route('event-approval-status', ['ulid' => $event->ulid]) }}"  class="dropdown-item d-flex align-items-center text-info">
-                                            <i class="fa fa-eye" aria-hidden="true"></i>
-                                            &nbsp;view event details
+                                        <a href="{{ route('manage-event', ['ulid' => $event->ulid]) }}" class="dropdown-item d-flex align-items-center text-info">
+                                            <i class="fa fa-pen" aria-hidden="true"></i>
+                                            &nbsp;Edit
                                         </a>
                                     </div>
                                 </div>
@@ -113,7 +113,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </div>n
     </div>
 </div>
 <script>

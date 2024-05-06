@@ -40,37 +40,71 @@
 
         <!-- Start My Events Section -->
         <li class="nav-item">
-  <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
-        data-bs-target="#submenu-laravel" aria-expanded="true">
-    <span>
-      <span class="sidebar-icon"><i class="fa fa-calendar me-2"></i></span>
-      <span class="sidebar-text">My Events</span>
+   <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+         data-bs-target="#submenu-laravel" aria-expanded="true">
+            <span>
+            <span class="sidebar-icon"><i class="fa fa-calendar me-2"></i></span>
+            <span class="sidebar-text">My Events</span>
+        </span>
+        <span class="link-arrow">
+            <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd">
+                </path>
+            </svg>
+        </span>
     </span>
-    <span class="link-arrow">
-      <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd"
-              d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-              clip-rule="evenodd">
-        </path>
-      </svg>
+            <span>
+        <div class="multi-level" role="list" id="submenu-myevents">
+            <ul class="flex-column nav">
+                <li class="nav-item">
+                    <a class="nav-link" href="#submenu-requester">
+                        <span class="sidebar-text">Requester</span>
+                        <span class="link-arrow">
+                            <i class="fa fa-caret-down"></i>
+                        </span>
+                    </a>
+                    <ul class="flex-column nav" id="submenu-requester">
+                        <li class="nav-item {{ Request::segment(1) == 'requester-event-requests' ? 'active' : '' }}">
+                            <a href="{{ route('requester-requests') }}" class="nav-link">
+                                <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                <span class="sidebar-text">All Requests</span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ Request::segment(1) == 'requester-pending-requests' ? 'active' : '' }}">
+                            <a href="{{ route('requester-pending-requests') }}" class="nav-link">
+                                <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                <span class="sidebar-text">Pending Requests</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#submenu-approver">
+                        <span class="sidebar-text">Approver</span>
+                        <span class="link-arrow">
+                            <i class="fa fa-caret-down"></i>
+                        </span>
+                    </a>
+                    <ul class="flex-column nav" id="submenu-approver">
+                        <li class="nav-item {{ Request::segment(1) == 'approver-event-requests' ? 'active' : '' }}">
+                            <a href="{{ route('approver-requests') }}" class="nav-link">
+                                <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                <span class="sidebar-text">All Requests</span>
+                            </a>
+                        </li>
+                        <li class="nav-item {{ Request::segment(1) == 'approver-pending-requests' ? 'active' : '' }}">
+                            <a href="{{ route('approver-pending-requests') }}" class="nav-link">
+                                <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                <span class="sidebar-text">Pending Requests</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
     </span>
-  </span>
-            <div class="multi-level collapse show" role="list" id="submenu-myevents" aria-expanded="false">
-                <ul class="flex-column nav">
-                    <li class="nav-item {{ Request::segment(1) == 'event-requests' ? 'active' : '' }}">
-                        <a href="{{route('event-requests')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">My Event Requests</span>
-                        </a>
-                    </li>
-                    <li class="nav-item {{ Request::segment(1) == 'my-events' ? 'active' : '' }}">
-                        <a href="{{route('my-events')}}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">My Events</span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
         </li>
         <!-- End My Events Section -->
 

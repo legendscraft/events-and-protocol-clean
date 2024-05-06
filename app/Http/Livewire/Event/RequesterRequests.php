@@ -5,8 +5,9 @@ namespace App\Http\Livewire\Event;
 use App\Models\Event;
 use Livewire\Component;
 
-class MyEvents extends Component
+class RequesterRequests extends Component
 {
+
     public static function getAllApprovedEvents($userId)
     {
         return Event::leftJoin('venues', 'venues.id', '=', 'events.venue')
@@ -20,7 +21,7 @@ class MyEvents extends Component
     public function render()
     {
         $userId = auth()->id();
-        $events = MyEvents::getAllApprovedEvents($userId);
-        return view('livewire.event.my-events' , compact('events'));
+        $events = RequesterRequests::getAllApprovedEvents($userId);
+        return view('livewire.event.requester-requests' , compact('events'));
     }
 }
