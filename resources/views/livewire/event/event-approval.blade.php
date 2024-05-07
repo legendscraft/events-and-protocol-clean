@@ -202,42 +202,47 @@
                 </div>
             </div>
         </div>
-    </div><br>     
+    </div><br>
     <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div><br>
-   
-    {{-- HoD Approval --}}
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-        <div class="card-body" wire:ignore>
-            <div class="row">
-                <div class="card col-md-12 bg-transparent border-0">
-                    <div class="card-header bg-gray-200 shadow-lg">
 
-                        <div class="row col-md-12 p-2 bg-transparent">
-                            <div class="col-md-12">
-                                <h3 class="text-secondary"><i class="fa fa-check" aria-hidden="true"> HoD Approval</i></h3>
+        <!-- HoD Approval Section -->
+        @if(isset($hodApprovalStatus))
+        <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
+            <div class="card-body" wire:ignore>
+                <div class="row">
+                    <div class="card col-md-12 bg-transparent border-0">
+                        <div class="card-header bg-gray-200 shadow-lg">
+                            <div class="row col-md-12 p-2 bg-transparent">
+                                <div class="col-md-12">
+                                    <h3 class="text-secondary"><i class="fa fa-check" aria-hidden="true"> HoD Approval</i></h3>
+                                </div>
                             </div>
                         </div>
-
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <div class="shadow-lg">
-                                @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                    <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
-                                @endforeach
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <div class="shadow-lg">
+                                    @if($hodApprovalStatus === 'Approved')
+                                        <span class="badge bg-success">Approved</span>
+                                    @elseif($hodApprovalStatus === 'Declined')
+                                        <span class="badge bg-danger">Declined</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark">Pending</span>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    {{-- HoD Approval --}}
+        @endif
+        <!-- HoD Approval Section -->
+@if(isset($hodApprovalStatus) && $hodApprovalStatus === 'Approved')
+        <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
 
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
 
     {{-- HoD Approval --}}
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+        <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -388,7 +393,7 @@
         </div>
     </div>
     {{-- HoD Approval --}}
-
-
-
+        @endif
+    </div>
+</div>
 </div>

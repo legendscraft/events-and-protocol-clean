@@ -2,7 +2,10 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Models\ApprovalLevel;
+use App\Models\ApprovalWorkflow;
 use App\Models\Event;
+use App\Models\UserDepartment;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use App\Models\ApprovalLevelStatus;
@@ -67,7 +70,31 @@ class EventApproval extends Component
     }
 
     public function render()
-    {
-        return view('livewire.event.event-approval');
+{
+    // Check if HoD has approved
+    $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
+//    $hodApproval = $this->approvalLevelStatuses->where('approval_level_id', $hodApprovalLevel->id)->first();
+    $approvals = ApprovalWorkflow::query()
+        ->where('approval_level_id',  $hodApprovalLevel->id)
+        ->where('request_ulid', $this->eventUlid);
+
+
+    // Default status is 'Pending'
+    $status = 'Pending';
+
+    if ($approvals->exists()) {
+        $approval = $approvals->first();
+        if ($approval->approved) {
+            $status = 'Approved';
+        } else {
+            $status = 'Declined';
+        }
+    } else {
+        $status = 'Pending';
     }
+
+    return view('livewire.event.event-approval', [
+        'hodApprovalStatus' => $status
+    ]);
+}
 }
