@@ -19,10 +19,15 @@
                 </div>
             @endif
         </div>
+        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
+            <strong>Please note: </strong>
+           These are all approved events .  <strong>Click on the view event details button to view more details</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4" style="margin-left: 15px"> My Requests</h1>
-                <p class="mb-0" style="margin-left: 15px">View My Requests <small class="small text-info"> - <strong>Please note: </strong> These are events that have one or more approvals</small> </p>
+                <p class="mb-0" style="margin-left: 15px">View My Requests </p>
             </div>
             <div>
                 <a href="{{ route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>

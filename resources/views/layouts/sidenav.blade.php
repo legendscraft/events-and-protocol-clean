@@ -66,7 +66,8 @@
                         </span>
                     </a>
                     <ul class="flex-column nav" id="submenu-requester">
-                        <li class="nav-item {{ Request::segment(1) == 'requester-event-requests' ? 'active' : '' }}">
+
+                        <li class="nav-item {{ Request::segment(1) == 'requester-requests' ? 'active' : '' }}">
                             <a href="{{ route('requester-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">All Requests</span>
@@ -88,7 +89,7 @@
                         </span>
                     </a>
                     <ul class="flex-column nav" id="submenu-approver">
-                        <li class="nav-item {{ Request::segment(1) == 'approver-event-requests' ? 'active' : '' }}">
+                        <li class="nav-item {{ Request::segment(1) == 'approver-requests' ? 'active' : '' }}">
                             <a href="{{ route('approver-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">All Requests</span>

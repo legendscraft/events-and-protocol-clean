@@ -19,6 +19,11 @@
                 </div>
             @endif
         </div>
+        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
+            <strong>Please note: </strong>
+            These are requests that are pending approval.  <strong>Click on the view event details button to view more details on the progress of your request</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4" style="margin-left: 15px">All Pending Requests</h1>
@@ -117,7 +122,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>n
+        </div>
     </div>
 </div>
 <script>
