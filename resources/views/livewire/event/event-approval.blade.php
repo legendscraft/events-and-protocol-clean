@@ -203,7 +203,7 @@
             </div>
         </div>
     </div><br>
-    <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div><br>
+    {{-- <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div><br> --}}
 
         <!-- HoD Approval Section -->
         @if(isset($hodApprovalStatus))
@@ -237,10 +237,7 @@
         </div>
         @endif
         <!-- HoD Approval Section -->
-@if(isset($hodApprovalStatus) && $hodApprovalStatus === 'Approved')
-        <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
-
-
+    @if(isset($hodApprovalStatus) && $hodApprovalStatus === 'Approve')
     {{-- HoD Approval --}}
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
@@ -269,10 +266,10 @@
         </div>
     </div>
     {{-- HoD Approval --}}
-
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
+    @endif
 
     {{-- HoD Approval --}}
+    @if(isset($showProtocol) && $showProtocol === 'Approve')
     <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
@@ -300,10 +297,11 @@
         </div>
     </div>
     {{-- HoD Approval --}}
-
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
+    @endif
 
     {{-- HoD Approval --}}
+    @if(isset($Finance) && $Finance === 'Approve')
+
     <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
@@ -330,11 +328,12 @@
             </div>
         </div>
     </div>
+    @endif
     {{-- HoD Approval --}}
 
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
 
     {{-- HoD Approval --}}
+    @if(isset($Admin) && $Admin === 'Approve')
     <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
@@ -361,11 +360,12 @@
             </div>
         </div>
     </div>
+    @endif
     {{-- HoD Approval --}}
 
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
 
     {{-- HoD Approval --}}
+    @if(isset($Requester) && $Requester === 'Approve')
     <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
@@ -392,8 +392,8 @@
             </div>
         </div>
     </div>
+    @endif
     {{-- HoD Approval --}}
-        @endif
     </div>
 </div>
 </div>

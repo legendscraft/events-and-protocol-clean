@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\ApprovalLevel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class ApprovalLevelStatus extends Model
 {
@@ -15,5 +17,10 @@ class ApprovalLevelStatus extends Model
         'approval_level_id',
         'active',
     ];
+
+    public function approvalLevels(): HasMany
+    {
+        return $this->hasMany(ApprovalLevel::class);
+    }
 
 }

@@ -12,7 +12,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails;
+    public $eventId, $eventUlid, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails,$showProtocol,$Finance,$Requester;
     public function mount($ulid)
     {
         $this->eventUlid = $ulid;
@@ -70,31 +70,38 @@ class EventApproval extends Component
     }
 
     public function render()
-{
-    // Check if HoD has approved
-    $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
-//    $hodApproval = $this->approvalLevelStatuses->where('approval_level_id', $hodApprovalLevel->id)->first();
-    $approvals = ApprovalWorkflow::query()
-        ->where('approval_level_id',  $hodApprovalLevel->id)
-        ->where('request_ulid', $this->eventUlid);
-
-
-    // Default status is 'Pending'
-    $status = 'Pending';
-
-    if ($approvals->exists()) {
-        $approval = $approvals->first();
-        if ($approval->approved) {
-            $status = 'Approved';
-        } else {
-            $status = 'Declined';
+    {
+        // Check if HoD has approved
+        $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
+        $hodApprovalWorkflow = ApprovalWorkflow::where('approval_level_id', $hodApprovalLevel->id)
+                                               ->where('request_ulid', $this->eventUlid)
+                                               ->first();
+    
+        // Default status is 'Pending'
+        $hodApprovalStatus = 'Pending';
+    
+        if ($hodApprovalWorkflow) {
+            if ($hodApprovalWorkflow->approved) {
+                $hodApprovalStatus = 'Approve';
+            } else {
+                $hodApprovalStatus = 'Declined';
+            }
         }
-    } else {
-        $status = 'Pending';
-    }
+    
+        // Check if HoD has approved to show the next level (Protocol)
+        $showProtocol = $hodApprovalStatus === 'Approve';
+        $Finance = $showProtocol === 'Approve';
+        $Admin = $Finance === 'Approve';
+        $Requester = $Admin === 'Approve';
+    
+        return view('livewire.event.event-approval', [
+            'hodApprovalStatus' => $hodApprovalStatus,
+            'showProtocol' => $showProtocol,
+            'Finance' => $Finance,
+            'Admin' => $Admin,
+            'Requester' => $Requester,
 
-    return view('livewire.event.event-approval', [
-        'hodApprovalStatus' => $status
-    ]);
-}
+        ]);
+    }
+    
 }
