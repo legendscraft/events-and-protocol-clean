@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - My Events</title>
+    <title>{{env('APP_NAME')}} - My Requests</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,7 +9,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">My Events</li>
+                <li class="breadcrumb-item active" aria-current="page">My Requests</li>
             </ol>
         </nav>
         <div>
@@ -21,8 +21,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px"> My Events</h1>
-                <p class="mb-0" style="margin-left: 15px">View My Events  <small class="small text-info"> - <strong>Please note: </strong> These are events that have one or more approvals</small> </p>
+                <h1 class="h4" style="margin-left: 15px"> My Requests</h1>
+                <p class="mb-0" style="margin-left: 15px">View My Requests  <small class="small text-info"> - <strong>Please note: </strong> These are events that have one or more approvals</small> </p>
             </div>
             <div>
                 <a href="{{ route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>

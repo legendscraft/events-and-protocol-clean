@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - My Event Requests</title>
+    <title>{{env('APP_NAME')}} - All Pending  Requests</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,7 +9,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">My Event Requests</li>
+                <li class="breadcrumb-item active" aria-current="page">All Pending Requests</li>
             </ol>
         </nav>
         <div>
@@ -21,8 +21,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px"> My Event Requests</h1>
-                <p class="mb-0" style="margin-left: 15px">View My Event Requests  <small class="small text-info"> - <strong>Please note: </strong> These are event details entered they are pending approval</small> </p>
+                <h1 class="h4" style="margin-left: 15px"> All Pending Requests</h1>
+                <p class="mb-0" style="margin-left: 15px">View Pending Requests  <small class="small text-info"> - <strong>Please note: </strong> These are event details entered they are pending approval</small> </p>
             </div>
             <div>
                 <a href="{{ route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
