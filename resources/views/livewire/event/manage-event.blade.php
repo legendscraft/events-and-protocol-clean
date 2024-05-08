@@ -218,7 +218,6 @@
                                             <th class="border-0">Event Category</th>
                                             <th class="border-0">Item Name (Venue)</th>
                                             <th class="border-0">Event Type</th>
-                                            <th class="border-0">Charges (KSH)</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -227,9 +226,14 @@
                                                 <td>{{$eventDetail->event_category_name}}</td>
                                                 <td>{{$eventDetail->venue_name}}</td>
                                                 <td>{{$eventDetail->event_type_name}}</td>
-                                                <td>{{$eventDetail->charges ?? 0}}</td>
                                             </tr>
                                         @endforeach
+                                            <tr class="bg-gray-300">
+                                                <td colspan="2">
+                                                    <strong>Venue Charges</strong>
+                                                </td>
+                                                <td>{{$eventCharges}}</td>
+                                            </tr>
                                     </tbody>
                                 </table>
                             @else
@@ -238,7 +242,7 @@
                         </div>
                         </div>
                     </div>
-                    <table class="table table-centered table-nowrap mb-0 rounded table-hover">
+                    {{--<table class="table table-centered table-nowrap mb-0 rounded table-hover">
                         <tbody>
                         <tr>
                             <td><b>Grand Total</b></td>
@@ -248,17 +252,17 @@
                             <td>
                                 <b>Ksh
                                         <?php
-                                        $grandTotal = 0;
+                                        /*$grandTotal = 0;
                                         foreach ($eventItemTotals as $eventItemTotal) {
                                             $grandTotal += $eventItemTotal->units * $eventItemTotal->charges;
                                         }
-                                        echo number_format($grandTotal + $eventDetail->charges, 2); // Adding additional charge of 25000
+                                        echo number_format($grandTotal + $eventDetail->charges, 2); // Adding additional charge of 25000*/
                                         ?>
                                 </b>
                             </td>
                         </tr>
                         </tbody>
-                    </table>
+                    </table>--}}
 
                 </div>
             </div>
@@ -273,7 +277,7 @@
             <div class="row">
                 <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                    Submit For Approval(s)
+                    Request for Approval(s)
                 </a>
             </div>
         </div>

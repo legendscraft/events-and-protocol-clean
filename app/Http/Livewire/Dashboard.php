@@ -75,7 +75,22 @@ class Dashboard extends Component
                 $start = new DateTime($request->start);
                 $end = new DateTime($request->end);
 
+                // Calculate the difference between $end and $start
+                $interval = $end->diff($start);
+
+                // Get the difference in total minutes
+                $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
+
+                if($request->event_type == 1 && $diffInMinutes < 240){
+                    return response()->json(["error" => true, "message" => "Error: You selected 'Full Day' but your event duration is LESS THAN 4 hours"]);
+                }
+
+                if($request->event_type == 2 && $diffInMinutes >= 240){
+                    return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
+                }
+
                 if ($start > $end) {
+
                     # return response()->json(["response" => "Start is greater than End"]);
                     return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
                 }

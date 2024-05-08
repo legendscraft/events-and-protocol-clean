@@ -13,7 +13,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails;
+    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -34,7 +34,7 @@ class EventApproval extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
-            ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
+            // ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
                 'events.title',
@@ -47,7 +47,7 @@ class EventApproval extends Component
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
-                'venue_charges.charges as charges',
+                // 'venue_charges.charges as charges',
                 'campuses.name as campus_name',
                 'event_sub_categories.name as event_sub_category_name',
                 'event_categories.name as event_category_name',
@@ -55,6 +55,16 @@ class EventApproval extends Component
                 'venues.name as venue_name',
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
+
+        $this->eventTypeAndVenue = Event::where('events.ulid', $ulid)->select(array('venue', 'event_type'))->get()->toArray();
+
+        $venues = array_column($this->eventTypeAndVenue, 'venue');
+        $eventTypes = array_column($this->eventTypeAndVenue, 'event_type');
+
+        $this->eventCharges = DB::table('venue_charges')
+            ->whereIn('venue_id', $venues)
+            ->whereIn('event_type_id', $eventTypes)
+            ->value('charges');
 
         $this->approvalLevelStatuses = ApprovalLevelStatus::where('active', 1)->get();
 

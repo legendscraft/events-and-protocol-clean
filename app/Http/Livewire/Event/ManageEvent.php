@@ -25,7 +25,7 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals, $eventCharges, $eventTypeAndVenue;
     public $selectedFacilitatorItems = [];
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -47,7 +47,7 @@ class ManageEvent extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
-            ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
+            # ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
                 'events.title',
@@ -60,7 +60,7 @@ class ManageEvent extends Component
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
-                'venue_charges.charges as charges',
+                # 'venue_charges.charges as charges',
                 'campuses.name as campus_name',
                 'event_sub_categories.name as event_sub_category_name',
                 'event_categories.name as event_category_name',
@@ -69,6 +69,18 @@ class ManageEvent extends Component
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
         // dd($this->eventDetails);
+
+        $this->eventTypeAndVenue = Event::where('events.ulid', $ulid)->select(array('venue', 'event_type'))->get()->toArray();
+
+        $venues = array_column($this->eventTypeAndVenue, 'venue');
+        $eventTypes = array_column($this->eventTypeAndVenue, 'event_type');
+
+        $this->eventCharges = DB::table('venue_charges')
+            ->whereIn('venue_id', $venues)
+            ->whereIn('event_type_id', $eventTypes)
+            ->value('charges');
+
+        // dd($this->eventCharges);
 
         // Check if the item already exists for this event
         /*$items = $thisEvent->facilitatorItems()->get();

@@ -249,7 +249,7 @@
                                                 </div>
 
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="event_owning_department">8. Select Event Owning Department *</label>
+                                                    <label for="event_owning_department">8. Select the Department Owning the Event *</label>
                                                     <select class="form-control mt-1 custom-select" id="event_owning_department">
                                                         <option selected value="">Select...</option>
                                                         @foreach($eventRequesterDepartments as $eventRequesterDepartment)
@@ -728,7 +728,7 @@
                 header: {
                     left: 'prev,next today',
                     center: 'title',
-                    right: 'month,agendaWeek,agendaDay' 
+                    right: 'month,agendaWeek,agendaDay'
                 },
                 titleFormat: 'ddd, Do MMM YYYY',
                 slotDuration: '00:05:00',
@@ -870,7 +870,7 @@
                                         showCancelButton: false,
                                         confirmButtonColor: "#3085d6",
                                         cancelButtonColor: "#d33",
-                                        confirmButtonText: "Ok",
+                                        confirmButtonText: "Ok, finalize your event booking",
                                         allowOutsideClick: false, // Prevent clicking outside the popup to close it
                                         didClose: () => {
                                             // This callback will be triggered when the popup is closed (including outside clicks)
