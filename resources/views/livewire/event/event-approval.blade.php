@@ -32,11 +32,11 @@
                 <div class="card-body" wire:ignore>
                     <h2 style="margin-left: 5px">Event Summary</h2>
                     <div class="row">
-                        <div class="card col-md-6 bg-transparent border-0">
+                        <div class="card col-md-12 bg-transparent border-0">
                             <div class="card-header bg-gray-200 shadow-lg">
 
                                 <div class="row col-md-6 p-2 bg-transparent">
-                                    <div class="col-md-10">
+{{--                                    <div class="col-md-10">--}}
                                         <h3><i class="fa fa-list" aria-hidden="true"> All Event Details</i></h3>
                                     </div>
                                 </div>
@@ -88,7 +88,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="card col-md-6 bg-transparent border-0">
+                        <div class="card col-md-12 bg-transparent border-0">
                             <div class="card-header bg-gray-200 shadow-lg">
 
                                 <div class="row col-md-6 p-2 bg-transparent">
@@ -269,11 +269,6 @@
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
-                                        {{-- <div class="shadow-lg">
-                                            @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                                <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
-                                            @endforeach
-                                        </div> --}}
                                         <div class="shadow-lg">
                                             @if($showProtocol === 1)
                                                 <span class="badge bg-success">Approved</span>
@@ -324,7 +319,6 @@
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive">
-                                    <div class="shadow-lg">
                                         <div class="shadow-lg">
                                             @if($Finance === 1)
                                                 <span class="badge bg-success">Approved</span>
