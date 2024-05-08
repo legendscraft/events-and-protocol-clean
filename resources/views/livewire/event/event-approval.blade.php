@@ -249,6 +249,7 @@
                         </div>
                     </div>
                 </div>
+                <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
             @endif
             <!-- Protocol Approval Section -->
             @if(isset($hodApprovalStatus) && $hodApprovalStatus === 1)
@@ -302,6 +303,8 @@
                 </div>
         </div>
         {{-- HoD Approval --}}
+        <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
+
         @endif
 
         {{-- HoD Approval --}}
@@ -348,6 +351,8 @@
                 </div>
             </div>
             {{-- HoD Approval --}}
+            <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
+
         @endif
 
         {{-- HoD Approval --}}
@@ -391,6 +396,8 @@
                 </div>
             </div>
     </div>
+    <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
+
     @endif
     {{-- HoD Approval --}}
 
@@ -436,6 +443,8 @@
                 </div>
             </div>
         </div>
+        <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
+
     @endif
     {{-- HoD Approval --}}
 
@@ -470,6 +479,8 @@
                 </div>
             </div>
         </div>
+        <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div>
+
     @endif
     {{-- HoD Approval --}}
 </div>
