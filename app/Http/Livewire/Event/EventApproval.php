@@ -76,10 +76,10 @@ class EventApproval extends Component
         $hodApprovalWorkflow = ApprovalWorkflow::where('approval_level_id', $hodApprovalLevel->id)
                                                ->where('request_ulid', $this->eventUlid)
                                                ->first();
-    
+
         // Default status is 'Pending'
         $hodApprovalStatus = 'Pending';
-    
+
         if ($hodApprovalWorkflow) {
             if ($hodApprovalWorkflow->approved) {
                 $hodApprovalStatus = 'Approve';
@@ -87,21 +87,23 @@ class EventApproval extends Component
                 $hodApprovalStatus = 'Declined';
             }
         }
-    
+
         // Check if HoD has approved to show the next level (Protocol)
         $showProtocol = $hodApprovalStatus === 'Approve';
         $Finance = $showProtocol === 'Approve';
         $Admin = $Finance === 'Approve';
-        $Requester = $Admin === 'Approve';
-    
+        $Facilitator = $Admin === 'Approve';
+        $Requester = $Facilitator === 'Approve';
+
         return view('livewire.event.event-approval', [
             'hodApprovalStatus' => $hodApprovalStatus,
             'showProtocol' => $showProtocol,
             'Finance' => $Finance,
             'Admin' => $Admin,
+            'Facilitator' => $Facilitator,
             'Requester' => $Requester,
 
         ]);
     }
-    
+
 }

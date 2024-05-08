@@ -105,6 +105,10 @@
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
+                                        <a href="{{ route('event-approval', ['ulid' => $event->ulid]) }}" class="dropdown-item d-flex align-items-center text-info">
+                                            <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                            &nbsp;Approve
+                                        </a>
                                     </div>
                                 </div>
                             </td>

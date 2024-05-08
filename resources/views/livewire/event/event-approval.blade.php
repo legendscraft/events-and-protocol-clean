@@ -206,7 +206,7 @@
     {{-- <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div><br> --}}
 
         <!-- HoD Approval Section -->
-        @if(isset($hodApprovalStatus))
+        @if(auth()->user()->hasRole('HoD'))
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
             <div class="card-body" wire:ignore>
                 <div class="row">
@@ -221,13 +221,9 @@
                         <div class="card-body">
                             <div class="table-responsive">
                                 <div class="shadow-lg">
-                                    @if($hodApprovalStatus === 'Approved')
-                                        <span class="badge bg-success">Approved</span>
-                                    @elseif($hodApprovalStatus === 'Declined')
-                                        <span class="badge bg-danger">Declined</span>
-                                    @else
-                                        <span class="badge bg-warning text-dark">Pending</span>
-                                    @endif
+                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                        <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
+                                    @endforeach
                                 </div>
                             </div>
                         </div>
@@ -237,8 +233,9 @@
         </div>
         @endif
         <!-- HoD Approval Section -->
-    @if(isset($hodApprovalStatus) && $hodApprovalStatus === 'Approve')
+
     {{-- HoD Approval --}}
+        @if(auth()->user()->hasRole('Admin'))
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
@@ -265,12 +262,12 @@
             </div>
         </div>
     </div>
-    {{-- HoD Approval --}}
-    @endif
+        @endif
+        {{-- HoD Approval --}}
 
     {{-- HoD Approval --}}
-    @if(isset($showProtocol) && $showProtocol === 'Approve')
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+        @if(auth()->user()->hasRole('Admin'))
+        <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -296,13 +293,14 @@
             </div>
         </div>
     </div>
-    {{-- HoD Approval --}}
-    @endif
+        @endif
+
+        {{-- HoD Approval --}}
 
     {{-- HoD Approval --}}
-    @if(isset($Finance) && $Finance === 'Approve')
+        @if(auth()->user()->hasRole('Admin'))
 
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+        <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -328,13 +326,13 @@
             </div>
         </div>
     </div>
-    @endif
-    {{-- HoD Approval --}}
+        @endif
 
+        {{-- HoD Approval --}}
 
     {{-- HoD Approval --}}
-    @if(isset($Admin) && $Admin === 'Approve')
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+            @if(auth()->user()->hasRole('EventsFacilitator'))
+            <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -360,13 +358,13 @@
             </div>
         </div>
     </div>
-    @endif
-    {{-- HoD Approval --}}
+        @endif
+        {{-- HoD Approval --}}
 
 
     {{-- HoD Approval --}}
-    @if(isset($Requester) && $Requester === 'Approve')
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+            @if(auth()->user()->hasRole('BasicUser'))
+            <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -392,8 +390,8 @@
             </div>
         </div>
     </div>
-    @endif
-    {{-- HoD Approval --}}
+            @endif
+            {{-- HoD Approval --}}
     </div>
-</div>
+    </div>
 </div>
