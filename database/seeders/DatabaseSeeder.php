@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
             PermissionRoleTableSeeder::class,
             ApprovalLevelsSeeder::class,
             ApprovalLevelStatusesSeeder::class,
+            ApproverSeeder::class,
             EventCategoriesSeeder::class,
             EventSubCategoriesSeeder::class,
             EventRequestersDepartmentsTableSeeder::class,

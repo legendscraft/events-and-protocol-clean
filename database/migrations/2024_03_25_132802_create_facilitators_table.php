@@ -14,13 +14,10 @@ return new class extends Migration
         Schema::create('facilitators', function (Blueprint $table) {
             $table->id();
             $table->ulid('ulid')->unique();
-            $table->unsignedBigInteger('department');
-            $table->unsignedBigInteger('contact_person');
+            $table->string('name');
             $table->string('description')->nullable();
             $table->boolean('active')->nullable();
             $table->timestamps();
-            $table->foreign('department')->references('id')->on('departments');
-            $table->foreign('contact_person')->references('id')->on('users');
         });
     }
 
