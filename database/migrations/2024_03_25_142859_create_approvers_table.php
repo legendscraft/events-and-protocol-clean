@@ -16,12 +16,14 @@ return new class extends Migration
             $table->ulid('ulid')->unique();
             $table->unsignedBigInteger('approval_level_id');
             $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('department_id');
             $table->boolean('active')->default(true);
             $table->timestamps();
 
             // Foreign key constraints
             $table->foreign('approval_level_id')->references('id')->on('approval_levels')->onDelete('cascade');
             $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('department_id')->references('id')->on('departments')->onDelete('cascade');
         });
     }
 

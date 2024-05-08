@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Department;
 use App\Models\ApprovalLevel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,6 +16,7 @@ class Approver extends Model
         'ulid',
         'approval_level_id',
         'user_id',
+        'department_id',
         'active',
     ];
 
@@ -26,5 +28,9 @@ class Approver extends Model
     public function users(): HasMany
     {
         return $this->hasMany(User::class);
+    }
+    public function departments(): HasMany
+    {
+        return $this->hasMany(Department::class);
     }
 }
