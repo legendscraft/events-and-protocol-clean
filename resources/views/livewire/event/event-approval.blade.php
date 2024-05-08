@@ -206,7 +206,7 @@
     {{-- <div role="separator" class="dropdown-divider border-4 border-danger col-md-12"></div><br> --}}
 
         <!-- HoD Approval Section -->
-        @if(auth()->user()->hasRole('HoD'))
+        @if(isset($hodApprovalStatus))
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
             <div class="card-body" wire:ignore>
                 <div class="row">
@@ -221,10 +221,24 @@
                         <div class="card-body">
                             <div class="table-responsive">
                                 <div class="shadow-lg">
-                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                        <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
-                                    @endforeach
+                                    @if($hodApprovalStatus === 1)
+                                        <span class="badge bg-success">Approved</span><br><br>
+                                    @elseif($hodApprovalStatus === 0)
+                                        <span class="badge bg-danger">Declined</span><br><br>
+                                    @else
+                                        <span class="badge bg-warning text-dark">Pending</span><br><br>
+                                    @endif
+                                    
+                                    @if(auth()->user()->hasRole('HoD'))
+                                    <div class="shadow-lg">
+                                        @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                            <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
+                                        @endforeach
+                                    </div>  
+                                @endif
                                 </div>
+
+
                             </div>
                         </div>
                     </div>
@@ -232,10 +246,9 @@
             </div>
         </div>
         @endif
-        <!-- HoD Approval Section -->
-
+        <!-- Protocol Approval Section -->
+    @if(isset($hodApprovalStatus) && $hodApprovalStatus === 1)
     {{-- HoD Approval --}}
-        @if(auth()->user()->hasRole('Admin'))
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
@@ -251,23 +264,43 @@
                     </div>
                     <div class="card-body">
                         <div class="table-responsive">
-                            <div class="shadow-lg">
+                            {{-- <div class="shadow-lg">
                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                     <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
                                 @endforeach
+                            </div> --}}
+                            <div class="shadow-lg">
+                                @if($showProtocol === 1)
+                                    <span class="badge bg-success">Approved</span>
+                                @elseif($showProtocol === 0)
+                                    <span class="badge bg-danger">Declined</span>
+                                @else
+                                    <span class="badge bg-warning text-dark">Pending</span><br><br>
+                                @endif
+                                @if(auth()->user()->hasRole('EventsAdmin'))
+                                <div class="shadow-lg">
+                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                        <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
+                                    @endforeach
+                                </div>
+                            @endif
                             </div>
+
+
+                        </div>
+                            
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-        @endif
-        {{-- HoD Approval --}}
+    {{-- HoD Approval --}}
+    @endif
 
     {{-- HoD Approval --}}
-        @if(auth()->user()->hasRole('Admin'))
-        <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+    @if(isset($showProtocol) && $showProtocol === 1)
+    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -283,9 +316,22 @@
                     <div class="card-body">
                         <div class="table-responsive">
                             <div class="shadow-lg">
-                                @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                    <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
-                                @endforeach
+                                <div class="shadow-lg">
+                                    @if($Finance === 1)
+                                        <span class="badge bg-success">Approved</span>
+                                    @elseif($Finance === 0)
+                                        <span class="badge bg-danger">Declined</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark">Pending</span><br><br>
+                                    @endif
+                                    @if(auth()->user()->hasRole('Finance'))
+                                    <div class="shadow-lg">
+                                        @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                            <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
+                                        @endforeach
+                                    </div>
+                                @endif
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -293,14 +339,13 @@
             </div>
         </div>
     </div>
-        @endif
-
-        {{-- HoD Approval --}}
+    {{-- HoD Approval --}}
+    @endif
 
     {{-- HoD Approval --}}
-        @if(auth()->user()->hasRole('Admin'))
+    @if(isset($Finance) && $Finance === 1)
 
-        <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -314,25 +359,35 @@
 
                     </div>
                     <div class="card-body">
-                        <div class="table-responsive">
+                        <div class="shadow-lg">
+                            @if($Admin === 1)
+                                <span class="badge bg-success">Approved</span>
+                            @elseif($Admin === 0)
+                                <span class="badge bg-danger">Declined</span>
+                            @else
+                                <span class="badge bg-warning text-dark">Pending</span><br><br>
+                            @endif
+                            @if(auth()->user()->hasRole('EventsAdmin'))
                             <div class="shadow-lg">
                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                     <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
                                 @endforeach
                             </div>
+                        @endif
                         </div>
+                    </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-        @endif
+    @endif
+    {{-- HoD Approval --}}
 
-        {{-- HoD Approval --}}
 
     {{-- HoD Approval --}}
-            @if(auth()->user()->hasRole('EventsFacilitator'))
-            <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+    @if(isset($Admin) && $Admin === 1)
+    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -348,9 +403,20 @@
                     <div class="card-body">
                         <div class="table-responsive">
                             <div class="shadow-lg">
-                                @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                    <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
-                                @endforeach
+                                @if($Facilitator === 1)
+                                    <span class="badge bg-success">Approved</span>
+                                @elseif($Facilitator === 0)
+                                    <span class="badge bg-danger">Declined</span>
+                                @else
+                                    <span class="badge bg-warning text-dark">Pending</span><br><br>
+                                @endif
+                                @if(auth()->user()->hasRole('EventsFacilitator'))
+                                <div class="shadow-lg">
+                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                        <button class="btn btn-warning">{{$approvalLevelStatus->status}}</button>
+                                    @endforeach
+                                </div>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -358,13 +424,13 @@
             </div>
         </div>
     </div>
-        @endif
-        {{-- HoD Approval --}}
+    @endif
+    {{-- HoD Approval --}}
 
 
     {{-- HoD Approval --}}
-            @if(auth()->user()->hasRole('BasicUser'))
-            <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
+    @if(isset($Requester) && $Requester === 1)
+    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
                 <div class="card col-md-12 bg-transparent border-0">
@@ -390,8 +456,8 @@
             </div>
         </div>
     </div>
-            @endif
-            {{-- HoD Approval --}}
+    @endif
+    {{-- HoD Approval --}}
     </div>
-    </div>
+</div>
 </div>
