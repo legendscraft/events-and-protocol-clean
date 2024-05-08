@@ -7,6 +7,7 @@ use Symfony\Component\Uid\Ulid;
 use Illuminate\Support\Facades\DB;
 use App\Models\User; // Assuming your User model is in the App\Models namespace
 use App\Models\ApprovalLevel; // Assuming your ApprovalLevel model is in the App\Models namespace
+use App\Models\Department;
 
 class ApproverSeeder extends Seeder
 {
@@ -24,12 +25,16 @@ class ApproverSeeder extends Seeder
         // Retrieve the ID of the user
         $user = User::first(); // Retrieve the first user, you might adjust this according to your user retrieval logic
 
+        $dept1 = Department::where('dept_abbr', 'ADMIN')->value('id');
+        $dept2 = Department::where('dept_abbr', 'ICTS')->value('id');
+
         // Define the data to be seeded
         $data = [
             [
                 'ulid' => Ulid::generate(),
                 'approval_level_id' => $approver1,
                 'user_id' => $user->id, // Set the user_id directly from the user object
+                'department_id' => $dept1, // Set the user_id directly from the user object
                 'active' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -38,6 +43,7 @@ class ApproverSeeder extends Seeder
                 'ulid' => Ulid::generate(),
                 'approval_level_id' => $approver2,
                 'user_id' => $user->id, // Set the user_id directly from the user object
+                'department_id' => $dept2, // Set the user_id directly from the user object
                 'active' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),

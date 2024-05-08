@@ -161,6 +161,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-venueCharge', \App\Http\Livewire\VenueCharge\Create::class)->name('create-venueCharge');
     Route::get('/edit-venueCharge/{id}', \App\Http\Livewire\VenueCharge\Edit::class)->name('edit-venueCharge');
 
+    #Event Approvers
+    Route::get('/eventApprover', \App\Http\Livewire\EventApprover\Index::class)->name('eventApprover');
+    Route::get('/create-eventApprover', \App\Http\Livewire\EventApprover\Create::class)->name('create-eventApprover');
+    Route::get('/edit-eventApprover/{id}', \App\Http\Livewire\EventApprover\Edit::class)->name('edit-eventApprover');
+
     #Venues & Venue Areas
     Route::get('/venue', \App\Http\Livewire\Venue\Index::class)->name('venues');
     Route::get('/create-venue', \App\Http\Livewire\Venue\Create::class)->name('create-venues');
