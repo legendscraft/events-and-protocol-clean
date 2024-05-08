@@ -6,6 +6,7 @@ use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\Event;
 use App\Models\UserDepartment;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
 use App\Models\ApprovalLevelStatus;
@@ -69,19 +70,57 @@ class EventApproval extends Component
             ))->get();
     }
 
+    public function approve($ulid)
+    {
+        // Get the current user's id
+        $approver_id = auth()->user()->id;
+
+        // Get the approval level id
+        $approval_level_id = ApprovalLevel::where('level', 'Level 1')->first()->id;
+
+        // Create a new record in the approval_workflows table
+        ApprovalWorkflow::create([
+            'ulid' => uniqid(), // Generate a unique id
+            'approver_id' => $approver_id,
+            'approval_level_status_id' => 1,
+            'request_ulid' => $ulid,
+            'approval_level_id' => $approval_level_id,
+            'approved' => 1, // Set approved to true
+        ]);
+    }
+
+    public function decline($ulid)
+    {
+        // Get the current user's id
+        $approver_id = auth()->user()->id;
+
+        // Get the approval level id
+        $approval_level_id = ApprovalLevel::where('level', 'Level 1')->first()->id;
+
+        // Create a new record in the approval_workflows table
+        ApprovalWorkflow::create([
+            'ulid' => uniqid(), // Generate a unique id
+            'approver_id' => $approver_id,
+            'approval_level_status_id' => 2,
+            'request_ulid' => $ulid,
+            'approval_level_id' => $approval_level_id,
+            'approved' => 0, // Set approved to false
+        ]);
+    }
+
     public function render()
     {
         // Check if HoD has approved
         $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
         $hodApprovalWorkflow = ApprovalWorkflow::where('approval_level_id', $hodApprovalLevel->id)
-                                               ->where('request_ulid', $this->eventUlid)
-                                               ->first();
+            ->where('request_ulid', $this->eventUlid)
+            ->first();
         // dd($hodApprovalLevel);
         // Default status is 'Pending'
         $hodApprovalStatus = 'Pending';
 
         if ($hodApprovalWorkflow) {
-            
+
             if ($hodApprovalWorkflow->approved) {
                 $hodApprovalStatus = 1;
             } else {
