@@ -13,7 +13,9 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails,$showProtocol,$Finance,$Requester;
+    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails;
+
+    protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
     {
         $this->eventUlid = $ulid;
@@ -21,6 +23,8 @@ class EventApproval extends Component
         if (is_null($this->eventId)) {
             return redirect()->to('/dashboard');
         }
+
+        $this->approvalWorkflows = ApprovalWorkflow::where('request_ulid', $ulid)->get();
 
         $this->eventDetails = Event::where('events.ulid', $ulid)
             ->join('departments', 'departments.id', '=', 'events.event_department')
@@ -70,32 +74,28 @@ class EventApproval extends Component
             ))->get();
     }
 
-    public function approve($ulid)
+    public function approve($ulid, $approval_level_id)
     {
         // Get the current user's id
         $approver_id = auth()->user()->id;
-
-        // Get the approval level id
-        $approval_level_id = ApprovalLevel::where('level', 'Level 1')->first()->id;
 
         // Create a new record in the approval_workflows table
         ApprovalWorkflow::create([
             'ulid' => uniqid(), // Generate a unique id
             'approver_id' => $approver_id,
-            'approval_level_status_id' => 1,
+            'approval_level_status_id' => 2,
             'request_ulid' => $ulid,
             'approval_level_id' => $approval_level_id,
             'approved' => 1, // Set approved to true
         ]);
+
+        $this->emitSelf('refresh');
     }
 
-    public function decline($ulid)
+    public function decline($ulid, $approval_level_id)
     {
         // Get the current user's id
         $approver_id = auth()->user()->id;
-
-        // Get the approval level id
-        $approval_level_id = ApprovalLevel::where('level', 'Level 1')->first()->id;
 
         // Create a new record in the approval_workflows table
         ApprovalWorkflow::create([
@@ -106,34 +106,68 @@ class EventApproval extends Component
             'approval_level_id' => $approval_level_id,
             'approved' => 0, // Set approved to false
         ]);
+
+        $this->emitSelf('refresh');
     }
 
     public function render()
     {
         // Check if HoD has approved
         $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
-        $hodApprovalWorkflow = ApprovalWorkflow::where('approval_level_id', $hodApprovalLevel->id)
-            ->where('request_ulid', $this->eventUlid)
-            ->first();
         // dd($hodApprovalLevel);
         // Default status is 'Pending'
         $hodApprovalStatus = 'Pending';
+        $showProtocol = 'Pending';
+        $Finance = 'Pending';
+        $Admin = 'Pending';
+        $Facilitator ='Pending';
+        $Requester = 'Pending';
 
-        if ($hodApprovalWorkflow) {
+        $workflows = ApprovalWorkflow::where('request_ulid', $this->eventUlid)->get();
 
-            if ($hodApprovalWorkflow->approved) {
-                $hodApprovalStatus = 1;
-            } else {
-                $hodApprovalStatus = 0;
-            }
+        if ($workflows->count() > 0) {
+          foreach ($workflows as $workflow) {
+            if ($workflow->approval_level_id === 1) {
+                if ($workflow->approved) {
+                    $hodApprovalStatus = 1;
+                } else {
+                    $hodApprovalStatus = 0;
+                }
+            } elseif ($workflow->approval_level_id === 2) {
+                if ($workflow->approved) {
+                    $showProtocol = 1;
+                } else {
+                    $showProtocol = 0;
+                }
+            } elseif ($workflow->approval_level_id === 3) {
+                if ($workflow->approved) {
+                    $Finance = 1;
+                } else {
+                    $Finance = 0;
+                }
+            } elseif ($workflow->approval_level_id === 4) {
+                if ($workflow->approved) {
+                    $Admin = 1;
+                } else {
+                    $Admin = 0;
+                }
+            } elseif ($workflow->approval_level_id === 5) {
+                if ($workflow->approved) {
+                    $Facilitator = 1;
+                } else {
+                    $Facilitator = 0;
+                }
+          } elseif ($workflow->approval_level_id === 6) {
+              if ($workflow->approved) {
+                  $Requester = 1;
+              } else {
+                  $Requester = 0;
+              }
+          }
+          }
         }
 
-        // Check if HoD has approved to show the next level (Protocol)
-        $showProtocol = $hodApprovalStatus === 1;
-        $Finance = $showProtocol === 1;
-        $Admin = $Finance === 1;
-        $Facilitator = $Admin === 1;
-        $Requester = $Facilitator === 1;
+//        dd($hodApprovalStatus, $showProtocol,$Finance, $Admin, $Facilitator, $Requester);
 
         return view('livewire.event.event-approval', [
             'hodApprovalStatus' => $hodApprovalStatus,

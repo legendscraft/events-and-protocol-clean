@@ -208,7 +208,7 @@
             <!-- HoD Approval Section -->
             @if(isset($hodApprovalStatus))
                 <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
-                    <div class="card-body" wire:ignore>
+                    <div class="card-body">
                         <div class="row">
                             <div class="card col-md-12 bg-transparent border-0">
                                 <div class="card-header bg-gray-200 shadow-lg">
@@ -229,13 +229,13 @@
                                                 <span class="badge bg-warning text-dark">Pending</span><br><br>
                                             @endif
 
-                                            @if(auth()->user()->hasRole('HoD'))
+                                            @if(auth()->user()->hasRole('HoD') && ! ($hodApprovalStatus === 1 || $hodApprovalStatus === 0))
                                                 <div class="shadow-lg">
                                                     @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                                         @if($approvalLevelStatus->status == 'Approve')
-                                                            <button class="btn btn-success" wire:click="approve('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                            <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{1}})">{{$approvalLevelStatus->status}}</button>
                                                         @elseif($approvalLevelStatus->status == 'Decline')
-                                                            <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                            <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{1}})">{{$approvalLevelStatus->status}}</button>
                                                         @endif
                                                     @endforeach
                                                 </div>
@@ -255,7 +255,7 @@
             @if(isset($hodApprovalStatus) && $hodApprovalStatus === 1)
                 {{-- HoD Approval --}}
                 <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-                    <div class="card-body" wire:ignore>
+                    <div class="card-body" >
                         <div class="row">
                             <div class="card col-md-12 bg-transparent border-0">
                                 <div class="card-header bg-gray-200 shadow-lg">
@@ -282,12 +282,12 @@
                                             @else
                                                 <span class="badge bg-warning text-dark">Pending</span><br><br>
                                             @endif
-                                            @if(auth()->user()->hasRole('EventsAdmin'))
+                                            @if(auth()->user()->hasRole('EventsAdmin') && ! ($showProtocol === 1 || $showProtocol === 0))
                                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                                     @if($approvalLevelStatus->status == 'Approve')
-                                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{2}})">{{$approvalLevelStatus->status}}</button>
                                                     @elseif($approvalLevelStatus->status == 'Decline')
-                                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{2}})">{{$approvalLevelStatus->status}}</button>
                                                     @endif
                                                 @endforeach
                                             @endif
@@ -310,7 +310,7 @@
         {{-- HoD Approval --}}
         @if(isset($showProtocol) && $showProtocol === 1)
             <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-                <div class="card-body" wire:ignore>
+                <div class="card-body">
                     <div class="row">
                         <div class="card col-md-12 bg-transparent border-0">
                             <div class="card-header bg-gray-200 shadow-lg">
@@ -333,12 +333,12 @@
                                             @else
                                                 <span class="badge bg-warning text-dark">Pending</span><br><br>
                                             @endif
-                                            @if(auth()->user()->hasRole('Finance'))
+                                            @if(auth()->user()->hasRole('Finance') && ! ($Finance === 1 || $Finance === 0))
                                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                                     @if($approvalLevelStatus->status == 'Approve')
-                                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{3}})">{{$approvalLevelStatus->status}}</button>
                                                     @elseif($approvalLevelStatus->status == 'Decline')
-                                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{3}})">{{$approvalLevelStatus->status}}</button>
                                                     @endif
                                                 @endforeach
                                             @endif
@@ -359,7 +359,7 @@
         @if(isset($Finance) && $Finance === 1)
 
             <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-                <div class="card-body" wire:ignore>
+                <div class="card-body">
                     <div class="row">
                         <div class="card col-md-12 bg-transparent border-0">
                             <div class="card-header bg-gray-200 shadow-lg">
@@ -380,12 +380,12 @@
                                     @else
                                         <span class="badge bg-warning text-dark">Pending</span><br><br>
                                     @endif
-                                    @if(auth()->user()->hasRole('EventsAdmin'))
+                                    @if(auth()->user()->hasRole('EventsAdmin') && ! ($Admin === 1 || $Admin === 0))
                                         @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                             @if($approvalLevelStatus->status == 'Approve')
-                                                <button class="btn btn-success" wire:click="approve('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{4}})">{{$approvalLevelStatus->status}}</button>
                                             @elseif($approvalLevelStatus->status == 'Decline')
-                                                <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{4}})">{{$approvalLevelStatus->status}}</button>
                                             @endif
                                         @endforeach
                                     @endif
@@ -405,7 +405,7 @@
     {{-- HoD Approval --}}
     @if(isset($Admin) && $Admin === 1)
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-            <div class="card-body" wire:ignore>
+            <div class="card-body">
                 <div class="row">
                     <div class="card col-md-12 bg-transparent border-0">
                         <div class="card-header bg-gray-200 shadow-lg">
@@ -427,12 +427,12 @@
                                     @else
                                         <span class="badge bg-warning text-dark">Pending</span><br><br>
                                     @endif
-                                    @if(auth()->user()->hasRole('EventsFacilitator'))
+                                    @if(auth()->user()->hasRole('EventsFacilitator') && ! ($Facilitator === 1 || $Facilitator === 0))
                                         @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                             @if($approvalLevelStatus->status == 'Approve')
-                                                <button class="btn btn-success" wire:click="approve('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{5}})">{{$approvalLevelStatus->status}}</button>
                                             @elseif($approvalLevelStatus->status == 'Decline')
-                                                <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                                <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{5}})">{{$approvalLevelStatus->status}}</button>
                                             @endif
                                         @endforeach
                                     @endif
@@ -450,9 +450,9 @@
 
 
     {{-- HoD Approval --}}
-    @if(isset($Requester) && $Requester === 1)
+    @if(isset($Facilitator) && $Facilitator === 1)
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-            <div class="card-body" wire:ignore>
+            <div class="card-body">
                 <div class="row">
                     <div class="card col-md-12 bg-transparent border-0">
                         <div class="card-header bg-gray-200 shadow-lg">
@@ -466,13 +466,23 @@
                         </div>
                         <div class="card-body">
                             <div class="table-responsive">
+                                <div class="shadow-lg">
+                                    @if($Requester === 1)
+                                        <span class="badge bg-success">Approved</span>
+                                    @elseif($Requester === 0)
+                                        <span class="badge bg-danger">Declined</span>
+                                    @else
+                                        <span class="badge bg-warning text-dark">Pending</span><br><br>
+                                    @endif
+                                    @if(auth()->user()->hasRole('BasicUser') && ! ($Requester === 1 || $Requester === 0))
                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                     @if($approvalLevelStatus->status == 'Approve')
-                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
+                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{6}})">{{$approvalLevelStatus->status}}</button>
                                     @elseif($approvalLevelStatus->status == 'Decline')
-                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}')">{{$approvalLevelStatus->status}}</button>
-                                    @endif
-                                @endforeach
+                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{6}})">{{$approvalLevelStatus->status}}</button>
+                                                @endif
+                                            @endforeach
+                                        @endif
                             </div>
                         </div>
                     </div>
