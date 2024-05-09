@@ -133,10 +133,17 @@
 
                                             <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
                                             <td>
-                                                <button class="btn btn-mb btn-info text-white add-item-btn">
-                                                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                                    Add
-                                                </button>
+                                                @if($eventFacilitationDetail->approved == 1)
+                                                    <button class="btn btn-mb btn-success text-white" disabled="disabled">
+                                                        Approved!
+                                                    </button>
+                                                @else
+                                                    <button class="btn btn-mb btn-info text-white add-item-btn">
+                                                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                        Add
+                                                    </button>
+                                                @endif
+
                                             </td>
                                         </tr>
                                     @endif

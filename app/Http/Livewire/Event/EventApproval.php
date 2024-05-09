@@ -13,7 +13,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue;
+    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -68,7 +68,7 @@ class EventApproval extends Component
 
         $this->approvalLevelStatuses = ApprovalLevelStatus::where('active', 1)->get();
 
-        $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
+        /*$this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
             // ->join('events', 'events.id', '=', 'event_items.event_id')
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
@@ -81,7 +81,33 @@ class EventApproval extends Component
                 'event_items.units as units',
                 'facilitator_item_charges.charges as charges',
 
+            ))->get();*/
+
+        $this->eventFacilitationDetails = DB::table('event_items')->where('event_items.event_id', $this->eventId)
+            ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
+            ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
+            ->select(array(
+                'facilitator_items.id as item_id',
+                'facilitators.name as name',
+                'facilitator_items.name as item_name',
+                'facilitator_items.is_sharable as is_sharable',
+                'event_items.units as units',
+                'event_items.charges as charges',
             ))->get();
+        # dd($this->eventFacilitationDetails);
+
+        $this->eventDate = Event::where(['ulid' => $ulid, 'active' => 1])->value('end');
+        $dateOnly = date('Y-m-d', strtotime( $this->eventDate));
+
+        $this->sharableEvents = DB::table('events')
+            ->whereDate('events.start', '>=', DB::raw("DATE_SUB('$dateOnly', INTERVAL 1 DAY)"))
+            ->whereDate('events.start', '<=', DB::raw("DATE_ADD('$dateOnly', INTERVAL 1 DAY)"))
+            ->where('events.approved', 1)
+            ->where('facilitator_items.is_sharable', 1)
+            ->join('event_items','event_items.event_id','=','events.id')
+            ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
+            ->get();
+        // dd($events);
     }
 
     public function approve($ulid, $approval_level_id)
@@ -98,6 +124,10 @@ class EventApproval extends Component
             'approval_level_id' => $approval_level_id,
             'approved' => 1, // Set approved to true
         ]);
+
+        if($approval_level_id == 6){
+            Event::where('events.ulid', $ulid)->update(array('approved' => 1));
+        }
 
         $this->emitSelf('refresh');
     }

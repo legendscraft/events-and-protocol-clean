@@ -14,6 +14,7 @@ class FacilitatorItem extends Model
         'facilitator_id',
         'name',
         'description',
+        'is_sharable',
         // 'charges',
     ];
 
