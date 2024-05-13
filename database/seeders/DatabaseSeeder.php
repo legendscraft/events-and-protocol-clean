@@ -27,7 +27,6 @@ class DatabaseSeeder extends Seeder
             VenueTypesTableSeeder::class,
             VenueAreaSeeder::class,
             VenueSeeder::class,
-            VenueChargeSeeder::class,
             PermissionsTableSeeder::class,
             PermissionRoleTableSeeder::class,
             ApprovalLevelsSeeder::class,
@@ -40,6 +39,7 @@ class DatabaseSeeder extends Seeder
             FacilitatorSeeder::class,
             FacilitatorItemSeeder::class,
             FacilitatorItemCharge::class,
+            VenueChargeSeeder::class,
 
         ]);
     }
