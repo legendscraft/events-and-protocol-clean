@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\VenueCharge;
 use Illuminate\Database\Seeder;
 use Database\Seeders\VenueSeeder;
 use Database\Seeders\VenueAreaSeeder;
@@ -26,6 +27,7 @@ class DatabaseSeeder extends Seeder
             VenueTypesTableSeeder::class,
             VenueAreaSeeder::class,
             VenueSeeder::class,
+            VenueChargeSeeder::class,
             PermissionsTableSeeder::class,
             PermissionRoleTableSeeder::class,
             ApprovalLevelsSeeder::class,

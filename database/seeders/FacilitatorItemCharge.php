@@ -13,18 +13,52 @@ class FacilitatorItemCharge extends Seeder
      */
     public function run(): void
     {
-        $facilitator1 = DB::table('facilitator_items')->where('name', 'Breakfast Option 1')->value('id');
-        $facilitator2 = DB::table('facilitator_items')->where('name', 'Lunch and Dinner Option 1')->value('id');
-        $facilitator3 = DB::table('facilitator_items')->where('name', 'Parking Spaces (Internal)')->value('id');
-        $event_type1 = DB::table('event_types')->where('name', 'Full Day')->value('id');
-        $event_type2 = DB::table('event_types')->where('name', 'Half Day')->value('id');
-        $data =[
-            ['id'=>1,'facilitator_item_id'=>$facilitator1, 'event_type_id'=>$event_type1,'charges' => 900],
-            ['id'=>2,'facilitator_item_id'=>$facilitator2, 'event_type_id'=>$event_type1,'charges' => 1000],
-            ['id'=>3,'facilitator_item_id'=>$facilitator3, 'event_type_id'=>$event_type1,'charges' => 0],
+        $facilitatorItemCharges = [
+            [
+                'facilitator_item_id' => 1,
+                'event_type_id' => 1,
+                'charges' => 9000.00,
+                'created_at' => null,
+                'updated_at' => '2024-05-09 09:20:31',
+            ],
+            [
+                'facilitator_item_id' => 7,
+                'event_type_id' => 1,
+                'charges' => 10000.00,
+                'created_at' => null,
+                'updated_at' => '2024-05-09 09:20:43',
+            ],
+            [
+                'facilitator_item_id' => 11,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => null,
+                'updated_at' => '2024-05-09 09:20:52',
+            ],
+            [
+                'facilitator_item_id' => 1,
+                'event_type_id' => 2,
+                'charges' => 5000.00,
+                'created_at' => '2024-05-08 18:21:08',
+                'updated_at' => '2024-05-08 18:21:08',
+            ],
+            [
+                'facilitator_item_id' => 7,
+                'event_type_id' => 2,
+                'charges' => 4000.00,
+                'created_at' => '2024-05-08 18:21:24',
+                'updated_at' => '2024-05-08 18:21:24',
+            ],
+            [
+                'facilitator_item_id' => 11,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => '2024-05-08 18:21:39',
+                'updated_at' => '2024-05-08 18:21:39',
+            ],
         ];
-        DB::table('facilitator_item_charges')->insert($data);
 
+        DB::table('facilitator_item_charges')->insert($facilitatorItemCharges);
 
     }
 }
