@@ -27,6 +27,34 @@
                 </div>
             @endif
         </div>
+    {{-- Progress Bar --}}
+        <?php
+        $totalLevels = 6; 
+        $completedLevels = 0;
+        
+        if ($hodApprovalStatus === 1) $completedLevels++;
+        if ($showProtocol === 1) $completedLevels++;
+        if ($Finance === 1) $completedLevels++;
+        if ($Admin === 1) $completedLevels++;
+        if ($Facilitator === 1) $completedLevels++;
+        if ($Requester === 1) $completedLevels++;
+        
+        $progress = ($completedLevels / $totalLevels) * 100;
+        $progress = number_format($progress, 2); 
+        ?>
+        
+        <!-- Render the progress bar in your HTML -->
+        <div class="card-body">
+            <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
+
+                <h3 style="margin-left: 25px"><b>Event Approval Progress</b></h3>
+
+                <div class="progress mb-3" style="height: 20px;margin-left: 25px">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{$progress}}%;" aria-valuenow="{{$progress}}" aria-valuemin="0" aria-valuemax="100">{{$progress}}%</div>
+                </div>
+            </div>
+        </div>
+        
         <div class="card-body">
             <div class="card border-1 border-danger shadow" style="margin-left: 15px;" id="eventDetails">
                 <div class="card-body" wire:ignore>
@@ -249,7 +277,6 @@
                 </div>
             </div>
         </div>
-
         <!-- HoD Approval Section -->
 
         <div class="card-body">

@@ -19,6 +19,7 @@ class Edit extends Component
     public $description;
     public $facilitators;
     public $facilitator_id;
+    public $is_sharable;
 
     public function mount($id)
     {
@@ -33,6 +34,7 @@ class Edit extends Component
         $this->facilitators = Facilitator::where('active',1)->get();
         # $this->facilitators = Facilitator::all();
         $this->facilitator_id = $this->facilitator_item->facilitator_id;
+        $this->is_sharable = $this->facilitator_item->is_sharable;
         # $this->selectedFacilitators = $this->facilitator_item->facilitators->last()?->id;
     }
 
@@ -44,6 +46,7 @@ class Edit extends Component
         $validatedData = $this->validate([
             'facilitator_id' => 'required',
             'name' => 'required|min:1|max:255',
+            'is_sharable' => 'required',
             // 'charges' => 'max:255',
             'description' => 'nullable',
         ]);
@@ -53,6 +56,7 @@ class Edit extends Component
             'name' => $validatedData['name'],
             // 'charges' => $validatedData['charges'],
             'description' => $validatedData['description'],
+            'is_sharable' => $validatedData['is_sharable'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 

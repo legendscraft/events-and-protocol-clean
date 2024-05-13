@@ -24,6 +24,7 @@ class Index extends Component
     public static function getAllFacilitatorItems()
     {
         return FacilitatorItem::leftJoin('facilitators', 'facilitators.id', '=', 'facilitator_items.facilitator_id') 
+                                // ->join('facilitator_item_charges','facilitator_item_charges.facilitator_item_id','=','facilitator_items.id')
                                 ->get(['facilitator_items.*','facilitators.name as facilitator_name']);
         // return FacilitatorItem::with('facilitator', 'user')->get();
     }

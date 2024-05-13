@@ -282,7 +282,12 @@
     <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
         <div class="card-body" wire:ignore>
             <div class="row">
-                <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
+                {{-- <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
+                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                    Request for Approval(s)
+                </a>  --}}
+                
+                <a href="{{route('requester-requests')}}" class="btn btn-block btn-tertiary shadow-lg">
                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
                     Request for Approval(s)
                 </a>

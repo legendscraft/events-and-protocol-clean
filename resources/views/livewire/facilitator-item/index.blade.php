@@ -50,7 +50,7 @@
                         <th class="border-0">Facilitator</th>
                         <th class="border-0">Facilitator Package Name</th>
                         <th class="border-0">Facilitator Package Description</th>
-                        <th class="border-0">Facilitator Package Charge</th>
+                        <th class="border-0">Is Sharable</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -81,6 +81,16 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{$facilitatorItem->description}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div>
+                                        @if($facilitatorItem->is_sharable === 0)
+                                            <span class="h6">NO</span></div>
+                                        @else
+                                            <span class="h6">YES</span></div>
+                                        @endif
                                 </a>
                             </td>
 

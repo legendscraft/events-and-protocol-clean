@@ -108,7 +108,7 @@
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
                                         <a  href="{{ route('event-approval', ['ulid' => $event->ulid]) }}"  class="dropdown-item d-flex align-items-center text-info">
                                             <i class="fa fa-eye" aria-hidden="true"></i>
-                                            &nbsp;view event details
+                                            &nbsp;View Event Details
                                         </a>
                                     </div>
                                 </div>

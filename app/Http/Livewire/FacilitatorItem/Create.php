@@ -31,6 +31,7 @@ class Create extends Component
             'name' => 'required|min:1|max:255',
             // 'charges' => 'max:255',
             'description' => 'nullable',
+            'is_sharable' => 'required',
         ]);
 
         $validatedData['ulid'] = Ulid::generate();
