@@ -2,13 +2,18 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Mail\ApprovalNotifications;
+use App\Models\Department;
 use App\Models\Event;
 use App\Models\FacilitatorItem;
 use App\Models\Guest;
 
 // use http\Env\Request;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
 use Livewire\Component;
 use App\Models\Facilitator;
@@ -446,5 +451,31 @@ class ManageEvent extends Component
         session()->put('comment', $this->comment);
         session()->put('file', $this->file);
 
+    }
+
+    public function requestForApprovers()
+    {
+        // Find Event
+           $event = Event::find($this->eventId);
+
+           // Prepare Email Data
+           $data  = [
+               'event_name' => $event->title,
+               'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
+           ];
+
+         // Get the department
+           $department = Department::query()->where('id', $event->event_department)->first();
+
+              // Get the department Approver
+          $users = User::query()->whereHas('departments', fn($query) => $query->where('id', $department->id))->whereHas('roles', fn($query) => $query->where('id', 4))->get();
+          if (!$users->isEmpty()) {
+              Mail::to($users)->send(new ApprovalNotifications($data));
+
+              session()->flash('alert-class', 'alert-success');
+              session()->flash('message', 'Request for approval has been sent to the HOD.');
+          }
+
+            return redirect()->route('event-approval', ['ulid' => $event->ulid]);
     }
 }

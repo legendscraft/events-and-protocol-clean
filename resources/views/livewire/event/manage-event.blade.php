@@ -286,11 +286,11 @@
                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
                     Request for Approval(s)
                 </a>  --}}
-                
-                <a href="{{route('requester-requests')}}" class="btn btn-block btn-tertiary shadow-lg">
+
+                <button wire:click="requestForApprovers" class="btn btn-block btn-tertiary shadow-lg">
                     <i class="fa fa-paper-plane" aria-hidden="true"></i>
                     Request for Approval(s)
-                </a>
+                </button>
             </div>
         </div>
     </div>
