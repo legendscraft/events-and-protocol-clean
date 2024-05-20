@@ -870,7 +870,8 @@
                                         showCancelButton: false,
                                         confirmButtonColor: "#3085d6",
                                         cancelButtonColor: "#d33",
-                                        confirmButtonText: "Ok, finalize your event booking",
+                                        // confirmButtonText: "Ok, finalize your event booking",
+                                        confirmButtonText: "Click here to finalize your event booking process",
                                         allowOutsideClick: false, // Prevent clicking outside the popup to close it
                                         didClose: () => {
                                             // This callback will be triggered when the popup is closed (including outside clicks)

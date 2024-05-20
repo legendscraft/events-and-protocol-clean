@@ -52,6 +52,7 @@ class ManageEvent extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
+            ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
             # ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
@@ -62,6 +63,7 @@ class ManageEvent extends Component
                 'events.no_of_attendees',
                 'events.vip_present',
                 'events.active',
+                'events.created_at',
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
@@ -71,6 +73,7 @@ class ManageEvent extends Component
                 'event_categories.name as event_category_name',
                 'event_types.name as event_type_name',
                 'venues.name as venue_name',
+                'venue_areas.name as venue_area_name',
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
         // dd($this->eventDetails);

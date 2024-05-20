@@ -1,6 +1,6 @@
 <div>
     <title>{{env('APP_NAME')}} - Event Management</title>
-    <div class="py-4">
+    <div class="py-2">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
                 <li class="breadcrumb-item">
@@ -27,47 +27,65 @@
                 </div>
             @endif
         </div>
-        {{--<div class="d-flex justify-content-end w-100 flex-wrap">
-            <div class="mb-2 mb-lg-0">
-                <div>
-                    <a href="{{route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center">
-                        <i class="fa fa-plus" aria-hidden="true"></i>
-                        &nbsp;Home
-                    </a>
-                </div>
-            </div>
-        </div>--}}
-        <div class="mb-2 mb-lg-0">
-            <h1 class="h4 text-danger">Finalize your event creation</h1>
 
-            <div class="col-lg-12 p-2" style="margin-left: 15px;" wire:ignore>
+        <h1 class="h4 text-gray-500">Finalize Your Event Booking Process</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-11 rounded-1 shadow-lg pt-3 event-details-banner-custom" style="margin:0 auto;">
+            <h1 class="h6 text-center event-details-banner-header-text-custom">Your Event Details are as Below</h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+            <div class="col-lg-12 p-2" wire:ignore>
                 <div class="row">
-                    <div class="col-md-4 m-2 shadow-lg rounded border border-3 border-warning p-2">
+                    <div class="col-md-4 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
-                            <p class="h6 text-gray-500">Event Name: <span class="text-info">{{$eventDetail->title}}</span></p>
-                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                            <p class="h6 text-gray-500">Department: <span class="text-info">{{$eventDetail->dept_name}} - {{$eventDetail->dept_abbr}}</span></p>
+                            <p class="h6 text-warning">Event Name: <span class="text-white">{{$eventDetail->title}}</span></p>
+                            <p class="h6 text-warning">Event Purpose: <span class="text-white">{{$eventDetail->purpose}}</span></p>
                         @endforeach
                     </div>
-                    <div class="col-md-2 m-2 shadow-lg rounded border border-3 border-warning p-2">
+                    <div class="col-md-2 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
-                            <p class="h6 text-gray-500">Starts: <span class="text-success">{{date('jS M Y H:i',strtotime($eventDetail->start))}}</span></p>
-                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                            <p class="h6 text-gray-500">Ends: <span class="text-danger">{{date('jS M Y H:i',strtotime($eventDetail->end))}}</span></p>
+                            <p class="h6 text-warning">Starts: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->start))}}</span></p>
+                            <p class="h6 text-warning">Ends: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->end))}}</span></p>
                         @endforeach
                     </div>
-                    <div class="col-md-2 m-2 shadow-lg rounded border border-3 border-warning p-2">
+                    <div class="col-md-2 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
-                            <p class="h6 text-gray-500">Total Attendees: <span class="text-info">{{$eventDetail->no_of_attendees}}</span></p>
-                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                            <p class="h6 text-gray-500">Has VIP?: <span class="text-info">@if($eventDetail->vip_present == 1) Yes @else No @endif</span></p>
+                            <p class="h6 text-warning">Total Attendees: <span class="text-white">{{$eventDetail->no_of_attendees}}</span></p>
+                            <p class="h6 text-warning">Has VIP?: <span class="text-white">@if($eventDetail->vip_present == 1) Yes @else No @endif</span></p>
                         @endforeach
                     </div>
-                    <div class="col-md-3 m-2 shadow-lg rounded border border-3 border-warning p-2">
+                    <div class="col-md-3 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
-                            <p class="h6 text-gray-500">Venue Type: <span class="text-info">{{$eventDetail->venue_type_name}}</span></p>
-                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                            <p class="h6 text-gray-500">Venue: <span class="text-info">{{$eventDetail->venue_name}}</span></p>
+                            <p class="h6 text-warning">Venue Type: <span class="text-white">{{$eventDetail->venue_type_name}}</span></p>
+                            <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name}}</span></p>
+                        @endforeach
+                    </div>
+                </div>
+                <div role="separator" class="dropdown-divider border-1 border-gray-400"></div>
+                <div class="row">
+                    <div class="col-md-4 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Requested By: <span class="text-white">{{$eventDetail->created_by}}</span></p>
+                            <p class="h6 text-warning">Event Department: <span class="text-white">{{$eventDetail->dept_name}} - {{$eventDetail->dept_abbr}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-2 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Category: <span class="text-white">{{$eventDetail->event_category_name}}</span></p>
+                            <p class="h6 text-warning">Subcategory: <span class="text-white">{{$eventDetail->event_sub_category_name}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-2 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Event Type: <span class="text-white">{{$eventDetail->event_type_name}}</span></p>
+                            <p class="h6 text-warning">Venue Area: <span class="text-white">{{$eventDetail->venue_area_name}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-3 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Deleted?: <span class="text-white font-weight-bolder">@if($eventDetail->active == 1) No @else Yes @endif</span></p>
+                            <p class="h6 text-warning">Date Created: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->created_at))}}</span></p>
                         @endforeach
                     </div>
                 </div>
@@ -75,116 +93,49 @@
         </div>
     </div>
 
-    <div class="card border-0 shadow" style="margin-left: 15px;">
-        <div class="card-body" wire:ignore>
-            <div class="row">
-                <div class="card col-md-9 bg-transparent border-0">
-                    <div class="card-header bg-gray-200">
-
-                        <div class="row col-md-12 p-2 bg-transparent">
-                            <div class="col-md-4 p-2">
-                                <h4 class="text-left">Add Facilitator Items</h4>
-                                <h4 class="small">Use the search bar to find additional items</h4>
-                                <h4 class="small text-info">Click on an item to see more details.</h4>
-                            </div>
-                            <div class="col-md-4 p-2">
-                                <a href="#basketItems" class="btn btn-mb btn-info text-white" id="viewBasketBtn">
-                                    <i class="fa fa-shopping-basket" aria-hidden="true"></i>
-                                    View Basket
-                                </a>
-                            </div>
+    <div class="row mt-3">
+        <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
+            <h1 class="h6 text-center text-gray-700">Upload Your Guests List File Below</h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+            <div class="card-header bg-gray-50">
+                <div class="col-lg-12 p-2">
+                    <div class="row">
+                        <div class="col-md-5 m-1 p-1">
+                            <h4>Upload Guest List</h4>
                         </div>
-
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                <thead>
-                                    <tr>
-                                        <th class="border-0 rounded-start">#</th>
-                                        <th class="border-0">Facilitator</th>
-                                        <th class="border-0">Item ID</th>
-                                        <th class="border-0">Item Name</th>
-                                        <th class="border-0">Charges (KSH)</th>
-                                        <th class="border-0">Units</th>
-                                        <th hidden>Description</th>
-                                        <th class="border-0">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                @php $count = 0; @endphp
-                                @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
-                                    @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
-                                    @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
-                                        <tr>
-                                            <td>{{ ++$count }}</td>
-                                            <td>{{ $eventFacilitationDetail->name }}</td>
-                                            <td>{{ $eventFacilitationDetail->item_id }}</td>
-                                            <td>{{ $eventFacilitationDetail->item_name }}</td>
-                                            <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
-
-                                            @php
-                                                $eventItemTotal = $this->eventItemTotals->where('item_id', $eventFacilitationDetail->item_id)->first();
-                                            @endphp
-
-                                            <td>
-                                                <input class="form-control border-warning item-units" type="number" min="1" placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}">
-                                            </td>
-
-                                            <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
-                                            <td>
-                                                @if($eventFacilitationDetail->approved == 1)
-                                                    <button class="btn btn-mb btn-success text-white" disabled="disabled">
-                                                        Approved!
-                                                    </button>
-                                                @else
-                                                    <button class="btn btn-mb btn-info text-white add-item-btn">
-                                                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
-                                                        Add
-                                                    </button>
-                                                @endif
-
-                                            </td>
-                                        </tr>
-                                    @endif
-                                    @endif
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card col-md-3 border-2 border-gray-100 shadow-lg">
-                    <div class="card-header bg-gray-50">
-                        <h4>Upload Guest List</h4>
-                    </div>
-                    <div class="card-body">
-                        <div class="mb-3 text-center">
+                        <div class="col-md-4 m-1 p-1">
                             <button class="btn btn-gray-300" wire:click="downloadGuestListTemplate">
                                 <i class="fa fa-download" aria-hidden="true"></i>
                                 Download Guest List Template
                             </button>
                         </div>
-                        <div class="card-header bg-gray-200 shadow-lg rounded border border-3 border-warning p-2" >
-                            <div class="mb-3 text-center">
-
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="col-lg-12 p-2">
+                    <div class="row">
+                        <div class="col-md-4 m-1 p-1">
+                            <div class="mb-3">
                                 <label for="file">Upload Document *</label>
-                                <div >
-                                    <span id="fileName" style="font-size:  16px"></span>
+                                <div>
+                                    <span id="fileName" class="text-gray-700"></span>
                                     <button id="rm-btn" style="display: none;" type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
                                 </div>
                                 <input type="file" class="form-control" id="file"  wire:model="file" @if($file ) style="display: none;" @endif>
                                 @error('file') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-
+                        </div>
+                        <div class="col-md-4 m-1 p-1">
                             <div class="mb-3">
-                                <label for="comment" style="font-size: 16px; color: black;">Comment:</label>
-                                <textarea wire:model="comment" class="form-control" id="comment" rows="3"></textarea>
+                                <label for="comment" class="text-gray-800">Comment:</label>
+                                <textarea wire:model="comment" class="form-control" id="comment" rows="1"></textarea>
                             </div>
-
-                            <div class="mb-3 text-center">
-                                <button class="btn btn-primary" wire:click="uploadDocument">
+                        </div>
+                        <div class="col-md-2 m-1 p-1">
+                            <div class="mb-3">
+                                <label for="comment" class="text-gray-800">Upload:</label>
+                                <button class="btn btn-gray-500" wire:click="uploadDocument">
                                     <i class="fa fa-upload" aria-hidden="true"></i>
                                     Upload Document
                                 </button>
@@ -196,125 +147,178 @@
         </div>
     </div>
 
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
-
-    {{-- Begin Basket --}}
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-        <div class="card-body" wire:ignore>
-            <div class="row">
-                <div class="card col-md-12 bg-transparent border-0">
-                    <div class="card-header bg-gray-200 shadow-lg">
-
-                        <div class="row col-md-12 p-2 bg-transparent">
-                            <div class="col-md-12">
-                                <h3><i class="fa fa-shopping-basket" aria-hidden="true"> Items in my basket</i></h3>
-                            </div>
+    <div class="row mt-3">
+        <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
+            <h1 class="h6 text-center text-gray-700">
+                Add Your Event Facilitation Items Below
+            </h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+            <div class="card-header">
+                <div class="col-lg-12 p-2">
+                    <div class="row">
+                        <div class="col-md-4 m-1 p-1">
+                            <h4 class="text-left">
+                                Add Facilitator Items
+                                <span class="shadow-lg">
+                                    <i class="fa fa-question-circle text-warning" id="about-event-facilitation" aria-hidden="true"></i>
+                                </span>
+                            </h4>
                         </div>
-
-                    </div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <div class="items-in-cart-list shadow-lg">
-                            </div>
-                            <div role="separator" class="dropdown-divider border-1 border-warning col-md-12"></div>
-                            <div class="shadow-lg">
-                                @if($eventDetails->isNotEmpty())
-                                <table class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th class="border-0">Event Category</th>
-                                            <th class="border-0">Item Name (Venue)</th>
-                                            <th class="border-0">Event Type</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($eventDetails as $eventDetail)
-                                            <tr>
-                                                <td>{{$eventDetail->event_category_name}}</td>
-                                                <td>{{$eventDetail->venue_name}}</td>
-                                                <td>{{$eventDetail->event_type_name}}</td>
-                                            </tr>
-                                        @endforeach
-                                            <tr class="bg-gray-300">
-                                                <td colspan="2">
-                                                    <strong>Venue Charges</strong>
-                                                </td>
-                                                <td>{{$eventCharges}}</td>
-                                            </tr>
-                                    </tbody>
-                                </table>
-                            @else
-                                <p>No event details found.</p>
-                            @endif
+                        <div class="col-md-4 m-1 p-1">
+                            <h4 class="small text-gray-700">Use the search bar to find additional items</h4>
+                            <h4 class="small text-gray-700">Alternatively, you can use the Previous/Next buttons</h4>
+                            <h4 class="small text-gray-700">Click on an item to view its description</h4>
                         </div>
+                        <div class="col-md-3 m-1 p-1 text-center">
+                            <a href="#basketItems" class="btn btn-mb btn-gray-500 text-white" id="viewBasketBtn">
+                                <i class="fa fa-shopping-basket" aria-hidden="true"></i>
+                                View Basket
+                            </a>
                         </div>
                     </div>
-                    {{--<table class="table table-centered table-nowrap mb-0 rounded table-hover">
-                        <tbody>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                        <thead>
                         <tr>
-                            <td><b>Grand Total</b></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td>
-                                <b>Ksh
-                                        <?php
-                                        /*$grandTotal = 0;
-                                        foreach ($eventItemTotals as $eventItemTotal) {
-                                            $grandTotal += $eventItemTotal->units * $eventItemTotal->charges;
-                                        }
-                                        echo number_format($grandTotal + $eventDetail->charges, 2); // Adding additional charge of 25000*/
-                                        ?>
-                                </b>
-                            </td>
+                            <th class="border-0 rounded-start">#</th>
+                            <th class="border-0">Facilitator</th>
+                            <th class="border-0">Item ID</th>
+                            <th class="border-0">Item Name</th>
+                            <th class="border-0">Charges (KSH)</th>
+                            <th class="border-0">Units</th>
+                            <th hidden>Description</th>
+                            <th class="border-0">Action</th>
                         </tr>
-                        </tbody>
-                    </table>--}}
+                        </thead>
+                        <tbody>
+                        @php $count = 0; @endphp
+                        @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
+                            @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
+                            @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
+                                <tr>
+                                    <td>{{ ++$count }}</td>
+                                    <td>{{ $eventFacilitationDetail->name }}</td>
+                                    <td>{{ $eventFacilitationDetail->item_id }}</td>
+                                    <td>
+                                        <button class="btn btn-gray-100 border border-2 border-gray-200 shadow">{{ $eventFacilitationDetail->item_name }}</button>
+                                    </td>
+                                    <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
 
+                                    @php
+                                        $eventItemTotal = $this->eventItemTotals->where('item_id', $eventFacilitationDetail->item_id)->first();
+                                    @endphp
+
+                                    <td>
+                                        <input class="form-control border-warning item-units" type="number" min="1" placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}">
+                                    </td>
+
+                                    <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
+                                    <td>
+                                        @if($eventFacilitationDetail->approved == 1)
+                                            <button class="btn btn-mb btn-success text-white" disabled="disabled">
+                                                Approved!
+                                            </button>
+                                        @else
+                                            <button class="btn btn-mb btn-info text-white add-item-btn">
+                                                <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                                                Add
+                                            </button>
+                                        @endif
+
+                                    </td>
+                                </tr>
+                            @endif
+                            @endif
+                        @endforeach
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </div>
-    {{-- End Basket --}}
 
-    <div role="separator" class="dropdown-divider border-4 border-gray-400 col-md-12"></div>
+    <div class="row mt-3">
+        <div class="col-11 rounded-1 shadow-lg pt-3 card event-details-basket-items-custom" style="margin:0 auto;">
+            <h1 class="h6 text-center text-gray-700">
+                Below are Your Event Facilitation Items
+            </h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+            <div class="card-header">
+                <div class="col-lg-12 p-2">
+                    <div class="row">
+                        <div class="col-md-4 m-1 p-1">
+                            <h3 class="text-left">
+                                <i class="fa fa-shopping-basket" aria-hidden="true"> Items in my basket</i>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
-        <div class="card-body" wire:ignore>
-            <div class="row">
-                {{-- <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
-                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                    Request for Approval(s)
-                </a>  --}}
-
-                <button wire:click="requestForApprovers" class="btn btn-block btn-tertiary shadow-lg">
-                    <i class="fa fa-paper-plane" aria-hidden="true"></i>
-                    Request for Approval(s)
-                </button>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <div class="items-in-cart-list shadow-lg">
+                    </div>
+                    <div role="separator" class="dropdown-divider border-1 border-warning col-md-12"></div>
+                    <div class="shadow-lg">
+                        @if($eventDetails->isNotEmpty())
+                            <table class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                <thead>
+                                <tr>
+                                    <th class="border-0">Event Category</th>
+                                    <th class="border-0">Item Name (Venue)</th>
+                                    <th class="border-0">Event Type</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($eventDetails as $eventDetail)
+                                    <tr>
+                                        <td>{{$eventDetail->event_category_name}}</td>
+                                        <td>{{$eventDetail->venue_name}}</td>
+                                        <td>{{$eventDetail->event_type_name}}</td>
+                                    </tr>
+                                @endforeach
+                                <tr class="bg-gray-300">
+                                    <td colspan="2">
+                                        <strong>Venue Charges</strong>
+                                    </td>
+                                    <td>{{$eventCharges}}</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        @else
+                            <p>No event details found.</p>
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    {{--<br>
-    <div class="mb-3 text-center">
-        <button class="btn btn-primary" wire:click="submitData">Submit</button>
-    </div>--}}
-</div>
-{{--<script>--}}
-{{--    $("#facilitator_items").DataTable({--}}
-{{--        "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,--}}
-{{--        // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]--}}
-{{--        "buttons": [""]--}}
-{{--    }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');--}}
-{{--</script>--}}
+    <div class="row mt-3">
+        <div class="col-11 pt-3 bg-transparent" style="margin:0 auto;">
+            {{-- <a href="{{route('event-approval', $this->eventUlid)}}" class="btn btn-block btn-tertiary shadow-lg">
+                        <i class="fa fa-paper-plane" aria-hidden="true"></i>
+                        Request for Approval(s)
+                    </a>  --}}
 
-{{--<script>--}}
-{{--    $("#facilitator_items").DataTable({--}}
-{{--        "responsive": true, "lengthChange": false, "autoWidth": false, "pageLength": 5,--}}
-{{--        // "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]--}}
-{{--        "buttons": [""]--}}
-{{--    }).buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');--}}
-{{--</script>--}}
+            <button wire:click="requestForApprovers" class="btn btn-block btn-md btn-info shadow-lg">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                Submit for Approval
+            </button>
+
+            <button wire:click="" class="btn btn-block btn-md btn-danger shadow-lg">
+                <i class="fa fa-trash" aria-hidden="true"></i>
+                Delete this Event Request
+            </button>
+        </div>
+    </div>
+
+</div>
 
 <script>
     $(document).ready(function() {

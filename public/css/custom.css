@@ -49,3 +49,31 @@
     background-color: #354f9e !important;
     /* background-color: #cba052 !important; */
 }
+/* --------------------- Manage Event Page --------------------- */
+.event-details-banner-custom{
+    background-color: #354f9e !important;
+    border: 4px solid #5d70ab !important;
+}
+.event-details-banner-header-text-custom{
+    color: #ffffff !important;
+}
+.event-details-title-text-custom{
+    /*color: #5d5d5d !important;*/
+}
+#about-event-facilitation:hover::after {
+    content: "This section allows you to add facilitation item(s) for each facilitator you selected.";
+    position: absolute;
+    left: 20px;
+    width: 350px;
+    padding: 15px;
+    background: #cba052;
+    color: #fff;
+    /*border: 1px solid #354f9e;*/
+    border-radius: 5px;
+    z-index: 1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+}
+.event-details-basket-items-custom{
+    border: 3px solid #cba052!important;
+}
