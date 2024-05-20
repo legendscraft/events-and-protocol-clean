@@ -62,7 +62,7 @@
             <ul class="flex-column nav">
 
                 <!--Start Requester Section-->
-                @if (Gate::allows('permission','view-approved and pending-requester-requests'))
+                @if (Gate::allows('permission','view-approved-and-pending-requester-requests'))
                 <li class="nav-item">
                     <a class="nav-link collapsed d-flex" data-bs-toggle="collapse" data-bs-target="#submenu-requester" aria-expanded="true" >
                         <span class="sidebar-text">Requester</span>

@@ -39,7 +39,7 @@ class PermissionsTableSeeder extends Seeder
 
             // Event Lists permissions (Pending and approved events)
             ['id' => 14,'uuid' => Str::uuid(),'name' => 'manage-my-events','display_name'=>'manage-my-events','description'=>'Manage my events'],
-            ['id' => 15,'uuid' => Str::uuid(),'name' => 'view-approved and pending-requester-requests','display_name'=>'view-approved and pending-requester-requests','description'=>'View approved and pending requester requests'],
+            ['id' => 15,'uuid' => Str::uuid(),'name' => 'view-approved-and-pending-requester-requests','display_name'=>'view-approved and pending-requester-requests','description'=>'View approved and pending requester requests'],
             ['id' => 16,'uuid' => Str::uuid(),'name' => 'view-approved and pending-approver-requests','display_name'=>'view-approved and pending-approver-requests','description'=>'View approved and pending approver requests'],
 
             // Calendar event permissions
