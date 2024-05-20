@@ -19,37 +19,37 @@ class ApprovalLevelsSeeder extends Seeder
             [
                 'id'=>1,
                 'ulid' => Ulid::generate(),
-                'level' => 'Level 1',
+                'level' => 'Facilitator Approval',
                 'active' => true,
             ],
             [
                 'id'=>2,
                 'ulid' => Ulid::generate(),
-                'level' => 'Level 2',
+                'level' => 'Department Approval',
                 'active' => true,
             ],
             [
                 'id'=>3,
                 'ulid' => Ulid::generate(),
-                'level' => 'Level 3',
+                'level' => 'Protocol Office Approval',
                 'active' => true,
             ],
             [
                 'id'=>4,
                 'ulid' => Ulid::generate(),
-                'level' => 'Level 4',
+                'level' => 'Admin Approval',
                 'active' => true,
             ],
             [
                 'id'=>5,
                 'ulid' => Ulid::generate(),
-                'level' => 'Level 5',
+                'level' => 'Finance Approval',
                 'active' => true,
             ],
             [
                 'id'=>6,
                 'ulid' => Ulid::generate(),
-                'level' => 'Level 6',
+                'level' => 'Requester Approval',
                 'active' => true,
             ],
         ];
