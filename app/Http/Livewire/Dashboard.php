@@ -61,6 +61,26 @@ class Dashboard extends Component
                 if(empty($request->no_of_attendees_value)){ return response()->json(["error" => true, "message" => "Error: Please provide the number of attendees"]); }
                 if($request->no_of_attendees_value > $request->selected_venue_capacity_value){ return response()->json(["error" => true, "message" => "Error: The event attendees exceed the selected venue capacity"]); }
                 /* -----------------End Validation Checks----------------- */
+
+                $selectedVenue = Venue::findOrFail($request->venue);
+                if ($selectedVenue->min_booking_hours > 0) {
+                    // Calculate the minimum allowed booking start time
+                    $minBookingStartTime = Carbon::now()->addHours($selectedVenue->min_booking_hours);
+
+                    // Convert start time from request to Carbon instance
+                    $eventStartTime = Carbon::parse($request->start);
+
+                    // Calculate the maximum allowed booking start time
+                    $maxBookingStartTime = $eventStartTime->subHours($selectedVenue->min_booking_hours);
+
+                    // Check if the current time is within the acceptable booking window
+                    if (Carbon::now()->gt($maxBookingStartTime)) {
+                        return response()->json([
+                            "error" => true,
+                            "message" => "Error:  You cannot create an event with this venue less than {$selectedVenue->min_booking_hours} hours before the event start time. Pick another venue or adjust your timing"
+                        ]);
+                    }
+                }
                 # dd($request->vip_present);
                 $vip_present = 0;
                 if($request->vip_present){

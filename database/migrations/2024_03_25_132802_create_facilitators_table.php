@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('description')->nullable();
             $table->boolean('active')->nullable();
+            $table->boolean('requires_notification')->nullable();
+            $table->integer('min_booking_hours')->default(0);
             $table->timestamps();
         });
     }

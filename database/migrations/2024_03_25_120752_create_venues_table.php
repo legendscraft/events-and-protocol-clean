@@ -20,6 +20,8 @@ return new class extends Migration
             $table->foreign('venue_area')->references('id')->on('venue_areas');
             $table->integer('capacity')->nullable();
             $table->boolean('requires_approval')->nullable();
+            $table->boolean('requires_notification')->nullable();
+            $table->integer('min_booking_hours')->default(0);
             $table->boolean('active')->nullable();
             $table->timestamps();
         });

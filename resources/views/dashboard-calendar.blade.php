@@ -987,6 +987,7 @@
                     x: 'right',
                     y: 'top',
                 },
+
                 types: [
                     {
                         type: 'danger',
@@ -1002,7 +1003,8 @@
             });
             notyf.open({
                 type: 'danger',
-                message: message
+                message: message,
+                duration: 5000
             });
         }
     </script>

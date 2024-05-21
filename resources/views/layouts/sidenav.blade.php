@@ -134,14 +134,14 @@
         </li>
         <!-- End My Events Section -->
 
-        {{-- Start Event Approver--}}
+        {{-- Start Event Approver & Requester section--}}
         @if(Gate::allows('permission','manage-event-approver'))
         <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-EventApprover" aria-expanded="false">
             <span>
               <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
-              <span class="sidebar-text">Event Approver</span>
+              <span class="sidebar-text"> Approver & Requester</span>
             </span>
             <span class="link-arrow">
               <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -152,7 +152,7 @@
               </svg>
             </span>
           </span>
-            <div class="multi-level collapse {{ Request::segment(1) == 'eventApprover' ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
+            <div class="multi-level collapse {{  in_array(Request::segment(1), ['eventApprover', 'event-requester-department']) ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
               <ul class="flex-column nav">
                   <li class="nav-item {{ Request::segment(1) == 'eventApprover' ? 'active' : '' }}">
                       <a href="{{route('eventApprover')}}" class="nav-link">
@@ -160,12 +160,22 @@
                           <span class="sidebar-text">Event Approver List</span>
                       </a>
                   </li>
+                  <!-- Start Event Requester Section-->
+{{--                  @if (Gate::allows('permission','view-event-requester-department'))--}}
+                      <li class="nav-item {{ Request::segment(1) == 'event-requester-department' ? 'active' : '' }}">
+                          <a href="{{route('event-requester-department')}}" class="nav-link">
+                              <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                              <span class="sidebar-text">Event Requester Department</span>
+                          </a>
+                      </li>
+{{--                  @endif--}}
+                  <!-- End Event Requester Section -->
               </ul>
           </div>
             @endif
-            {{-- End Event Approver--}}
+            {{-- End Event Approver & Requester Section--}}
 
-        <!-- Start Event Details Section -->
+        <!-- Start Event Classification Section -->
         @if (Gate::allows('permission','manage-event-classification'))
             <li class="nav-item">
           <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
@@ -204,7 +214,7 @@
                                 </a>
                             </li>
                         @endif
-                            <!-- End Event Type Section -->
+                            <!-- End Event Classification Section -->
 
                             <!-- Start Event Category Section-->
                             @if (Gate::allows('permission','add-event-category'))
