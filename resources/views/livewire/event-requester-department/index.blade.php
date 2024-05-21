@@ -51,6 +51,7 @@
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Requester Name</th>
                         <th class="border-0">Department name</th>
+                        <th class="border-0">Status</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -78,7 +79,15 @@
                                     <div><span class="h6">{{$getAllEventRequesterDepartment->dept_name}}</span></div>
                                 </a>
                             </td>
-
+                            <td class="border-0">
+                                <div class="d-flex align-items-center">
+                                    @if($getAllEventRequesterDepartment->active == 1)
+                                        <span class="h6 text-success">Active</span>
+                                    @else
+                                        <span class="h6 text-danger">Inactive</span>
+                                    @endif
+                                </div>
+                            </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($getAllEventRequesterDepartment->created_at))}}</span></div>

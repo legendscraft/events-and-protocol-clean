@@ -51,22 +51,6 @@
             cursor: pointer;
             position: relative;
         }
-
-        .info:hover::after {
-            content: "Events lasting between 1 and 4 hours are considered half-day events, while events lasting 4 to 15 hours are considered full-day events.";
-            position: absolute;
-            left: 20px;
-            width: 250px;
-            padding: 15px;
-            background: #333;
-            color: #fff;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            z-index: 1;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-            line-height: 1.5;
-        }
-
     </style>
 
     <div class="py-2 d-flex align-items-center">
@@ -245,7 +229,7 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
-                                                    <small class="small text-info">What is a half day or full day event <span class="info"> ? </span></small>
+                                                    <small class="small text-info">What is a half day or full day event </small> <i class="fa fa-question-circle text-primary" id="about-event-timing" aria-hidden="true"></i>
                                                 </div>
 
                                                 <div class="col-md-6 mb-1">

@@ -74,6 +74,21 @@
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     line-height: 1;
 }
+
+#about-event-timing:hover::after {
+    content: "Events lasting between 1 and 4 hours are considered half-day events, while events lasting 4 to 15 hours are considered full-day events.";
+    position: absolute;
+    left: 20px;
+    width: 350px;
+    padding: 15px;
+    background: #354f9e;
+    color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    z-index: 1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.5;
+}
 .event-details-basket-items-custom{
     border: 3px solid #cba052!important;
 }
