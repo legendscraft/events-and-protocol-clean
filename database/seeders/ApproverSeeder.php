@@ -19,8 +19,8 @@ class ApproverSeeder extends Seeder
     public function run()
     {
         // Retrieve the IDs of approval levels
-        $approver1 = ApprovalLevel::where('level', 'Level 1')->value('id');
-        $approver2 = ApprovalLevel::where('level', 'Level 2')->value('id');
+        $approver1 = ApprovalLevel::where('level', 'Facilitator Approval')->value('id');
+        $approver2 = ApprovalLevel::where('level', 'Department Approval')->value('id');
 
         // Retrieve the ID of the user
         $user = User::first(); // Retrieve the first user, you might adjust this according to your user retrieval logic
