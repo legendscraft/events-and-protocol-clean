@@ -431,23 +431,25 @@
                     </div>
                     @if(isset($Finance) && $Finance === 1)
                     <div class="card-body">
-                        <div class="shadow-lg">
-                            @if($Admin === 1)
-                                <span class="badge bg-success">Approved</span>
-                            @elseif($Admin === 0)
-                                <span class="badge bg-danger">Declined</span>
-                            @else
-                                <span class="badge bg-warning text-dark">Pending</span><br><br>
-                            @endif
-                            @if((auth()->user()->hasRole('EventsAdmin') || auth()->user()->hasRole('Admin')) && ! ($Admin === 1 || $Admin === 0))
-                                @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                    @if($approvalLevelStatus->status == 'Approve')
-                                        <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{4}})">{{$approvalLevelStatus->status}}</button>
-                                    @elseif($approvalLevelStatus->status == 'Decline')
-                                        <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{4}})">{{$approvalLevelStatus->status}}</button>
-                                    @endif
-                                @endforeach
-                            @endif
+                        <div class="table-responsive">
+                            <div class="shadow-lg">
+                                @if($Admin === 1)
+                                    <span class="badge bg-success">Approved</span>
+                                @elseif($Admin === 0)
+                                    <span class="badge bg-danger">Declined</span>
+                                @else
+                                    <span class="badge bg-warning text-dark">Pending</span><br><br>
+                                @endif
+                                @if((auth()->user()->hasRole('EventsAdmin') || auth()->user()->hasRole('Admin')) && ! ($Admin === 1 || $Admin === 0))
+                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                        @if($approvalLevelStatus->status == 'Approve')
+                                            <button class="btn btn-success" wire:click="approve('{{$eventUlid}}', {{4}})">{{$approvalLevelStatus->status}}</button>
+                                        @elseif($approvalLevelStatus->status == 'Decline')
+                                            <button class="btn btn-danger" wire:click="decline('{{$eventUlid}}', {{4}})">{{$approvalLevelStatus->status}}</button>
+                                        @endif
+                                    @endforeach
+                                @endif
+                            </div>
                         </div>
                     </div>
                     @endif
