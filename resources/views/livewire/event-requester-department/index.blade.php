@@ -45,7 +45,7 @@
     <div class="card border-0 shadow" style="margin-left:15px;">
         <div class="card-body">
             <div class="table-responsive">
-                <table id="facilitators_item" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                <table id="event_requester" class="table table-centered table-nowrap mb-0 rounded table-hover">
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
@@ -122,8 +122,8 @@
     </div>
 </div>
 <script>
-    $("#event-requester-department").DataTable({
+    $("#event_requester").DataTable({
         "responsive": true, "lengthChange": false, "autoWidth": false,
         "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-    }).buttons().container().appendTo('#facilitators_item_wrapper .col-md-6:eq(0)');
+    }).buttons().container().appendTo('#event_requester_wrapper .col-md-6:eq(0)');
 </script>
