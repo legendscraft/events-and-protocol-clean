@@ -14511,7 +14511,7 @@ textarea.form-control-lg {
   @media (min-width: 768px) {
     .sidebar {
       width: 100%;
-      max-width: 275px; } }
+      max-width: 280px; } }
   .sidebar .nav {
     white-space: nowrap; }
   .sidebar .nav-item {
@@ -14552,7 +14552,8 @@ textarea.form-control-lg {
   .sidebar .link-arrow,
   .sidebar .badge,
   .sidebar .notification-count {
-    opacity: 1; }
+    opacity: 1; 
+  font-size: 14px;}
   .sidebar .sidebar-text-contracted {
     display: none; }
   .sidebar.contracted {

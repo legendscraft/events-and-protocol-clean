@@ -159,8 +159,8 @@
                         <div class="col-md-4 m-1 p-1">
                             <h4 class="text-left">
                                 Add Facilitator Items
-                                <span class="shadow-lg">
-                                    <i class="fa fa-question-circle text-warning" id="about-event-facilitation" aria-hidden="true"></i>
+                                <span>
+                                    <i class="fa fa-question-circle text-warning" id="about-event-facilitation" style="cursor:pointer" aria-hidden="true"></i>
                                 </span>
                             </h4>
                         </div>
