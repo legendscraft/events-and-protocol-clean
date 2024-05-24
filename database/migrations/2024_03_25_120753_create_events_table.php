@@ -27,6 +27,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('venue')->nullable();
             $table->boolean('approved')->default(false);
+            $table->boolean('has_registration_fees')->default(false);
             $table->boolean('active')->default(true);
             $table->timestamps();
 

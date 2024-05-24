@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -13,48 +14,65 @@ class FacilitatorItemCharge extends Seeder
      */
     public function run(): void
     {
+        //----------------------Set the Default Time Zone
+        date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
+
         $facilitatorItemCharges = [
             [
                 'facilitator_item_id' => 1,
                 'event_type_id' => 1,
                 'charges' => 9000.00,
-                'created_at' => null,
-                'updated_at' => '2024-05-09 09:20:31',
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
             [
                 'facilitator_item_id' => 7,
                 'event_type_id' => 1,
                 'charges' => 10000.00,
-                'created_at' => null,
-                'updated_at' => '2024-05-09 09:20:43',
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
             [
                 'facilitator_item_id' => 11,
                 'event_type_id' => 1,
                 'charges' => 0.00,
-                'created_at' => null,
-                'updated_at' => '2024-05-09 09:20:52',
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
             [
                 'facilitator_item_id' => 1,
                 'event_type_id' => 2,
                 'charges' => 5000.00,
-                'created_at' => '2024-05-08 18:21:08',
-                'updated_at' => '2024-05-08 18:21:08',
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
             [
                 'facilitator_item_id' => 7,
                 'event_type_id' => 2,
                 'charges' => 4000.00,
-                'created_at' => '2024-05-08 18:21:24',
-                'updated_at' => '2024-05-08 18:21:24',
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
             [
                 'facilitator_item_id' => 11,
                 'event_type_id' => 2,
                 'charges' => 0.00,
-                'created_at' => '2024-05-08 18:21:39',
-                'updated_at' => '2024-05-08 18:21:39',
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 17,
+                'event_type_id' => 1,
+                'charges' => 700.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 17,
+                'event_type_id' => 2,
+                'charges' => 1400.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
         ];
 

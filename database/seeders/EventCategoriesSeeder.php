@@ -21,6 +21,7 @@ class EventCategoriesSeeder extends Seeder
                 'name' => 'Student Events',
                 'description' => 'Events for students of the university',
                 'active' => true,
+                'blended' => false,
             ],
             [
                 'id'=>2,
@@ -28,6 +29,7 @@ class EventCategoriesSeeder extends Seeder
                 'name' => 'Staff Events',
                 'description' => 'Events for staff members of the university',
                 'active' => true,
+                'blended' => false,
             ],
             [
                 'id'=>3,
@@ -35,6 +37,7 @@ class EventCategoriesSeeder extends Seeder
                 'name' => 'Alumni Events',
                 'description' => 'Events for alumni (former students)',
                 'active' => true,
+                'blended' => false,
             ],
             [
                 'id'=>4,
@@ -42,6 +45,7 @@ class EventCategoriesSeeder extends Seeder
                 'name' => 'External Events',
                 'description' => 'Events that are external to the university',
                 'active' => true,
+                'blended' => false,
             ],
             [
                 'id'=>5,
@@ -49,6 +53,15 @@ class EventCategoriesSeeder extends Seeder
                 'name' => 'Partner Events',
                 'description' => 'Events that are in partnership with other organizations',
                 'active' => true,
+                'blended' => false,
+            ],
+            [
+                'id'=>6,
+                'ulid' => Ulid::generate(),
+                'name' => 'Blended Events',
+                'description' => 'Events that are made up of a mixture of categories',
+                'active' => true,
+                'blended' => true,
             ],
         ];
 

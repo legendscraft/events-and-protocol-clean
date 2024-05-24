@@ -167,7 +167,7 @@
                         <div class="col-md-4 m-1 p-1">
                             <h4 class="small text-gray-700">Use the search bar to find additional items</h4>
                             <h4 class="small text-gray-700">Alternatively, you can use the Previous/Next buttons</h4>
-                            <h4 class="small text-gray-700">Click on an item to view its description</h4>
+                            <h4 class="small text-secondary">Click on an item to view its description</h4>
                         </div>
                         <div class="col-md-3 m-1 p-1 text-center">
                             <a href="#basketItems" class="btn btn-mb btn-gray-500 text-white" id="viewBasketBtn">
@@ -306,7 +306,11 @@
                         Request for Approval(s)
                     </a>  --}}
 
-            <button wire:click="requestForApprovers" class="btn btn-block btn-md btn-info shadow-lg">
+            {{--<button wire:click="requestForApprovers" class="btn btn-block btn-md btn-info shadow-lg">
+                <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                Submit for Approval
+            </button>--}}
+            <button wire:click="requestApprovalRequisition('{{$eventUlid}}')" class="btn btn-block btn-md btn-info shadow-lg">
                 <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                 Submit for Approval
             </button>

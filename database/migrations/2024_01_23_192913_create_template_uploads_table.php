@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('created_by');
             $table->unsignedBigInteger('template_type_id');
+            $table->string('file_path');
+            $table->boolean('active')->default(true);
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('template_type_id')->references('id')->on('template_types');
             $table->timestamps();

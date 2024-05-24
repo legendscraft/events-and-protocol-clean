@@ -16,6 +16,8 @@ return new class extends Migration
             $table->ulid('ulid')->unique();
             $table->string('level');
             $table->boolean('active')->default(true);
+            $table->unsignedBigInteger('position');
+            $table->boolean('can_upload_files')->default(true);
             $table->timestamps();
         });
     }

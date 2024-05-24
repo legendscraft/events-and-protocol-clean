@@ -69,13 +69,22 @@
                                 </a>
                             </div>
                             <div>
-                                <a href="{{ env('FORGOT_PASSWORD_STAFF_URL') }}" target="_blank" class="small text-right text-gray-700">Forgot password?</a>
+                                <a href="#" class="small text-right text-gray-500 fw-bolder">
+                                    <i class="fa fa-pen" aria-hidden="true"></i>
+                                    Register for an Event
+                                </a>
                             </div>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
                             <a href="#">
                                 <small class="fw-bold text-gray-500">
-                                View our policy
+                                    View our policy
+                                </small>
+                            </a>
+                            &nbsp;<small class="fw-bold text-gray-500">|</small>&nbsp;
+                            <a href="{{ env('FORGOT_PASSWORD_STAFF_URL') }}" target="_blank">
+                                <small class="fw-bold text-gray-500">
+                                    Forgot password?
                                 </small>
                             </a>
                         </div>

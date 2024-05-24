@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Event;
 
 use App\Mail\ApprovalNotifications;
+use App\Models\ApprovalWorkflow;
 use App\Models\Department;
 use App\Models\Event;
 use App\Models\FacilitatorItem;
@@ -10,6 +11,7 @@ use App\Models\Guest;
 
 // use http\Env\Request;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -480,5 +482,38 @@ class ManageEvent extends Component
           }
 
             return redirect()->route('event-approval', ['ulid' => $event->ulid]);
+    }
+
+    public function requestApprovalRequisition($ulid){
+
+        //----------------------Set the Default Time Zone
+        date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
+
+        $canBeSubmitted = 0;
+
+        # Check if the event request does not exist at all in the approval workflow
+        if(!ApprovalWorkflow::where('request_ulid', $ulid)->exists()){
+            $canBeSubmitted = 1;
+        }
+
+        # Check if the event request has been declined/rejected (at any level) and also didn't get fully approved across all levels, and accepted by the requester
+        if(ApprovalWorkflow::where(['request_ulid' => $ulid, 'approved' => 0])->exists() && Event::where(['ulid' => $ulid, 'approved' => 0])->exists()){
+            $canBeSubmitted = 1;
+        }
+
+        if($canBeSubmitted){
+            // dd('The request is either new or declined - allow new submissions');
+            $approvalRequisition = array(
+                'request_ulid' => $ulid,
+                'requested_by' => auth()->user()->id,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
+            );
+            DB::table('event_request_approval_requisitions')->insert($approvalRequisition);
+            return redirect()->route('event-approval', ['ulid' => $ulid]);
+        } else {
+            dd('This request was already submitted for approval');
+        }
+
     }
 }

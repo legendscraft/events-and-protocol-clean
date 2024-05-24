@@ -9,10 +9,16 @@ class ApprovalLevel extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'ulid',
+        /*'ulid',
         'name',
         'description',
+        'active',*/
+
+        'ulid',
+        'level',
+        'position',
         'active',
+        'can_upload_files',
     ];
 
 }

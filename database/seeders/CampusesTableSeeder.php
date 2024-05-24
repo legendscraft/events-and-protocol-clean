@@ -15,9 +15,9 @@ class CampusesTableSeeder extends Seeder
     public function run()
     {
         $campuses = [
-            [   
+            [
                 'id'=>1,
-                'ulid' => Ulid::generate(), 
+                'ulid' => Ulid::generate(),
                 'name' => 'SU',
                 'description' => 'Strathmore University',
                 'active' => true,
@@ -37,7 +37,7 @@ class CampusesTableSeeder extends Seeder
                 'id'=>3,
                 'ulid' => Ulid::generate(),
                 'name' => 'No-Campus',
-                'description' => null,
+                'description' => 'Venues not within Strathmore University',
                 'active' => true,
                 'created_at' => now(),
                 'updated_at' => now(),

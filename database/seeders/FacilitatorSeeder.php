@@ -15,9 +15,10 @@ class FacilitatorSeeder extends Seeder
     public function run(): void
     {
         $data = [
-            ['id'=>1,'ulid' => Ulid::generate(),'name' => 'Cafeteria','description' => 'Meal packages are provided by the cafeteria for the events held in University','active' => true,],
-            ['id'=>2,'ulid' => Ulid::generate(),'name' => 'Security','description' => 'Parking Spaces are managed by the Security','active' => true,],
-            ['id'=>3,'ulid' => Ulid::generate(),'name' => 'Admin','description' => 'Admin Services ','active' => true,],
+            ['id'=>1,'ulid' => Ulid::generate(),'name' => 'Cafeteria','description' => 'The Cafeteria Services: For Events Held Within the University','active' => true,],
+            ['id'=>2,'ulid' => Ulid::generate(),'name' => 'Security','description' => 'The University Security Services','active' => true,],
+            ['id'=>3,'ulid' => Ulid::generate(),'name' => 'Admin','description' => 'The University Admin Services','active' => true,],
+            ['id'=>4,'ulid' => Ulid::generate(),'name' => 'Housekeeping','description' => 'The University Housekeeping Services','active' => true,],
         ];
         DB::table('facilitators')->insert($data);
 

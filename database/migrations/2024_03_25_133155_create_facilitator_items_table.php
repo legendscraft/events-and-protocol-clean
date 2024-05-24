@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->text('description')->nullable();
             $table->boolean('is_sharable')->default(false);
+            $table->boolean('outsourced')->default(false);
             // $table->decimal('charges', 10, 2)->nullable();
             $table->timestamps();
             $table->foreign('facilitator_id')->references('id')->on('facilitators');

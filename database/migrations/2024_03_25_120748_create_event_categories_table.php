@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('description')->nullable();
             $table->boolean('active')->default(true);
+            $table->boolean('blended')->default(false);
             $table->timestamps();
         });
     }

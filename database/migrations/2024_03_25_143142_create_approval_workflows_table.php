@@ -19,10 +19,13 @@ return new class extends Migration
             $table->char('request_ulid', 26);
             $table->unsignedBigInteger('approval_level_id');
             $table->string('description')->nullable();
+            $table->string('comment')->nullable();
             $table->boolean('approved')->default(false);
+            $table->unsignedBigInteger('action_by');
             $table->timestamps();
 
             // Foreign key constraints
+            $table->foreign('action_by')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('approver_id')->references('id')->on('approvers')->onDelete('cascade');
             $table->foreign('request_ulid')->references('ulid')->on('events')->onDelete('cascade');
             $table->foreign('approval_level_id')->references('id')->on('approval_levels')->onDelete('cascade');

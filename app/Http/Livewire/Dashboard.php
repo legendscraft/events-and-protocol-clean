@@ -248,31 +248,36 @@ class Dashboard extends Component
 
         # If selected type is campus
         if(request()->get('type') == 1){
+            $description = Campus::where('id', request()->get('parent'))->value('description');
             $venueTypes =  VenueType::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+            $venueAreas =  VenueArea::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+            dd($venueAreas);
             if(empty($venueTypes)){
-                return response()->json(['message' => 'There are no venue types for the selected campus', 'status' => 0],200);
+                return response()->json(['message' => 'There are no venue types for the selected campus', 'status' => 0, 'description' => $description],200);
             }else{
-                return response()->json(['message' => json_encode($venueTypes), 'status' => 1],200);
+                return response()->json(['message' => json_encode($venueTypes), 'status' => 1, 'description' => $description],200);
             }
         }
 
         # If selected type is venue area
         if(request()->get('type') == 2){
+            $description = VenueArea::where('id', request()->get('parent'))->value('description');
             $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
             if(empty($venues)){
-                return response()->json(['message' => 'There are no venues for the selected venue area', 'status' => 0],200);
+                return response()->json(['message' => 'There are no venues for the selected venue area', 'status' => 0, 'description' => $description],200);
             }else{
-                return response()->json(['message' => json_encode($venues), 'status' => 1],200);
+                return response()->json(['message' => json_encode($venues), 'status' => 1, 'description' => $description],200);
             }
         }
 
         # If selected type is an event category
         if(request()->get('type') == 3){
+            $description = EventCategory::where('id', request()->get('parent'))->value('description');
             $eventSubCategories =  EventSubCategory::where(['event_category_id' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
             if(empty($eventSubCategories)){
-                return response()->json(['message' => 'There are no event sub-categories for the selected event category', 'status' => 0],200);
+                return response()->json(['message' => 'There are no event sub-categories for the selected event category', 'status' => 0, 'description' => $description],200);
             }else{
-                return response()->json(['message' => json_encode($eventSubCategories), 'status' => 1],200);
+                return response()->json(['message' => json_encode($eventSubCategories), 'status' => 1, 'description' => $description],200);
             }
         }
 
