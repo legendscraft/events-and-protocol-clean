@@ -16,7 +16,7 @@ return new class extends Migration
             $table->char('ulid', 26)->unique();
             $table->string('name')->nullable();
             $table->string('description')->nullable();
-            $table->boolean('active')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
         });
     }

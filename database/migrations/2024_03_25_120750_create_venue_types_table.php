@@ -17,7 +17,7 @@ return new class extends Migration
             $table->ulid('ulid')->unique();
             $table->string('name')->nullable();
             $table->string('description')->nullable();
-            $table->boolean('active')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
             $table->foreign('campus')->references('id')->on('campuses');
         });

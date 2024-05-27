@@ -16,9 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('venue_id');
             $table->unsignedBigInteger('event_type_id');
             $table->string('charges_type')->nullable();
-            $table->decimal('charges', 10, 2)->nullable(); 
-            $table->integer('charge_per_capacity')->nullable(); 
-            $table->boolean('active')->nullable();
+            $table->decimal('charges', 10, 2)->nullable();
+            $table->integer('charge_per_capacity')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
             $table->foreign('venue_id')->references('id')->on('venues');
             $table->foreign('event_type_id')->references('id')->on('event_types');

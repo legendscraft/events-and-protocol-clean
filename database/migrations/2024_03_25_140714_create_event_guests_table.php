@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('first_name')->nullable();
             $table->string('phone')->nullable();
             $table->string('email')->nullable();
-            $table->boolean('is_vip')->nullable();
+            $table->boolean('is_vip')->default(false);
             $table->string('id_passport_no')->nullable();
             $table->string('type')->nullable();
             $table->string('file_path')->nullable();

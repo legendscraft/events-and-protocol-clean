@@ -172,9 +172,9 @@
                                                                 {{$venueArea->name}}
                                                             </option>
                                                         @endforeach
-                                                    </select>
+                                                    </select>--}}
                                                     <small class="small text-danger" id="venue_area_feedback" style="display: none;"></small>
-                                                    <small class="small text-success" id="venue_area_description" style="display: none;"></small>--}}
+                                                    <small class="small text-success" id="venue_area_description" style="display: none;"></small>
                                                 </div>
                                                 <div class="col-md-6 mb-1">
                                                     <label for="venue">4. Select Venue *</label>
@@ -446,7 +446,12 @@
             fetchChildren(selectedCampus, 1);
         });
 
-        document.getElementById('venue_area').addEventListener('change', function() {
+        /*document.getElementById('venue_area').addEventListener('change', function() {
+            var selectedVenueArea = this.options[this.selectedIndex].getAttribute('data-location');
+            fetchChildren(selectedVenueArea, 2);
+        });*/
+
+        document.getElementById('venue_area_new').addEventListener('change', function() {
             var selectedVenueArea = this.options[this.selectedIndex].getAttribute('data-location');
             fetchChildren(selectedVenueArea, 2);
         });
@@ -473,25 +478,40 @@
                         document.getElementById('campus_description').innerHTML = response.description;
                         var selectList = document.getElementById("venue_type");
                         var selectListII = document.getElementById("venue_area_new");
-                        // venue_area_new
+                        var selectListIII = document.getElementById("venue");
+                        // If the selected Campus has no Venue Types
                         if(response.status == 0){
                             // Clear the existing options in the select list
                             selectList.innerHTML = '';
                             selectListII.innerHTML = '';
+                            selectListIII.innerHTML = '';
 
                             document.getElementById('campus_feedback').style.display = 'block';
                             document.getElementById('campus_feedback').innerHTML = response.message;
                         }else{
                             var data = JSON.parse(response.message);
+                            var dataII = JSON.parse(response.venue_areas);
 
                             // Clear the existing options in the select list
                             selectList.innerHTML = '';
+                            selectListII.innerHTML = '';
+                            selectListIII.innerHTML = '';
 
+                            // For Venue Types (Locations)
                             data.forEach(function(item) {
                                 var option = document.createElement("option");
                                 option.value = item.id;
                                 option.text = item.name;
                                 selectList.appendChild(option);
+                            });
+
+                            // For Venue Areas
+                            dataII.forEach(function(item) {
+                                var option = document.createElement("option");
+                                option.value = item.id;
+                                option.text = item.name;
+                                option.setAttribute('data-location', item.id);
+                                selectListII.appendChild(option);
                             });
                             document.getElementById('campus_feedback').style.display = 'none';
                             document.getElementById('campus_feedback').innerHTML = '';
@@ -792,7 +812,8 @@
                         var campus = document.getElementById('campus').value;
                         var venue_type = document.getElementById('venue_type').value;
 
-                        var venue_area = document.getElementById('venue_area').value;
+                        // var venue_area = document.getElementById('venue_area').value;
+                        var venue_area = document.getElementById('venue_area_new').value;
                         var venue = document.getElementById('venue').value;
 
                         // The selected venue

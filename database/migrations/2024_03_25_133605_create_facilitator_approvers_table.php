@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('facilitator_approvers', function (Blueprint $table) {
             $table->unsignedBigInteger('facilitator_id');
             $table->unsignedBigInteger('approver_id');
-            $table->boolean('active')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
             $table->foreign('facilitator_id')->references('id')->on('facilitators');
             $table->foreign('approver_id')->references('id')->on('users');

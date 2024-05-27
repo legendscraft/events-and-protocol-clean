@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('venue_approvers', function (Blueprint $table) {
             $table->unsignedBigInteger('venue_id');
             $table->unsignedBigInteger('approver_id');
-            $table->boolean('active')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
             $table->foreign('venue_id')->references('id')->on('venues');
             $table->foreign('approver_id')->references('id')->on('users');
