@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\ApprovalLevel;
+use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Symfony\Component\Uid\Ulid;
@@ -22,7 +23,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Facilitator Approval',
                 'position' => 3,
                 'active' => true,
+                'is_facilitator_approver' => true,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
             [
                 'id'=>2,
@@ -30,7 +34,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Department Approval',
                 'position' => 1,
                 'active' => true,
+                'is_facilitator_approver' => false,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
             [
                 'id'=>3,
@@ -38,7 +45,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Protocol Office Approval',
                 'position' => 4,
                 'active' => true,
+                'is_facilitator_approver' => false,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
             [
                 'id'=>4,
@@ -46,7 +56,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Admin Approval',
                 'position' => 2,
                 'active' => true,
+                'is_facilitator_approver' => false,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
             [
                 'id'=>5,
@@ -54,7 +67,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Finance Approval',
                 'position' => 6,
                 'active' => true,
+                'is_facilitator_approver' => false,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
             [
                 'id'=>6,
@@ -62,7 +78,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Procurement Approval',
                 'position' => 5,
                 'active' => true,
+                'is_facilitator_approver' => false,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
             [
                 'id'=>7,
@@ -70,7 +89,10 @@ class ApprovalLevelsSeeder extends Seeder
                 'level' => 'Requester Approval',
                 'position' => 7,
                 'active' => true,
+                'is_facilitator_approver' => false,
                 'can_upload_files' => true,
+                "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
             ],
         ];
 

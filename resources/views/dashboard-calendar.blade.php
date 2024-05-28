@@ -349,7 +349,7 @@
                                                         <div id="checkboxes" class="rounded-bottom">
                                                             @foreach($facilitators as $facilitator)
                                                                 <label class="m-2 pr-2 rounded" for="{{$facilitator->id}}">
-                                                                    <input class="m-2" type="checkbox" id="{{$facilitator->id}}" />{{$facilitator->name}}
+                                                                    <input class="m-2" type="checkbox" id="{{$facilitator->id}}" />{{$facilitator->name.' - '.$facilitator->description}}
                                                                 </label>
                                                             @endforeach
                                                         </div>

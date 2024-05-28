@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('dept_abbr')->unique();
             $table->string('dept_name')->unique();
+            $table->boolean('is_facilitator')->default(false);
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();

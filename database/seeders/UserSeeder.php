@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Department;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -29,5 +30,9 @@ class UserSeeder extends Seeder
         $user->password = Hash::make('lkasera@strathmore.edu');
         $user->save();
         $user->attachRole($userRole);
+
+        # Insert an entry in the user department table
+        $department = Department::where(['is_facilitator' => 1, 'active' => 1, 'dept_abbr' => 'ICTS'])->value('id');
+        DB::table('user_department')->insert(['user_id' => $user->id, 'department_id' => $department]);
     }
 }

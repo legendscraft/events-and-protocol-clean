@@ -18,6 +18,7 @@ return new class extends Migration
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('position');
             $table->boolean('can_upload_files')->default(true);
+            $table->boolean('is_facilitator_approver')->default(false);
             $table->timestamps();
         });
     }

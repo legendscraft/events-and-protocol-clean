@@ -242,7 +242,7 @@
         </div>
     </div>
 
-    <div class="row mt-3">
+    <div class="row mt-3" id="basketItems">
         <div class="col-11 rounded-1 shadow-lg pt-3 card event-details-basket-items-custom" style="margin:0 auto;">
             <h1 class="h6 text-center text-gray-700">
                 Below are Your Event Facilitation Items
@@ -283,17 +283,19 @@
                                         <td>{{$eventDetail->event_type_name}}</td>
                                     </tr>
                                 @endforeach
-                                <tr class="bg-gray-300">
+                                <tr class="">
                                     <td colspan="2">
                                         <strong>Venue Charges</strong>
                                     </td>
-                                    <td>{{$eventCharges}}</td>
+                                    <td>{{$eventVenueCharges}}</td>
                                 </tr>
                                 </tbody>
                             </table>
                         @else
                             <p>No event details found.</p>
                         @endif
+                    </div>
+                    <div class="total-cost-div shadow-lg border border-3 border-gray-300 bg-gray-200 mt-4">
                     </div>
                 </div>
             </div>
@@ -416,7 +418,7 @@
                             // window.reload();
                             setTimeout(function (){
                                 location.reload();
-                            }, 1500);
+                            }, 1000);
                         }
                     },
                     error: function (error) {
@@ -482,6 +484,9 @@
                 } else {
                     var cartItems = JSON.parse(data.message);
                     if (cartItems.length > 0) {
+
+                        var totalFacilitatorItemCost = 0; // Declare the Total Facilitator Items Cost
+
                         var tableHtml = '<table class="table table-responsive table-hover" id="cart_items"><thead><tr>' +
                             '<th>Facilitator Name</th>' +
                             '<th>Item Name</th>' +
@@ -492,6 +497,9 @@
                             '</tr></thead><tbody>';
 
                         cartItems.forEach(function(item) {
+
+                            totalFacilitatorItemCost += (item.units * item.charges); // Total Facilitator Items Cost
+
                             tableHtml += '<tr>' +
                                 '<td hidden>' + item.id + '</td>' +
                                 '<td>' + item.facilitator_name + '</td>' +
@@ -507,6 +515,20 @@
 
                         tableHtml += '</tbody></table>';
                         $('.items-in-cart-list').append(tableHtml);
+
+                        // Begin Calculate the total cost for the event ------------------
+                        var venueCharges = '<?php echo $eventVenueCharges; ?>';
+                        let totalCost = parseInt(totalFacilitatorItemCost)  + parseInt(venueCharges) ;
+
+                        var totalCostFormattedValue = (totalCost).toLocaleString(
+                            undefined, // leave undefined to use the visitor's browser
+                            'en-US', // locale or a string like 'en-US' to override it.
+                            { minimumFractionDigits: 2 }
+                        );
+
+                        var totalCostHTML = '<h3 class="text-center text-gray-500">' + 'The Total Cost is: ' + totalCostFormattedValue + 'Ksh </h3>';
+                        $('.total-cost-div').append(totalCostHTML);
+                        // End Calculate the total cost for the event --------------------
 
                         // Attach click event listener to remove buttons
                         $('.remove-item-btn').click(function() {
@@ -549,7 +571,7 @@
                     // Reload the page after successful removal
                     setTimeout(function (){
                         location.reload();
-                    }, 1500);
+                    }, 1000);
                 }
             },
             error: function (error) {
