@@ -17,8 +17,13 @@
         @include('layouts.footer')
     </main>
 
-    {{--@elseif(in_array(request()->route()->getName(), ['register', 'register-example', 'login', 'login-example',
-    'forgot-password', 'forgot-password-example', 'reset-password','reset-password-example']))--}}
+    {{-- Guest Layout --}}
+    @elseif(request()->is('guest*'))
+    @include('layouts.guest.sidenav')
+    <main class="content">
+        {{ $slot }}
+        @include('layouts.guest.footer')
+    </main>
     @else
 
     {{ $slot }}
