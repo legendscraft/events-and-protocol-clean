@@ -17,6 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('guest_id')->nullable();
             $table->unsignedBigInteger('event_id')->nullable();
             $table->decimal('amount', 10, 2);
+            $table->string('status')->default('pending'); 
             $table->timestamps();
 
             // Foreign key constraints
