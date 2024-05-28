@@ -57,40 +57,32 @@
 
 <script>
     $(document).ready(function () {
-
-        /*$("#requires_vip").change(function() {
-            if(this.checked) {
-                Swal.fire(
-                    'Please Note!',
-                    'After submitting, you will be redirected to a VIP list upload page',
-                    'info'
-                )
-            }
-        });*/
-
         var SITEURL = '<?=url('/');?>';
 
         var calendar = $('#calendar').fullCalendar({
+            header: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'month,agendaWeek,agendaDay'
+            },
+            defaultView: 'month', // Set the default view to 'agendaWeek'
             events: SITEURL + "/view-calendar",
             // General properties
-            defaultView: 'agendaWeek', // agendaDay
             titleFormat: 'ddd, Do MMM YYYY',
             slotDuration: '00:05:00',
             timezone: 'local',
             axisFormat: 'HH:mm',
             displayEventTime: true,
             editable: true,
-            allowCalEventOverlap: true,
-            selectable: false,
-            selectHelper: false,
+            allDaySlot: false,
+            selectable: true,
+            selectHelper: true,
             // Event properties
-            slotEventOverlap: true,
             eventBorderColor: 'white',
             eventTextColor: 'white',
             // eventBackgroundColor: '#ff0000',
             // On rendering all events
             eventRender: function (event, element, view) {
-                // alert(event.title);
                 if (event.allDay === 'true') {
                     event.allDay = true;
                 } else {

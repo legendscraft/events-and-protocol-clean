@@ -386,7 +386,7 @@
                     </a>
                   </li>
                   @endif
-                @if (Gate::allows('permission','view-venue-approval'))
+                <!-- @if (Gate::allows('permission','view-venue-approval'))
 
                 <li class="nav-item {{ Request::segment(1) == 'venueApproval' ? 'active' : '' }}">
                   <a href="{{route('venueApproval')}}" class="nav-link">
@@ -394,7 +394,7 @@
                       <span class="sidebar-text">Approve Venue</span>
                   </a>
               </li>
-              @endif
+              @endif -->
                 </ul>
             </div>
         </li>
@@ -463,7 +463,7 @@
                         </a>
                     </li>
                   @endif
-                  @if (Gate::allows('permission','view-facilitator-approval'))
+                  <!-- @if (Gate::allows('permission','view-facilitator-approval'))
 
                   <li class="nav-item {{ Request::segment(1) == 'facilitatorApproval' ? 'active' : '' }}">
                     <a href="{{route('facilitatorApproval')}}" class="nav-link">
@@ -471,7 +471,7 @@
                         <span class="sidebar-text">Approve Facilitator</span>
                     </a>
                 </li>
-                @endif
+                @endif -->
                 </ul>
             </div>
         </li>

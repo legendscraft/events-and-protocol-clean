@@ -16,7 +16,7 @@
             width: '70%',
         },
         labels: ['Internal Events', 'External Events'],
-        series: [internalCount, externalCount],
+        series: [internalEventsCount, externalEventsCount],
         colors: ['#cba052', '#354f9e'],
         legend: {
             position: 'top',

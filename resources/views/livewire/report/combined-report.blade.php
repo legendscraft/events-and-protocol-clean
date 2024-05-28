@@ -5,8 +5,8 @@
 
     <div>
         <div class="col-2" style="float: left; margin-left: 15px;">
-            <button class="btn btn-primary">
-                <a onclick="downloadWithNotification('{{ route('download-report') }}?year={{ $selectedYear }}')" class="text-light" download>
+            <button class="btn btn-primary" style="width:200px">
+                <a onclick="downloadWithNotification('{{ route('download-report') }}?year={{ $selectedYear }}')" class="text-light" style="font-size:14px;" download>
                     <i class="fa fa-download" aria-hidden="true"></i> Download Report
                 </a>
             </button>
@@ -35,7 +35,7 @@
 {{--        </select>--}}
 {{--    </div><br><br>--}}
     <div class="row" style="margin-left:10px;">
-        <div class="col-md-4 mb-4" style="width:33%">
+        <div class="col-md-6 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
@@ -44,7 +44,25 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4" style="width:33%">
+        <div class="col-md-6 mb-4" >
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
+                    <p class="card-text h2">{{ $pendingApproval }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
+                    <p class="card-text h2">{{ $approvedEvents }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-users"></i> Total Guests Hosted</h5>
@@ -53,14 +71,6 @@
             </div>
         </div>
 
-        <div class="col-md-4 mb-4" style="width:33%">
-            <div class="card border-0 shadow">
-                <div class="card-body">
-                    <h5 class="card-title text-primary"><i class="fas fa-user-circle"></i> Current Active Users</h5>
-                    <p class="card-text h2">{{ $activeUsers }}</p>
-                </div>
-            </div>
-        </div>
         <!-- Start Total Events per Department-->
         <div class="col-md-6 mb-4" style="width:49.5%">
             <div class="card border-0 shadow">
@@ -139,7 +149,63 @@
                 </div>
             </div>
         </div>
-        <!-- End Approved vs Unapproved Events Pie Chart -->
+                        <!-- Start Total Event Guests-->
+        <div class="col-md-6 mb-4" style="width:49.5%">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-chart-bar"></i>Facilitators Per Event</h5>
+
+                    <!-- Check if there is no data -->
+                    @if ($eventFacilitators->isEmpty())
+                        <div class="alert alert-warning" role="alert">
+                            No data available for the selected year in Event.
+                        </div>
+                    @else
+                        <!-- Render the chart if there is data -->
+                        <div id="FacilitatorsPerEvent"></div>
+                    @endif
+                </div>
+            </div>
+        </div>
+        <!-- End total Event guests Pie Chart -->
+                <!-- Start Total Event Guests-->
+        <div class="col-md-6 mb-4" style="width:49.5%">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-chart-bar"></i>Guests per Event</h5>
+
+                    <!-- Check if there is no data -->
+                    @if ($eventGuests->isEmpty())
+                        <div class="alert alert-warning" role="alert">
+                            No data available for the selected year in Event.
+                        </div>
+                    @else
+                        <!-- Render the chart if there is data -->
+                        <div id="GuestsperEventChart"></div>
+                    @endif
+                </div>
+            </div>
+        </div>
+        <!-- End total Event guests Pie Chart -->
+        <!-- Start Total Event Guests-->
+        <div class="col-md-12 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-primary"><i class="fas fa-chart-bar"></i>Most Requested Facilitator Items</h5>
+
+                    <!-- Check if there is no data -->
+                    @if ($mostRequestedItems->isEmpty())
+                        <div class="alert alert-warning" role="alert">
+                            No data available for the selected year in Event.
+                        </div>
+                    @else
+                        <!-- Render the chart if there is data -->
+                        <div id="mostRequestedItemsChart"></div>
+                    @endif
+                </div>
+            </div>
+        </div>
+        <!-- End total Event guests Pie Chart -->
     </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
@@ -151,7 +217,8 @@
                 updateVenueChart(data);
                 updateEventTypeChart(data);
                 updateApprovedVsUnapprovedChart(data);
-
+                updateEventGuestsChart(data);
+                updateMostRequestedItemsChart(data);
             });
              // Convert variable to string
             // Check if initial department data is available
@@ -189,6 +256,31 @@
                     eventApprovalsLabels: initialApprovedVsUnapprovedData.map(item => item.approval_status),
                 });
             }
+            
+            // Check if initial event Guests data is available
+            const initialEventGuestsData = @json($eventGuests);
+            if (initialEventGuestsData.length > 0) {
+                updateEventGuestsChart({
+                    eventGuestCounts: initialEventGuestsData.map(item => item.guest_count),
+                    eventGuestsLabels: initialEventGuestsData.map(item => item.event_title),
+                });
+            } 
+            
+            const initialMostRequestedItemsData = @json($mostRequestedItems);
+            if (initialMostRequestedItemsData.length > 0) {
+                updateMostRequestedItemsChart({
+                    mostRequestedItemsCount: initialMostRequestedItemsData.map(item => item.usage_count),
+                    mostRequestedItemsLabels: initialMostRequestedItemsData.map(item => item.facilitator_item_name),
+                });
+            }
+
+            const eventFacilitatorsData = @json($eventFacilitators);
+            if (eventFacilitatorsData.length > 0) {
+                updateEventFacilitatorsChart({
+                    eventFacilitatorsCount: eventFacilitatorsData.map(item => item.facilitator_count),
+                    eventFacilitatorsLabels: eventFacilitatorsData.map(item => item.event_title),
+                });
+            }
         });
 
         function updateDepartmentChart(data) {
@@ -198,7 +290,7 @@
                     height: 350,
                 },
                 series: [{
-                    name: 'Events',
+                    name: 'Events per Department',
                     data: data.eventCounts,
                 }],
                 xaxis: {
@@ -218,7 +310,7 @@
                     height: 350,
                 },
                 series: [{
-                    name: 'Events',
+                    name: 'Events per Venue',
                     data: data.venueEventCounts,
                 }],
                 xaxis: {
@@ -230,6 +322,67 @@
             const chart = new ApexCharts(document.querySelector("#eventsPerVenueChart"), options);
             chart.render();
         }
+
+        function updateEventFacilitatorsChart(data) {
+            const options = {
+                chart: {
+                    type: 'bar',
+                    height: 350,
+                },
+                series: [{
+                    name: 'Facilitators Per Event',
+                    data: data.eventFacilitatorsCount.map(count => count ?? 0),
+                }],
+                xaxis: {
+                    categories: data.eventFacilitatorsLabels,
+                },
+                colors: ['#00008b'],
+            };
+
+            const chart = new ApexCharts(document.querySelector("#FacilitatorsPerEvent"), options);
+            chart.render();
+        }
+
+        function updateMostRequestedItemsChart(data) {
+            const options = {
+                chart: {
+                    type: 'bar',
+                    height: 350,
+                },
+                series: [{
+                    name: 'Most Requested Facilitator Item',
+                    data: data.mostRequestedItemsCount.map(count => count ?? 0),
+                }],
+                xaxis: {
+                    categories: data.mostRequestedItemsLabels,
+                },
+                colors: ['#00008b'],
+            };
+
+            const chart = new ApexCharts(document.querySelector("#mostRequestedItemsChart"), options);
+            chart.render();
+        }
+
+        function updateEventGuestsChart(data) {
+            const options = {
+                chart: {
+                    type: 'bar',
+                    height: 350,
+                },
+                series: [{
+                    name: 'Guests per Event',
+                    data: data.eventGuestCounts.map(count => count ?? 0), // Handle undefined or null values
+                }],
+                xaxis: {
+                    categories: data.eventGuestsLabels,
+                },
+                colors: ['#00008b'],
+            };
+
+            const chart = new ApexCharts(document.querySelector("#GuestsperEventChart"), options);
+            chart.render();
+        }
+
 
         function updateEventTypeChart(data) {
             const options = {
@@ -254,6 +407,12 @@
         }
 
         function updateApprovedVsUnapprovedChart(data) {
+            const colors = data.eventApprovalsLabels.map(label => {
+                if (label === 'Approved') return '#008000'; // Green for Approved
+                if (label === 'Unapproved') return '#8b0000'; // Red for Unapproved
+                return '#000000'; // Default color for any other labels
+            });
+
             const options = {
                 chart: {
                     type: 'pie',
@@ -261,9 +420,8 @@
                 },
                 series: data.approvedVsUnapprovedEventsCount,
                 labels: data.eventApprovalsLabels,
-                colors: ['#008000', '#8b0000'], // Green for Approved, Red for Unapproved
+                colors: colors,
             };
-
 
             const chart = new ApexCharts(document.querySelector("#approvedVsUnapprovedChart"), options);
             chart.render();

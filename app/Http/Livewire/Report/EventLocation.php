@@ -19,8 +19,8 @@ class EventLocation extends Component
 
     public function loadData()
     {
-        $this->internalEventsCount = Event::whereNull('external_venue_details')->count();
-        $this->externalEventsCount = Event::whereNotNull('external_venue_details')->count();
+        $this->internalEventsCount = Event::whereNull('venue_types')->count();
+        $this->externalEventsCount = Event::whereNotNull('venue_types')->count();
     }
 
     public function render()
