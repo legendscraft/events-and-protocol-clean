@@ -219,6 +219,7 @@
                 updateApprovedVsUnapprovedChart(data);
                 updateEventGuestsChart(data);
                 updateMostRequestedItemsChart(data);
+                updateEventFacilitatorsChart(data);
             });
              // Convert variable to string
             // Check if initial department data is available
