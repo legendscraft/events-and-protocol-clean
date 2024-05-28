@@ -81,12 +81,17 @@ class Dashboard extends Component
                         ]);
                     }
                 }
-                # dd($request->vip_present);
-                $vip_present = 0;
+
+                /*$vip_present = 0;
                 if($request->vip_present){
                     $vip_present = 1;
-                }
-                # dd($request);
+                }*/
+
+                /*$has_registration_fees = 0;
+                if($request->has_registration_fees){
+                    $has_registration_fees = 1;
+                }*/
+
                 /*$event = NewEvent::create([
                     'title' => $request->title,
                     'start' => $request->start,
@@ -110,7 +115,6 @@ class Dashboard extends Component
                 }
 
                 if ($start > $end) {
-
                     # return response()->json(["response" => "Start is greater than End"]);
                     return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
                 }
@@ -132,11 +136,11 @@ class Dashboard extends Component
                     'venue_type' => $request->venue_type,
                     'event_sub_category' => $request->event_sub_category,
                     'no_of_attendees' => $request->no_of_attendees_value,
-                    'vip_present' => $vip_present,
+                    'vip_present' => (int) $request->vip_present,
                     'event_type' => $request->event_type,
                     'user_id' => auth()->user()->id,
                     'venue' => $request->venue,
-                    // 'external_venue_details' => $request->externalVenueDetails,
+                    'has_registration_fees' => (int) $request->has_registration_fees,
                 ]);
 
                 # session()->forget('registeredFacilitator');

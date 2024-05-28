@@ -29,11 +29,12 @@
         </div>
 
         <h1 class="h4 text-gray-500">Finalize Your Event Booking Process</h1>
+        <div role="separator" class="col-11 dropdown-divider border-3 border-danger" style="margin:0 auto;"></div>
     </div>
 
     <div class="row">
         <div class="col-11 rounded-1 shadow-lg pt-3 event-details-banner-custom" style="margin:0 auto;">
-            <h1 class="h6 text-center event-details-banner-header-text-custom">Your Event Details are as Below</h1>
+            <h1 class="h6 text-center event-details-banner-header-text-custom">The Event Details are as Below</h1>
             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
             <div class="col-lg-12 p-2" wire:ignore>
                 <div class="row">

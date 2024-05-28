@@ -1,6 +1,6 @@
 <div>
-    <title>{{env('APP_NAME')}} - Event Approval(s)</title>
-    <div class="py-4">
+    <title>{{env('APP_NAME')}} - Event Approval Management</title>
+    <div class="py-2">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
                 <li class="breadcrumb-item">
@@ -27,117 +27,95 @@
                 </div>
             @endif
         </div>
-    {{-- Progress Bar --}}
-        <?php
-        $totalLevels = 6;
-        $completedLevels = 0;
 
-        if ($hodApprovalStatus === 1) $completedLevels++;
-        if ($showProtocol === 1) $completedLevels++;
-        if ($Finance === 1) $completedLevels++;
-        if ($Admin === 1) $completedLevels++;
-        if ($Facilitator === 1) $completedLevels++;
-        if ($Requester === 1) $completedLevels++;
+        <h1 class="h4 text-gray-500">Event Request Approval Management</h1>
+        <div role="separator" class="col-11 dropdown-divider border-3 border-success" style="margin:0 auto;"></div>
+    </div>
 
-        $progress = ($completedLevels / $totalLevels) * 100;
-        $progress = number_format($progress, 2);
-        ?>
-
-        <!-- Render the progress bar in your HTML -->
-        <div class="card-body">
-            <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
-
-                <h3 style="margin-left: 25px"><b>Event Approval Progress</b></h3>
-
-                <div class="progress mb-3" style="height: 20px;margin-left: 25px">
-                    <div class="progress-bar bg-success" role="progressbar" style="width: {{$progress}}%;" aria-valuenow="{{$progress}}" aria-valuemin="0" aria-valuemax="100">{{$progress}}%</div>
+    <div class="row">
+        <div class="col-11 rounded-1 shadow-lg pt-3 event-details-banner-custom" style="margin:0 auto;">
+            <h1 class="h6 text-center event-details-banner-header-text-custom">The Event Details are as Below</h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+            <div class="col-lg-12 p-2" wire:ignore>
+                <div class="row">
+                    <div class="col-md-4 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Event Name: <span class="text-white">{{$eventDetail->title}}</span></p>
+                            <p class="h6 text-warning">Event Purpose: <span class="text-white">{{$eventDetail->purpose}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-2 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Starts: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->start))}}</span></p>
+                            <p class="h6 text-warning">Ends: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->end))}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-2 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Total Attendees: <span class="text-white">{{$eventDetail->no_of_attendees}}</span></p>
+                            <p class="h6 text-warning">Has VIP?: <span class="text-white">@if($eventDetail->vip_present == 1) Yes @else No @endif</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-3 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Venue Type: <span class="text-white">{{$eventDetail->venue_type_name}}</span></p>
+                            <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name}}</span></p>
+                        @endforeach
+                    </div>
+                </div>
+                <div role="separator" class="dropdown-divider border-1 border-gray-400"></div>
+                <div class="row">
+                    <div class="col-md-4 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Requested By: <span class="text-white">{{$eventDetail->created_by}}</span></p>
+                            <p class="h6 text-warning">Event Department: <span class="text-white">{{$eventDetail->dept_name}} - {{$eventDetail->dept_abbr}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-2 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Category: <span class="text-white">{{$eventDetail->event_category_name}}</span></p>
+                            <p class="h6 text-warning">Subcategory: <span class="text-white">{{$eventDetail->event_sub_category_name}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-2 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Event Type: <span class="text-white">{{$eventDetail->event_type_name}}</span></p>
+                            <p class="h6 text-warning">Venue Area: <span class="text-white">{{$eventDetail->venue_area_name}}</span></p>
+                        @endforeach
+                    </div>
+                    <div class="col-md-3 m-1 shadow-lg p-1">
+                        @foreach($eventDetails  as $eventDetail)
+                            <p class="h6 text-warning">Deleted?: <span class="text-white font-weight-bolder">@if($eventDetail->active == 1) No @else Yes @endif</span></p>
+                            <p class="h6 text-warning">Date Created: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->created_at))}}</span></p>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="card-body">
-            <div class="card border-1 border-danger shadow" style="margin-left: 15px;" id="eventDetails">
-                <div class="card-body" wire:ignore>
-                    {{--<h2 class="h4 text-center" style="margin-left: 5px">Event Summary</h2>
-                    <div role="separator" class="dropdown-divider border-2 border-info col-md-12"></div>--}}
-                    <div class="row">
-                        <div class="card col-md-12 bg-transparent border-0">
-                            <div class="card-header bg-gray-200 shadow-lg">
-                                <div class="row col-md-6 p-2 bg-transparent">
-                                    <h3 class="h4"><i class="fa fa-list" aria-hidden="true"> Event Summary (Event Details)</i></h3>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <div class="items-in-cart-list">
-
-                                    <div class="col-lg-11 p-2" >
-                                        <div class="row">
-
-                                            <div class="col-lg-3 m-2 shadow border border-1 border-gray-200  p-2">
-                                                @foreach($eventDetails  as $eventDetail)
-                                                    <h6>Event Name</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{$eventDetail->title}}</p>
-                                                    <h6>Event Description</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{$eventDetail->purpose}}</p>
-                                                @endforeach
-                                            </div>
-
-                                            <div class="col-lg-3 m-2 shadow border border-1 border-gray-200 p-2">
-                                                @foreach($eventDetails  as $eventDetail)
-                                                    <h6>Starts</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{date('jS M Y H:i',strtotime($eventDetail->start))}}</p>
-                                                    <h6>Ends</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{date('jS M Y H:i',strtotime($eventDetail->end))}}</p>
-                                                @endforeach
-                                            </div>
-
-                                            <div class="col-lg-2 m-2 shadow border border-1 border-gray-200 p-2">
-                                                @foreach($eventDetails  as $eventDetail)
-                                                    <h6>Attendees</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{$eventDetail->no_of_attendees}}</p>
-                                                    <h6>Has VIP?</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">@if($eventDetail->vip_present == 1) Yes @else No @endif</p>
-                                                @endforeach
-                                            </div>
-
-                                            <div class="col-lg-3 m-2 shadow border border-1 border-gray-200 p-2">
-                                                @foreach($eventDetails  as $eventDetail)
-                                                    <h6>Location</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{$eventDetail->venue_type_name}}</p>
-                                                    <h6>Venue</h6>
-                                                    <p class="h4 text-gray-500" style="margin-left: 15px">{{$eventDetail->venue_name}}</p>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-                        </div>
-
-                        <div role="separator" class="dropdown-divider border-2 border-gray-200 col-md-12"></div>
-
-                        <div class="card-body">
-                            <div class="col-md-12">
-                                <h5 class="text-center text-info">Facilitation Items Details</h5>
-                            </div>
-                        </div>
-
-                        <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-hover">
-                            <thead>
-                            <tr>
-                                <th class="border-0 rounded-start">#</th>
-                                <th class="border-0">Facilitator Name</th>
-                                <th class="border-0">Item Name</th>
-                                <th class="border-0">Units</th>
-                                <th class="border-0">Charges (KSh)</th>
-{{--                                <th class="border-0">Sharable</th>--}}
-                                <th class="border-0">Total (KSh)</th>
-                            </tr>
-                            </thead>
-                            <tbody>
+    <div class="row mt-4">
+        <div class="col-11 rounded-1 shadow-lg pt-3" style="margin:0 auto;">
+            <h1 class="h6 text-center">Event Venue & Facilitation Details</h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+            <div class="col-lg-12 p-2" wire:ignore>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5 class="text-center text-info">Facilitation Items Details</h5>
+                    </div>
+                    <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-bordered table-hover">
+                        <thead>
+                        <tr>
+                            <th class="border-0 rounded-start">#</th>
+                            <th class="border-0">Facilitator Name</th>
+                            <th class="border-0">Item Name</th>
+                            <th class="border-0">Units</th>
+                            <th class="border-0">Charges (KSh)</th>
+                            {{--                                <th class="border-0">Sharable</th>--}}
+                            <th class="border-0">Total (KSh)</th>
+                        </tr>
+                        </thead>
+                        <tbody>
                             @php
                                 $count = 0;
                                 $charges = 0;
@@ -145,9 +123,7 @@
                             @foreach($eventFacilitationDetails as $eventFacilitationDetail)
                                 @if(isset($eventFacilitationDetail->charges))
                                     @php
-
                                         $charges += ($eventFacilitationDetail->charges * $eventFacilitationDetail->units);
-
                                     @endphp
                                     <tr>
                                         <td class="border-0">
@@ -176,53 +152,45 @@
                                                 <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->charges}}</span></div>
                                             </a>
                                         </td>
-{{--                                        <td class="border-0">--}}
-{{--                                            <a href="#" class="d-flex align-items-center">--}}
-{{--                                                <div><span class="h6 fw-bolder">{{$eventFacilitationDetail->is_sharable}}</span></div>--}}
-{{--                                            </a>--}}
-{{--                                        </td>--}}
-
                                         <td class="border-0">
                                             <a href="#" class="d-flex align-items-center">
                                                 <div>
-                                                <span class="h6 fw-bolder text-secondary">
-                                                    {{number_format(($eventFacilitationDetail->charges * $eventFacilitationDetail->units), 2)}}
-                                                </span>
+                                                    <span class="h6 fw-bolder text-secondary">
+                                                        {{number_format(($eventFacilitationDetail->charges * $eventFacilitationDetail->units), 2)}}
+                                                    </span>
                                                 </div>
                                             </a>
                                         </td>
                                     </tr>
-                            @endif
+                               @endif
                             @endforeach
-                        </table>
-
-                        <div role="separator" class="dropdown-divider border-2 border-gray-200 col-md-12"></div>
-
-                        <div class="col-md-12">
-                            <h5 class="text-center text-info">Venue Facilitation Details</h5>
-                        </div>
-
-                        <table class="table table-centered table-nowrap mb-0 rounded table-hover">
-                            <thead>
-                            <tr>
-                                <th class="border-0">Event Category</th>
-                                <th class="border-0">Item Name (Venue)</th>
-                                <th class="border-0">Event Type</th>
-                            </tr>
-                            </thead>
-                            <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div role="separator" class="dropdown-divider border-2 border-info col-md-12"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5 class="text-center text-info">Venue Details & Charges</h5>
+                    </div>
+                    <table class="table table-centered table-nowrap mb-0 rounded table-bordered table-responsive table-hover">
+                        <thead>
+                            <th class="border-0">Event Category</th>
+                            <th class="border-0">Item Name (Venue)</th>
+                            <th class="border-0">Event Type</th>
+                        </thead>
+                        <tbody>
                             @foreach($eventDetails as $eventDetail)
-                                <tr>
-                                    <td>
-                                        {{$eventDetail->event_category_name}}
-                                    </td>
-                                    <td>
-                                        {{$eventDetail->venue_name}}
-                                    </td>
-                                    <td>
-                                        {{$eventDetail->event_type_name}}
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td>
+                                    {{$eventDetail->event_category_name}}
+                                </td>
+                                <td>
+                                    {{$eventDetail->venue_name}}
+                                </td>
+                                <td>
+                                    {{$eventDetail->event_type_name}}
+                                </td>
+                            </tr>
                             @endforeach
                             <tr class="shadow bg-gray-300">
                                 <td colspan="2">
@@ -236,50 +204,108 @@
                                     </span>
                                 </td>
                             </tr>
-                            </tbody>
-                        </table>
-
-                        <div role="separator" class="dropdown-divider border-2 border-gray-200 col-md-12"></div>
-
-                        <div class="col-md-12 rounded">
-                            <h5>Sharable Items</h5>
-                            <table class="table table-centered table-nowrap mb-0 rounded table-hover bg-red-100">
-                                <thead>
+                        </tbody>
+                    </table>
+                </div>
+                <div role="separator" class="dropdown-divider border-2 border-info col-md-12"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5 class="text-center text-info">Sharable Items</h5>
+                    </div>
+                    <table class="table table-centered table-nowrap mb-0 rounded table-bordered table-hover">
+                        <thead>
+                        <tr>
+                            <th class="border-0">Event Name</th>
+                            <th class="border-0">Starts</th>
+                            <th class="border-0">Ends</th>
+                            <th class="border-0">Item</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($sharableEvents as $sharableEvent)
+                            @if(isset($sharableEvent->title))
                                 <tr>
-                                    <th class="border-0">Event Name</th>
-                                    <th class="border-0">Starts</th>
-                                    <th class="border-0">Ends</th>
-                                    <th class="border-0">Item</th>
+                                    <td>{{$sharableEvent->title}}</td>
+                                    <td>{{$sharableEvent->start}}</td>
+                                    <td>{{$sharableEvent->end}}</td>
+                                    <td>{{$sharableEvent->name}}</td>
                                 </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($sharableEvents as $sharableEvent)
-                                    @if(isset($sharableEvent->title))
-                                        <tr>
-                                            <td>{{$sharableEvent->title}}</td>
-                                            <td>{{$sharableEvent->start}}</td>
-                                            <td>{{$sharableEvent->end}}</td>
-                                            <td>{{$sharableEvent->name}}</td>
-                                        </tr>
-                                    @endif
-                                @endforeach
-                                </tbody>
-                            </table>
-
-                            <h4 class="text-white">Total Event Cost (Ksh): {{number_format(($eventCharges + $charges), 2)}}</h4>
-                        </div>
-
-                        <div class="col-md-12 bg-info rounded">
-                            <h4 class="text-white">Total Event Cost (Ksh): {{number_format(($eventCharges + $charges), 2)}}</h4>
-                        </div>
-
+                            @endif
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                <div role="separator" class="dropdown-divider border-2 border-info col-md-12"></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <h5 class="text-center text-danger">Total Event Cost</h5>
+                    </div>
+                    <div class="col-md-12 bg-info rounded text-center">
+                        <h4 class="text-gray-300 font-weight-bolder">The Total Cost of the Event is: <span class="text-white font-weight-bolder">{{number_format(($eventCharges + $charges), 2)}}</span> Ksh</h4>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div role="separator" class="col-11 dropdown-divider border-3 mt-4 border-secondary" style="margin:0 auto;"></div>
+
+    <div class="row mt-4">
+        <div class="col-11 rounded-1 shadow-lg pt-3" style="margin:0 auto;">
+            <h1 class="h5 text-center text-secondary">Approvals Section</h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-400"></div>
+            <div class="col-lg-12 p-3" wire:ignore>
+                @foreach($approvalLevels as $approvalLevel)
+                    <div class="row mb-4 shadow-lg border-1 border-warning p-4">
+                        <div class="col-md-12">
+                            <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
+                        </div>
+                        <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                        <div class="col-md-3 p-2 border border-1 border-gray-300">
+                            <p class="h6 text-center text-secondary">Actions</p>
+                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                            <div class="text-center">
+                                @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                    @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
+                                        @foreach($approvalLevelStatus['approval_levels'] as $approval_levels)
+                                            @if($approval_levels->status == 'Approve')
+                                                <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="approve('{{$eventUlid}}', {{$approvalLevel->id}})">
+                                                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                    {{$approval_levels->status}}
+                                                </button>
+                                            @elseif($approval_levels->status == 'Decline')
+                                                <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="decline('{{$eventUlid}}', {{$approvalLevel->id}})">
+                                                    <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                    {{$approval_levels->status}}
+                                                </button>
+                                            @endif
+                                        @endforeach
+                                    @endif
+                                @endforeach
+                            </div>
+                        </div>
+                        <div class="col-md-4 p-2 border border-1 border-gray-300">
+                            <p class="h6 text-center text-gray-600">Upload Attachments</p>
+                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                            <div class="text-center">
+
+                            </div>
+                        </div>
+                        <div class="col-md-4 p-2 border border-1 border-gray-300">
+                            <p class="h6 text-center text-info">Route Log</p>
+                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                            <div class="text-center">
+
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
         <!-- HoD Approval Section -->
 
-        <div class="card-body">
+        {{--<div class="card-body">
             <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="hodApproval">
                 <div class="row">
                     <div class="card col-md-12 bg-transparent border-0">
@@ -366,10 +392,10 @@
             </div>
         </div>
 
-        {{-- HoD Approval --}}
+        --}}{{-- HoD Approval --}}{{--
         <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>
 
-        {{-- HoD Approval --}}
+        --}}{{-- HoD Approval --}}{{--
         <div class="card-body">
             <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
                 <div class="row">
@@ -411,10 +437,10 @@
         </div>
     </div>
 
-    {{-- HoD Approval --}}
+    --}}{{-- HoD Approval --}}{{--
     <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>
 
-    {{-- HoD Approval --}}
+    --}}{{-- HoD Approval --}}{{--
     <div class="card-body">
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
 
@@ -461,10 +487,10 @@
 <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>
 
 
-{{-- HoD Approval --}}
+--}}{{-- HoD Approval --}}{{--
 
 
-{{-- HoD Approval --}}
+--}}{{-- HoD Approval --}}{{--
 
     <div class="card-body">
         <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
@@ -508,11 +534,11 @@
         </div>
     </div>
 
-{{-- HoD Approval --}}
+--}}{{-- HoD Approval --}}{{--
 
 <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>
 
-{{-- HoD Approval --}}
+--}}{{-- HoD Approval --}}{{--
 
 <div class="card-body">
     <div class="card border-1 border-info shadow" style="margin-left: 15px;" id="basketItems">
@@ -552,7 +578,7 @@
                 </div>
             </div>
         </div>
-    <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>
+    <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>--}}
         {{-- HoD Approval --}}
 </div>
 </div>

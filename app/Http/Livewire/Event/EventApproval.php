@@ -13,7 +13,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents;
+    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -66,7 +66,19 @@ class EventApproval extends Component
             ->whereIn('event_type_id', $eventTypes)
             ->value('charges');
 
-        $this->approvalLevelStatuses = ApprovalLevelStatus::where('active', 1)->get();
+        # $this->approvalLevelStatuses = ApprovalLevelStatus::where('active', 1)->get();
+        $this->approvalLevels = ApprovalLevel::where('active', 1)->orderBy('position','asc')->get();
+
+        $counter = 0;
+        if(!empty($this->approvalLevels)){
+            foreach($this->approvalLevels as $approvalLevel){
+                $this->approvalLevelStatuses[$counter] = [
+                    'approval_level_id' => $approvalLevel->id,
+                    'approval_levels' => ApprovalLevelStatus::where(['active' => 1, 'approval_level_id' => $approvalLevel->id])->get(),
+                ];
+                $counter++;
+            }
+        }
 
         /*$this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
@@ -112,6 +124,7 @@ class EventApproval extends Component
 
     public function approve($ulid, $approval_level_id)
     {
+        // dd($approval_level_id);
         // Get the current user's id
         $approver_id = auth()->user()->id;
 
@@ -122,6 +135,7 @@ class EventApproval extends Component
             'approval_level_status_id' => 2,
             'request_ulid' => $ulid,
             'approval_level_id' => $approval_level_id,
+            'action_by' => auth()->user()->id,
             'approved' => 1, // Set approved to true
         ]);
 
@@ -144,6 +158,7 @@ class EventApproval extends Component
             'approval_level_status_id' => 2,
             'request_ulid' => $ulid,
             'approval_level_id' => $approval_level_id,
+            'action_by' => auth()->user()->id,
             'approved' => 0, // Set approved to false
         ]);
 

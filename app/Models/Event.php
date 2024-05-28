@@ -32,6 +32,7 @@ class Event extends Model
         'user_id',
         'venue',
         'approved',
+        'has_registration_fees',
         'active',
     ];
 
