@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\ApprovalLevel;
 use App\Models\ApprovalLevelStatus;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -14,26 +15,28 @@ class ApprovalLevelStatusesSeeder extends Seeder
      */
     public function run(): void
     {
-        $statuses = [
-            [
-                'id'=>1,
-                'ulid' => Ulid::generate(),
-                'status' => 'Decline',
-                'approval_level_id' => 1,
-                'active' => true,
-            ],
-            [
-                'id'=>2,
-                'ulid' => Ulid::generate(),
-                'status' => 'Approve',
-                'approval_level_id' => 1,
-                'active' => true,
-            ],
-        ];
+        $approvalLevels = ApprovalLevel::all();
 
-        // Loop through the statuses and insert them into the database
-        foreach ($statuses as $status) {
-            ApprovalLevelStatus::create($status);
+        if(!empty($approvalLevels)){
+            foreach($approvalLevels as $approvalLevel){
+                $statuses = [
+                    [
+                        'ulid' => Ulid::generate(),
+                        'status' => 'Decline',
+                        'approval_level_id' => $approvalLevel->id,
+                        'active' => true,
+                    ],
+                    [
+                        'ulid' => Ulid::generate(),
+                        'status' => 'Approve',
+                        'approval_level_id' => $approvalLevel->id,
+                        'active' => true,
+                    ],
+                ];
+                foreach ($statuses as $status) {
+                    ApprovalLevelStatus::create($status);
+                }
+            }
         }
     }
 }
