@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\Payment;
 use App\Models\EventGuest;
 use Illuminate\Support\Facades\DB;
+use App\Http\Controllers\MpesaController;
 use Symfony\Component\Uid\Ulid;
 
 class Show extends Component
@@ -17,6 +18,7 @@ class Show extends Component
     public $email;
     public $id_passport_no;
     public $event_id;
+    public $amount = 1;
     protected $event;
 
     protected $rules = [
@@ -46,15 +48,21 @@ class Show extends Component
         $message = "Event registration successful!";
         $alert_class = 'alert-success';
         if($this->event->has_registration_fees){
-            $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);
-            $payment = Payment::create([
-                'ulid'=>Ulid::generate(),
-                'guest_id'=>$event_guest->id,
-                'event_id'=>$this->event->id,
-                'amount'=>1000,
-            ]);
-            $message = "Event paid for successfully! Your receipt is $event_guest->ulid.";
-            $alert_class = 'alert-success';
+            DB::beginTransaction(); 
+            try {
+                $mpesaController = new MpesaController();
+                $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);
+                $successful = $mpesaController->initiateSTKPush($this->phone, $this->amount, $event_guest->id, $this->event->id);
+                DB::commit();
+                $message = "An Mpesa prompt has been sent to your phone number. Your receipt for reference is $event_guest->ulid.";
+                $alert_class = 'alert-success';
+                
+            } catch (\Throwable $th) {
+                DB::rollBack();
+                $message  = $th->getMessage();
+                $alert_class = 'alert-danger';
+            }            
+
         } else {
             $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);
             $message = "Event registration successful! Your receipt is $event_guest->ulid.";

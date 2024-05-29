@@ -17,7 +17,12 @@ return new class extends Migration
             $table->unsignedBigInteger('guest_id')->nullable();
             $table->unsignedBigInteger('event_id')->nullable();
             $table->decimal('amount', 10, 2);
+            $table->string('phone_number');
+            $table->string('merchant_request_id')->nullable();
+            $table->string('description')->nullable();
+            $table->string('reference_code')->nullable();
             $table->string('status')->default('pending'); 
+            $table->string('method')->default('mpesa'); 
             $table->timestamps();
 
             // Foreign key constraints

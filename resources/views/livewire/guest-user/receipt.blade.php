@@ -27,6 +27,31 @@
                     transform: scale(1.1);
                     cursor: pointer;
                 }
+                .status-color{
+                display: inline-block;
+                padding: 5px !important;
+                font-size: 80% !important;
+                margin-top: 5px !important;
+                margin-bottom: 10px !important;
+                font-weight:600 !important;
+                width: 100%;
+                text-align: center;
+                white-space: nowrap;
+                vertical-align: middle;
+                border-radius: 10px;
+                }
+                .pending {
+                    background-color: rgba(241, 196, 15, 0.2); 
+                    color: rgb(241, 196, 15);
+                }
+                .cancelled, .failed {
+                    background-color: rgba(231, 76, 60, 0.2); 
+                    color: rgb(231, 76, 60);
+                }
+                .successful {
+                    background-color: rgba(39, 174, 96, 0.2);
+                    color: rgb(39, 174, 96);
+                }
                 %loading-skeleton {
                     color: transparent;
                     appearance: none;
@@ -97,11 +122,18 @@
                     <span class="text-muted">Phone: {{ $searchResults->phone }}</span> <br/>
                     <span class="text-muted">VIP: {{ $searchResults->is_vip ? "Yes" : "No" }}</span> <br/><br>
 
-                    @isset($searchResults->payment)                        
-                    <span>Payment</span><br>
-                    <span class="text-muted">Receipt: {{ $searchResults->payment->ulid }}</span> <br/>
-                    <span class="text-muted">Amount: {{ number_format($searchResults->payment->amount, 2) }}</span> <br/>
-                    <span class="text-muted">Date: {{date('j M, Y H:i', strtotime($searchResults->payment->created_at)) }}</span> <br/>
+                    @isset($searchResults->payments)
+                        @if ($searchResults->payments->count()>0)
+                            <span>Payments</span><br>
+                        @endif 
+                        @foreach ($searchResults->payments as $payment)
+                            <div class="mb-3">
+                                <span class="text-muted">Receipt: {{ $payment->reference_code ?? $payment->ulid }}</span> <br/>
+                                <span class="text-muted">Amount: {{ number_format($payment->amount, 2) }}</span> <br/>
+                                <span class="text-muted">Date: {{date('j M, Y H:i', strtotime($payment->created_at)) }}</span> <br/>
+                                <span class="status-color {{$payment->status}} text-capitalize">{{ $payment->status}}</span><br/>
+                            </div>
+                        @endforeach                        
                     @endisset
                 @else
                     @if ($receiptNo!="")

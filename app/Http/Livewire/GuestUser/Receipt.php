@@ -15,7 +15,7 @@ class Receipt extends Component
     public function search()
     {
         $this->validate();
-        $this->searchResults = EventGuest::where('ulid', $this->receiptNo)->with('payment')->with('event')->first();
+        $this->searchResults = EventGuest::where('ulid', $this->receiptNo)->with(['payments', 'event'])->first();
     }
     public function render()
     {

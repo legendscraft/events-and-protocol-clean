@@ -101,10 +101,15 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <div class="d-flex justify-content-between gap-3">
-                                <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal">Close</button>
-                                <button type="submit" class="btn btn-sm btn-success text-white ms-auto">Register</button>
+                        <div wire:loading>
+                            Please wait, a prompt is being sent to your phone...
+                        </div>
+                        <div wire:loading.remove>
+                            <div class="modal-footer">
+                                <div class="d-flex justify-content-between gap-3">
+                                    <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal">Close</button>
+                                    <button type="submit" class="btn btn-sm btn-success text-white ms-auto">Register</button>
+                                </div>
                             </div>
                         </div>
                     </form>

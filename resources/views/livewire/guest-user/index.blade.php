@@ -66,7 +66,7 @@
                 right: 'month,agendaWeek,agendaDay'
             },
             defaultView: 'month', // Set the default view to 'agendaWeek'
-            events: SITEURL + "/view-calendar",
+            events: SITEURL + "/guest/calendar/events",
             // General properties
             titleFormat: 'ddd, Do MMM YYYY',
             slotDuration: '00:05:00',
