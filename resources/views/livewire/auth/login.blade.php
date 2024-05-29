@@ -1,4 +1,4 @@
-<main class="login-main-custom">
+<main class="login-main-custom" style="height:100vh">
     <title>{{env('APP_NAME')}} - Sign In page</title>
     <!-- Section -->
     <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">
@@ -63,13 +63,13 @@
                         </form>
                         <div class="d-flex justify-content-between align-items-top mt-3">
                             <div>
-                                <a href="/view-calendar" class="custom-text-color fw-bolder">
+                                <a href="/guest/view-calendar" class="custom-text-color fw-bolder">
                                     <i class="fas fa-calendar mx-1"></i>
                                     View Calendar
                                 </a>
                             </div>
                             <div>
-                                <a href="#" class="small text-right text-gray-500 fw-bolder">
+                                <a href="/guest/home" class="small text-right text-gray-500 fw-bolder">
                                     <i class="fa fa-pen" aria-hidden="true"></i>
                                     Register for an Event
                                 </a>

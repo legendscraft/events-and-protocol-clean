@@ -47,7 +47,7 @@
         <div class="col-md-6 mb-4" >
             <div class="card border-0 shadow">
                 <div class="card-body">
-                <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
+                <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i>  Events Pending Approval</h5>
                     <p class="card-text h2">{{ $pendingApproval }}</p>
                 </div>
             </div>
@@ -56,7 +56,7 @@
         <div class="col-md-6 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
-                <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i> Total Events Held</h5>
+                <h5 class="card-title text-primary"><i class="fas fa-calendar-check"></i>  Approved Events</h5>
                     <p class="card-text h2">{{ $approvedEvents }}</p>
                 </div>
             </div>

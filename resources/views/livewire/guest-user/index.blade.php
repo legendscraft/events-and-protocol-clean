@@ -30,7 +30,7 @@
                                 </div>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-sm btn-danger text-white " id="deleteEvent">Delete</button>
+                                <a href="#" type="button" class="btn btn-sm btn-success text-white " id="viewEvent">Register for this Event</a>
                                 <button type="button" class="btn btn-sm btn-tertiary text-white ms-auto" data-bs-dismiss="modal">Close</button>
                             </div>
                         </div>
@@ -92,7 +92,11 @@
 
             // Clicking on an event
             eventClick: function (event) {
-                alert('Clicked on an event');
+                $("#eventStartTime").html("Starts: "+$.fullCalendar.formatDate(event.start, "DD-MM-Y HH:mm:ss"));
+                $("#eventEndTime").html("Ends: "+$.fullCalendar.formatDate(event.end, "DD-MM-Y HH:mm:ss"));
+                $("#event-details-modal-title").html(event.title);
+                $("#viewEvent").attr('href', `/guest/events/${event.id}`);
+                $('#event-details-modal').modal('show');
             },
             // On mouse hover over an event
             eventMouseover: function( event, jsEvent, view ) {
