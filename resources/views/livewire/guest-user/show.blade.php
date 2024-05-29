@@ -37,20 +37,23 @@
                     </div>
                 @endif
             </div>
-            <div class="row mb-1">
-                <div class="events-card col-6 p-3" style="text-decoration: none;">
-                    <div class="ticket-image card overflow-hidden">
-                        <img src="/assets/img/illustrations/University-Logo-White-Vertical.png" class="img-fluid" alt="Responsive image">
+            <div class="row mb-4">
+                <div class="events-card col-12 col-md-6 p-3" style="text-decoration: none;">
+                    <div class="card overflow-hidden mb-3">
+                        <img src="/assets/img/illustrations/University-Logo-White-Vertical.png" class="img-fluid" alt="University Logo">
                     </div>
-                    <span class="text-muted">Department: {{$event->dept_name}}</span><br/>
-                    <span class="text-muted">Venue: {{$event->name}}</span><br/>
-                    <span class="text-muted">Start: {{date('j M, Y H:i', strtotime($event->start)) }}</span> <br/>
-                    <span class="text-muted">End: {{date('j M, Y H:i', strtotime($event->end)) }}</span> <br/>
-                    <span class="text-muted">{{$event->has_registration_fees ? "KES 1,000" : ""}}</span><br><br>
+                    <div class="card-body">
+                        <p class="text-muted mb-1"><strong>Department:</strong> {{$event->dept_name}}</p>
+                        <p class="text-muted mb-1"><strong>Venue:</strong> {{$event->name}}</p>
+                        <p class="text-muted mb-1"><strong>Start:</strong> {{date('j M, Y h:i A', strtotime($event->start)) }}</p>
+                        <p class="text-muted mb-1"><strong>End:</strong> {{date('j M, Y h:i A', strtotime($event->end)) }}</p>
+                        <p class="text-muted mb-3"><strong>Registration Fees:</strong> {{$event->has_registration_fees ? "KES 1,000" : "Free"}}</p>
+                        <hr>
+                        <h5 class="card-title">Event Purpose</h5>
+                        <p class="card-text">{{$event->purpose}}</p>
+                    </div>
                 </div>
             </div>
-            <span>Description</span><br>
-            <span>{{$event->purpose}}</span>
             <div class="d-flex my-3">
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-register">Register</button>
             </div>

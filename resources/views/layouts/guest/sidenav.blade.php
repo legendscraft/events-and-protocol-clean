@@ -20,8 +20,8 @@
                 </path>
               </svg>
             </span>
+            <span class="sidebar-text">Home</span>
           </span>
-          <span class="sidebar-text">Home</span>
         </a>
       </li>
       {{-- End Guest List --}}

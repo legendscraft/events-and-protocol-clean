@@ -1,4 +1,4 @@
-<main class="login-main-custom">
+<main class="login-main-custom" style="height:100vh">
     <title>{{env('APP_NAME')}} - Sign In page</title>
     <!-- Section -->
     <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">

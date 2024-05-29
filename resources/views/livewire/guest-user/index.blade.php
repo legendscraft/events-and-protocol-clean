@@ -30,7 +30,7 @@
                                 </div>
                             </div>
                             <div class="modal-footer">
-                                <a href="#" type="button" class="btn btn-sm btn-success text-white " id="viewEvent">View Event</a>
+                                <a href="#" type="button" class="btn btn-sm btn-success text-white " id="viewEvent">Register for this Event</a>
                                 <button type="button" class="btn btn-sm btn-tertiary text-white ms-auto" data-bs-dismiss="modal">Close</button>
                             </div>
                         </div>
