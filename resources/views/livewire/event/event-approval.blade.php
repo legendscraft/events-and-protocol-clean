@@ -299,6 +299,18 @@
                             </div>
                         </div>
                     </div>
+
+                    @if($approvalLevel->is_facilitator_approver == 1)
+                    <div class="row mb-4 border border-3 border-gray-300 p-4">
+                        <div class="col-md-12">
+                            <h6 class="text-center text-gray-600">Facilitator Items Management</h6>
+                        </div>
+                        <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                    </div>
+                    @endif
+
+                    <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
+
                 @endforeach
             </div>
         </div>

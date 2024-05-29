@@ -11,7 +11,7 @@ class FacilitatorApproval extends Model
 
     use HasFactory;
     protected $fillable = [
-        'facilitator_id', 'approver_id', 'active'
+        'facilitator_id', 'approver_id', 'active', 'created_at', 'updated_at',
     ];
 
     public function facilitators(){

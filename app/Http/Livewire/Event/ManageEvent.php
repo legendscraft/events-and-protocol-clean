@@ -32,7 +32,7 @@ class ManageEvent extends Component
 
     use WithFileUploads;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals, $eventCharges, $eventTypeAndVenue;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals, $eventVenueCharges, $eventTypeAndVenue;
     public $selectedFacilitatorItems = [];
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -85,7 +85,7 @@ class ManageEvent extends Component
         $venues = array_column($this->eventTypeAndVenue, 'venue');
         $eventTypes = array_column($this->eventTypeAndVenue, 'event_type');
 
-        $this->eventCharges = DB::table('venue_charges')
+        $this->eventVenueCharges = DB::table('venue_charges')
             ->whereIn('venue_id', $venues)
             ->whereIn('event_type_id', $eventTypes)
             ->value('charges');

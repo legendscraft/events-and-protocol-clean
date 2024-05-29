@@ -20,9 +20,9 @@ class DatabaseSeeder extends Seeder
         // \App\Models\User::factory(10)->create();
         $this->call([
             RolesSeeder::class,
+            DepartmentsSeeder::class,
             UserSeeder::class,
             TemplateTypesTableSeeder::class,
-            DepartmentsSeeder::class,
             CampusesTableSeeder::class,
             VenueTypesTableSeeder::class,
             VenueAreaSeeder::class,
@@ -40,6 +40,7 @@ class DatabaseSeeder extends Seeder
             FacilitatorItemSeeder::class,
             FacilitatorItemCharge::class,
             VenueChargeSeeder::class,
+            FacilitatorApproversSeeder::class,
 
         ]);
     }

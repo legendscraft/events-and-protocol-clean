@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Department;
+use App\Models\EventRequesterDepartment;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -41,5 +42,24 @@ class EventRequestersDepartmentsTableSeeder extends Seeder
                 'updated_at' => now(),
             ]);
         }
+        # Check if the ICTS department was inserted
+        $ictsDepartment = Department::where(['active' => 1, 'dept_abbr' => 'ICTS'])->value('id');
+        if($ictsDepartment > 0){
+            $isICTSPartOfDepartments = EventRequesterDepartment::where('department_id', $ictsDepartment)->value('department_id');
+            if($isICTSPartOfDepartments < 1){
+
+                $ictsUser = User::where('id', 1)->value('id');
+                DB::table('event_requesters_departments')->insert([
+                    'ulid' => Ulid::generate(),
+                    'user_id' => $ictsUser,
+                    'department_id' => $ictsDepartment,
+                    'created_by' => $ictsUser,
+                    'active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }
+
     }
 }

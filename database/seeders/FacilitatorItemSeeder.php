@@ -14,10 +14,10 @@ class FacilitatorItemSeeder extends Seeder
      */
     public function run(): void
     {
-        $facilitator1 = DB::table('facilitators')->where('id', 1)->value('id');
-        $facilitator2 = DB::table('facilitators')->where('id', 2)->value('id');
-        $facilitator3 = DB::table('facilitators')->where('id', 3)->value('id');
-        $facilitator4 = DB::table('facilitators')->where('id', 4)->value('id');
+        $facilitator1 = DB::table('facilitators')->where('name', 'SC')->value('id');
+        $facilitator2 = DB::table('facilitators')->where('name', 'SECURITY')->value('id');
+        $facilitator3 = DB::table('facilitators')->where('name', 'ADMIN')->value('id');
+        $facilitator4 = DB::table('facilitators')->where('name', 'HOUSEKEEPING')->value('id');
 
         $data =[
             ['id'=>1,'facilitator_id'=>$facilitator1,'ulid' => Ulid::generate(),'name' => 'Breakfast Option 1','outsourced' => 0, 'description' => 'Breakfast Option 1'],

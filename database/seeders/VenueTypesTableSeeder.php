@@ -14,9 +14,9 @@ class VenueTypesTableSeeder extends Seeder
      */
     public function run()
     {
-        $su_campus_id = DB::table('campuses')->where('name', 'SU')->value('id');
-        $sbs_campus_id = DB::table('campuses')->where('name', 'SBS')->value('id');
-        $no_campus_id = DB::table('campuses')->where('name', 'No-Campus')->value('id');
+        $su_campus_id = DB::table('campuses')->where('id', 1)->value('id');
+        $sbs_campus_id = DB::table('campuses')->where('id', 2)->value('id');
+        $no_campus_id = DB::table('campuses')->where('id', 3)->value('id');
 
         $venueTypes = [
             [
@@ -25,7 +25,7 @@ class VenueTypesTableSeeder extends Seeder
                 'name' => 'Internal',
                 'description' => 'Internal venue type',
                 'active' => true,
-                'campus' => $su_campus_id 
+                'campus' => $su_campus_id
             ],
             [
                 'id'=>2,
@@ -33,15 +33,15 @@ class VenueTypesTableSeeder extends Seeder
                 'name' => 'Internal',
                 'description' => 'Internal venue type',
                 'active' => true,
-                'campus' => $sbs_campus_id 
+                'campus' => $sbs_campus_id
             ],
-            [   
+            [
                 'id'=>3,
                 'ulid' => Ulid::generate(),
                 'name' => 'External',
                 'description' => 'External venue type',
                 'active' => true,
-                'campus' => $no_campus_id 
+                'campus' => $no_campus_id
             ],
         ];
 
