@@ -15,46 +15,37 @@ class EventSubCategoriesSeeder extends Seeder
     public function run(): void
     {
 
-        $eventCategories = EventCategory::all();
+        $eventCategories = EventCategory::where('active',1)->get();
 
-        $subCategories = [
-            ['name' => 'Graduation', 'description' => 'Event related to graduation ceremonies.', 'active' => true],
-            ['name' => 'Convocation', 'description' => 'Event related to convocation ceremonies.', 'active' => true],
-            ['name' => 'Induction', 'description' => 'Event related to induction ceremonies.', 'active' => true],
-            ['name' => 'Career Day', 'description' => 'Event related to career guidance.', 'active' => true],
-            ['name' => 'Open Day', 'description' => 'Event related to open days for students.', 'active' => true],
-            ['name' => 'Conference', 'description' => 'Conference event .', 'active' => true],
-            ['name' => 'Symposium', 'description' => 'Symposium event.', 'active' => true],
-            ['name' => 'Guest lecture', 'description' => 'Guest lecture event.', 'active' => true],
-            ['name' => 'Breakfast', 'description' => 'Breakfast event .', 'active' => true],
-            ['name' => 'Launch', 'description' => 'Event related to product launches.', 'active' => true],
-            ['name' => 'Lunch', 'description' => 'Lunch event.', 'active' => true],
-            ['name' => 'Dinner', 'description' => 'Dinner event.', 'active' => true],
-            ['name' => 'Cocktail', 'description' => 'Cocktail event.', 'active' => true],
-            ['name' => 'Special university event', 'description' => 'Special event organized by the university.', 'active' => true],
-            ['name' => 'Benchmarking', 'description' => 'Benchmarking event.', 'active' => true],
-            ['name' => 'Courtesy Call', 'description' => 'Courtesy call event.', 'active' => true],
-            ['name' => 'Party', 'description' => 'Party event.', 'active' => true],
-            ['name' => 'Sports', 'description' => 'Sports event.', 'active' => true],
-            ['name' => 'Seminar', 'description' => 'Seminar event.', 'active' => true],
-            ['name' => 'Webinar', 'description' => 'Webinar event.', 'active' => true],
-        ];
-
-        // Insert all subcategories
-        foreach ($subCategories as $subCategory) {
-            // Randomly select an event category
-            $randomEventCategory = $eventCategories->random();
-
-            // Create the event subcategory
-            $eventSubCategory = EventSubCategory::create([
-                'event_category_id' => $randomEventCategory->id,
-                'name' => $subCategory['name'],
-                'description' => $subCategory['description'],
-                'active' => $subCategory['active'],
-            ]);
-
-            // Attach the event subcategory to the event category
-            $randomEventCategory->eventSubcategories()->attach($eventSubCategory);
+        if(!empty($eventCategories)){
+            foreach($eventCategories as $eventCategory){
+                $subCategories = [
+                    ['name' => 'Graduation', 'event_category_id' => $eventCategory->id, 'description' => 'Event related to graduation ceremonies.', 'active' => true],
+                    ['name' => 'Convocation', 'event_category_id' => $eventCategory->id, 'description' => 'Event related to convocation ceremonies.', 'active' => true],
+                    ['name' => 'Induction', 'event_category_id' => $eventCategory->id, 'description' => 'Event related to induction ceremonies.', 'active' => true],
+                    ['name' => 'Career Day', 'event_category_id' => $eventCategory->id, 'description' => 'Event related to career guidance.', 'active' => true],
+                    ['name' => 'Open Day', 'event_category_id' => $eventCategory->id, 'description' => 'Event related to open days for students.', 'active' => true],
+                    ['name' => 'Conference', 'event_category_id' => $eventCategory->id, 'description' => 'Conference event .', 'active' => true],
+                    ['name' => 'Symposium', 'event_category_id' => $eventCategory->id, 'description' => 'Symposium event.', 'active' => true],
+                    ['name' => 'Guest lecture', 'event_category_id' => $eventCategory->id, 'description' => 'Guest lecture event.', 'active' => true],
+                    ['name' => 'Breakfast', 'event_category_id' => $eventCategory->id, 'description' => 'Breakfast event .', 'active' => true],
+                    ['name' => 'Launch', 'event_category_id' => $eventCategory->id, 'description' => 'Event related to product launches.', 'active' => true],
+                    ['name' => 'Lunch', 'event_category_id' => $eventCategory->id, 'description' => 'Lunch event.', 'active' => true],
+                    ['name' => 'Dinner', 'event_category_id' => $eventCategory->id, 'description' => 'Dinner event.', 'active' => true],
+                    ['name' => 'Cocktail', 'event_category_id' => $eventCategory->id, 'description' => 'Cocktail event.', 'active' => true],
+                    ['name' => 'Special university event', 'event_category_id' => $eventCategory->id, 'description' => 'Special event organized by the university.', 'active' => true],
+                    ['name' => 'Benchmarking', 'event_category_id' => $eventCategory->id, 'description' => 'Benchmarking event.', 'active' => true],
+                    ['name' => 'Courtesy Call', 'event_category_id' => $eventCategory->id, 'description' => 'Courtesy call event.', 'active' => true],
+                    ['name' => 'Party', 'event_category_id' => $eventCategory->id, 'description' => 'Party event.', 'active' => true],
+                    ['name' => 'Sports', 'event_category_id' => $eventCategory->id, 'description' => 'Sports event.', 'active' => true],
+                    ['name' => 'Seminar', 'event_category_id' => $eventCategory->id, 'description' => 'Seminar event.', 'active' => true],
+                    ['name' => 'Webinar', 'event_category_id' => $eventCategory->id, 'description' => 'Webinar event.', 'active' => true],
+                ];
+                shuffle($subCategories);
+                foreach ($subCategories as $subCategory) {
+                    EventSubCategory::create($subCategory);
+                }
+            }
         }
     }
 }

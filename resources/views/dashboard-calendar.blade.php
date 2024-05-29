@@ -211,7 +211,7 @@
                                                 </div>
                                                 <div class="col-md-6 mb-1">
                                                     <label for="event_sub_category">6. Select Event Subcategory *</label>
-                                                    <select class="form-control mt-1" id="event_sub_category">
+                                                    <select class="form-control mt-1 custom-select" id="event_sub_category">
                                                         <option selected value="">Select...</option>
                                                     </select>
                                                     <small class="small text-info">Subject to the selected event category</small>
@@ -582,6 +582,7 @@
                                 option.text = item.name;
                                 selectList.appendChild(option);
                             });
+                            // $("#event_sub_category").customselect();
                             document.getElementById('event_category_feedback').style.display = 'none';
                             document.getElementById('event_category_feedback').innerHTML = '';
                         }

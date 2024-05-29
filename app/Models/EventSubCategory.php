@@ -13,6 +13,7 @@ class EventSubCategory extends Model
     protected $fillable = [
         'ulid',
         'name',
+        'event_category_id',
         'description',
         'active',
     ];

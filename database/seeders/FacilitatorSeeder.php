@@ -21,6 +21,7 @@ class FacilitatorSeeder extends Seeder
             foreach($facilitatorDepartments as $facilitatorDepartment){
                 $data = array(
                     'ulid' => Ulid::generate(),
+                    'department_id' => $facilitatorDepartment->id,
                     'name' => $facilitatorDepartment->dept_abbr,
                     'description' => $facilitatorDepartment->dept_name,
                     'active' => true,
@@ -28,12 +29,5 @@ class FacilitatorSeeder extends Seeder
                 Facilitator::create($data);
             }
         }
-        /*$data = [
-            ['id'=>1,'ulid' => Ulid::generate(),'name' => 'Cafeteria','description' => 'The Cafeteria Services: For Events Held Within the University','active' => true,],
-            ['id'=>2,'ulid' => Ulid::generate(),'name' => 'Security','description' => 'The University Security Services','active' => true,],
-            ['id'=>3,'ulid' => Ulid::generate(),'name' => 'Admin','description' => 'The University Admin Services','active' => true,],
-            ['id'=>4,'ulid' => Ulid::generate(),'name' => 'Housekeeping','description' => 'The University Housekeeping Services','active' => true,],
-        ];
-        DB::table('facilitators')->insert($data);*/
     }
 }

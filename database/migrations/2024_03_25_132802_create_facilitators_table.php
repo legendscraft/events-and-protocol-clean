@@ -15,11 +15,14 @@ return new class extends Migration
             $table->id();
             $table->ulid('ulid')->unique();
             $table->string('name');
+            $table->unsignedBigInteger('department_id');
             $table->string('description')->nullable();
+            $table->string('email')->nullable();
             $table->boolean('active')->default(true);
-            $table->boolean('requires_notification')->nullable();
+            $table->boolean('requires_notification')->default(true);
             $table->integer('min_booking_hours')->default(0);
             $table->timestamps();
+            $table->foreign('department_id')->references('id')->on('departments');
         });
     }
 

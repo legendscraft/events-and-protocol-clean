@@ -309,6 +309,17 @@
                     </div>
                     @endif
 
+                    @if($approvalLevel->is_requester_confirmation == 1)
+                        <div class="row mb-4 border border-3 border-gray-300 p-4">
+                            <div class="col-md-12">
+                                <h6 class="text-center text-gray-600">Requester Confirmation</h6>
+                            </div>
+                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                            <button class="btn btn-success btn-md shadow-lg text-white font-weight-bolder">Accept</button>
+                            <button class="btn btn-danger btn-md shadow-lg text-white font-weight-bolder">Reject</button>
+                        </div>
+                    @endif
+
                     <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
 
                 @endforeach

@@ -14,8 +14,12 @@ class Facilitator extends Model
     # protected $guarded = ['id'];
     protected $fillable = [
         'ulid',
+        'department_id',
         'name',
+        'email',
         'description',
+        'requires_notification',
+        'min_booking_hours',
         'active',
     ];
 
@@ -23,7 +27,7 @@ class Facilitator extends Model
     {
         return $this->hasMany(FacilitatorItem::class);
     }
-    
+
     public function facilitatorItemCharge()
     {
         return $this->belongsToMany(FacilitatorItem::class);
