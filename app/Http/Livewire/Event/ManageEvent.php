@@ -187,6 +187,8 @@ class ManageEvent extends Component
             'added_by' => auth()->user()->id,
             'units' => $request->get('itemUnitsValue'),
             'charges' => str_replace(',', '', $request->get('itemChargeValue')),
+            'created_at' => Carbon::parse(date('Y-m-d H:i:s')),
+            'updated_at' => Carbon::parse(date('Y-m-d H:i:s')),
         );
 
         if (DB::table('event_items')->where(['event_id' => $request->get('eventId'), 'facilitator_item_id' => $request->get('itemIDValue')])->exists()) {
@@ -194,16 +196,17 @@ class ManageEvent extends Component
                 'added_by' => auth()->user()->id,
                 'units' => $request->get('itemUnitsValue'),
                 'charges' => str_replace(',', '', $request->get('itemChargeValue')),
+                'updated_at' => Carbon::parse(date('Y-m-d H:i:s')),
             );
             if (DB::table('event_items')->where(['event_id' => $request->get('eventId'), 'facilitator_item_id' => $request->get('itemIDValue')])->update($updateArray)) {
-                return response()->json(["error" => false, "message" => "Success: item updated successfully."]);
+                return response()->json(["error" => false, "message" => "Success: Item updated successfully."]);
             } else {
                 return response()->json(["error" => true, "message" => "Error: Could not update item."]);
             }
         }
 
         if (DB::table('event_items')->insert($insertArray)) {
-            return response()->json(["error" => false, "message" => "Success: item added successfully."]);
+            return response()->json(["error" => false, "message" => "Success: Item added successfully."]);
         } else {
             return response()->json(["error" => true, "message" => "Error: Could not add item to cart."]);
         }

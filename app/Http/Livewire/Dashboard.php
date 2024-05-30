@@ -103,6 +103,14 @@ class Dashboard extends Component
                 // Calculate the difference between $end and $start
                 $interval = $end->diff($start);
 
+                if ($start > $end) {
+                    return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
+                }
+
+                if ($start == $end) {
+                    return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
+                }
+
                 // Get the difference in total minutes
                 $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
 
@@ -112,17 +120,6 @@ class Dashboard extends Component
 
                 if($request->event_type == 2 && $diffInMinutes >= 240){
                     return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
-                }
-
-                if ($start > $end) {
-                    # return response()->json(["response" => "Start is greater than End"]);
-                    return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
-                }
-
-                if ($start == $end) {
-                    # return response()->json(["response" => "Both dates are equal"]);
-                    # return response()->json(["success" => true, "message" => "Event Updated Successfully"]);
-                    return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
                 }
 
                 $event = Event::create([
@@ -143,7 +140,6 @@ class Dashboard extends Component
                     'has_registration_fees' => (int) $request->has_registration_fees,
                 ]);
 
-                # session()->forget('registeredFacilitator');
                 $registeredFacilitators = array();
                 if(session()->has('registeredFacilitator')){
                     $registeredFacilitators = session()->get('registeredFacilitator');
@@ -155,9 +151,13 @@ class Dashboard extends Component
                             [
                                 'event_id' => $event->id,
                                 'facilitator_id' => $registeredFacilitator,
+                                'created_by' => auth()->user()->id,
+                                'created_at' => Carbon::parse(date('Y-m-d H:i:s')),
+                                'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))
                             ],
                         ]);
                     }
+                    session()->forget('registeredFacilitator');
                 }
 
                 return response()->json($event);

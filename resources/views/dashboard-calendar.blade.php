@@ -5,6 +5,7 @@
     <link rel="stylesheet" href="/assets/plugins/full-calendar/css/toastr.min.css">
     {{--Custom Select--}}
     <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
+    <!-- Inline styling - only applies to the Facilitator select -->
     <style>
         .multiselect {
             /*width: 200px;*/
@@ -27,13 +28,18 @@
         #checkboxes {
             display: none;
             border: 1px #dadada solid;
+            /*border: 1px #aeb9d8 solid;*/
             /* For the facilitators select list */
-            height: 30% !important;
+            /*height: 30% !important;*/
+            height: 170px !important;
             overflow-y: scroll !important;
+            scrollbar-color: #d5b375 #5d72b1;
             /* For the facilitators select list */
         }
         #checkboxes label {
             display: block;
+            box-shadow: 4px 2px 2px #dadada;
+            padding: 4px;
         }
         #checkboxes label:hover {
             color: #FFFFFF;
@@ -239,7 +245,10 @@
                                                             </option>
                                                         @endforeach
                                                     </select>
-                                                    <small class="small text-info">What is a half day or full day event </small> <i class="fa fa-question-circle text-primary" id="about-event-timing" aria-hidden="true"></i>
+                                                    <small class="small text-info" id="about-event-timing">
+                                                        What is a half day or full day event
+                                                        <i class="fa fa-question-circle text-info" aria-hidden="true"></i>
+                                                    </small>
                                                 </div>
 
                                                 <div class="col-md-6 mb-1">
@@ -313,6 +322,10 @@
                                                         <label for="start_date_time">13. Event Start Date and Time *</label>
                                                         <input {{--wire:model="start_date_time"--}} class="form-control border-success" id="start_date_time" type="text" placeholder="Select Date and Time" disabled>
                                                     </div>
+                                                    <small class="small text-info" id="about-event-start-date-time">
+                                                        How do I change this value
+                                                        <i class="fa fa-question-circle text-info" aria-hidden="true"></i>
+                                                    </small>
                                                     @error('start_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
                                                 <div class="col-md-6 mb-1">
@@ -363,7 +376,7 @@
                                             <div class="row mb-3 mt-3" style="display: none;">
                                                 <div class="col-md-12 mb-1">
                                                     <div class="form-group">
-                                                        <label for="no_of_attendees">17. Facilitator Items</label>
+                                                        <label for="listFacilitatorItems">17. Facilitator Items</label>
                                                         <div class="ul-custom">
                                                             <ul id="listFacilitatorItems"></ul>
                                                         </div>
@@ -499,6 +512,12 @@
                             selectListIII.innerHTML = '';
 
                             // For Venue Types (Locations)
+                            // Initialize with a default option
+                            var defaultVenueTypeOption = document.createElement("option");
+                            defaultVenueTypeOption.value = '';
+                            defaultVenueTypeOption.text = 'Select Venue Location';
+                            selectList.appendChild(defaultVenueTypeOption);
+
                             data.forEach(function(item) {
                                 var option = document.createElement("option");
                                 option.value = item.id;
@@ -507,6 +526,13 @@
                             });
 
                             // For Venue Areas
+                            // Initialize with a default option
+                            var defaultVenueAreaOption = document.createElement("option");
+                            defaultVenueAreaOption.value = '';
+                            defaultVenueAreaOption.text = 'Select Venue Area Location';
+                            defaultVenueAreaOption.setAttribute('data-location', '');
+                            selectListII.appendChild(defaultVenueAreaOption);
+
                             dataII.forEach(function(item) {
                                 var option = document.createElement("option");
                                 option.value = item.id;
@@ -612,6 +638,7 @@
             noOfAttendees = parseInt(noOfAttendees);
             // The selected venue
             var selectedOption = document.getElementById('venue').querySelector('option:checked');
+            console.log(selectedOption);
             // Get the capacity of the selected venue
             var selectedVenueCapacity = selectedOption.getAttribute('data-location');
             // If the venue is not selected
@@ -822,19 +849,23 @@
                         // end = $.fullCalendar.formatDate(end, "Y-MM-DD");
 
                         var campus = document.getElementById('campus').value;
+
                         var venue_type = document.getElementById('venue_type').value;
 
                         // var venue_area = document.getElementById('venue_area').value;
                         var venue_area = document.getElementById('venue_area_new').value;
-                        var venue = document.getElementById('venue').value;
+                        var venue = document.getElementById('venue').value; // Getting the value only
 
                         // The selected venue
                         var selected_venue_option = document.getElementById('venue').querySelector('option:checked');
+
                         // Get the capacity of the selected venue
-                        var selected_venue_capacity = selected_venue_option.getAttribute('data-location');
                         var selected_venue_capacity_value = 0;
-                        if (selected_venue_capacity.length > 0){
-                            selected_venue_capacity_value = parseInt(selected_venue_capacity);
+                        var selected_venue_capacity = selected_venue_option.getAttribute('data-location');
+                        if(selected_venue_capacity){
+                            if (selected_venue_capacity.length > 0){
+                                selected_venue_capacity_value = parseInt(selected_venue_capacity);
+                            }
                         }
 
                         var event_category = document.getElementById('event_category').value;

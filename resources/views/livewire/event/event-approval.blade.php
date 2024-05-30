@@ -46,8 +46,8 @@
                     </div>
                     <div class="col-md-2 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
-                            <p class="h6 text-warning">Starts: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->start))}}</span></p>
-                            <p class="h6 text-warning">Ends: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->end))}}</span></p>
+                            <p class="h6 text-warning">Starts: <span class="text-white">{{date('jS M Y H:i A',strtotime($eventDetail->start))}}</span></p>
+                            <p class="h6 text-warning">Ends: <span class="text-white">{{date('jS M Y H:i A',strtotime($eventDetail->end))}}</span></p>
                         @endforeach
                     </div>
                     <div class="col-md-2 m-1 shadow-lg p-1">
@@ -86,7 +86,7 @@
                     <div class="col-md-3 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
                             <p class="h6 text-warning">Deleted?: <span class="text-white font-weight-bolder">@if($eventDetail->active == 1) No @else Yes @endif</span></p>
-                            <p class="h6 text-warning">Date Created: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->created_at))}}</span></p>
+                            <p class="h6 text-warning">Date Created: <span class="text-white">{{date('jS M Y H:i A',strtotime($eventDetail->created_at))}}</span></p>
                         @endforeach
                     </div>
                 </div>
@@ -255,74 +255,87 @@
             <h1 class="h5 text-center text-secondary">Approvals Section</h1>
             <div role="separator" class="dropdown-divider border-1 border-gray-400"></div>
             <div class="col-lg-12 p-3" wire:ignore>
-                @foreach($approvalLevels as $approvalLevel)
-                    <div class="row mb-4 shadow-lg border-1 border-warning p-4">
-                        <div class="col-md-12">
-                            <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
-                        </div>
-                        <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                        <div class="col-md-3 p-2 border border-1 border-gray-300">
-                            <p class="h6 text-center text-secondary">Actions</p>
-                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
-                            <div class="text-center">
-                                @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                    @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
-                                        @foreach($approvalLevelStatus['approval_levels'] as $approval_levels)
-                                            @if($approval_levels->status == 'Approve')
-                                                <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="approve('{{$eventUlid}}', {{$approvalLevel->id}})">
-                                                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                                                    {{$approval_levels->status}}
-                                                </button>
-                                            @elseif($approval_levels->status == 'Decline')
-                                                <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="decline('{{$eventUlid}}', {{$approvalLevel->id}})">
-                                                    <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                    {{$approval_levels->status}}
-                                                </button>
-                                            @endif
-                                        @endforeach
-                                    @endif
-                                @endforeach
-                            </div>
-                        </div>
-                        <div class="col-md-4 p-2 border border-1 border-gray-300">
-                            <p class="h6 text-center text-gray-600">Upload Attachments</p>
-                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
-                            <div class="text-center">
-
-                            </div>
-                        </div>
-                        <div class="col-md-4 p-2 border border-1 border-gray-300">
-                            <p class="h6 text-center text-info">Route Log</p>
-                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
-                            <div class="text-center">
-
-                            </div>
+                @if($eventApprovers->count() == 0)
+                    <div class="row mb-4 shadow-lg border-1 border-danger p-4">
+                        <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                            <h4 class="text-danger text-center">
+                                <strong>
+                                    Your account does not have any approval rights
+                                </strong>
+                            </h4>
                         </div>
                     </div>
-
-                    @if($approvalLevel->is_facilitator_approver == 1)
-                    <div class="row mb-4 border border-3 border-gray-300 p-4">
-                        <div class="col-md-12">
-                            <h6 class="text-center text-gray-600">Facilitator Items Management</h6>
-                        </div>
-                        <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                    </div>
-                    @endif
-
-                    @if($approvalLevel->is_requester_confirmation == 1)
-                        <div class="row mb-4 border border-3 border-gray-300 p-4">
+                @else
+                    @foreach($approvalLevels as $approvalLevel)
+                        <div class="row mb-4 shadow-lg border-1 border-warning p-4">
                             <div class="col-md-12">
-                                <h6 class="text-center text-gray-600">Requester Confirmation</h6>
+                                <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
                             </div>
                             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                            <button class="btn btn-success mb-2 btn-md shadow-lg text-white font-weight-bolder">Accept</button>
-                            <button class="btn btn-danger btn-md shadow-lg text-white font-weight-bolder">Reject</button>
+                            <div class="col-md-5 p-2 border border-1 border-gray-300">
+                                <p class="h6 text-center text-secondary">Actions</p>
+                                <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                <div class="text-center">
+                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                        @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
+                                            @foreach($approvalLevelStatus['approval_levels'] as $approval_levels)
+                                                @if($approval_levels->status == 'Approve')
+                                                    <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="approve('{{$eventUlid}}', {{$approvalLevel->id}})">
+                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                        {{$approval_levels->status}}
+                                                    </button>
+                                                @elseif($approval_levels->status == 'Decline')
+                                                    <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="decline('{{$eventUlid}}', {{$approvalLevel->id}})">
+                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                        {{$approval_levels->status}}
+                                                    </button>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </div>
+                            <div class="col-md-6 p-2 border border-1 border-gray-300">
+                                <p class="h6 text-center text-gray-600">Upload Attachments</p>
+                                <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                <div class="text-center">
+                                    <h5 class="text-gray-400">Content here</h5>
+                                </div>
+                            </div>
                         </div>
-                    @endif
 
-                    <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
+                        @if($approvalLevel->is_facilitator_approver == 1)
+                            <div class="row mb-4 border border-3 border-gray-300 p-4">
+                                <div class="col-md-12">
+                                    <h6 class="text-center text-gray-600">Facilitator Items Management</h6>
+                                </div>
+                                <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                            </div>
+                        @endif
 
-                @endforeach
+                        @if($approvalLevel->is_requester_confirmation == 1)
+                            <div class="row mb-4 border border-3 border-gray-300 p-4">
+                                <div class="col-md-12">
+                                    <h6 class="text-center text-gray-600">Requester Confirmation</h6>
+                                </div>
+                                <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                                <button class="btn btn-success mb-2 btn-md shadow-lg text-white font-weight-bolder">Accept</button>
+                                <button class="btn btn-danger btn-md shadow-lg text-white font-weight-bolder">Reject</button>
+                            </div>
+                        @endif
+
+                        <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
+                    @endforeach
+                        <div class="row mb-4 shadow-lg border-1 border-success p-4">
+                            <div class="col-md-12">
+                                <h6 class="text-center text-success">Route Log</h6>
+                            </div>
+                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                            <div class="col-md-12 p-2 border border-1 border-gray-300 text-center">
+                                <h5 class="text-gray-400">Content here</h5>
+                            </div>
+                        </div>
+                @endif
             </div>
         </div>
     </div>

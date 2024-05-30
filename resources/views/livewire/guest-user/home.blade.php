@@ -1,3 +1,4 @@
+<title>{{env('APP_NAME')}} - Registration</title>
 <div class="row" style="margin-left:10px; width:99%; margin-top:20px;">
     <div class="col-12 col-sm-12 col-xl-12 mb-6">
         <div class="card border-0 shadow p-2">
@@ -19,14 +20,14 @@
                     .ticket-image{
                         height: 200px;
                         overflow: hidden;
-                        }
+                    }
                     .ticket-image img {
                         transition: transform 0.3s ease;
-                        }
+                    }
                     .ticket-image:hover img {
                         transform: scale(1.1);
                         cursor: pointer;
-                        }
+                    }
 
                     %loading-skeleton {
                     color: transparent;
@@ -84,19 +85,19 @@
                         overscroll-behavior: none;
                     }
                     ::-webkit-scrollbar {
-                    width: 15px; 
+                    width: 15px;
                     }
 
                     ::-webkit-scrollbar-thumb {
-                    background-color: lightgray; 
-                    border-radius: 4px; 
+                    background-color: lightgray;
+                    border-radius: 4px;
                     }
                     ::-webkit-scrollbar-thumb:hover {
-                    background-color: #b0b0b0; 
+                    background-color: #b0b0b0;
                     }
                     /* For Firefox */
                     * {
-                    scrollbar-color: lightgray transparent; 
+                    scrollbar-color: lightgray transparent;
                     }
                 </style>
                 <p class="fw-bolder">Categories</p>
@@ -151,7 +152,8 @@
                             <p class="my-3">No events found.</p>
                         @endif
                     </div>
-                {{ $events->links() }} 
+                    {{ $events->links() }}
+                </div>
             </div>
         </div>
     </div>

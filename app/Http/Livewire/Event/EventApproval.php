@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Event;
 
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
+use App\Models\Approver;
 use App\Models\Event;
 use App\Models\UserDepartment;
 use Illuminate\Support\Facades\Auth;
@@ -13,7 +14,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents;
+    public $eventId, $eventUlid, $approvalWorkflows, $eventApprovers, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -34,7 +35,6 @@ class EventApproval extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
-            // ->leftJoin('venue_charges', 'venue_charges.venue_id', '=', 'venues.id')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
                 'events.title',
@@ -44,10 +44,10 @@ class EventApproval extends Component
                 'events.no_of_attendees',
                 'events.vip_present',
                 'events.active',
+                'events.created_at',
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
-                // 'venue_charges.charges as charges',
                 'campuses.name as campus_name',
                 'event_sub_categories.name as event_sub_category_name',
                 'event_categories.name as event_category_name',
@@ -80,21 +80,6 @@ class EventApproval extends Component
             }
         }
 
-        /*$this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
-            ->join('event_items','event_items.event_id','=','events.id')
-            // ->join('events', 'events.id', '=', 'event_items.event_id')
-            ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
-            ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
-            ->join('facilitator_item_charges','facilitator_item_charges.facilitator_item_id','=','facilitator_items.id')
-            ->select(array(
-                'facilitator_items.id as item_id',
-                'facilitators.name as name',
-                'facilitator_items.name as item_name',
-                'event_items.units as units',
-                'facilitator_item_charges.charges as charges',
-
-            ))->get();*/
-
         $this->eventFacilitationDetails = DB::table('event_items')->where('event_items.event_id', $this->eventId)
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
             ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
@@ -106,7 +91,6 @@ class EventApproval extends Component
                 'event_items.units as units',
                 'event_items.charges as charges',
             ))->get();
-        # dd($this->eventFacilitationDetails);
 
         $this->eventDate = Event::where(['ulid' => $ulid, 'active' => 1])->value('end');
         $dateOnly = date('Y-m-d', strtotime( $this->eventDate));
@@ -119,7 +103,8 @@ class EventApproval extends Component
             ->join('event_items','event_items.event_id','=','events.id')
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
             ->get();
-        // dd($events);
+
+        $this->eventApprovers = Approver::where(['active' => 1, 'user_id' => auth()->user()->id])->get();
     }
 
     public function approve($ulid, $approval_level_id)

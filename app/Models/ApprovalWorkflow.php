@@ -18,6 +18,7 @@ class ApprovalWorkflow extends Model
         'approval_level_status_id',
         'request_ulid',
         'approval_level_id',
+        'action_by',
         'description',
         'approved',
     ];
@@ -34,7 +35,7 @@ class ApprovalWorkflow extends Model
     {
         return $this->hasMany(ApprovalLevel::class,'approval_level_id');
     }
-    
+
     public function approvers(): HasMany
     {
         return $this->hasMany(Approver::class,'approver_id');

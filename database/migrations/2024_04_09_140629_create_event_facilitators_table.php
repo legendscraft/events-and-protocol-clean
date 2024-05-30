@@ -14,7 +14,11 @@ return new class extends Migration
         Schema::create('event_facilitators', function (Blueprint $table) {
             $table->unsignedBigInteger('event_id');
             $table->unsignedBigInteger('facilitator_id');
+            $table->unsignedBigInteger('created_by');
+            $table->unsignedBigInteger('dropped_by')->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
+            $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('event_id')->references('id')->on('events');
             $table->foreign('facilitator_id')->references('id')->on('facilitators');
         });

@@ -18,6 +18,13 @@
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Event Management</li>
+                <li class="breadcrumb-item" aria-current="page">
+                    <a href="#" class="btn btn-xs btn-success">
+                        <span class="h6 text-white p-2">
+                            <i class="fas fa-edit"></i> Edit
+                        </span>
+                    </a>
+                </li>
             </ol>
         </nav>
         <div>
@@ -46,8 +53,8 @@
                     </div>
                     <div class="col-md-2 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
-                            <p class="h6 text-warning">Starts: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->start))}}</span></p>
-                            <p class="h6 text-warning">Ends: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->end))}}</span></p>
+                            <p class="h6 text-warning">Starts: <span class="text-white">{{date('jS M Y H:i A',strtotime($eventDetail->start))}}</span></p>
+                            <p class="h6 text-warning">Ends: <span class="text-white">{{date('jS M Y H:i A',strtotime($eventDetail->end))}}</span></p>
                         @endforeach
                     </div>
                     <div class="col-md-2 m-1 shadow-lg p-1">
@@ -86,7 +93,7 @@
                     <div class="col-md-3 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
                             <p class="h6 text-warning">Deleted?: <span class="text-white font-weight-bolder">@if($eventDetail->active == 1) No @else Yes @endif</span></p>
-                            <p class="h6 text-warning">Date Created: <span class="text-white">{{date('jS M Y H:i',strtotime($eventDetail->created_at))}}</span></p>
+                            <p class="h6 text-warning">Date Created: <span class="text-white">{{date('jS M Y H:i A',strtotime($eventDetail->created_at))}}</span></p>
                         @endforeach
                     </div>
                 </div>
@@ -334,7 +341,7 @@
             "lengthChange": false,
             "autoWidth": false,
             "pageLength": 5,
-            "buttons": [""]
+            "buttons": [""],
         });
 
         table.buttons().container().appendTo('#facilitator_items_wrapper .col-md-6:eq(0)');
@@ -469,6 +476,13 @@
     var eventId = '<?=$eventId;?>';
 
     $(document).ready(function () {
+
+        // Set the total cost as the total venue cost if no facilitator items have been selected
+        var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
+        var totalCostHTML = '<h3 id="totalVenueCost" class="text-center text-gray-500">' + 'The Total Cost is: '+ venueCharges +' Ksh </h3>';
+        $('.total-cost-div').append(totalCostHTML);
+        document.getElementById('totalVenueCost').style.display = 'block';
+
         // Retrieve cart items
         $.ajax({
             url: SITEURL + "/get-cart-items/" + eventUlid,
@@ -517,7 +531,6 @@
                         $('.items-in-cart-list').append(tableHtml);
 
                         // Begin Calculate the total cost for the event ------------------
-                        var venueCharges = '<?php echo $eventVenueCharges; ?>';
                         let totalCost = parseInt(totalFacilitatorItemCost)  + parseInt(venueCharges) ;
 
                         var totalCostFormattedValue = (totalCost).toLocaleString(
@@ -526,6 +539,7 @@
                             { minimumFractionDigits: 2 }
                         );
 
+                        document.getElementById('totalVenueCost').style.display = 'none';
                         var totalCostHTML = '<h3 class="text-center text-gray-500">' + 'The Total Cost is: ' + totalCostFormattedValue + 'Ksh </h3>';
                         $('.total-cost-div').append(totalCostHTML);
                         // End Calculate the total cost for the event --------------------

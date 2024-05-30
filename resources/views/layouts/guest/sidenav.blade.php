@@ -11,7 +11,7 @@
       {{-- Guest Home --}}
       <li class="nav-item {{ request()->is('guest/home*') ? 'active' : '' }}">
         <a href="/guest/home" class="nav-link">
-          <span class="sidebar-icon"> 
+          <span class="sidebar-icon">
             <span class="sidebar-icon">
               <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg">
@@ -29,7 +29,7 @@
       {{-- Guest Events --}}
       <li class="nav-item {{ request()->is('guest/events*') ? 'active' : '' }}">
         <a href="/guest/events" class="nav-link">
-          <span class="sidebar-icon"> 
+          <span class="sidebar-icon">
             <span class="sidebar-icon"><i class="fa fa-calendar me-2"></i></span>
           </span>
           <span class="sidebar-text">Events</span>
@@ -40,7 +40,7 @@
       {{-- Guest Events --}}
       <li class="nav-item {{ request()->is('guest/view-calendar') ? 'active' : '' }}">
         <a href="/guest/view-calendar" class="nav-link">
-          <span class="sidebar-icon"> 
+          <span class="sidebar-icon">
             <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
               xmlns="http://www.w3.org/2000/svg">
               <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
@@ -55,13 +55,24 @@
       {{-- Guest Payments --}}
       <li class="nav-item {{ request()->is('guest/receipts') ? 'active' : '' }}">
         <a href="/guest/receipts" class="nav-link">
-          <span class="sidebar-icon"> 
+          <span class="sidebar-icon">
             <span class="sidebar-icon"><i class="fa fa-clipboard me-2"></i></span>
           </span>
           <span class="sidebar-text">Search Receipt</span>
         </a>
       </li>
       {{-- End Payments List --}}
+
+      {{-- Login --}}
+      <li class="nav-item">
+        <a href="/login" class="nav-link">
+          <span class="sidebar-icon">
+            <span class="sidebar-icon"><i class="fa fa-lock-open me-2"></i></span>
+          </span>
+          <span class="sidebar-text">Login</span>
+        </a>
+      </li>
+      {{-- Login --}}
     </ul>
   </div>
 </nav>
