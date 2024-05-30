@@ -1,7 +1,7 @@
 <main class="login-main-custom" style="height:100vh">
     <title>{{env('APP_NAME')}} - Sign In page</title>
     <!-- Section -->
-    <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">
+    <section class="vh-lg-100 mt-7 mt-lg-0 bg-soft d-flex align-items-center">
         <div class="container">
             {{-- <p class="text-center"><a href="{{ route('dashboard') }}" class="text-gray-700"><i
                 class="fas fa-angle-left me-2"></i> Back to homepage</a></p> --}}

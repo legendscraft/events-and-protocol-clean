@@ -41,11 +41,11 @@
                 border-radius: 10px;
                 }
                 .pending {
-                    background-color: rgba(241, 196, 15, 0.2); 
+                    background-color: rgba(241, 196, 15, 0.2);
                     color: rgb(241, 196, 15);
                 }
                 .cancelled, .failed {
-                    background-color: rgba(231, 76, 60, 0.2); 
+                    background-color: rgba(231, 76, 60, 0.2);
                     color: rgb(231, 76, 60);
                 }
                 .successful {
@@ -107,33 +107,40 @@
             <div wire:loading.remove>
                 @if ($searchResults)
                     <div class="row">
-                        <div class="events-card col-6 p-3" style="text-decoration: none;">
-                            <div class="ticket-image my-2 card overflow-hidden">
-                                <img src="/assets/img/illustrations/University-Logo-White-Vertical.png" class="img-fluid" alt="Responsive image">
+                        <div class="col-12 col-md-6 mb-4">
+                            <div class="card shadow-sm">
+                                <div class="ticket-image my-2 card overflow-hidden">
+                                    <img src="/assets/img/illustrations/University-Logo-White-Vertical.png" class="img-fluid" alt="Responsive image">
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">{{ $searchResults->event->title }}</h5>
+                                    <p class="card-text text-muted">
+                                        <strong>Date:</strong> {{ date('j M, Y', strtotime($searchResults->event->start)) }}<br>
+                                        <strong>Fee:</strong> {{ $searchResults->event->has_registration_fees ? "KES 1,000" : "Free" }}
+                                    </p>
+                                </div>
                             </div>
-                            <span class="text-muted">Title: {{$searchResults->event->title}}</span><br/>
-                            <span class="text-muted">Date: {{date('j M, Y', strtotime($searchResults->event->start)) }}</span> <br/>
-                            <span class="text-muted">{{$searchResults->event->has_registration_fees ? "KES 1,000" : ""}}</span>
                         </div>
                     </div>
-                    <span>Attendee</span><br>
-                    <span class="text-muted">Name: {{ $searchResults->first_name." ".$searchResults->last_name }}</span> <br/>
-                    <span class="text-muted">Email: {{ $searchResults->email }}</span> <br/>
-                    <span class="text-muted">Phone: {{ $searchResults->phone }}</span> <br/>
-                    <span class="text-muted">VIP: {{ $searchResults->is_vip ? "Yes" : "No" }}</span> <br/><br>
-
+                    <div class="p-3 border rounded">
+                        <span><strong>Attendee</strong></span><br>
+                        <span class="text-muted mb-1"><strong>Name:</strong> {{ $searchResults->first_name." ".$searchResults->last_name }}</span> <br/>
+                        <span class="text-muted mb-1"><strong>Email:</strong> {{ $searchResults->email }}</span> <br/>
+                        <span class="text-muted mb-1"><strong>Phone:</strong> {{ $searchResults->phone }}</span> <br/>
+                        <span class="text-muted mb-1"><strong>VIP:</strong> {{ $searchResults->is_vip ? "Yes" : "No" }}</span> <br/><br>
+                    </div><br><br>
                     @isset($searchResults->payments)
                         @if ($searchResults->payments->count()>0)
-                            <span>Payments</span><br>
-                        @endif 
+                            <div class="p-3 border rounded">
+                                <span><strong>Payments</strong></span><br>
+                        @endif
                         @foreach ($searchResults->payments as $payment)
-                            <div class="mb-3">
-                                <span class="text-muted">Receipt: {{ $payment->reference_code ?? $payment->ulid }}</span> <br/>
-                                <span class="text-muted">Amount: {{ number_format($payment->amount, 2) }}</span> <br/>
-                                <span class="text-muted">Date: {{date('j M, Y H:i', strtotime($payment->created_at)) }}</span> <br/>
+                                <span class="text-muted mb-1"><strong>Receipt:</strong> {{ $payment->reference_code ?? $payment->ulid }}</span> <br/>
+                                <span class="text-muted mb-1"><strong>Amount:</strong> {{ number_format($payment->amount, 2) }}</span> <br/>
+                                <span class="text-muted mb-1"><strong>Date:</strong> {{date('j M, Y H:i', strtotime($payment->created_at)) }}</span> <br/>
                                 <span class="status-color {{$payment->status}} text-capitalize">{{ $payment->status}}</span><br/>
                             </div>
-                        @endforeach                        
+                        @endforeach
                     @endisset
                 @else
                     @if ($receiptNo!="")

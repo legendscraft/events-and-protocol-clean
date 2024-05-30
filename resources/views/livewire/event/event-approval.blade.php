@@ -315,7 +315,7 @@
                                 <h6 class="text-center text-gray-600">Requester Confirmation</h6>
                             </div>
                             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                            <button class="btn btn-success btn-md shadow-lg text-white font-weight-bolder">Accept</button>
+                            <button class="btn btn-success mb-2 btn-md shadow-lg text-white font-weight-bolder">Accept</button>
                             <button class="btn btn-danger btn-md shadow-lg text-white font-weight-bolder">Reject</button>
                         </div>
                     @endif
