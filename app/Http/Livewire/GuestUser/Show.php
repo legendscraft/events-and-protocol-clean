@@ -9,6 +9,8 @@ use App\Models\EventGuest;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\MpesaController;
 use Symfony\Component\Uid\Ulid;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\GuestNotification;
 
 class Show extends Component
 {
@@ -54,7 +56,7 @@ class Show extends Component
                 $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);
                 $successful = $mpesaController->initiateSTKPush($this->phone, $this->amount, $event_guest->id, $this->event->id);
                 DB::commit();
-                $message = "An Mpesa prompt has been sent to your phone number. Your receipt for reference is $event_guest->ulid.";
+                $message = "An Mpesa prompt has been sent to your phone number. Your receipt for reference is CEMS-$event_guest->id.";
                 $alert_class = 'alert-success';
                 
             } catch (\Throwable $th) {
@@ -65,7 +67,8 @@ class Show extends Component
 
         } else {
             $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);
-            $message = "Event registration successful! Your receipt is $event_guest->ulid.";
+            Mail::to($event_guest)->send(new GuestNotification($this->event, $event_guest));
+            $message = "Event registration successful! Your receipt is CEMS-$event_guest->id.";
             $alert_class = 'alert-success';
         }
         session()->flash('message', $message);

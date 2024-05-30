@@ -115,7 +115,8 @@
                                 <div class="card-body">
                                     <h5 class="card-title">{{ $searchResults->event->title }}</h5>
                                     <p class="card-text text-muted">
-                                        <strong>Date:</strong> {{ date('j M, Y', strtotime($searchResults->event->start)) }}<br>
+                                        <strong>Start:</strong> {{ date('j M, Y H:i', strtotime($searchResults->event->start)) }}<br>
+                                        <strong>End:</strong> {{ date('j M, Y H:i', strtotime($searchResults->event->end)) }}<br>
                                         <strong>Fee:</strong> {{ $searchResults->event->has_registration_fees ? "KES 1,000" : "Free" }}
                                     </p>
                                 </div>
@@ -131,10 +132,10 @@
                     </div><br><br>
                     @isset($searchResults->payments)
                         @if ($searchResults->payments->count()>0)
-                            <div class="p-3 border rounded">
-                                <span><strong>Payments</strong></span><br>
+                        <span><strong>Payments</strong></span><br>
                         @endif
                         @foreach ($searchResults->payments as $payment)
+                            <div class="p-3 border rounded mb-3">
                                 <span class="text-muted mb-1"><strong>Receipt:</strong> {{ $payment->reference_code ?? $payment->ulid }}</span> <br/>
                                 <span class="text-muted mb-1"><strong>Amount:</strong> {{ number_format($payment->amount, 2) }}</span> <br/>
                                 <span class="text-muted mb-1"><strong>Date:</strong> {{date('j M, Y H:i', strtotime($payment->created_at)) }}</span> <br/>

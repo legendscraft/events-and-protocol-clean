@@ -12,10 +12,19 @@ class Receipt extends Component
     protected $rules = [
         'receiptNo' => 'required'
     ];
+    public function extractId($string)
+    {
+        $id = null;
+        if (preg_match('/-(\d+)$/', $string, $matches)) {
+            $id = $matches[1];
+        }
+        return $id;
+    }
     public function search()
     {
         $this->validate();
-        $this->searchResults = EventGuest::where('ulid', $this->receiptNo)->with(['payments', 'event'])->first();
+        $cemsId = $this->extractId($this->receiptNo);
+        $this->searchResults = EventGuest::where('id', $cemsId)->with(['payments', 'event'])->first();
     }
     public function render()
     {

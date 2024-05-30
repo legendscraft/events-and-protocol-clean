@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use App\Models\Payment;
 use Symfony\Component\Uid\Ulid;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\GuestNotification;
 
 class MpesaController extends Controller
 {
@@ -42,7 +44,7 @@ class MpesaController extends Controller
                 'PartyA' => $phone_number,
                 'PartyB' => $shortcode,
                 'PhoneNumber' => $phone_number,
-                'CallBackURL' => 'https://ebs.strathmore.edu/api/stk-callback',
+                'CallBackURL' => 'https://ebs.strathmore.edu/api/payments/stk-callback',
                 'AccountReference' => $reference,
                 'TransactionDesc' => $description
             ]);
@@ -51,6 +53,7 @@ class MpesaController extends Controller
             $payment = Payment::create([
                 'ulid'=>Ulid::generate(),
                 'amount'=>$amount,
+                'status'=>'pending',
                 'method'=>'mpesa',
                 'guest_id'=>$guest_id,
                 'event_id'=>$event_id,
@@ -99,6 +102,9 @@ class MpesaController extends Controller
                     }
                 } 
                 $payment->save();
+                if($payment->status=="successful"){
+                    Mail::to($payment->guest)->send(new GuestNotification($payment->event, $payment->guest, $payment));
+                }
             } catch (\Throwable $th) {
                 //throw $th;
                 info($th);

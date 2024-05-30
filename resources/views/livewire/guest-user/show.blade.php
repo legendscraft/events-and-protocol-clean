@@ -102,7 +102,7 @@
                             </div>
                         </div>
                         <div wire:loading>
-                            Please wait, a prompt is being sent to your phone...
+                            Please wait...
                         </div>
                         <div wire:loading.remove>
                             <div class="modal-footer">
