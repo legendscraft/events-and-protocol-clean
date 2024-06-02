@@ -15,6 +15,7 @@ class ApprovalLevelStatus extends Model
         'ulid',
         'status',
         'approval_level_id',
+        'is_green_light',
         'active',
     ];
 

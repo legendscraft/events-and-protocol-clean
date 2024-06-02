@@ -31,8 +31,9 @@ class ApproverSeeder extends Seeder
                             'ulid' => Ulid::generate(),
                             'approval_level_id' => $approvalLevel->id,
                             'user_id' => $user->id, // Set the user_id directly from the user object
-                            'department_id' => $userDepartment, // Set the user_id directly from the user object
+                            'department_id' => $userDepartment, // The user can approve events from their department at any level
                             'active' => 1,
+                            'can_approve_own_requests' => 1,
                             'created_at' => now(),
                             'updated_at' => now(),
                     ];

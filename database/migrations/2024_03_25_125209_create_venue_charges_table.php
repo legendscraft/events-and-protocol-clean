@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('venue_id');
             $table->unsignedBigInteger('event_type_id');
-            $table->string('charges_type')->nullable();
+            $table->unsignedBigInteger('charges_type')->nullable();
             $table->decimal('charges', 10, 2)->nullable();
             $table->integer('charge_per_capacity')->nullable();
             $table->boolean('active')->default(true);

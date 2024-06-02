@@ -14,7 +14,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalWorkflows, $eventApprovers, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents;
+    public $eventId, $eventUlid, $approvalWorkflows, $eventApproversForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -45,6 +45,7 @@ class EventApproval extends Component
                 'events.vip_present',
                 'events.active',
                 'events.created_at',
+                'events.user_id as event_requester',
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
@@ -67,7 +68,7 @@ class EventApproval extends Component
             ->value('charges');
 
         # $this->approvalLevelStatuses = ApprovalLevelStatus::where('active', 1)->get();
-        $this->approvalLevels = ApprovalLevel::where('active', 1)->orderBy('position','asc')->get();
+        $this->approvalLevels = ApprovalLevel::where('active', 1)->orderBy('position','ASC')->get();
 
         $counter = 0;
         if(!empty($this->approvalLevels)){
@@ -104,10 +105,79 @@ class EventApproval extends Component
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
             ->get();
 
-        $this->eventApprovers = Approver::where(['active' => 1, 'user_id' => auth()->user()->id])->get();
+        # Get the Event Department that Owns the Event
+        $this->eventDepartment = Event::where(['ulid' => $ulid, 'active' => 1])->value('event_department');
     }
 
-    public function approve($ulid, $approval_level_id)
+    public static function getDepartmentApproversAtAGivenLevel($approvalLevel, $department){
+        # Check if there exists approvers at this level
+        if(Approver::where(['active' => 1, 'department_id' => $department, 'approval_level_id' => $approvalLevel])->exists()){
+            # Find approvers at this level, sometimes it can be empty (i.e. the count() will be 0) if an approver user account is inactive
+            $approversAtThisLevel = Approver::where(['users.active' => 1, 'approvers.active' => 1, 'department_id' => $department, 'approval_level_id' => $approvalLevel])
+                ->join('users', 'users.id', '=', 'approvers.user_id')
+                ->get(array(
+                    'users.id as user_id',
+                    'users.last_name',
+                    'users.other_names',
+                    'users.email',
+                    'approvers.approval_level_id',
+                    'approvers.can_approve_own_requests',
+                ));
+            return $approversAtThisLevel;
+        }else{
+            return false;
+        }
+    }
+
+    public static function getApprovalWorkflowForThisLevel($requestUlid, $approvalLevel){
+        # Check for this event request, and at this level, there exists a record in teh workflow
+        if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approval_level_id' => $approvalLevel])->exists()){
+            # Find the action taken and the person 'responsible'
+            $actionByAtThisLevel = ApprovalWorkflow::where(['approval_workflows.request_ulid' => $requestUlid, 'approval_workflows.approval_level_id' => $approvalLevel])
+                ->join('users', 'users.id', '=', 'approval_workflows.approver_id')
+                ->join('approval_level_statuses', 'approval_level_statuses.id', '=', 'approval_workflows.approval_level_status_id')
+                ->get(array(
+                    'users.id as user_id',
+                    'users.last_name',
+                    'users.other_names',
+                    'users.email',
+                    'approval_workflows.updated_at',
+                    'approval_level_statuses.status',
+                    'approval_level_statuses.is_green_light',
+                ));
+            return $actionByAtThisLevel;
+        }else{
+            return false;
+        }
+    }
+
+    public function addToApprovalWorkflow($ulid, $approval_level_id, $approval_level_status_id, $approval_level_status_type, $is_requester_confirmation){
+
+        $approved = 0;
+        if($approval_level_status_type == 1){
+            $approved = 1;
+        }
+
+        // Create a new record in the approval_workflows table
+        ApprovalWorkflow::create([
+            'ulid' => uniqid(), // Generate a unique id
+            'approver_id' => auth()->user()->id,
+            'approval_level_status_id' => $approval_level_status_id,
+            'request_ulid' => $ulid,
+            'approval_level_id' => $approval_level_id,
+            'action_by' => auth()->user()->id,
+            'approved' => $approved,
+        ]);
+
+        if($is_requester_confirmation == 1){
+            Event::where('events.ulid', $ulid)->update(array('approved' => 1));
+        }
+
+        # $this->emitSelf('refresh');
+        $this->emit('pageReload'); // Emit the pageReload event
+    }
+
+    /*public function approve($ulid, $approval_level_id)
     {
         // dd($approval_level_id);
         // Get the current user's id
@@ -129,9 +199,9 @@ class EventApproval extends Component
         }
 
         $this->emitSelf('refresh');
-    }
+    }*/
 
-    public function decline($ulid, $approval_level_id)
+    /*public function decline($ulid, $approval_level_id)
     {
         // Get the current user's id
         $approver_id = auth()->user()->id;
@@ -148,7 +218,7 @@ class EventApproval extends Component
         ]);
 
         $this->emitSelf('refresh');
-    }
+    }*/
 
     public function render()
     {

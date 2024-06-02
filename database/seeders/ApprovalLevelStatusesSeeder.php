@@ -24,12 +24,14 @@ class ApprovalLevelStatusesSeeder extends Seeder
                         'ulid' => Ulid::generate(),
                         'status' => 'Decline',
                         'approval_level_id' => $approvalLevel->id,
+                        'is_green_light' => false,
                         'active' => true,
                     ],
                     [
                         'ulid' => Ulid::generate(),
                         'status' => 'Approve',
                         'approval_level_id' => $approvalLevel->id,
+                        'is_green_light' => true,
                         'active' => true,
                     ],
                 ];

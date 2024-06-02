@@ -16,6 +16,7 @@ return new class extends Migration
             $table->ulid('ulid')->unique();
             $table->string('status');
             $table->unsignedBigInteger('approval_level_id');
+            $table->boolean('is_green_light')->default(false);
             $table->boolean('active')->default(true);
             $table->timestamps();
 

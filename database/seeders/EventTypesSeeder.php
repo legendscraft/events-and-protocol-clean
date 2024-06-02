@@ -19,14 +19,14 @@ class EventTypesSeeder extends Seeder
                 'id'=>1,
                 'ulid' => Ulid::generate(),
                 'name' => 'Full Day',
-                'description' => 'Event lasting for a full day',
+                'description' => 'Event lasting for a full day (beyond 4 hours but <= 24 hours)',
                 'active' => true,
             ],
             [
                 'id'=>2,
                 'ulid' => Ulid::generate(),
                 'name' => 'Half Day',
-                'description' => 'Event lasting for half a day',
+                'description' => 'Event lasting for half a day (less than 4 hours but >= 15 minutes)',
                 'active' => true,
             ],
         ];

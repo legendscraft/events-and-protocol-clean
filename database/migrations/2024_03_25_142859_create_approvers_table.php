@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             $table->unsignedBigInteger('department_id');
             $table->boolean('active')->default(true);
+            $table->boolean('can_approve_own_requests')->default(false);
             $table->timestamps();
 
             // Foreign key constraints

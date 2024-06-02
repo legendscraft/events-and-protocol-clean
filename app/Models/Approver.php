@@ -18,13 +18,14 @@ class Approver extends Model
         'user_id',
         'department_id',
         'active',
+        'can_approve_own_requests',
     ];
 
     public function approvalLevels(): HasMany
     {
         return $this->hasMany(ApprovalLevel::class);
     }
-    
+
     public function users(): HasMany
     {
         return $this->hasMany(User::class);

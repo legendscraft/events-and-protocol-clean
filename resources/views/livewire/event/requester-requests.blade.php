@@ -85,12 +85,12 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($event->start))}}</span></div>
+                                    <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->start))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($event->end))}}</span></div>
+                                    <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->end))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
