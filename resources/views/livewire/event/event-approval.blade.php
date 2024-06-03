@@ -361,7 +361,7 @@
                                             <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
                                             <ul style="list-style-type: none;">
                                                 @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
-                                                    @if(auth()->user()->id = $approverAtThisLevel->user_id)
+                                                    @if(auth()->user()->id == $approverAtThisLevel->user_id)
                                                         <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You)</span></li>
                                                     @else
                                                         <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}</li>
