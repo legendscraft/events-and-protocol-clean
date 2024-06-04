@@ -18,19 +18,26 @@ class FacilitatorApproversSeeder extends Seeder
      */
     public function run(): void
     {
-        $facilitators = Facilitator::where( 'active', 1)->get();
-        $approver = User::where(['username' => 'lkasera', 'active' => 1])->value('id');
-        if(!empty($facilitators)){
-            foreach($facilitators as $facilitator){
-                $data = array(
-                    'facilitator_id' => $facilitator->id,
-                    'approver_id' => $approver,
-                    'active' => true,
-                    "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
-                    "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
-                );
-                FacilitatorApproval::create($data);
+        $users = User::where('active', 1)->get();
+
+        if($users->count() > 0){
+            $facilitators = Facilitator::where('active', 1)->get();
+
+            foreach($users as $user){
+                if($facilitators->count() > 0){
+                    foreach($facilitators as $facilitator){
+                        $data = array(
+                            'facilitator_id' => $facilitator->id,
+                            'approver_id' => $user->id,
+                            'active' => true,
+                            "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                            "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
+                        );
+                        FacilitatorApproval::create($data);
+                    }
+                }
             }
+
         }
     }
 }

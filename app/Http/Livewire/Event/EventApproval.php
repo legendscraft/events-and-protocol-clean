@@ -14,7 +14,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
-    public $eventId, $eventUlid, $approvalWorkflows, $eventApproversForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
+    public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelsForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -107,6 +107,11 @@ class EventApproval extends Component
 
         # Get the Event Department that Owns the Event
         $this->eventDepartment = Event::where(['ulid' => $ulid, 'active' => 1])->value('event_department');
+
+        $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('approval_level_id')->get();
+        foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
+        }
+        # dd($this->approvalLevelsForThisDepartment);
     }
 
     public static function getDepartmentApproversAtAGivenLevel($approvalLevel, $department){

@@ -282,14 +282,6 @@
                                 @else
                                     @if($departmentApproversAtAGivenLevel->count() > 0) <!-- If there are approvers at this level, sometimes it can be empty when a user account is inactive -->
 
-                                        @php $canActionOwnEvent = 1; @endphp
-                                        @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
-                                            <!-- Check if the approver at this level is also the person who created the event request AND whether there is permission to approve own event requests -->
-                                            @if(($approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 0)
-                                                @php $canActionOwnEvent = 0; @endphp
-                                            @endif
-                                        @endforeach
-
                                         @php $approvalWorkflowStatuses = \App\Http\Livewire\Event\EventApproval::getApprovalWorkflowForThisLevel($this->eventUlid, $approvalLevel->id); @endphp
                                         @if($approvalWorkflowStatuses)
                                             @if($approvalWorkflowStatuses->count() > 0)
@@ -302,9 +294,21 @@
                                                         </h6>
                                                         <h4 class="text-gray-500 text-center">
                                                             @if($approvalWorkflowStatus->is_green_light == 1)
-                                                                Action Taken: <span class="text-success"><strong> {{$approvalWorkflowStatus->status}}</strong></span>
+                                                                Action Taken:
+                                                                <span class="text-success">
+                                                                    <strong>
+                                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
                                                             @else
-                                                                Action Taken: <span class="text-danger"><strong> {{$approvalWorkflowStatus->status}}</strong></span>
+                                                                Action Taken:
+                                                                <span class="text-danger">
+                                                                    <strong>
+                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
                                                             @endif
                                                         </h4>
                                                     </div>
@@ -320,7 +324,15 @@
                                             @endif
                                         @else
 
-                                            @if($canActionOwnEvent == 1)
+                                            @php $canActionOwnEvent = 1; @endphp
+                                            @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
+                                                <!-- Check if the approver at this level is also the person who created the event request AND whether there is permission to approve own event requests -->
+                                                @if(($approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 0)
+                                                    @php $canActionOwnEvent = 0; @endphp
+                                                @endif
+                                            @endforeach
+
+                                            @if($canActionOwnEvent == 0)
                                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                                     @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
                                                         @foreach($approvalLevelStatus['approval_levels'] as $approval_levels)
@@ -348,6 +360,7 @@
                                                         <strong>
                                                             You are NOT ALLOWED to action this event request at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
                                                         </strong>
+                                                        <br><small class="text-gray-400">This is likely because you created this event request</small>
                                                     </h6>
                                                     <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
                                                 </div>
