@@ -109,8 +109,8 @@ class EventApproval extends Component
         $this->eventDepartment = Event::where(['ulid' => $ulid, 'active' => 1])->value('event_department');
 
         $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('approval_level_id')->get();
-        foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
-        }
+        /*foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
+        }*/
         # dd($this->approvalLevelsForThisDepartment);
     }
 
