@@ -1,4 +1,5 @@
-<title>{{env('APP_NAME')}} - Show</title>
+<div>
+    <title>{{env('APP_NAME')}} - Show</title>
 <div class="row" style="margin-left:10px; width:99%; margin-top:20px;">
     <div class="col-12 col-sm-12 col-xl-12 mb-6">
         <div class="card border-0 shadow p-2">
@@ -118,4 +119,5 @@
             </div>
         </div>
     </div>
+</div>
 </div>

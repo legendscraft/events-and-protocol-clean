@@ -8,14 +8,15 @@ use App\Models\VenueArea;
 class Index extends Component
 {
     public function render()
-    {   
+    {
         $venueAreas = $this->getAllVenueAreas();
         return view('livewire.venue-area.index',compact('venueAreas'));
     }
     public static function getAllVenueAreas()
     {
-        return VenueArea::leftJoin('venue_types', 'venue_types.id', '=', 'venue_areas.venue_type') 
-            ->get(['venue_areas.*','venue_types.name as venue_name']);
+        return VenueArea::leftJoin('venue_types', 'venue_types.id', '=', 'venue_areas.venue_type')
+                ->leftJoin('campuses','venue_areas.campus','=','campuses.id')
+            ->get(['venue_areas.*','venue_types.name as venue_name','campuses.name as campus_name']);
     }
     // public function deleteVenueArea($id)
     // {

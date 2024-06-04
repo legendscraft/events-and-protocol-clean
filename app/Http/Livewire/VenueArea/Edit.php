@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\VenueArea;
 
+use App\Models\Campus;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\VenueArea;
@@ -12,6 +13,8 @@ class Edit extends Component
     public $venueTypes;
     public $venue_type;
     public $venue_areas;
+    public $campus;
+    public $campuses;
     public $name;
     public $description;
     public $active;
@@ -21,9 +24,10 @@ class Edit extends Component
     {
         $this->venue_areas = VenueArea::find($id);
         $this->name = $this->venue_areas->name;
+        $this->campus = $this->venue_areas->campus;
         $this->description = $this->venue_areas->description;
-        $this->venueTypes = VenueType::Where('active',1)->get();
-        $this->venue_type = $this->venue_areas->id;
+        // $this->venueTypes = VenueType::Where('active',1)->get();
+        $this->venue_type = $this->venue_areas->venue_type;
         $this->active = $this->venue_areas->active;
     }
 
@@ -33,6 +37,7 @@ class Edit extends Component
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         $validatedData = $this->validate([
+            'campus' => 'required',
             'venue_type' => 'required',
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
@@ -45,6 +50,7 @@ class Edit extends Component
         }
 
         $updateArray = [
+            'campus' => $validatedData['campus'],
             'venue_type' => $validatedData['venue_type'],
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
@@ -68,9 +74,10 @@ class Edit extends Component
     public function render()
     {
         $VenueAreas = Create::getAllVenueAreas();
-        $venueTypes = VenueType::all()->where('active', '=' , 0 );
+        $this->venueTypes = VenueType::all()->where('active', '=' , 1);
+        $this->campuses = Campus::all()->where('active', '=' , 1);
 
-        return view('livewire.venue-area.edit', compact('VenueAreas','venueTypes'));
+        return view('livewire.venue-area.edit', compact('VenueAreas'));
     }
 
 }

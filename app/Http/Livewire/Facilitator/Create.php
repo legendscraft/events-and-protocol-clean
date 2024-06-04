@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Facilitator;
 
+use App\Models\Department;
 use App\Models\User;
 use Livewire\Component;
 use App\Models\Facilitator;
@@ -12,6 +13,11 @@ class Create extends Component
     public $name;
     public $description;
     public $active;
+    public $department_id;
+    public $departments;
+    public $requires_notification;
+    public $min_booking_hours;
+    public $email;
 
     public function mount()
     {
@@ -25,7 +31,11 @@ class Create extends Component
     {
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
+            'department_id' => 'required',
             'description' => 'max:255|nullable',
+            'requires_notification' => 'required',
+            'min_booking_hours' => 'required',
+            'email' => 'required',
             'active' => 'required',
         ]);
 
@@ -48,6 +58,7 @@ class Create extends Component
     public function render()
     {
         $facilitators = Create::getAllFacilitators();
+        $this->departments = Department::all()->where('active', '=' , 1 );
         return view('livewire.facilitator.create' ,compact('facilitators'));
     }
 

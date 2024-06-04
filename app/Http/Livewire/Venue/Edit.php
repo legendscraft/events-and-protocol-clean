@@ -17,6 +17,8 @@ class Edit extends Component
     public $description;
     public $capacity;
     public $requires_approval;
+    public $requires_notification;
+    public $min_booking_hours;
     public $active;
 
 
@@ -29,6 +31,8 @@ class Edit extends Component
         $this->capacity = $this->venues->capacity;
         $this->active = $this->venues->active;
         $this->requires_approval = $this->venues->requires_approval;
+        $this->requires_notification = $this->venues->requires_notification;
+        $this->min_booking_hours = $this->venues->min_booking_hours;
         $this->venueAreas = VenueArea::Where('active',1)->get();
     }
 
@@ -42,6 +46,8 @@ class Edit extends Component
             'description' => 'required|max:255',
             'capacity' => 'required|max:15',
             'requires_approval' => 'required|max:15',
+            'requires_notification' => 'required',
+            'min_booking_hours' => 'required',
             'venue_area' => 'required',
             'active' => 'required',
         ]);
@@ -54,6 +60,8 @@ class Edit extends Component
             'description' => $validatedData['description'],
             'capacity' => $validatedData['capacity'],
             'requires_approval' => $validatedData['requires_approval'],
+            'requires_notification' => $validatedData['requires_notification'],
+            'min_booking_hours' => $validatedData['min_booking_hours'],
             'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];

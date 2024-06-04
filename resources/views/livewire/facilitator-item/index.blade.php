@@ -80,7 +80,7 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitatorItem->description}}</span></div>
+                                    <div><span class="h6">{{ \Illuminate\Support\Str::limit($facilitatorItem->description,15,'...')}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -112,7 +112,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-facilitation-item'))  
+                                        @if (Gate::allows('permission','edit-facilitation-item'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator-item', $facilitatorItem->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
@@ -121,7 +121,7 @@
                                     </div>
                                 </div>
                             </td>
-                        </tr>   
+                        </tr>
                         <!-- End of Item -->
                     @endforeach
                     </tbody>

@@ -14,6 +14,8 @@ class Create extends Component
     public $capacity;
     public $venue_area;
     public $requires_approval;
+    public $requires_notification;
+    public $min_booking_hours;
     public $active;
     public function submit()
     {
@@ -23,6 +25,8 @@ class Create extends Component
             'description' => 'required|max:255',
             'capacity' => 'required|max:15',
             'requires_approval' => 'required',
+            'requires_notification' => 'required',
+            'min_booking_hours' => 'required',
             'active' => 'required',
         ]);
 

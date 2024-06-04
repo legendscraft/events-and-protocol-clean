@@ -15,6 +15,7 @@ class Index extends Component
 
     public static function getAllEventSubCategories()
     {
-        return EventSubCategory::all();
+        return EventSubCategory::leftJoin('event_categories','event_sub_categories.event_category_id','=','event_categories.id')
+            ->get(['event_sub_categories.*','event_categories.name as event_category_name']);
     }
 }

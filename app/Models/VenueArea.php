@@ -11,14 +11,14 @@ class VenueArea extends Model
 {
     use HasFactory;
     protected $fillable = [
-         'ulid', 'name', 'description', 'venue_type', 'active'
+         'ulid', 'campus','name', 'description', 'venue_type', 'active'
     ];
 
     public function venue()
     {
         return $this->hasMany(Venue::class);
     }
-    
+
     public function venueType()
     {
         return $this->belongsTo(VenueType::class);

@@ -44,11 +44,40 @@
                                 <input type="text" class="form-control" id="name" placeholder="E.g. cafeteria" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-
+                            <div class="form-group mt-2">
+                                <label for="department_id">Department</label>
+                                <select wire:model="department_id" class="form-control "">
+                                    <option value="">Select a Department</option>
+                                    @foreach($departments as $department)
+                                        <option value="{{ $department->id }}">{{ $department->dept_name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('department_id') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="form-group mt-2">
+                                <label for="email">Email</label>
+                                <input type="text" class="form-control" id="email" placeholder="E.g. cafeteria@strathmore.edu" wire:model="email">
+                                @error('email') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
                             <div class="form-group mt-2">
                                 <label for="description">Description</label>
                                 <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Cafeteria ..." wire:model="description"></textarea>
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="form-group">
+                                <label for="min_booking_hours">Minimum Booking Time (In Hours)</label>
+                                <input type="number" class="form-control" id="min_booking_hours" placeholder="E.g. 8 hours" wire:model="min_booking_hours">
+                                @error('min_booking_hours') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div><br>
+                            <div class="form-group">
+                                <label for="requires_notification">Requires Notification?</label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="requires_notification" wire:model="requires_notification" checked>
+                                    <label class="form-check-label" for="requires_notification">Yes</label>
+                                </div>
+                                @error('requires_notification')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
                             </div>
                             <div class="form-group">
                                 <label for="active">Status</label>
@@ -58,7 +87,7 @@
                                         <option value="0">Inactive</option>
                                 </select>
                                 @error('active') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>  
+                            </div>
 
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Facilitator</button>
@@ -83,7 +112,12 @@
 
     </div>
 </div>
+{{-- <script>
 
+    $(document).ready(function() {
+        $("#department_id").customselect();
+    });
+</script> --}}
 
 <script>
     $(document).ready(function() {

@@ -53,6 +53,7 @@
     <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
     <link type="text/css" href="/assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css" rel="stylesheet">
     <link type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
 
     {{-- Select2 --}}
     <link rel="stylesheet" href="/assets/plugins/select2/css/select2.min.css">
@@ -115,6 +116,7 @@
     <script src="/assets/plugins/datatables-buttons/js/buttons.html5.js"></script>
     <script src="/assets/plugins/datatables-buttons/js/buttons.print.js"></script>
     <script src="/assets/plugins/datatables-buttons/js/buttons.colVis.js"></script>
+    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
     <!-- ChartJS -->
     <script src="/assets/plugins/chart.js/Chart.min.js"></script>
 {{--        <script src="https://unpkg.com/filepond/dist/filepond.js"></script>--}}

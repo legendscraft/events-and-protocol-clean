@@ -34,17 +34,29 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
                             <div class="form-group">
+                                <label for="active">Campus Name</label>
+                                {{-- {{ dd($campuses)}} --}}
+                                <select class="form-control" id="status" wire:model="campus">
+                                    <option value="">Select Campus</option>
+                                    @foreach($campuses as $campus)
+                                        <option value="{{$campus->id}}">{{ $campus->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('campus') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div class="form-group">
                                 <label for="active">Venue Type</label>
                                 <select class="form-control" id="status" wire:model="venue_type">
                                     <option value="">Select Venue Type</option>
                                     @foreach($venueTypes as $venueType)
                                         <option value="{{$venueType->id}}">{{ $venueType->name }}</option>
                                     @endforeach
-                                    
+
                                 </select>
                                 @error('campus') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-                            
+
                             <div class="form-group">
                                 <label for="name">Name</label>
                                 <input type="text" class="form-control" id="name" placeholder="E.g STMB" wire:model="name">
@@ -67,11 +79,11 @@
                                         <option value="">Select Status</option>
                                         <option value="1">Active</option>
                                         <option value="0">Inactive</option>
-                                    </select>                            
+                                    </select>
                                     @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-                            
+
 
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Venue Area</button>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\VenueArea;
 
+use App\Models\Campus;
 use Livewire\Component;
 use App\Models\VenueArea;
 use App\Models\VenueType;
@@ -11,14 +12,17 @@ class Create extends Component
 {
     public $venue_type;
     public $venueTypes;
+    public $campus;
+    public $campuses;
     public $name;
     public $description;
-    public $active; 
+    public $active;
 
     public function submit()
     {
         $validatedData = $this->validate([
             'venue_type' => 'required',
+            'campus' => 'required',
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
             'active' => 'required',
@@ -42,6 +46,9 @@ class Create extends Component
     public function render()
     {
         $this->venueTypes = VenueType::where('active',1)->get();
+        $this->campuses = Campus::orderBy('name')->where('active',1)->get();
+        // $campuses = Campus::where('active',1)->get();
+        // dd($campuses);
         $VenueAreas = Create::getAllVenueAreas();
         return view('livewire.venue-area.create', compact('VenueAreas'));
     }

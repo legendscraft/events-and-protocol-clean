@@ -40,6 +40,7 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
+                        <th class="border-0">Event Category Name</th>
                         <th class="border-0">Event SubCategory Name</th>
                         <th class="border-0">Event SubCategory Description</th>
                         <th class="border-0">Date Created/Updated</th>
@@ -56,6 +57,11 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{++$count}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{$event_subcategory->event_category_name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">

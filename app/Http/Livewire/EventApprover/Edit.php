@@ -29,7 +29,7 @@ class Edit extends Component
         $this->department_id = $this->approver->department_id;
         $this->active = $this->approver->active;
     }
-    
+
 
     public function update()
     {
@@ -41,6 +41,8 @@ class Edit extends Component
             'department_id' => 'required',
             'active' => 'required',
         ]);
+        // dd($validatedData);
+
 
         $updateArray = [
             'approval_level_id' => $validatedData['approval_level_id'],
@@ -76,10 +78,12 @@ class Edit extends Component
         $this->departments = Department::all();
         $this->approval_levels = ApprovalLevel::all();
         $this->users = User::all();
+        $approversPerDepartment = Create::getApproversPerDepartment();
         return view('livewire.event-approver.edit', [
             'departments' => $this->departments,
             'approval_levels' => $this->approval_levels,
             'users' => $this->users,
+            'approversPerDepartment' => $approversPerDepartment,
         ]);
     }
 }

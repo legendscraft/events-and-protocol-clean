@@ -34,7 +34,7 @@
     </div>
 
     <div class="row" style="margin-left:10px;">
-        <div class="col-12 col-sm-12 col-xl-12 mb-4">
+        <div class="col-6 col-sm-12 col-xl-4 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -50,6 +50,7 @@
                                 @error('user_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
+
                             <div class="form-group mt-2">
                                 <label for="description">Approve Department</label>
                                 <select wire:model="department_id" class="form-control">
@@ -58,8 +59,8 @@
                                         <option value="{{ $department->id }}">{{ $department->dept_name }}</option>
                                     @endforeach
                                 </select>
-                                @error('department_id') <span class="text-danger">{{ $message }}</span> @enderror                                @error('description') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div> 
+                                @error('department_id') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
                            <div class="form-group mt-2">
                                 <label for="description">Approver Level</label>
                                 <select wire:model="approval_level_id" class="form-control">
@@ -67,7 +68,7 @@
                                     @foreach($approval_levels as $approval_level)
                                         <option value="{{ $approval_level->id }}">{{ $approval_level->level }}</option>
                                     @endforeach
-                                </select>                                
+                                </select>
                                 @error('approval_level_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
@@ -78,7 +79,7 @@
                                         <option value="0">Inactive</option>
                                 </select>
                                 @error('active') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>  
+                            </div>
 
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Event Approver</button>
@@ -88,9 +89,97 @@
                 </div>
             </div>
         </div>
-
+        <div class="col-12 col-sm-6 col-xl-7 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body">
+                    <div class="row d-block d-xl-flex align-items-center">
+                        <div class="chart-area" wire:ignore>
+                            <canvas id="EventApproversBreakdownChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     </div>
 </div>
 
+{{-- <script>
+
+    $(document).ready(function() {
+        $("#department_id").customselect();
+    });
+</script> --}}
+
+<script>
+    $(document).ready(function() {
+        // Javascript method's body can be found in assets/js/demos.js
+        demo.initDashboardPageCharts();
+    });
+</script>
+<script>
+    $(document).ready(function() {
+        var labels = [];
+        var data = [];
+        var backgroundColor = [];
+        var hoverBackgroundColor = [];
+
+        // Ensure approversPerDepartment is available and parsed correctly
+        const approvers = JSON.parse(`{!! $approversPerDepartment !!}`);
+
+        console.log(approvers); // Debugging: log the parsed data
+
+        approvers.forEach((approver, index) => {
+            labels.push(approver.department_name);
+            data.push(approver.total);
+
+            // Generate a random color for each slice of the pie
+            const randomColor = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, 0.7)`;
+            const randomHoverColor = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, 1)`;
+            backgroundColor.push(randomColor);
+            hoverBackgroundColor.push(randomHoverColor);
+        });
+
+        // Debugging: log labels and data arrays
+        console.log(labels);
+        console.log(data);
+
+        // Chart data and options
+        var chartData = {
+            labels: labels,
+            datasets: [{
+                data: data,
+                backgroundColor: backgroundColor,
+                hoverBackgroundColor: hoverBackgroundColor,
+            }]
+        };
+
+        var chartOptions = {
+            maintainAspectRatio: true,
+            responsive: true,
+            locale: 'en-US',
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(tooltipItem) {
+                            return `${tooltipItem.label}: ${tooltipItem.raw}`;
+                        }
+                    }
+                }
+            }
+        };
+
+        // Create the pie chart
+        var ctx = $('#EventApproversBreakdownChart').get(0).getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: chartData,
+            options: chartOptions
+        });
+    });
+</script>
 

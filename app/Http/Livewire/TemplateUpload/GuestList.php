@@ -2,37 +2,38 @@
 
 namespace App\Http\Livewire\TemplateUpload;
 
-use App\Models\Guest;
 use Livewire\Component;
+use App\Models\Guest;
+use App\Models\Event;
+use App\Exports\GuestsExport;
+use App\Models\EventGuest;
+use Maatwebsite\Excel\Facades\Excel;
 
 class GuestList extends Component
 {
     public $guests;
-
     public $filterYear;
-
 
     public function mount()
     {
-        $this->guests = Guest::all(); // Load all guests initially
+        $this->guests = EventGuest::with('event')->get();
     }
 
     public function filterByYear()
     {
         if ($this->filterYear) {
-            $this->guests = Guest::whereYear('created_at', $this->filterYear)->get();
+            $this->guests = EventGuest::whereYear('created_at', $this->filterYear)->with('event')->get();
         } else {
-            $this->guests = Guest::all(); // Show all guests if no year selected
+            $this->guests = EventGuest::with('event')->get(); 
         }
     }
 
-    public function getGuests() {
-        $guests = Guest::with('event')
-        ->get()
-            ->groupBy('event.title');
+    public function exportGuests($eventId)
+    {
+        return Excel::download(new GuestsExport($eventId), 'event_guests.xlsx');
+    }
 
-        return view('your-view', ['guests' => $guests]);
-    }    public function render()
+    public function render()
     {
         $years = Guest::selectRaw('YEAR(created_at) year')->distinct()->orderBy('year', 'desc')->pluck('year');
 

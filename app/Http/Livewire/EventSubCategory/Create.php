@@ -11,10 +11,12 @@ class Create extends Component
 {
     public $name;
     public $description;
+    public $event_category_id;
 
     public function submit()
     {
         $validatedData = $this->validate([
+            'event_category_id' =>'required',
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
         ]);
@@ -35,8 +37,9 @@ class Create extends Component
 
     public function render()
     {
+        $event_categories = EventCategory::orderBy('name')->get();
         $event_subcategories = Create::getAllEventSubCategories();
-        return view('livewire.event-sub-category.create', compact('event_subcategories'));
+        return view('livewire.event-sub-category.create', compact('event_subcategories','event_categories'));
     }
 
     public static function getAllEventSubCategories()

@@ -40,7 +40,7 @@
                                     @foreach($venueAreas as $venueArea)
                                         <option value="{{$venueArea->id}}">{{ $venueArea->name }}</option>
                                     @endforeach
-                                    
+
                                 </select>
                                 @error('campus') <span class="text-danger">{{ $message }}</span> @enderror
                             </div> --}}
@@ -49,31 +49,44 @@
                                 <input type="text" class="form-control" id="name" placeholder="E.g STMB" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
-                        
+
                             <div class="form-group">
                                 <label for="description">Venue Description</label>
                                 <input type="text" class="form-control" id="description" placeholder="E.g. Sir Thomas Moore Building" wire:model="description">
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div> <br>
-                            
+
                             <div class="form-group">
                                 <label for="Capacity">Venue Capacity</label>
                                 <input type="text" class="form-control" id="capacity" placeholder="500" wire:model="capacity">
                                 @error('capacity') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
-                            
+                            <div class="form-group">
+                                <label for="min_booking_hours">Minimum Booking Time (In Hours)</label>
+                                <input type="number" class="form-control" id="min_booking_hours" placeholder="E.g. 8 hours" wire:model="min_booking_hours">
+                                @error('min_booking_hours') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div><br>
+
                             <div class="form-group">
                                 <label for="requires_approval">Requires Approval?</label>
                                 <div class="form-check">
                                     <input type="checkbox" class="form-check-input" id="requires_approval" wire:model="requires_approval" checked>
                                     <label class="form-check-label" for="requires_approval">Yes</label>
                                 </div>
-                                @error('requires_approval') 
-                                    <span class="text-danger">{{ $message }}</span> 
+                                @error('requires_approval')
+                                    <span class="text-danger">{{ $message }}</span>
                                 @enderror
                             </div>
-                            
-                        
+                            <div class="form-group">
+                                <label for="requires_notification">Requires Notification?</label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="requires_notification" wire:model="requires_notification" checked>
+                                    <label class="form-check-label" for="requires_notification">Yes</label>
+                                </div>
+                                @error('requires_notification')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
                             <div class="form-group">
                                 <label for="venue_area_id">Select Venue Area</label>
                                 <select class="form-control" id="venue_area_id" wire:model="venue_area">
@@ -93,7 +106,7 @@
                                         <option value="">Select Status</option>
                                         <option value="1">Active</option>
                                         <option value="0">Inactive</option>
-                                    </select>                            
+                                    </select>
                                     @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>

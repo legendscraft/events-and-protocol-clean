@@ -48,6 +48,7 @@
                     <tr>
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Facilitator Name</th>
+                        <th class="border-0">Department Name</th>
                         <th class="border-0">Facilitator Description</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0">Active/Inactive</th>
@@ -73,7 +74,12 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitator->description}}</span></div>
+                                    <div><span class="h6">{{$facilitator->dept_name}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{ \Illuminate\Support\Str::limit($facilitator->description,15,'...')}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -103,7 +109,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-facilitator'))  
+                                        @if (Gate::allows('permission','edit-facilitator'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator', $facilitator->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
@@ -112,7 +118,7 @@
                                     </div>
                                 </div>
                             </td>
-                            
+
                         </tr>
                         <!-- End of Item -->
                     @endforeach

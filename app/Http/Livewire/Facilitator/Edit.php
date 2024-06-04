@@ -2,20 +2,26 @@
 
 namespace App\Http\Livewire\Facilitator;
 
-use App\Models\Facilitator;
-use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Application;
+use App\Models\User;
 use Livewire\Component;
+use App\Models\Department;
+use App\Models\Facilitator;
+use Illuminate\Contracts\View\View;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Foundation\Application;
 
 class Edit extends Component
 {
     public $facilitator;
     public $name;
+    public $department_id;
     public $description;
     public $active;
+    public $email;
+    public $requires_notification;
+    public $min_booking_hours;
+
 
     public function mount($id)
     {
@@ -27,6 +33,10 @@ class Edit extends Component
         $this->name = $this->facilitator->name;
         $this->description = $this->facilitator->description;
         $this->active = $this->facilitator->active;
+        $this->department_id = $this->facilitator->department_id;
+        $this->email = $this->facilitator->email;
+        $this->requires_notification = $this->facilitator->requires_notification;
+        $this->min_booking_hours = $this->facilitator->min_booking_hours;
     }
 
     public function update()
@@ -36,7 +46,11 @@ class Edit extends Component
 
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
-            'description' => 'max:255|nullable'
+            'description' => 'max:255|nullable',
+            'department_id' => 'required',
+            'requires_notification' => 'required',
+            'email' => 'required',
+            'min_booking_hours' => 'required'
         ]);
 
         if($this->active){
@@ -48,6 +62,10 @@ class Edit extends Component
         $updateArray = array(
             'name' => $validatedData['name'],
             'description' => $validatedData['description'],
+            'department_id' => $validatedData['department_id'],
+            'requires_notification' => $validatedData['requires_notification'],
+            'email' => $validatedData['email'],
+            'min_booking_hours' => $validatedData['min_booking_hours'],
             'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         );
@@ -73,6 +91,7 @@ class Edit extends Component
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
         $facilitators = Create::getAllfacilitators();
-        return view('livewire.facilitator.edit',compact('facilitators'));
+        $departments = Department::all()->where('active', '=' , 1 );
+        return view('livewire.facilitator.edit',compact('facilitators','departments'));
     }
 }

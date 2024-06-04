@@ -8,6 +8,7 @@ use App\Models\Approver;
 use App\Models\Department;
 use App\Models\ApprovalLevel;
 use Symfony\Component\Uid\Ulid;
+use Illuminate\Support\Facades\DB;
 
 class Create extends Component
 {
@@ -46,14 +47,29 @@ class Create extends Component
 
     public function render()
     {
+        $approversPerDepartment = self::getApproversPerDepartment();
         $this->departments = Department::all();
         $this->approval_levels = ApprovalLevel::all();
         $this->users = User::all();
+
         return view('livewire.event-approver.create', [
             'departments' => $this->departments,
             'approval_levels' => $this->approval_levels,
             'users' => $this->users,
+            'approversPerDepartment' => $approversPerDepartment,
         ]);
     }
-    
+
+    public static function getApproversPerDepartment()
+    {
+        $approvers = DB::table('approvers')
+                       ->join('departments', 'approvers.department_id', '=', 'departments.id')
+                       ->select('departments.dept_name as department_name', DB::raw('count(approvers.id) as total'))
+                       ->groupBy('departments.dept_name')
+                       ->get();
+
+        return json_encode($approvers);
+    }
+
+
 }

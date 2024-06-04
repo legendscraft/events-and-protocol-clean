@@ -128,7 +128,16 @@
                 </li>
                 @endif
                     <!--End Approver Section-->
+            @if (Gate::allows('permission','view-uploaded-template-list'))
+            <li class="nav-item {{ Request::segment(1) == 'guest-list-template-upload' ? 'active' : '' }}">
+                <a href="{{ route('guest-list-template-upload') }}" class="nav-link">
+                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                    <span class="sidebar-text">Event Guest Lists</span>
+                </a>
+            </li>
+            @endif
             </ul>
+
         </div>
     </span>
         </li>
@@ -527,14 +536,6 @@
                         <a href="{{route('template-upload')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Uploaded Template List</span>
-                        </a>
-                    </li>
-                  @endif
-                  @if (Gate::allows('permission','view-uploaded-template-list'))
-                    <li class="nav-item {{ Request::segment(1) == 'guest-list-template-upload' ? 'active' : '' }}">
-                        <a href="{{ route('guest-list-template-upload') }}" class="nav-link">
-                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                            <span class="sidebar-text">Uploaded Guest Lists</span>
                         </a>
                     </li>
                   @endif

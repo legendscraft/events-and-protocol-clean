@@ -38,7 +38,7 @@
     </div>
 
     <div class="row" style="margin-left:10px;">
-        <div class="col-12 col-sm-12 col-xl-12 mb-4">
+        <div class="col-6 col-sm-12 col-xl-4 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
@@ -63,8 +63,8 @@
                                         <option value="{{ $department->id }}">{{ $department->dept_name }}</option>
                                     @endforeach
                                 </select>
-                                @error('department_id') <span class="text-danger">{{ $message }}</span> @enderror                                @error('description') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div> 
+                                @error('department_id') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
                            <div class="form-group mt-2">
                                 <label for="description">Approver Level</label>
                                 <select wire:model="approval_level_id" class="form-control">
@@ -72,7 +72,7 @@
                                     @foreach($approval_levels as $approval_level)
                                         <option value="{{ $approval_level->id }}">{{ $approval_level->level }}</option>
                                     @endforeach
-                                </select>                                
+                                </select>
                                 @error('approval_level_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
@@ -83,7 +83,7 @@
                                         <option value="0">Inactive</option>
                                 </select>
                                 @error('active') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>  
+                            </div>
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Facilitator Item</button>--}}
                                 <button type="button" class="btn btn-danger" wire:click="update">Edit Event Approver</button>
@@ -94,90 +94,93 @@
             </div>
         </div>
 
-        {{-- <div class="col-12 col-sm-6 col-xl-7 mb-4">
+        <div class="col-12 col-sm-6 col-xl-7 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <div class="chart-area" wire:ignore>
-                            <canvas id="facilitators_itemBreakdownChart"></canvas>
+                            <canvas id="EventApproversBreakdownChart"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
-        </div> --}}
+        </div>
 
     </div>
 </div>
-
-{{--<script type="text/javascript">
-    window.$wireui.notify({
-        title: 'Profile saved!',
-        description: 'Your profile was successfully saved',
-        icon: 'success'
-    })
-</script>--}}
-
 {{-- <script>
+
     $(document).ready(function() {
-        // Javascript method's body can be found in assets/js/demos.js
+        $("#department_id").customselect();
+    });
+</script> --}}
+<script>
+    $(document).ready(function() {
         demo.initDashboardPageCharts();
     });
 </script>
 <script>
-    $(document).ready(function(){
-        initChartJs()
-    });
-    function initChartJs() {
+    $(document).ready(function() {
         var labels = [];
         var data = [];
         var backgroundColor = [];
-        var backgroundColorDeclaration = [
-            'rgba(255, 99, 132, 1)',
-            'rgba(54, 162, 235, 1)',
-            'rgba(255, 206, 86, 1)',
-            'rgba(75, 192, 192, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(255, 159, 64, 1)',
-            'rgba(255, 99, 132, 1)',
-            'rgba(54, 162, 235, 1)',
-            'rgba(255, 206, 86, 1)',
-            'rgba(75, 192, 192, 1)'
-        ];
-        const facilitatorItems = JSON.parse('<?php print_r($facilitatorItems);?>');
-        for (const [key, value] of Object.entries(facilitatorItems)) {
-            labels.push(key.split('_').join(' '));
-            data.push(value);
-            // backgroundColor.push('#00c0ef');
-            // The lines below select a random background color from the array
-            const random = Math.floor(Math.random() * backgroundColorDeclaration.length);
-            backgroundColor.push(backgroundColorDeclaration[random]);
-        }
-        //-------------
-        //- BAR CHART FOR FACILITATORS ITEM-
-        //-------------
-        // Get context with jQuery - using jQuery's .get() method.
-        var donutChartCanvas = $('#facilitators_itemBreakdownChart').get(0).getContext('2d')
-        var donutData = {
+        var hoverBackgroundColor = [];
+
+        const approvers = JSON.parse(`{!! $approversPerDepartment !!}`);
+
+        console.log(approvers);
+
+        approvers.forEach((approver, index) => {
+            labels.push(approver.department_name);
+            data.push(approver.total);
+
+            // Generate a random color for each slice of the pie
+            const randomColor = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, 0.7)`;
+            const randomHoverColor = `rgba(${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, ${Math.floor(Math.random() * 255)}, 1)`;
+            backgroundColor.push(randomColor);
+            hoverBackgroundColor.push(randomHoverColor);
+        });
+
+        // Debugging: log labels and data arrays
+        console.log(labels);
+        console.log(data);
+
+        // Chart data and options
+        var chartData = {
             labels: labels,
-            datasets: [
-                {
-                    label: 'Active vs Inactive Facilitators Item',
-                    data: data,
-                    backgroundColor : backgroundColor,
+            datasets: [{
+                data: data,
+                backgroundColor: backgroundColor,
+                hoverBackgroundColor: hoverBackgroundColor,
+            }]
+        };
+
+        var chartOptions = {
+            maintainAspectRatio: true,
+            responsive: true,
+            locale: 'en-US',
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(tooltipItem) {
+                            return `${tooltipItem.label}: ${tooltipItem.raw}`;
+                        }
+                    }
                 }
-            ]
-        }
-        var donutOptions = {
-            maintainAspectRatio : true,
-            responsive : true,
-            locale: 'en-US'
-        }
-        // Create pie, bar or donut chart
-        // You can switch between pie, bar and donut using the method below.
-        new Chart(donutChartCanvas, {
-            type: 'bar',
-            data: donutData,
-            options: donutOptions
-        })
-    }
-</script> --}}
+            }
+        };
+
+        // Create the pie chart
+        var ctx = $('#EventApproversBreakdownChart').get(0).getContext('2d');
+        new Chart(ctx, {
+            type: 'pie',
+            data: chartData,
+            options: chartOptions
+        });
+    });
+</script>
+

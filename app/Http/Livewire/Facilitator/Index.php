@@ -2,8 +2,8 @@
 
 namespace App\Http\Livewire\Facilitator;
 
-use App\Http\Livewire\Facilitator;
 use Livewire\Component;
+use App\Models\Facilitator;
 
 class Index extends Component
 {
@@ -23,6 +23,7 @@ class Index extends Component
 
     public static function getAllfacilitators()
     {
-        return \App\Models\Facilitator::all();
+        return Facilitator::leftJoin('departments', 'facilitators.department_id','departments.id')
+                ->get(['facilitators.*','departments.dept_name as dept_name']);
     }
 }
