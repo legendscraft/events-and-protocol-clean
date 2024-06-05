@@ -259,6 +259,12 @@
             <div class="col-lg-12 p-3" wire:ignore>
 
                 @foreach($approvalLevels as $approvalLevel)
+                    @php $approvalLevelNeededForThisLevel = 0; @endphp
+                    @foreach($approvalLevelsForThisDepartment as $approvalLevelForThisDepartment)
+                        @if($approvalLevelForThisDepartment->approval_level_id == $approvalLevel->id)
+                            @php $approvalLevelNeededForThisLevel = 1; @endphp
+                        @endif
+                    @endforeach
                     <div class="row mb-4 shadow-lg border-1 border-warning p-4">
                         <div class="col-md-12">
                             <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
@@ -324,47 +330,81 @@
                                             @endif
                                         @else
 
-                                            @php $canActionOwnEvent = 1; @endphp
+                                            @php $canActionOwnEvent = 0; $showNoActionFeedback = 0; @endphp
                                             @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
                                                 <!-- Check if the approver at this level is also the person who created the event request AND whether there is permission to approve own event requests -->
-                                                @if(($approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 0)
-                                                    @php $canActionOwnEvent = 0; @endphp
+                                                {{--@if(($approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 1)--}}
+                                                @if((auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 1)
+                                                    @php $canActionOwnEvent = 1; @endphp
+                                                <!-- If you didn't create this event request, but you are an approver at this level, you should be allowed to approve -->
+                                                {{--@elseif(($approverAtThisLevel->user_id != $eventRequesterID) && ($approverAtThisLevel->can_approve_own_requests == 1 || $approverAtThisLevel->can_approve_own_requests == 0))--}}
+                                                @elseif(auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id != $eventRequesterID)
+                                                    @php $canActionOwnEvent = 1; @endphp
                                                 @endif
+                                                <!-- Show 'No Actions' for someone who is not an approver -->
+                                                {{--@if(auth()->user()->id != $approverAtThisLevel->user_id)
+                                                    @php $showNoActionFeedback = 1; @endphp
+                                                @endif--}}
                                             @endforeach
 
-                                            @if($canActionOwnEvent == 0)
+
+                                            @if($canActionOwnEvent == 1)
                                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                                     @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
-                                                        @foreach($approvalLevelStatus['approval_levels'] as $approval_levels)
+                                                        @foreach($approvalLevelStatus['approval_levels'] as $approval_level_status)
                                                             {{--@if($approval_levels->is_green_light == 1)--}}
-                                                            @if($approval_levels['is_green_light'] == 1)
-                                                                <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_levels['id'] }}, {{$approval_levels['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
+                                                            @if($approval_level_status['is_green_light'] == 1)
+                                                                <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                     <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                                                                     {{--{{$approval_levels->status}}--}}
-                                                                    {{$approval_levels['status']}}
+                                                                    {{$approval_level_status['status']}}
                                                                 </button>
                                                                 {{--@elseif($approval_levels->is_green_light == 0)--}}
-                                                            @elseif($approval_levels['is_green_light'] == 0)
-                                                                <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_levels['id'] }}, {{$approval_levels['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
+                                                            @elseif($approval_level_status['is_green_light'] == 0)
+                                                                <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                     <i class="fa fa-thumbs-down" aria-hidden="true"></i>
                                                                     {{--{{$approval_levels->status}}--}}
-                                                                    {{$approval_levels['status']}}
+                                                                    {{$approval_level_status['status']}}
                                                                 </button>
                                                             @endif
                                                         @endforeach
                                                     @endif
                                                 @endforeach
                                             @else
+
+                                                {{--@if($showNoActionFeedback == 1)
+                                                    <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
+                                                        <h6 class="text-gray-500 text-center">
+                                                            <strong>
+                                                                No Actions.
+                                                            </strong>
+                                                        </h6>
+                                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                                    </div>
+                                                @else
+                                                    <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
+                                                        <h6 class="text-gray-500 text-center">
+                                                            <strong>
+                                                                You are NOT ALLOWED to action this event request at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
+                                                            </strong>
+                                                            <br><small class="text-gray-400">This is because you created this event request</small>
+                                                        </h6>
+                                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                                    </div>
+                                                @endif--}}
+
                                                 <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
                                                     <h6 class="text-gray-500 text-center">
                                                         <strong>
                                                             You are NOT ALLOWED to action this event request at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
                                                         </strong>
-                                                        <br><small class="text-gray-400">This is likely because you created this event request</small>
+                                                        <br><small class="text-gray-400">This is because you created this event request</small>
                                                     </h6>
                                                     <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
                                                 </div>
+
                                             @endif
+                                            {{--{{$approvalLevelNeededForThisLevel}}--}}
 
                                         @endif
 

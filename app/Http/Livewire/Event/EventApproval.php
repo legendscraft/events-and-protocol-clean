@@ -108,9 +108,10 @@ class EventApproval extends Component
         # Get the Event Department that Owns the Event
         $this->eventDepartment = Event::where(['ulid' => $ulid, 'active' => 1])->value('event_department');
 
-        $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('approval_level_id')->get();
+        $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
         /*foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
         }*/
+        # dd($this->approvalLevels );
         # dd($this->approvalLevelsForThisDepartment);
     }
 
