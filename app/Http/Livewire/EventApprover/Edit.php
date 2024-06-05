@@ -19,6 +19,7 @@ class Edit extends Component
     public $departments;
     public $department_id;
     public $active;
+    public $can_approve_own_requests;
 
 
     public function mount($id)
@@ -28,6 +29,7 @@ class Edit extends Component
         $this->user_id = $this->approver->user_id;
         $this->department_id = $this->approver->department_id;
         $this->active = $this->approver->active;
+        $this->can_approve_own_requests = $this->approver->can_approve_own_requests;
     }
 
 
@@ -39,6 +41,7 @@ class Edit extends Component
             'approval_level_id' => 'required',
             'user_id' => 'required',
             'department_id' => 'required',
+            'can_approve_own_requests' => 'required',
             'active' => 'required',
         ]);
         // dd($validatedData);
@@ -48,6 +51,7 @@ class Edit extends Component
             'approval_level_id' => $validatedData['approval_level_id'],
             'user_id' => $validatedData['user_id'],
             'department_id' => $validatedData['department_id'],
+            'can_approve_own_requests' => $validatedData['can_approve_own_requests'],
             'active' => $validatedData['active'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];

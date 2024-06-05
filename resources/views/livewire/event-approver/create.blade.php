@@ -72,6 +72,16 @@
                                 @error('approval_level_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
+                                <label for="can_approve_own_requests">Can Approve Own Event Requests?</label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="can_approve_own_requests" wire:model="can_approve_own_requests" checked>
+                                    <label class="form-check-label" for="can_approve_own_requests">Yes</label>
+                                </div>
+                                @error('can_approve_own_requests')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            <div class="form-group">
                                 <label for="active">Status</label>
                                 <select class="form-control" id="status" wire:model="active">
                                     <option value="">Select Status</option>

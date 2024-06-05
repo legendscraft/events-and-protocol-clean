@@ -19,6 +19,7 @@ class Create extends Component
     public $departments;
     public $department_id;
     public $event_type_id;
+    public $can_approve_own_requests;
     public $active;
     public function submit()
     {
@@ -26,6 +27,7 @@ class Create extends Component
             'approval_level_id' => 'required',
             'user_id' => 'required',
             'department_id' => 'required',
+            'can_approve_own_requests' => 'required',
             'active' => 'required',
         ]);
 
