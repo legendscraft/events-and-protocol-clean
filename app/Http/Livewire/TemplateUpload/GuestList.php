@@ -3,7 +3,6 @@
 namespace App\Http\Livewire\TemplateUpload;
 
 use Livewire\Component;
-use App\Models\Guest;
 use App\Models\Event;
 use App\Exports\GuestsExport;
 use App\Models\EventGuest;
@@ -11,20 +10,22 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class GuestList extends Component
 {
-    public $guests;
+    public $events;
     public $filterYear;
 
     public function mount()
     {
-        $this->guests = EventGuest::with('event')->get();
+        $this->events = Event::with('guests')->get();
     }
 
     public function filterByYear()
     {
         if ($this->filterYear) {
-            $this->guests = EventGuest::whereYear('created_at', $this->filterYear)->with('event')->get();
+            $this->events = Event::whereYear('created_at', $this->filterYear)
+                                 ->with('guests')
+                                 ->get();
         } else {
-            $this->guests = EventGuest::with('event')->get(); 
+            $this->events = Event::with('guests')->get();
         }
     }
 
@@ -35,7 +36,7 @@ class GuestList extends Component
 
     public function render()
     {
-        $years = Guest::selectRaw('YEAR(created_at) year')->distinct()->orderBy('year', 'desc')->pluck('year');
+        $years = Event::selectRaw('YEAR(created_at) year')->distinct()->orderBy('year', 'desc')->pluck('year');
 
         return view('livewire.template-upload.guest-list', compact('years'));
     }

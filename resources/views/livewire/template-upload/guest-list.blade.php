@@ -46,30 +46,22 @@
                                     <th class="border-0">Event Description</th>
                                     <th class="border-0">Start Date/Time</th>
                                     <th class="border-0">End Date/Time</th>
-                                    {{-- <th class="border-0">Email</th>
-                                    <th class="border-0">Is VIP</th>
-                                    <th class="border-0">ID/Passport No</th>
-                                    <th class="border-0">Created At</th> --}}
-                                    
                                     <th class="border-0">Export</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($guests as $guest)
+                                @foreach($events as $event)
                                     <tr>
                                         <td class="border-0">{{ $loop->iteration }}</td>
-                                        <td class="border-0">{{ $guest->event->title ?? 'Unknown Event' }}</td>
-                                        <td class="border-0">{{ \Illuminate\Support\Str::limit($guest->event->purpose,15,'...') }}</td>
-                                        <td class="border-0">{{ \Carbon\Carbon::parse($guest->event->start)->format('jS M Y H:i A') }}</td>
-                                        <td class="border-0">{{ \Carbon\Carbon::parse($guest->event->end)->format('jS M Y H:i A') }}</td>                                                                                {{-- <td class="border-0">{{ $guest->email }}</td>
-                                        <td class="border-0">{{ $guest->is_vip ? 'Yes' : 'No' }}</td>
-                                        <td class="border-0">{{ $guest->id_passport_no }}</td>
-                                        <td class="border-0">{{ $guest->created_at->format('jS M Y H:i') }}</td> --}}
+                                        <td class="border-0">{{ $event->title ?? 'Unknown Event' }}</td>
+                                        <td class="border-0">{{ \Illuminate\Support\Str::limit($event->purpose, 15, '...') }}</td>
+                                        <td class="border-0">{{ \Carbon\Carbon::parse($event->start)->format('jS M Y H:i A') }}</td>
+                                        <td class="border-0">{{ \Carbon\Carbon::parse($event->end)->format('jS M Y H:i A') }}</td>
 
-                                        @if($guest->event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security'))
-                                        <td class="border-0">
-                                                <button wire:click="exportGuests({{ $guest->event_id }})" class="btn btn-sm btn-success">Export Guest List</button>
-                                        </td>
+                                        @if($event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security'))
+                                            <td class="border-0">
+                                                <button wire:click="exportGuests({{ $event->id }})" class="btn btn-sm btn-success">Export Guest List</button>
+                                            </td>
                                         @endif
                                     </tr>
                                 @endforeach
