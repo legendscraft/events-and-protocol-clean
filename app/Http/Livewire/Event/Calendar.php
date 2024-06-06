@@ -21,9 +21,17 @@ class Calendar extends Component
      */
     public function addevent($event)
     {
-        $input['title'] = $event['title'];
-        $input['start'] = $event['start'];
-        Event::create($input);
+        // Check if an event with the same title and start date already exists
+        $existingEvent = Event::where('title', $event['title'])
+            ->where('start', $event['start'])
+            ->first();
+
+        // If no such event exists, create a new one
+        if (!$existingEvent) {
+            $input['title'] = $event['title'];
+            $input['start'] = $event['start'];
+            Event::create($input);
+        }
     }
 
     /**

@@ -320,7 +320,7 @@
                 <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                 Submit for Approval
             </button>--}}
-            <button wire:click="requestApprovalRequisition('{{$eventUlid}}')" class="btn btn-block btn-md btn-info shadow-lg">
+            <button id="submitForApprovalButton" wire:click="handleRequestAndNotify" class="btn btn-block btn-md btn-info shadow-lg">
                 <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                 Submit for Approval
             </button>
@@ -596,6 +596,40 @@
             }
         });
     }
+       // Approval Submission
+        document.getElementById('submitForApprovalButton').addEventListener('click', function(event) {
+        event.preventDefault(); // Prevent the default action
+
+        let timerInterval;
+        Swal.fire({
+        title: "Processing...",
+        html: "Please wait while we submit  your approval request.<br/><br/><div class='spinner-border m-3 text-primary' style='width: 3rem; height: 3rem; ' role='status'><span class='sr-only'>Loading...</span></div>",
+        timer: 20000,
+        timerProgressBar: true,
+        showConfirmButton: false, // Hide the OK button
+        allowOutsideClick: false, // Prevent the user from closing the dialog
+        didOpen: () => {
+        Swal.showLoading();
+        const timer = Swal.getPopup().querySelector("b");
+        timerInterval = setInterval(() => {
+        timer.textContent = `${Swal.getTimerLeft()}`;
+    }, 100);
+    },
+        willClose: () => {
+        clearInterval(timerInterval);
+    }
+    }).then((result) => {
+        if (result.dismiss === Swal.DismissReason.timer) {
+        // Trigger the Livewire action manually
+        Livewire.emit('triggerLivewire');
+    }
+    });
+    });
+
+        // Listen for custom event to trigger the Livewire method
+        Livewire.on('triggerLivewire', function() {
+    @this.call('requestForApprovers');
+    });
 
 </script>
 

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->ulid('ulid')->unique();
             $table->string('level');
+            $table->string('slug')->unique()->nullable();
             $table->boolean('active')->default(true);
             $table->unsignedBigInteger('position');
             $table->boolean('can_upload_files')->default(true);

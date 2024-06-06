@@ -2,11 +2,13 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Jobs\ApproverEmailNotification;
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\Approver;
 use App\Models\Event;
 use App\Models\UserDepartment;
+use App\Traits\NotificationForApprovals;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +16,7 @@ use App\Models\ApprovalLevelStatus;
 
 class EventApproval extends Component
 {
+    use NotificationForApprovals;
     public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelsForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
 
     protected $listeners = ['refresh' => '$refresh'] ;
@@ -136,7 +139,7 @@ class EventApproval extends Component
     }
 
     public static function getApprovalWorkflowForThisLevel($requestUlid, $approvalLevel){
-        # Check for this event request, and at this level, there exists a record in teh workflow
+        # Check for this event request, and at this level, there exists a record in the workflow
         if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approval_level_id' => $approvalLevel])->exists()){
             # Find the action taken and the person 'responsible'
             $actionByAtThisLevel = ApprovalWorkflow::where(['approval_workflows.request_ulid' => $requestUlid, 'approval_workflows.approval_level_id' => $approvalLevel])
@@ -163,6 +166,8 @@ class EventApproval extends Component
         if($approval_level_status_type == 1){
             $approved = 1;
         }
+
+        dispatch(new ApproverEmailNotification($ulid, $approval_level_id))->onQueue('emails');
 
         // Create a new record in the approval_workflows table
         ApprovalWorkflow::create([
@@ -242,45 +247,45 @@ class EventApproval extends Component
         $workflows = ApprovalWorkflow::where('request_ulid', $this->eventUlid)->get();
 
         if ($workflows->count() > 0) {
-          foreach ($workflows as $workflow) {
-            if ($workflow->approval_level_id === 1) {
-                if ($workflow->approved) {
-                    $hodApprovalStatus = 1;
-                } else {
-                    $hodApprovalStatus = 0;
+            foreach ($workflows as $workflow) {
+                if ($workflow->approval_level_id === 1) {
+                    if ($workflow->approved) {
+                        $hodApprovalStatus = 1;
+                    } else {
+                        $hodApprovalStatus = 0;
+                    }
+                } elseif ($workflow->approval_level_id === 2) {
+                    if ($workflow->approved) {
+                        $showProtocol = 1;
+                    } else {
+                        $showProtocol = 0;
+                    }
+                } elseif ($workflow->approval_level_id === 3) {
+                    if ($workflow->approved) {
+                        $Finance = 1;
+                    } else {
+                        $Finance = 0;
+                    }
+                } elseif ($workflow->approval_level_id === 4) {
+                    if ($workflow->approved) {
+                        $Admin = 1;
+                    } else {
+                        $Admin = 0;
+                    }
+                } elseif ($workflow->approval_level_id === 5) {
+                    if ($workflow->approved) {
+                        $Facilitator = 1;
+                    } else {
+                        $Facilitator = 0;
+                    }
+                } elseif ($workflow->approval_level_id === 6) {
+                    if ($workflow->approved) {
+                        $Requester = 1;
+                    } else {
+                        $Requester = 0;
+                    }
                 }
-            } elseif ($workflow->approval_level_id === 2) {
-                if ($workflow->approved) {
-                    $showProtocol = 1;
-                } else {
-                    $showProtocol = 0;
-                }
-            } elseif ($workflow->approval_level_id === 3) {
-                if ($workflow->approved) {
-                    $Finance = 1;
-                } else {
-                    $Finance = 0;
-                }
-            } elseif ($workflow->approval_level_id === 4) {
-                if ($workflow->approved) {
-                    $Admin = 1;
-                } else {
-                    $Admin = 0;
-                }
-            } elseif ($workflow->approval_level_id === 5) {
-                if ($workflow->approved) {
-                    $Facilitator = 1;
-                } else {
-                    $Facilitator = 0;
-                }
-          } elseif ($workflow->approval_level_id === 6) {
-              if ($workflow->approved) {
-                  $Requester = 1;
-              } else {
-                  $Requester = 0;
-              }
-          }
-          }
+            }
         }
 
 //        dd($hodApprovalStatus, $showProtocol,$Finance, $Admin, $Facilitator, $Requester);
@@ -297,3 +302,4 @@ class EventApproval extends Component
     }
 
 }
+

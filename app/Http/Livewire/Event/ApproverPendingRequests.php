@@ -15,12 +15,15 @@ class ApproverPendingRequests extends Component
             ->join('role_user', 'role_user.user_id', '=', 'users.id')
             ->join('roles', 'roles.id', '=', 'role_user.role_id')
             ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
-            // Get only approved events
+            // Get only unapproved events
             ->where('approved', 0)
-            ->where('roles.name', 'hod')
+            // Exclude the BasicUser role
+            ->whereNotIn('roles.name', ['BasicUser'])
+            // Filter by the user's ID
             ->where('events.user_id',  $userId)
             ->get();
     }
+
     public function render()
     {
         $userId = auth()->id();

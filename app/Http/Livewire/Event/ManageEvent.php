@@ -2,19 +2,24 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Jobs\CreatorEmailNotifications;
 use App\Mail\ApprovalNotifications;
+use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\Department;
 use App\Models\Event;
 use App\Models\FacilitatorItem;
 use App\Models\Guest;
-
 // use http\Env\Request;
 use App\Models\User;
+use App\Models\Venue;
+use App\Traits\NotificationForApprovals;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Response;
 use Livewire\Component;
@@ -31,6 +36,7 @@ class ManageEvent extends Component
 {
 
     use WithFileUploads;
+    use NotificationForApprovals;
 
     public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals, $eventVenueCharges, $eventTypeAndVenue;
     public $selectedFacilitatorItems = [];
@@ -117,7 +123,7 @@ class ManageEvent extends Component
                 'facilitator_item_charges.event_type_id as event_type_charged',
             ))->get();
 
-            $this->eventItemTotals = Event::where('events.ulid', $ulid)
+        $this->eventItemTotals = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
             // ->join('events', 'events.id', '=', 'event_items.event_id')
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
@@ -460,63 +466,83 @@ class ManageEvent extends Component
         session()->put('file', $this->file);
 
     }
+    public function handleRequestAndNotify()
+    {
+        $ulid = $this->eventUlid;
 
+        // Call requestApprovalRequisition method
+        $this->requestApprovalRequisition($ulid);
+
+        // Call requestForApprovers method
+        $this->requestForApprovers();
+    }
     public function requestForApprovers()
     {
         // Find Event
-           $event = Event::find($this->eventId);
+        $event = Event::find($this->eventId);
 
-           // Prepare Email Data
-           $data  = [
-               'event_name' => $event->title,
-               'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
-           ];
+        if (!$event) {
+            Log::error("Event not found with ID: $this->eventId");
+            return redirect()->back()->with('error', 'Event not found.');
+        }
 
-         // Get the department
-           $department = Department::query()->where('id', $event->event_department)->first();
+        Log::info("Requesting approvers for event: $event->title");
 
-              // Get the department Approver
-          $users = User::query()->whereHas('departments', fn($query) => $query->where('id', $department->id))->whereHas('roles', fn($query) => $query->where('id', 4))->get();
-          if (!$users->isEmpty()) {
-              Mail::to($users)->send(new ApprovalNotifications($data));
 
-              session()->flash('alert-class', 'alert-success');
-              session()->flash('message', 'Request for approval has been sent to the HOD.');
-          }
+        $data = [
+            'event_name' => $event->title,
+            'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
+            'url' => route('event-approval', ['ulid' => $event->ulid]),
+            'event_details' => [
+                'title' => $event->title,
+                'start' => Carbon::parse($event->start)->format('l, F j, Y g:i A'),
+                'end' => Carbon::parse($event->end)->format('l, F j, Y g:i A'),
+                'purpose' => $event->purpose,
+                'no_of_attendees' => $event->no_of_attendees,
+                'vip_present' => $event->vip_present,
+                'venue_name' => Venue::find($event->venue)->name,
+            ],
+        ];
 
-            return redirect()->route('event-approval', ['ulid' => $event->ulid]);
+        // Send email to the event creator
+        $creator = User::find($event->user_id);
+        dispatch(new CreatorEmailNotifications($event, $creator, $data))->onQueue('emails');
+        Log::info("Sent approval notification to event creator: {$creator->email}");
+
+        return redirect()->route('event-approval', ['ulid' => $event->ulid]);
     }
 
-    public function requestApprovalRequisition($ulid){
-
+    public function requestApprovalRequisition($ulid)
+    {
         //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         $canBeSubmitted = 0;
 
-        # Check if the event request does not exist at all in the approval workflow
-        if(!ApprovalWorkflow::where('request_ulid', $ulid)->exists()){
+        // Check if the event request does not exist at all in the approval workflow
+        if (!ApprovalWorkflow::where('request_ulid', $ulid)->exists()) {
             $canBeSubmitted = 1;
         }
 
-        # Check if the event request has been declined/rejected (at any level) and also didn't get fully approved across all levels, and accepted by the requester
-        if(ApprovalWorkflow::where(['request_ulid' => $ulid, 'approved' => 0])->exists() && Event::where(['ulid' => $ulid, 'approved' => 0])->exists()){
+        // Check if the event request has been declined/rejected (at any level) and also didn't get fully approved across all levels, and accepted by the requester
+        if (ApprovalWorkflow::where(['request_ulid' => $ulid, 'approved' => 0])->exists() && Event::where(['ulid' => $ulid, 'approved' => 0])->exists()) {
             $canBeSubmitted = 1;
         }
 
-        if($canBeSubmitted){
-            // dd('The request is either new or declined - allow new submissions');
-            $approvalRequisition = array(
+        if ($canBeSubmitted) {
+            // Allow new submissions
+            $approvalRequisition = [
                 'request_ulid' => $ulid,
                 'requested_by' => auth()->user()->id,
-                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
-                'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
-            );
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now()
+            ];
             DB::table('event_request_approval_requisitions')->insert($approvalRequisition);
             return redirect()->route('event-approval', ['ulid' => $ulid]);
         } else {
-            dd('This request was already submitted for approval');
+            Log::warning('This request was already submitted for approval');
+            return redirect()->back()->with('warning', 'This request was already submitted for approval');
         }
-
     }
+
 }

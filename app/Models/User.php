@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\VenueApproval;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Notifications\Notifiable;
 use Zizaco\Entrust\Traits\EntrustUserTrait;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
@@ -62,6 +63,22 @@ class User extends Authenticatable
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'role_user');
+    }
+
+    public function approver(): HasMany
+    {
+        return $this->hasMany(Approver::class);
+    }
+    public function events(): HasMany
+    {
+        return $this->hasMany(Event::class);
+    }
+
+    public function approvalLevel(): BelongsToMany
+    {
+        return $this->belongsToMany(ApprovalLevel::class, 'approvers',  'user_id', 'approval_level_id')
+            ->withPivot('active', 'department_id')
+            ->withTimestamps();
     }
 
 }

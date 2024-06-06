@@ -698,26 +698,65 @@
       </li>
         <!-- End Roles & Permissions Section -->
 
+     @php
+        use Illuminate\Support\Facades\DB;
+        use Illuminate\Support\Facades\Auth;
 
-        <li class="nav-item">
-        <a href="#" target="_blank" class="nav-link d-flex justify-content-between">
-          <span>
-            <span class="sidebar-icon"><svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
-                </path>
-              </svg></span>
+        // Get the current user's ID and role ID
+        $userId = Auth::id();
+        $roleId = DB::table('role_user')->where('user_id', $userId)->value('role_id');
+
+        // Get the role name
+        $roleName = DB::table('roles')->where('id', $roleId)->value('name');
+
+        // Get the approval level associated with the user's role
+        $approvalLevelId = DB::table('approval_levels')->where('level', function($query) use ($roleId) {
+            $query->select('display_name')->from('roles')->where('id', $roleId);
+        })->value('id');
+
+        // Get the count of events where the user's approval is pending
+        $pendingTasksCount = DB::table('events')
+            ->where('approved', 0) // Event is not fully approved
+            ->where(function($query) use ($approvalLevelId) {
+                $query->whereNotIn('ulid', function($subquery) use ($approvalLevelId) {
+                    $subquery->select('request_ulid')
+                        ->from('approval_workflows')
+                        ->where('approval_level_id', $approvalLevelId)
+                        ->where('approved', 1);
+                });
+            })
+            ->count();
+
+        // Determine the route based on the role
+        $route = ($roleName == 'BasicUser') ? 'requester-pending-requests' : 'approver-pending-requests';
+
+        // Basic user needs access to approver-pending-requests if they are the last to approve
+        if ($roleName == 'BasicUser') {
+            // Check if the user is the last approver
+            $lastApprovalLevelId = DB::table('approval_levels')->orderBy('id', 'desc')->value('id');
+            if ($approvalLevelId == $lastApprovalLevelId) {
+                $route = 'approver-pending-requests';
+            }
+        }
+     @endphp
+
+     <li class="nav-item">
+         <a href="{{ route($route) }}" class="nav-link d-flex justify-content-between">
+        <span>
+            <span class="sidebar-icon">
+                <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 012 2v2a2 2 01-2 2h-2a2 2 01-2-2v-2z"></path>
+                </svg>
+            </span>
             <span class="sidebar-text">Approval Tasks</span>
-          </span>
-          <span>
-            <span class="badge badge-sm bg-secondary ms-1">3</span>
-          </span>
-        </a>
-      </li>
+        </span>
+             <span>
+            <span class="badge badge-sm bg-secondary ms-1">{{ $pendingTasksCount }}</span>
+        </span>
+         </a>
+     </li>
 
-
-      <li role="separator" class="dropdown-divider mt-4 mb-3 border-gray-700"></li>
+        <li role="separator" class="dropdown-divider mt-4 mb-3 border-gray-700"></li>
       <li class="nav-item">
         <a href="#" target="_blank" class="nav-link d-flex align-items-center">
           <span class="sidebar-icon me-2">
@@ -735,7 +774,21 @@
   </div>
 </nav>
 
+<script>
+    function updatePendingTasksCount() {
+        fetch('/pending-tasks-count')
+            .then(response => response.json())
+            .then(data => {
+                document.querySelector('.badge-sm.bg-secondary.ms-1').textContent = data.count;
+            })
+            .catch(error => console.error('Error fetching pending tasks count:', error));
+    }
 
+    // Call the function periodically
+    setInterval(updatePendingTasksCount, 60000);
 
+    // Call it once on page load
+    updatePendingTasksCount();
+</script>
 
 

@@ -21,6 +21,7 @@ class ApprovalWorkflow extends Model
         'action_by',
         'description',
         'approved',
+        'action_by',
     ];
 
     public function approvalLevelStatus(): HasMany

@@ -24,7 +24,7 @@ class EventRequestersDepartmentsTableSeeder extends Seeder
         $departments = Department::pluck('id')->toArray();
 
         // Number of records
-        $numberOfRecords = 10;
+        $numberOfRecords = 4;
 
         // Seed the  table
         for ($i = 0; $i < $numberOfRecords; $i++) {
