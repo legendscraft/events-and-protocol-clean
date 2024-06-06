@@ -60,7 +60,7 @@ trait NotificationForApprovals
     {
         $users = User::query()
             ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department)->where('active', 1))
-            ->whereHas('departments', fn(Builder $query) => $query->where('id', $event->event_department))
+//            ->whereHas('departments', fn(Builder $query) => $query->where('id', $event->event_department))
             ->get();
 
         foreach ($users as $user) {

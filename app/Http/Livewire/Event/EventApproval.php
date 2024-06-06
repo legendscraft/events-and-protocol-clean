@@ -167,8 +167,6 @@ class EventApproval extends Component
             $approved = 1;
         }
 
-        dispatch(new ApproverEmailNotification($ulid, $approval_level_id))->onQueue('emails');
-
         // Create a new record in the approval_workflows table
         ApprovalWorkflow::create([
             'ulid' => uniqid(), // Generate a unique id

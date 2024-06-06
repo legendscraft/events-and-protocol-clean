@@ -554,7 +554,6 @@ public function storeFacilitatorItems($itemId)
 
         // Send email to the event creator
         $creator = User::find($event->user_id);
-        dispatch(new CreatorEmailNotifications($event, $creator, $data))->onQueue('emails');
         Log::info("Sent approval notification to event creator: {$creator->email}");
 
         return redirect()->route('event-approval', ['ulid' => $event->ulid]);

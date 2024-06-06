@@ -29,6 +29,7 @@ return new class extends Migration
             $table->boolean('approved')->default(false);
             $table->boolean('has_registration_fees')->default(false);
             $table->boolean('active')->default(true);
+            $table->boolean('is_email_sent')->default(false);
             $table->timestamps();
 
             // Foreign key constraints
