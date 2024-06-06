@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('type')->nullable();
             $table->string('file_path')->nullable();
             $table->string('comment')->nullable();
+            $table->boolean('via_fileupload')->default(false);
             $table->timestamps();
             $table->foreign('event_id')->references('id')->on('events');
         });

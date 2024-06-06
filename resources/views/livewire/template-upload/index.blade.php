@@ -45,7 +45,7 @@
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0">Created/Updated By</th>
                         <th class="border-0">Active/Inactive</th>
-                        <th class="border-0 ">Download</th>
+                        {{-- <th class="border-0 ">Download</th> --}}
                         <th class="border-0 rounded-end">Actions</th>
 
                     </tr>
@@ -123,7 +123,7 @@
 {{--                                @endif--}}
 {{--                            </td>--}}
 
-                                                        <td class="border-0">
+                                                        {{-- <td class="border-0">
                                                             @if($template_upload->file_path)
                                                                 <a class="btn btn-link text-dark" onclick="downloadWithNotification('{{ route('download-template', $template_upload->id) }}')">
                                                                     <i class="fa fa-download" aria-hidden="true"></i>
@@ -132,7 +132,7 @@
                                                             @else
                                                                 <span class="text-warning">File Not Available</span>
                                                             @endif
-                                                        </td>
+                                                        </td> --}}
 
                             <td class="border-0">
                                 <div class="btn-group">
@@ -147,7 +147,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-template-upload'))  
+                                        @if (Gate::allows('permission','edit-template-upload'))
                                         <a class="dropdown-item d-flex align-items-cente    r text-info" href="{{route('edit-template-upload', $template_upload->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit

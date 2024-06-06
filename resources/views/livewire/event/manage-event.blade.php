@@ -127,11 +127,21 @@
                             <div class="mb-3">
                                 <label for="file">Upload Document *</label>
                                 <div>
-                                    <span id="fileName" class="text-gray-700"></span>
-                                    <button id="rm-btn" style="display: none;" type="button" class="btn btn-link" wire:click="clearFile">Remove</button>
+                                    @if($fileName)
+                                    @if(is_array($fileName))
+                                        @foreach($fileName as $name)
+                                            <span id="fileName" class="text-gray-700">{{ $name }}</span>
+                                            <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
+                                        @endforeach
+                                    @else
+                                        <span id="fileName" class="text-gray-700">{{ $fileName }}</span>
+                                        <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
+                                    @endif
+                                @else
+                                    <input type="file" class="form-control" id="file" wire:model="file">
+                                @endif
                                 </div>
-                                <input type="file" class="form-control" id="file"  wire:model="file" @if($file ) style="display: none;" @endif>
-                                @error('file') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('filePath') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                         </div>
                         <div class="col-md-4 m-1 p-1">
@@ -333,6 +343,46 @@
     </div>
 
 </div>
+
+<script>
+    Livewire.on('refreshComponent', () => {
+        window.location.reload();
+    });
+</script>
+
+<script>
+    function confirmFileRemoval() {
+        Swal.fire({
+            title: 'Are you sure you would like to delete this?',
+            text: "This action will also delete the associated records! ",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: "No, cancel!",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Trigger the Livewire method to clear the file and delete guests
+                @this.call('confirmClearFile');
+                Swal.fire({
+                    title: 'Deleted!',
+                    text: 'Delete Operation was Successful.',
+                    icon: 'success'
+                }).then(() => {
+                    window.location.reload();
+                });
+            } else if (result.isDismissed) {
+                Swal.fire({
+                    title: 'Cancelled',
+                    text: 'Delete Operation was Cancelled',
+                    icon: 'error'
+                });
+            }
+        });
+    }
+</script>
+
 
 <script>
     $(document).ready(function() {

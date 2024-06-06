@@ -15,17 +15,18 @@ class GuestList extends Component
 
     public function mount()
     {
-        $this->events = Event::with('guests')->get();
+        $this->events = Event::has('guests')->with('guests')->get();
     }
 
     public function filterByYear()
     {
         if ($this->filterYear) {
             $this->events = Event::whereYear('created_at', $this->filterYear)
+                                 ->has('guests')
                                  ->with('guests')
                                  ->get();
         } else {
-            $this->events = Event::with('guests')->get();
+            $this->events = Event::has('guests')->with('guests')->get();
         }
     }
 

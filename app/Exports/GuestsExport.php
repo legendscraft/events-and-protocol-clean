@@ -19,20 +19,24 @@ class GuestsExport implements FromCollection, WithHeadings, WithColumnWidths
 
     public function collection()
     {
-        return EventGuest::where('event_id', $this->eventId)->get(['id', 'first_name', 'last_name', 'phone', 'email', 'is_vip' ,'id_passport_no', 'created_at']);
+        return EventGuest::where('event_id', $this->eventId)->get([
+            'last_name', 'first_name', 'phone', 'email', 'is_vip', 'id_passport_no', 'via_fileupload'
+        ])->map(function ($guest) {
+            $guest->via_fileupload = $guest->via_fileupload == 1 ? 'Yes' : 'No';
+            return $guest;
+        });
     }
 
     public function headings(): array
     {
         return [
-            'ID',
-            'First Name',
             'Last Name',
-            'Phone Number',
+            'First Name',
+            'Phone',
             'Email',
             'Is VIP',
             'ID/Passport No',
-            'Created At',
+            'Via FileUpload'
         ];
     }
 
@@ -42,11 +46,10 @@ class GuestsExport implements FromCollection, WithHeadings, WithColumnWidths
             'A' => 10,
             'B' => 20,
             'C' => 20,
-            'D' => 20,
-            'E' => 30,
-            'F' => 10,
+            'D' => 30,
+            'E' => 10,
+            'F' => 20,
             'G' => 20,
-            'H' => 30,
         ];
     }
 }

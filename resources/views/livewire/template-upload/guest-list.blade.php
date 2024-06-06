@@ -32,7 +32,7 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px">Guests</h1>
+                <h1 class="h4" style="margin-left: 15px">Event Guests</h1>
                 <p class="mb-0" style="margin-left: 15px">View Guests for events</p>
             </div>
             <div class="card border-0 shadow w-100" style="margin-left: 15px;">
@@ -51,19 +51,21 @@
                             </thead>
                             <tbody>
                                 @foreach($events as $event)
-                                    <tr>
-                                        <td class="border-0">{{ $loop->iteration }}</td>
-                                        <td class="border-0">{{ $event->title ?? 'Unknown Event' }}</td>
-                                        <td class="border-0">{{ \Illuminate\Support\Str::limit($event->purpose, 15, '...') }}</td>
-                                        <td class="border-0">{{ \Carbon\Carbon::parse($event->start)->format('jS M Y H:i A') }}</td>
-                                        <td class="border-0">{{ \Carbon\Carbon::parse($event->end)->format('jS M Y H:i A') }}</td>
+                                    @if($event->guests->isNotEmpty())
+                                        <tr>
+                                            <td class="border-0">{{ $loop->iteration }}</td>
+                                            <td class="border-0">{{ $event->title ?? 'Unknown Event' }}</td>
+                                            <td class="border-0">{{ \Illuminate\Support\Str::limit($event->purpose, 15, '...') }}</td>
+                                            <td class="border-0">{{ \Carbon\Carbon::parse($event->start)->format('jS M Y H:i A') }}</td>
+                                            <td class="border-0">{{ \Carbon\Carbon::parse($event->end)->format('jS M Y H:i A') }}</td>
 
-                                        @if($event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security'))
-                                            <td class="border-0">
-                                                <button wire:click="exportGuests({{ $event->id }})" class="btn btn-sm btn-success">Export Guest List</button>
-                                            </td>
-                                        @endif
-                                    </tr>
+                                            @if($event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security'))
+                                                <td class="border-0">
+                                                    <button wire:click="exportGuests({{ $event->id }})" class="btn btn-sm btn-success">Export Guest List</button>
+                                                </td>
+                                            @endif
+                                        </tr>
+                                    @endif
                                 @endforeach
                             </tbody>
                         </table>
@@ -73,3 +75,9 @@
         </div>
     </div>
 </div>
+<script>
+    $("#guests").DataTable({
+        "responsive": true, "lengthChange": false, "autoWidth": false,
+        "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+    }).buttons().container().appendTo('#guests_wrapper .col-md-6:eq(0)');
+</script>

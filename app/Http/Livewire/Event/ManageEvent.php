@@ -2,34 +2,38 @@
 
 namespace App\Http\Livewire\Event;
 
-use App\Jobs\CreatorEmailNotifications;
-use App\Mail\ApprovalNotifications;
-use App\Models\ApprovalLevel;
-use App\Models\ApprovalWorkflow;
-use App\Models\Department;
-use App\Models\Event;
-use App\Models\FacilitatorItem;
-use App\Models\Guest;
-// use http\Env\Request;
-use App\Models\User;
-use App\Models\Venue;
-use App\Traits\NotificationForApprovals;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder;
+use App\Models\User;
+use App\Models\Event;
+use App\Models\Guest;
+use App\Models\Venue;
+use Ramsey\Uuid\Uuid;
+use Livewire\Component;
+use App\Models\Department;
+// use http\Env\Request;
+use App\Models\EventGuest;
+use App\Models\FileUpload;
+use App\Models\Facilitator;
 use Illuminate\Http\Request;
+use App\Models\ApprovalLevel;
+use Livewire\WithFileUploads;
+use App\Models\FacilitatorItem;
+use Symfony\Component\Uid\Ulid;
+use App\Models\ApprovalWorkflow;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
+use App\Mail\ApprovalNotifications;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Response;
-use Livewire\Component;
-use App\Models\Facilitator;
-use Illuminate\Support\Facades\DB;
-use App\Models\TemporaryEventFacilitatorItem;
 use Maatwebsite\Excel\Facades\Excel;
-use Livewire\WithFileUploads;
-use Ramsey\Uuid\Uuid;
-use Symfony\Component\Uid\Ulid;
+use App\Jobs\CreatorEmailNotifications;
+use App\Traits\NotificationForApprovals;
+use Illuminate\Support\Facades\Response;
+use Illuminate\Database\Eloquent\Builder;
+use App\Models\TemporaryEventFacilitatorItem;
 
 
 class ManageEvent extends Component
@@ -38,7 +42,7 @@ class ManageEvent extends Component
     use WithFileUploads;
     use NotificationForApprovals;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $filePath, $eventItemTotals, $eventVenueCharges, $eventTypeAndVenue;
+    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $fileName ,$filePath,$fileUpload, $eventItemTotals, $eventVenueCharges, $eventTypeAndVenue;
     public $selectedFacilitatorItems = [];
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -51,7 +55,23 @@ class ManageEvent extends Component
         if (is_null($this->eventId)) {
             return redirect()->to('/dashboard');
         }
-        /*$this->event = Event::find($this->eventId);*/
+    // Retrieve the file uploads for the current event
+    $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
+
+    // Initialize an empty array to store filenames
+    $fileNames = [];
+    $comments = [];
+
+    // Retrieve filenames and comments from file uploads
+    foreach ($fileUploads as $fileUpload) {
+        $fileNames[] = basename($fileUpload->file_path);
+        $comments[] = $fileUpload->comment;
+    }
+
+    // Set the fileName and comment properties
+    $this->fileName = $fileNames;
+    $this->comment = implode(', ', $comments);
+
         $this->eventDetails = Event::where('events.ulid', $ulid)
             ->join('departments', 'departments.id', '=', 'events.event_department')
             ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
@@ -169,8 +189,8 @@ class ManageEvent extends Component
 
         # dd($this->selectedFacilitatorItems);
 
-        $this->file = session()->get('file');
-        $this->comment = session()->get('comment', '');
+        // $this->file = session()->get('file');
+        // $this->comment = session()->get('comment', '');
     }
 
     public function addFacilitatorItemToCart(Request $request)
@@ -268,19 +288,8 @@ class ManageEvent extends Component
 //
 //    }
 
-    public function updatedFile($value)
-    {
-        if ($value) {
-            // Store the file path in the session
-            $this->filePath = $this->file->store('guestList', 'public');
-            session()->put('filePath', $this->filePath);
 
-            // Dispatch a browser event to update UI if needed
-            $this->dispatchBrowserEvent('hide-input', ['fileName' => $this->file->getClientOriginalName()]);
-        }
-    }
-
-    public function storeFacilitatorItems($itemId)
+public function storeFacilitatorItems($itemId)
     {
         $validatedData = $this->validate([
             "requestedUnits.$itemId" => 'required|numeric|min:0',
@@ -356,32 +365,90 @@ class ManageEvent extends Component
 
     }
 
-    public function clearFile()
+    // public function updatedFile($value)
+    // {
+    //     if ($value) {
+    //         // Store the file path in the session
+    //         $this->filePath = $this->file->store('guestList', 'public');
+    //         session()->put('filePath', $this->filePath);
+
+    //         // Dispatch a browser event to update UI if needed
+    //         $this->dispatchBrowserEvent('hide-input', ['fileName' => $this->file->getClientOriginalName()]);
+    //     }
+    // }
+    public function updatedFile()
     {
+        // Set the fileName property when the file is updated
+        if ($this->file instanceof UploadedFile) {
+            $this->fileName = $this->file->getClientOriginalName();
+        }
+    }
+
+    public function confirmClearFile()
+    {
+        // Clear the file and reset the properties
         $this->file = null;
+        $this->fileName = null;
+        $this->filePath = null;
+
+        // Delete associated records in the event_guests table for the particular event
+        EventGuest::where('event_id', $this->eventId)->delete();
+        FileUpload::where('event_id', $this->eventId)->delete();
+
+        // Forget the session variables
+        session()->forget('fileName');
+
+        // Dispatch browser event and refresh the component
         $this->dispatchBrowserEvent('clear-file');
-        $this->emitSelf('refresh');
+        // $this->emitSelf('refresh');
         $this->reset('file');
     }
 
+
     public function uploadDocument()
     {
+        // Check if a file has already been uploaded for the event
+        $existingUpload = FileUpload::where('event_id', $this->eventId)->first();
+        if ($existingUpload) {
+            session()->flash('alert-class', 'alert-warning');
+            session()->flash('message', 'A file has already been uploaded for this event.');
+            return;
+        }
+
         // Validate the uploaded file
         $this->validate([
             'file' => 'required|file|mimes:xlsx',
+            'eventId' => 'required|exists:events,id',
+            'comment' => 'required',
         ]);
 
         // Retrieve the uploaded file
         $file = $this->file;
 
-        // Generate a ULID for the uploaded document
-        $ulid = Ulid::generate();
+        // Get the original file name
+        $originalFileName = $file->getClientOriginalName();
 
-        // Save the file to a specific directory
-        $filePath = $file->storeAs('guestList', $ulid . '.xlsx');
+        // Save the file to a specific directory with the original filename
+        $filePath = $file->storeAs('guestList', $originalFileName);
 
-        $this->filePath = $filePath;
+        // Check if the file path is not empty
+        if (!$filePath) {
+            session()->flash('alert-class', 'alert-danger');
+            session()->flash('message', 'Failed to store the file.');
+            return;
+        }
 
+        // Create a new file upload record
+        $fileUpload = new FileUpload([
+            'event_id' => $this->eventId,
+            'created_by' => Auth::user()->id,
+            'comment' => $this->comment,
+            'file_path' => $filePath,
+        ]);
+        $fileUpload->save();
+
+        // Get the filename from the path
+        $this->fileName = basename($originalFileName);
 
         // Read the content of the Excel file
         $excelData = Excel::toCollection([], $file)->first();
@@ -394,30 +461,16 @@ class ManageEvent extends Component
         }
 
         // Get the header row (first row)
-        $headerRow = $excelData->shift();
+        $headerRow = $excelData->shift()->toArray();
 
         // Process the guest list and save guests to the database
         $guestCount = 0;
         foreach ($excelData as $row) {
-            // Check if all values in the row are null or empty strings
-            $isEmptyRow = true;
-            foreach ($row as $value) {
-                if (!is_null($value) && $value !== '') {
-                    $isEmptyRow = false;
-                    break;
-                }
-            }
-
-            // Skip processing if the row is empty
-            if ($isEmptyRow) {
-                continue;
-            }
-
             // Increment guest count
             $guestCount++;
 
             // Validate required fields for each guest
-            $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number', 'Type (Staff, Student, External)'];
+            $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number'];
             foreach ($requiredFields as $index => $field) {
                 if (empty($row[$index])) {
                     session()->flash('alert-class', 'alert-warning');
@@ -426,46 +479,41 @@ class ManageEvent extends Component
                 }
             }
 
-            // Generate a ULID for the guest
-            $guestUlid = Ulid::generate();
+            $existingGuest = EventGuest::where('email', $row[3])->where('event_id', $this->eventId)->first();
 
-            // Create a new Guest model instance with data from the current row
-            $guest = new Guest([
-                'ulid' => $guestUlid,
+            if ($existingGuest) {
+                session()->flash('alert-class', 'alert-success');
+                session()->flash('message', 'Guest List was successfully uploaded!');
+                return;
+            }
+
+            $guest = new EventGuest([
+                'ulid' => Ulid::generate(),
                 'last_name' => $row[0],
                 'first_name' => $row[1],
                 'phone' => $row[2],
                 'email' => $row[3],
                 'is_vip' => strtoupper($row[4]) == 'YES',
                 'id_passport_no' => $row[5],
-                'type' => strtoupper($row[6]) ,
+                'type' => strtoupper($row[6]),
                 'event_id' => $this->eventId,
-                'file_path' => $filePath,
+                // 'file_path' => $filePath,
+                'via_fileupload' => true,
             ]);
-
-            // Save the guest with the comment to the database
-            $guest->comment = $this->comment;
+            // $guest->comment = $this->comment;
             $guest->save();
-        }
-
-        // Retrieve the total number of attendees stated during event creation
-        $totalAttendees = Event::find($this->eventId)->no_of_attendees;
-
-        // Check if the number of uploaded guests matches the total attendees
-        if ($guestCount !== $totalAttendees) {
-            session()->flash('alert-class', 'alert-warning');
-            session()->flash('message', 'Warning: The number of guests in the uploaded file does not match the total number of attendees stated during event creation. Please recheck the file you are uploading.');
-            return;
         }
 
         // Flash a success message if the guest list is uploaded successfully
         session()->flash('alert-class', 'alert-success');
         session()->flash('message', 'Guest list uploaded successfully.');
 
-        session()->put('comment', $this->comment);
-        session()->put('file', $this->file);
-
+        // Store the file name in the session
+        session()->put('fileName', $this->fileName);
+        $this->emit('refreshComponent');
     }
+
+
     public function handleRequestAndNotify()
     {
         $ulid = $this->eventUlid;
