@@ -59,7 +59,7 @@
                                             <td class="border-0">{{ \Carbon\Carbon::parse($event->start)->format('jS M Y H:i A') }}</td>
                                             <td class="border-0">{{ \Carbon\Carbon::parse($event->end)->format('jS M Y H:i A') }}</td>
 
-                                            @if($event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security'))
+                                            @if($event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security') || Auth::user()->hasRole('Admin'))
                                                 <td class="border-0">
                                                     <button wire:click="exportGuests({{ $event->id }})" class="btn btn-sm btn-success">Export Guest List</button>
                                                 </td>

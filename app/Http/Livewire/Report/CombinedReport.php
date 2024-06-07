@@ -23,9 +23,11 @@ class CombinedReport extends Component
     public $departmentEvents;
     public $venueEvents;
     public $pendingApproval;
+    public $approvedEvents;
     public $eventGuests;
     public $mostRequestedItems;
     public $eventFacilitators;
+    public $approvedVsUnapprovedEvents;
 
     public $eventTypes;
 
@@ -87,8 +89,8 @@ class CombinedReport extends Component
         )
         ->whereYear('events.created_at', $this->selectedYear)
         ->groupBy('event_type', 'venue_types.name')
-        ->get(); 
-    
+        ->get();
+
             // dd($this->eventTypes);
 
         // Approved vs Unapproved Events Query
@@ -103,17 +105,17 @@ class CombinedReport extends Component
             ->leftJoin('event_guests', 'events.id', '=', 'event_guests.event_id')
             ->whereYear('events.created_at', $this->selectedYear)
             ->groupBy('events.id', 'event_title')
-            ->where('events.approved', 1) 
+            ->where('events.approved', 1)
             ->orderByDesc('guest_count')
             ->limit(10)
-            ->get(); 
+            ->get();
 
         $this->mostRequestedItems = DB::table('events')
             ->join('event_items', 'events.id', '=', 'event_items.event_id')
             ->join('facilitator_items', 'event_items.facilitator_item_id', '=', 'facilitator_items.id')
             ->join('facilitators', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
             ->select('facilitator_items.id as facilitator_item_id', 'facilitator_items.name as facilitator_item_name', DB::raw('COUNT(event_items.id) as usage_count'))
-            ->where('events.approved', 1) 
+            ->where('events.approved', 1)
             ->groupBy('facilitator_items.id', 'facilitator_item_name')
             ->whereYear('events.created_at', $this->selectedYear)
             ->orderByDesc('usage_count')
@@ -131,7 +133,7 @@ class CombinedReport extends Component
             ->orderByDesc('facilitator_count')
             ->limit(10)
             ->get();
-            
+
             // $this->eventFacilitators = DB::table('events')
             // ->join('event_items', 'events.id', '=', 'event_items.event_id')
             // ->join('facilitator_items', 'event_items.facilitator_item_id', '=', 'facilitator_items.id')
@@ -143,8 +145,8 @@ class CombinedReport extends Component
             // ->orderByDesc('facilitator_count')
             // ->limit(10)
             // ->get();
-        
-        // dd($this->eventFacilitators);        
+
+        // dd($this->eventFacilitators);
 
         $this->emit('chartDataUpdated', [
             'eventCounts' => $this->departmentEvents->pluck('event_count')->toArray(),
@@ -160,11 +162,11 @@ class CombinedReport extends Component
             'eventGuestsLabels' => $this->eventGuests->pluck('event_title')->toArray(),
             'mostRequestedItemsCount' => $this->mostRequestedItems->pluck('usage_count')->map(function($count) {
                 return $count ?? 0;
-            })->toArray(), 
+            })->toArray(),
             'mostRequestedItemsLabels' => $this->mostRequestedItems->pluck('facilitator_item_name')->toArray(),
             'eventFacilitatorsCount' => $this->eventFacilitators->pluck('facilitator_count')->map(function($count) {
                 return $count ?? 0;
-            })->toArray(), 
+            })->toArray(),
             'eventFacilitatorsLabels' => $this->eventFacilitators->pluck('event_title')->toArray(),
             'approvedVsUnapprovedEventsCount' => $this->approvedVsUnapprovedEvents->pluck('event_count'),
             'selectedYear' => $this->selectedYear,

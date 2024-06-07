@@ -36,7 +36,7 @@ class GuestsExport implements FromCollection, WithHeadings, WithColumnWidths
             'Email',
             'Is VIP',
             'ID/Passport No',
-            'Via FileUpload'
+            'Registered Via FileUpload'
         ];
     }
 
@@ -49,7 +49,7 @@ class GuestsExport implements FromCollection, WithHeadings, WithColumnWidths
             'D' => 30,
             'E' => 10,
             'F' => 20,
-            'G' => 20,
+            'G' => 30,
         ];
     }
 }
