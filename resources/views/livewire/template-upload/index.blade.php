@@ -45,7 +45,7 @@
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0">Created/Updated By</th>
                         <th class="border-0">Active/Inactive</th>
-                        {{-- <th class="border-0 ">Download</th> --}}
+                        <th class="border-0 ">Download</th>
                         <th class="border-0 rounded-end">Actions</th>
 
                     </tr>
@@ -123,7 +123,7 @@
 {{--                                @endif--}}
 {{--                            </td>--}}
 
-                                                        {{-- <td class="border-0">
+                                                        <td class="border-0">
                                                             @if($template_upload->file_path)
                                                                 <a class="btn btn-link text-dark" onclick="downloadWithNotification('{{ route('download-template', $template_upload->id) }}')">
                                                                     <i class="fa fa-download" aria-hidden="true"></i>
@@ -132,7 +132,7 @@
                                                             @else
                                                                 <span class="text-warning">File Not Available</span>
                                                             @endif
-                                                        </td> --}}
+                                                        </td>
 
                             <td class="border-0">
                                 <div class="btn-group">

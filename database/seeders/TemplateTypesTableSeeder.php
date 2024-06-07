@@ -19,7 +19,7 @@ class TemplateTypesTableSeeder extends Seeder
             [
                 'id' => 1,
                 'name' => 'Guest List',
-                'active' => true,
+                'active' => false,
                 'description' => 'This is a list of all the guests attending the event.',
                 'created_by' => 1,
                 'created_at' => Carbon::now(),

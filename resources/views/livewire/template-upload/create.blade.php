@@ -22,12 +22,12 @@
             <div class="form-group mt-2">
 {{--                <label for="description">Guest List Template</label>--}}
 {{--                <small class="text-info">- This is a list of Guest attending the event</small>--}}
-                <div class="mb-3">
+                {{-- <div class="mb-3">
                     <button class="btn btn-primary" wire:click="downloadTemplate">
                         <i class="fa fa-download" aria-hidden="true"></i>
                         Download Guest List Template
                     </button>
-                </div>
+                </div> --}}
             </div>
             <div>
                 <a href="{{ route('template-upload') }}" class="btn btn-warning d-inline-flex align-items-center">
