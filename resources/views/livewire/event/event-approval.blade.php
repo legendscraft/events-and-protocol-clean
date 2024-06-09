@@ -196,14 +196,14 @@
                         @endforeach
                         <tr class="shadow bg-gray-300">
                             <td colspan="2">
-                                    <span class="h6">
-                                        <strong>Venue Charges</strong>
-                                    </span>
+                                <span class="h6">
+                                    <strong>Venue Charges</strong>
+                                </span>
                             </td>
                             <td>
-                                    <span class="h6 text-secondary">
-                                        <strong>{{number_format($eventCharges, 2)}}</strong>
-                                    </span>
+                                <span class="h6 text-secondary">
+                                    <strong>{{number_format($eventCharges, 2)}}</strong>
+                                </span>
                             </td>
                         </tr>
                         </tbody>
@@ -259,13 +259,259 @@
             <div class="col-lg-12 p-3" wire:ignore>
 
                 @foreach($approvalLevels as $approvalLevel)
-                    @php $approvalLevelNeededForThisLevel = 0; @endphp
+                    <!-- BEGIN redesign the approval process flow ------------------------------------------------ -->
+                    <div class="row mb-4 shadow-lg border-1 border-warning p-4">
+                        <div class="col-md-12">
+                            <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
+                        </div>
+                        <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                        <!-- begin code here -->
+
+                        @php $departmentApproversAtAGivenLevel = \App\Http\Livewire\Event\EventApproval::getDepartmentApproversAtAGivenLevel($approvalLevel->id, $this->eventDepartment); @endphp
+                        @if(!$departmentApproversAtAGivenLevel) <!-- If this department has not been assigned approvers at this level -->
+                            <div class="col-md-12 p-2 border border-1 border-gray-300">
+                                <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
+                                <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                <div class="text-center">
+                                    <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                                        <h6 class="text-gray-500 text-center">
+                                            <strong>
+                                                The <span class="text-secondary">{{$eventDepartmentName}}</span> department has no event approver(s) at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
+                                            </strong>
+                                        </h6>
+                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                    </div>
+                                </div>
+                            </div>
+                        @else
+
+                            @if($departmentApproversAtAGivenLevel->count() > 0) <!-- Double check that there are approvers at this level, sometimes it can be empty when a user account is inactive -->
+                                @php $approvalWorkflowStatuses = \App\Http\Livewire\Event\EventApproval::getApprovalWorkflowForThisLevel($this->eventUlid, $approvalLevel->id); @endphp
+                                @if(!$approvalWorkflowStatuses) <!-- If this approval level for this event was not found in the workflow -->
+                                    <!-- Check if the current level is the one that should action the request -->
+                                    @php $isLevelNextInLineInTheWorkflow = \App\Http\Livewire\Event\EventApproval::checkIfApprovalWorkflowLevelIsNextInLine($this->eventUlid, $this->eventDepartment, $approvalLevel->id); @endphp
+                                    <div class="col-md-6 p-2 border border-1 border-gray-300">
+                                        <p class="h6 text-center text-secondary">Actions</p>
+                                        <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                        <div class="text-center">
+
+                                            @php $canActionOwnEvent = 0; $showNoActionFeedback = 0; @endphp
+                                            @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
+                                                <!-- Check if the approver at this level is also the person who created the event request AND whether there is permission to approve own event requests -->
+                                                @if((auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 1)
+                                                    @php $canActionOwnEvent = 1; @endphp
+                                                    <!-- If you didn't create this event request, but you are an approver at this level, you should be allowed to approve -->
+                                                @elseif(auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id != $eventRequesterID)
+                                                    @php $canActionOwnEvent = 1; @endphp
+                                                @endif
+                                                <!-- Show 'No Actions' for someone who is not an approver - or just don't let them access this view ;-) -->
+                                                {{--@if(auth()->user()->id != $approverAtThisLevel->user_id)
+                                                    @php $showNoActionFeedback = 1; @endphp
+                                                @endif--}}
+                                            @endforeach
+
+                                            <!-- Begin check if approval level is next -->
+                                            @if($isLevelNextInLineInTheWorkflow)
+                                                @if($canActionOwnEvent == 1)
+                                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                                        @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
+                                                            @foreach($approvalLevelStatus['approval_levels'] as $approval_level_status)
+                                                                @if($approval_level_status['is_green_light'] == 1)
+                                                                    <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
+                                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                                        {{$approval_level_status['status']}}
+                                                                    </button>
+                                                                @elseif($approval_level_status['is_green_light'] == 0)
+                                                                    <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
+                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                        {{$approval_level_status['status']}}
+                                                                    </button>
+                                                                @endif
+                                                            @endforeach
+                                                        @endif
+                                                    @endforeach
+                                                @else
+                                                    <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
+                                                        <h6 class="text-gray-500 text-center">
+                                                            <strong>
+                                                                You are NOT ALLOWED to action this event request at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
+                                                            </strong>
+                                                            <br><small class="text-gray-400">This is because you created this event request</small>
+                                                        </h6>
+                                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                                    </div>
+                                                @endif
+                                            @else
+                                                <div class="alert alert-info alert-dismissible fade show mt-2" role="alert">
+                                                    <h6 class="text-gray-500 text-center">
+                                                        <strong>
+                                                            In Queue
+                                                        </strong>
+                                                        <br><small class="text-gray-400">This level will be active if the immediate previous level approves</small>
+                                                    </h6>
+                                                </div>
+                                            @endif
+
+                                            <!-- End check if approval level is next -->
+
+                                            <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                            <div class="">
+                                                <p class="mt-3 mb-2 text-tertiary">Approvers:</p>
+                                                <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
+                                                <ul style="list-style-type: none;">
+                                                    @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
+                                                        @php $eventRequester = ''; @endphp
+                                                        @if($approverAtThisLevel->user_id == $eventRequesterID)
+                                                            @php $eventRequester = '=> Requester'; @endphp
+                                                        @endif
+
+                                                        @if(auth()->user()->id == $approverAtThisLevel->user_id)
+                                                            <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You) {{$eventRequester}}</span></li>
+                                                        @else
+                                                            <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}} <span class="text-info">{{$eventRequester}}</span></li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 p-2 border border-1 border-gray-300">
+                                        <p class="h6 text-center text-gray-600">Upload Attachments</p>
+                                        <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                        <div class="text-center">
+                                            <div class="col-lg-12 p-2">
+                                                <div class="row" @if(!$isLevelNextInLineInTheWorkflow) style="pointer-events: none;" @endif>
+                                                    <div class="col-md-12 m-1 p-1" @if($canActionOwnEvent != 1) style="pointer-events: none;" @endif>
+                                                        <form {{--wire:submit.prevent="save"--}}>
+                                                            <div class="mb-3">
+                                                                <input type="file" class="form-control" {{--wire:model="attachment"--}}>
+                                                            </div>
+
+                                                            @error('file') <span class="error">{{ $message }}</span> @enderror
+                                                            <div class="mb-3">
+                                                                <button type="submit" class="form-control btn-sm btn-gray-300" disabled="disabled">
+                                                                    @if($canActionOwnEvent != 1)
+                                                                        <span class="text-danger">
+                                                                            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                                                                            Not Allowed!
+                                                                        </span>
+                                                                    @else
+                                                                        <span class="text-dark">
+                                                                            <i class="fa fa-upload" aria-hidden="true"></i>
+                                                                            Upload
+                                                                        </span>
+                                                                    @endif
+                                                                </button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @else
+                                    <div class="col-md-12 p-2 border border-1 border-gray-300">
+                                        <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
+                                        <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                        <div class="text-center">
+
+                                            @if($approvalWorkflowStatuses->count() > 0)
+                                                @foreach($approvalWorkflowStatuses as $approvalWorkflowStatus)
+                                                    <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                                                        <h6 class="text-gray-500 text-center">
+                                                            <strong>
+                                                                This request has been actioned by <span class="text-success">{{$approvalWorkflowStatus->last_name.', '.$approvalWorkflowStatus->other_names}}</span> on <span class="text-secondary">{{date('jS M Y H:i A',strtotime($approvalWorkflowStatus->updated_at))}}</span>
+                                                            </strong>
+                                                        </h6>
+                                                        <h4 class="text-gray-500 text-center">
+                                                            @if($approvalWorkflowStatus->is_green_light == 1)
+                                                                Action Taken:
+                                                                <span class="text-success">
+                                                                    <strong>
+                                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
+                                                            @else
+                                                                Action Taken:
+                                                                <span class="text-danger">
+                                                                    <strong>
+                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
+                                                            @endif
+                                                        </h4>
+                                                    </div>
+                                                @endforeach
+                                            @else
+                                                <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                                                    <h6 class="text-secondary text-center">
+                                                        <strong>
+                                                            Problem fetching the event request approver
+                                                        </strong>
+                                                    </h6>
+                                                </div>
+                                            @endif
+
+                                        </div>
+                                    </div>
+                               @endif
+                            @else
+                                <div class="col-md-12 p-2 border border-1 border-gray-300">
+                                    <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
+                                    <div role="separator" class="dropdown-divider border-1 border-warning"></div>
+                                    <div class="text-center">
+                                        <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                                            <h6 class="text-gray-500 text-center">
+                                                <strong>
+                                                    Could not fetch department approver(s) for <span class="text-secondary">{{$eventDepartmentName}}</span> at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
+                                                </strong>
+                                                <br><small class="text-gray-400">This is likely because of deactivated user account(s)</small>
+                                            </h6>
+                                            <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
+
+                        @endif
+
+                        <!-- end code here -->
+                    </div>
+
+                    @if($approvalLevel->is_facilitator_approver == 1)
+                        <div class="row mb-4 border border-3 border-gray-300 p-4">
+                            <div class="col-md-12">
+                                <h6 class="text-center text-gray-600">Facilitator Items Management</h6>
+                            </div>
+                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                        </div>
+                    @endif
+
+                    @if($approvalLevel->is_requester_confirmation == 1)
+                        <div class="row mb-4 border border-3 border-gray-300 p-4">
+                            <div class="col-md-12">
+                                <h6 class="text-center text-gray-600">Requester Confirmation</h6>
+                            </div>
+                            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                        </div>
+                    @endif
+
+                    <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
+                    <!-- END redesign the approval process flow ------------------------------------------------ -->
+
+
+                   {{-- @php $approvalLevelNeededForThisLevel = 0; @endphp
                     @foreach($approvalLevelsForThisDepartment as $approvalLevelForThisDepartment)
                         @if($approvalLevelForThisDepartment->approval_level_id == $approvalLevel->id)
-                            @php $approvalLevelNeededForThisLevel = 1; @endphp
+                            @php $approvalLevelNeededForThisLevel += 1; @endphp
                         @endif
-                    @endforeach
-                    <div class="row mb-4 shadow-lg border-1 border-warning p-4">
+                    @endforeach--}}
+
+                    <!-- Check approval level existence in the workflow table -->
+                    {{--<div class="row mb-4 shadow-lg border-1 border-warning p-4">
                         <div class="col-md-12">
                             <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
                         </div>
@@ -333,18 +579,18 @@
                                             @php $canActionOwnEvent = 0; $showNoActionFeedback = 0; @endphp
                                             @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
                                                 <!-- Check if the approver at this level is also the person who created the event request AND whether there is permission to approve own event requests -->
-                                                {{--@if(($approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 1)--}}
+                                                --}}{{--@if(($approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 1)--}}{{--
                                                 @if((auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id == $eventRequesterID) && $approverAtThisLevel->can_approve_own_requests == 1)
                                                     @php $canActionOwnEvent = 1; @endphp
                                                 <!-- If you didn't create this event request, but you are an approver at this level, you should be allowed to approve -->
-                                                {{--@elseif(($approverAtThisLevel->user_id != $eventRequesterID) && ($approverAtThisLevel->can_approve_own_requests == 1 || $approverAtThisLevel->can_approve_own_requests == 0))--}}
+                                                --}}{{--@elseif(($approverAtThisLevel->user_id != $eventRequesterID) && ($approverAtThisLevel->can_approve_own_requests == 1 || $approverAtThisLevel->can_approve_own_requests == 0))--}}{{--
                                                 @elseif(auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id != $eventRequesterID)
                                                     @php $canActionOwnEvent = 1; @endphp
                                                 @endif
                                                 <!-- Show 'No Actions' for someone who is not an approver -->
-                                                {{--@if(auth()->user()->id != $approverAtThisLevel->user_id)
+                                                --}}{{--@if(auth()->user()->id != $approverAtThisLevel->user_id)
                                                     @php $showNoActionFeedback = 1; @endphp
-                                                @endif--}}
+                                                @endif--}}{{--
                                             @endforeach
 
 
@@ -352,18 +598,18 @@
                                                 @foreach($approvalLevelStatuses as $approvalLevelStatus)
                                                     @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
                                                         @foreach($approvalLevelStatus['approval_levels'] as $approval_level_status)
-                                                            {{--@if($approval_levels->is_green_light == 1)--}}
+                                                            --}}{{--@if($approval_levels->is_green_light == 1)--}}{{--
                                                             @if($approval_level_status['is_green_light'] == 1)
                                                                 <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                     <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                                                                    {{--{{$approval_levels->status}}--}}
+                                                                    --}}{{--{{$approval_levels->status}}--}}{{--
                                                                     {{$approval_level_status['status']}}
                                                                 </button>
-                                                                {{--@elseif($approval_levels->is_green_light == 0)--}}
+                                                                --}}{{--@elseif($approval_levels->is_green_light == 0)--}}{{--
                                                             @elseif($approval_level_status['is_green_light'] == 0)
                                                                 <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                     <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                    {{--{{$approval_levels->status}}--}}
+                                                                    --}}{{--{{$approval_levels->status}}--}}{{--
                                                                     {{$approval_level_status['status']}}
                                                                 </button>
                                                             @endif
@@ -372,7 +618,7 @@
                                                 @endforeach
                                             @else
 
-                                                {{--@if($showNoActionFeedback == 1)
+                                                --}}{{--@if($showNoActionFeedback == 1)
                                                     <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
                                                         <h6 class="text-gray-500 text-center">
                                                             <strong>
@@ -391,7 +637,7 @@
                                                         </h6>
                                                         <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
                                                     </div>
-                                                @endif--}}
+                                                @endif--}}{{--
 
                                                 <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
                                                     <h6 class="text-gray-500 text-center">
@@ -404,7 +650,7 @@
                                                 </div>
 
                                             @endif
-                                            {{--{{$approvalLevelNeededForThisLevel}}--}}
+                                            --}}{{--{{$approvalLevelNeededForThisLevel}}--}}{{--
 
                                     @endif
 
@@ -414,7 +660,7 @@
                                         <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
                                         <ul style="list-style-type: none;">
                                             @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
-                                                @if(auth()->user()->id = $approverAtThisLevel->user_id)
+                                                @if(auth()->user()->id == $approverAtThisLevel->user_id)
                                                     <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You)</span></li>
                                                 @else
                                                     <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}</li>
@@ -445,9 +691,9 @@
                                 <div class="col-lg-12 p-2">
                                     <div class="row">
                                         <div class="col-md-12 m-1 p-1">
-                                            <form {{--wire:submit.prevent="save"--}}>
+                                            <form --}}{{--wire:submit.prevent="save"--}}{{-->
                                                 <div class="mb-3">
-                                                    <input type="file" class="form-control" {{--wire:model="attachment"--}}>
+                                                    <input type="file" class="form-control" --}}{{--wire:model="attachment"--}}{{-->
                                                 </div>
 
                                                 @error('file') <span class="error">{{ $message }}</span> @enderror
@@ -480,7 +726,7 @@
                         </div>
                     @endif
 
-                    <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
+                    <div role="separator" class="dropdown-divider border border-3 border-warning"></div>--}}
                 @endforeach
 
                 <div class="row mb-4 shadow-lg border border-2 border-success p-4">

@@ -19,11 +19,6 @@
                 </div>
             @endif
         </div>
-        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
-            <strong>Please note: </strong>
-            These are requests that are pending approval.  <strong>Click on the view event details button to view more details on the progress of your request</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4" style="margin-left: 15px">All Pending Requests</h1>
@@ -38,6 +33,14 @@
         </div>
     </div>
 
+    <div class="row mb-2">
+        <div class="alert alert-warning alert-dismissible fade show col-11 rounded-1 shadow-lg pt-3" role="alert" style="margin:0 auto;">
+            <strong>Please note: </strong>
+            These are requests that are pending approval.  <strong>Click on the view event details button to view more details on the progress of your request</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
     <div class="card border-0 shadow" style="margin-left:15px; width:99%">
         <div class="card-body">
             <div class="table-responsive">
@@ -49,8 +52,8 @@
                         <th class="border-0">Event Department</th>
                         <th class="border-0">Venue</th>
                         <th class="border-0">No. of Attendees</th>
-                        <th class="border-0">Start Date</th>
-                        <th class="border-0">End Date</th>
+                        <th class="border-0"><span class="text-success">Start Date</span></th>
+                        <th class="border-0"><span class="text-danger">End Date</span></th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
                     </thead>
@@ -84,12 +87,12 @@
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
+                                <a href="#" class="d-flex align-items-center text-success">
                                     <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->start))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
+                                <a href="#" class="d-flex align-items-center text-danger">
                                     <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->end))}}</span></div>
                                 </a>
                             </td>

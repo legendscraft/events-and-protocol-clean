@@ -38,6 +38,7 @@ class EventApproval extends Component
             ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
+            ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
             ->join('users', 'users.id', '=', 'events.user_id')
             ->select(array(
                 'events.title',
@@ -57,6 +58,7 @@ class EventApproval extends Component
                 'event_categories.name as event_category_name',
                 'event_types.name as event_type_name',
                 'venues.name as venue_name',
+                'venue_areas.name as venue_area_name',
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
 
@@ -111,7 +113,7 @@ class EventApproval extends Component
         # Get the Event Department that Owns the Event
         $this->eventDepartment = Event::where(['ulid' => $ulid, 'active' => 1])->value('event_department');
 
-        $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
+        # $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
         /*foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
         }*/
         # dd($this->approvalLevels );
@@ -158,6 +160,72 @@ class EventApproval extends Component
         }else{
             return false;
         }
+    }
+
+    public static function checkIfApprovalWorkflowLevelIsNextInLine($requestUlid, $department, $approvalLevel){
+        # Get all active approval levels for the given department
+        $departmentApprovalLevels = Approver::where(['active' => 1, 'department_id' => $department])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
+
+        $currentApprovalLevel = 0;
+        $isLevelNextInLineInTheWorkflow = 0;
+
+        # Some level(s) found? If yes...
+        if($departmentApprovalLevels->count()){
+            // static $appApprovalLevelsNotInQueue = [];
+            $appApprovalLevelsInQueue = [];
+            $appApprovalLevelsNotInQueue = [];
+
+            # Transform result to array, then store the approval levels in the $allApprovalLevelsInDepartment array
+            $allDepartmentApprovalLevels = $departmentApprovalLevels->toArray();
+            $allApprovalLevelsInDepartment = [];
+            foreach($allDepartmentApprovalLevels as $aDepartmentApprovalLevel){
+                $allApprovalLevelsInDepartment[] = $aDepartmentApprovalLevel['approval_level_id'];
+            }
+
+            # Get all relevant (required) approval levels that are part of the $allApprovalLevelsInDepartment array, and store them in the $allApprovalLevelsInDepartmentByPosition array
+            $departmentApprovalLevelsByPosition = ApprovalLevel::whereIn('id', $allApprovalLevelsInDepartment)->orderBy('position','ASC')->get()->toArray();
+            $allApprovalLevelsInDepartmentByPosition = [];
+            foreach($departmentApprovalLevelsByPosition as $departmentApprovalLevelByPosition){
+                $allApprovalLevelsInDepartmentByPosition[] = $departmentApprovalLevelByPosition['id'];
+                $appApprovalLevelsInQueue[] = $departmentApprovalLevelByPosition['id'];
+            }
+
+            # Check if the current approval level is in the $allApprovalLevelsInDepartmentByPosition array
+            if(in_array($approvalLevel, $allApprovalLevelsInDepartmentByPosition)){
+                # If there's nothing about this request in the workflow...
+                if(!ApprovalWorkflow::where('request_ulid', $requestUlid)->exists()){
+                    # ...the approval level in the first position should be the current approval level...
+                    $currentApprovalLevel = $allApprovalLevelsInDepartmentByPosition[0];
+                }else{
+                    # ...first, check that there's no 'Decline<' action in the workflow...
+                    if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approved' => 0])->exists()){
+                        # ...then get all approval levels in the workflow...
+                        $approvalLevelsInTheWorkflow = ApprovalWorkflow::where(['request_ulid' => $requestUlid])
+                            ->groupby('request_ulid', 'approval_level_id')->distinct()
+                            ->select('request_ulid', 'approval_level_id')->get()->toArray();
+
+                        # ...and add them in the $appApprovalLevelsNotInQueue since they are not needed in the current approval level
+                        foreach($approvalLevelsInTheWorkflow as $approvalLevelInTheWorkflow){
+                            $appApprovalLevelsNotInQueue[] = $approvalLevelInTheWorkflow['approval_level_id'];
+                        }
+
+                        # Use array_diff() to get the difference
+                        $difference = array_diff($appApprovalLevelsInQueue, $appApprovalLevelsNotInQueue);
+                        # Reindex the resulting array
+                        $difference = array_values($difference);
+
+                        # Set the first array index as the current approval level
+                        $currentApprovalLevel = $difference[0];
+                    }
+                }
+            }
+        }
+
+        if($currentApprovalLevel == $approvalLevel){
+            $isLevelNextInLineInTheWorkflow = 1;
+        }
+
+        return $isLevelNextInLineInTheWorkflow;
     }
 
     public function addToApprovalWorkflow($ulid, $approval_level_id, $approval_level_status_id, $approval_level_status_type, $is_requester_confirmation){

@@ -18,48 +18,46 @@ class EventRequestersDepartmentsTableSeeder extends Seeder
     public function run(): void
     {
         // Sample data for seeding
-        //Fetch all user values from users table
-        $users = User::pluck('id')->toArray();
-        //Fetch all user values from departments table
-        $departments = Department::pluck('id')->toArray();
-
-        // Number of records
-        $numberOfRecords = 4;
-
-        // Seed the  table
-        for ($i = 0; $i < $numberOfRecords; $i++) {
-            // Select a random user ID as the creator of the record
-            $createdBy = $users[array_rand($users)];
-            DB::table('event_requesters_departments')->insert([
-                'ulid' => Ulid::generate(),
-                //Assign a random user ID as the requester
-                'user_id' => $users[array_rand($users)],
-                //Assign a random departments ID as the department
-                'department_id' => $departments[array_rand($departments)],
-                'created_by' => $createdBy,
-                'active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-        }
-        # Check if the ICTS department was inserted
+        // Fetch all active users
+        $users = User::where('active',1)->get();
+        // Fetch 5 random departments
+        $departments = Department::where('active', 1)->inRandomOrder()->limit(5)->get();
+        // Get the id of ICTS department
         $ictsDepartment = Department::where(['active' => 1, 'dept_abbr' => 'ICTS'])->value('id');
-        if($ictsDepartment > 0){
-            $isICTSPartOfDepartments = EventRequesterDepartment::where('department_id', $ictsDepartment)->value('department_id');
-            if($isICTSPartOfDepartments < 1){
 
-                $ictsUser = User::where('id', 1)->value('id');
-                DB::table('event_requesters_departments')->insert([
-                    'ulid' => Ulid::generate(),
-                    'user_id' => $ictsUser,
-                    'department_id' => $ictsDepartment,
-                    'created_by' => $ictsUser,
-                    'active' => true,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
+        foreach($users as $user){
+            foreach($departments as $department){
+                # Insert the random departments
+                if(!DB::table('event_requesters_departments')->where(['user_id' => $user->id, 'department_id' => $department->id])->exists()){
+                    $insertArray = array(
+                        'ulid' => Ulid::generate(),
+                        'user_id' => $user->id,
+                        'department_id' => $department->id,
+                        'created_by' => $user->id,
+                        'active' => true,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    );
+                }
+                DB::table('event_requesters_departments')->insert($insertArray);
+            }
+
+            # Insert the ICTS department if it doesn't exist
+            if(!is_null($ictsDepartment) || !empty($ictsDepartment)){
+                if(!DB::table('event_requesters_departments')->where(['user_id' => $user->id, 'department_id' => $ictsDepartment])->exists()){
+                    DB::table('event_requesters_departments')->insert(
+                        array(
+                            'ulid' => Ulid::generate(),
+                            'user_id' => $user->id,
+                            'department_id' => $ictsDepartment,
+                            'created_by' => $user->id,
+                            'active' => true,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        )
+                    );
+                }
             }
         }
-
     }
 }
