@@ -24,6 +24,10 @@ class UserSeeder extends Seeder
             1 => 'lkasera',
             2 => 'joachieng',
             3 => 'ggahir',
+            4 => 'smaosa',
+            5 => 'mndeto',
+            6 => 'smomanyi',
+            7 => 'akinanu',
         );
 
         $arrContextOptions = array(

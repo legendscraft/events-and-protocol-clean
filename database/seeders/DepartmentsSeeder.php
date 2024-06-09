@@ -33,7 +33,7 @@ class DepartmentsSeeder extends Seeder
                 # SECURITY - Security & Safety Department (SU)
                 # HOUSEKEEPING - Housekeeping (SU)
                 $isFacilitator = 0;
-                if($departmentDetail->shortName == 'SC' || $departmentDetail->shortName == 'ADMIN' || $departmentDetail->shortName == 'SECURITY' || $departmentDetail->shortName == 'HOUSEKEEPING' || $departmentDetail->shortName == 'ICTS'){
+                if($departmentDetail->shortName == 'SC' || $departmentDetail->shortName == 'ADMIN' || $departmentDetail->shortName == 'SECURITY' || $departmentDetail->shortName == 'HOUSEKEEPING' || $departmentDetail->shortName == 'ICTS'|| $departmentDetail->shortName == 'UR'){
                     $isFacilitator = 1;
                 }
 
