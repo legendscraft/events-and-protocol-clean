@@ -44,7 +44,7 @@ class MpesaController extends Controller
                 'PartyA' => $phone_number,
                 'PartyB' => $shortcode,
                 'PhoneNumber' => $phone_number,
-                'CallBackURL' => 'https://ebs.strathmore.edu/api/payments/stk-callback',
+                'CallBackURL' => env('APP_URL') . '/api/payments/stk-callback',
                 'AccountReference' => $reference,
                 'TransactionDesc' => $description
             ]);
@@ -69,6 +69,7 @@ class MpesaController extends Controller
 
     public function stkCallBack(Request $request){
         $requestData = $request->all();
+        info($requestData);
         if (isset($requestData['Body']['stkCallback'])) {
             $resultCode = $requestData['Body']['stkCallback']['ResultCode'];
             $resultDesc = $requestData['Body']['stkCallback']['ResultDesc'];
