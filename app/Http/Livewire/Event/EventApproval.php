@@ -170,7 +170,7 @@ class EventApproval extends Component
         $isLevelNextInLineInTheWorkflow = 0;
 
         # Some level(s) found? If yes...
-        if($departmentApprovalLevels->count()){
+        if($departmentApprovalLevels->count() > 0){
             // static $appApprovalLevelsNotInQueue = [];
             $appApprovalLevelsInQueue = [];
             $appApprovalLevelsNotInQueue = [];

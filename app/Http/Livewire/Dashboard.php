@@ -45,6 +45,9 @@ class Dashboard extends Component
 
     public function ajax(Request $request)
     {
+        //----------------------Set the Default Time Zone
+        date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
+
         switch ($request->type) {
             case 'add':
                 /* -----------------Begin Validation Checks----------------- */
@@ -99,6 +102,11 @@ class Dashboard extends Component
                 ]);*/
                 $start = new DateTime($request->start);
                 $end = new DateTime($request->end);
+                $today = date('Y-m-d H:i:sA');
+
+                if($today > $start){
+                    return response()->json(["error" => true, "message" => "Error: Start date must be in the future"]);
+                }
 
                 // Calculate the difference between $end and $start
                 $interval = $end->diff($start);

@@ -55,22 +55,22 @@ class ManageEvent extends Component
         if (is_null($this->eventId)) {
             return redirect()->to('/dashboard');
         }
-    // Retrieve the file uploads for the current event
-    $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
+        // Retrieve the file uploads for the current event
+        $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
 
-    // Initialize an empty array to store filenames
-    $fileNames = [];
-    $comments = [];
+        // Initialize an empty array to store filenames
+        $fileNames = [];
+        $comments = [];
 
-    // Retrieve filenames and comments from file uploads
-    foreach ($fileUploads as $fileUpload) {
-        $fileNames[] = basename($fileUpload->file_path);
-        $comments[] = $fileUpload->comment;
-    }
+        // Retrieve filenames and comments from file uploads
+        foreach ($fileUploads as $fileUpload) {
+            $fileNames[] = basename($fileUpload->file_path);
+            $comments[] = $fileUpload->comment;
+        }
 
-    // Set the fileName and comment properties
-    $this->fileName = $fileNames;
-    $this->comment = implode(', ', $comments);
+        // Set the fileName and comment properties
+        $this->fileName = $fileNames;
+        $this->comment = implode(', ', $comments);
 
         $this->eventDetails = Event::where('events.ulid', $ulid)
             ->join('departments', 'departments.id', '=', 'events.event_department')

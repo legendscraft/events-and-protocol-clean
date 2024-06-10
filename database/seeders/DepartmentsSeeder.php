@@ -32,8 +32,18 @@ class DepartmentsSeeder extends Seeder
                 # ICTS - Information and Communication Technology Services
                 # SECURITY - Security & Safety Department (SU)
                 # HOUSEKEEPING - Housekeeping (SU)
+                # UR - University Relations and Communications (SU)
+                # CLINIC - Health Services (SU)
                 $isFacilitator = 0;
-                if($departmentDetail->shortName == 'SC' || $departmentDetail->shortName == 'ADMIN' || $departmentDetail->shortName == 'SECURITY' || $departmentDetail->shortName == 'HOUSEKEEPING' || $departmentDetail->shortName == 'ICTS'|| $departmentDetail->shortName == 'UR'){
+                if(
+                        $departmentDetail->shortName == 'SC' ||
+                        $departmentDetail->shortName == 'ADMIN' ||
+                        $departmentDetail->shortName == 'SECURITY' ||
+                        $departmentDetail->shortName == 'HOUSEKEEPING' ||
+                        $departmentDetail->shortName == 'ICTS'||
+                        $departmentDetail->shortName == 'UR' ||
+                        $departmentDetail->shortName == 'CLINIC'
+                ){
                     $isFacilitator = 1;
                 }
 

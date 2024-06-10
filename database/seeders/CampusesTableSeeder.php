@@ -16,16 +16,14 @@ class CampusesTableSeeder extends Seeder
     {
         $campuses = [
             [
-                'id'=>1,
                 'ulid' => Ulid::generate(),
-                'name' => 'SU',
-                'description' => 'Strathmore University',
+                'name' => 'Sangale',
+                'description' => 'Sangale Campus',
                 'active' => true,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
-                'id'=>2,
                 'ulid' => Ulid::generate(),
                 'name' => 'SBS',
                 'description' => 'Strathmore Business School',
@@ -34,10 +32,17 @@ class CampusesTableSeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'id'=>3,
                 'ulid' => Ulid::generate(),
                 'name' => 'No-Campus',
                 'description' => 'Venues not within Strathmore University',
+                'active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'ulid' => Ulid::generate(),
+                'name' => 'Keri',
+                'description' => 'Keri Campus',
                 'active' => true,
                 'created_at' => now(),
                 'updated_at' => now(),

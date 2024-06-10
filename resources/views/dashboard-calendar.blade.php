@@ -311,9 +311,8 @@
                                                 </div>
                                             </div>
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
-                                            <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
-                                                <strong>Please note: </strong>
-                                                 When selecting time for your event, remember to account for set up and set down time.
+                                            <div class="alert alert-warning alert-dismissible fade show mt-2 border border-1 border-gray-300" role="alert">
+                                                <small><strong>Please note: </strong>Ensure to account for set-up and set-down time when selecting time for your event.</small>
                                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                             </div>
                                             <div class="row mb-3 mt-3">
