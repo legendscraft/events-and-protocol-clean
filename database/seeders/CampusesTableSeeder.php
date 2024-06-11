@@ -33,7 +33,7 @@ class CampusesTableSeeder extends Seeder
             ],
             [
                 'ulid' => Ulid::generate(),
-                'name' => 'No-Campus',
+                'name' => 'Out of Campus',
                 'description' => 'Venues not within Strathmore University',
                 'active' => true,
                 'created_at' => now(),
