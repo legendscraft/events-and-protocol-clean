@@ -20,6 +20,7 @@ class Show extends Component
     public $email;
     public $id_passport_no;
     public $event_id;
+    public $consent;
     public $amount = 1;
     protected $event;
 
@@ -29,6 +30,7 @@ class Show extends Component
         'phone' => 'required|numeric',
         'email' => 'required|email',
         'id_passport_no' => 'nullable',
+        'consent' => 'nullable',
     ];
 
     public function mount($id)
@@ -46,11 +48,11 @@ class Show extends Component
     {
         $validatedData = $this->validate();
         $validatedData['event_id'] = $this->event_id;
-        $validatedData['ulid'] = Ulid::generate(); 
+        $validatedData['ulid'] = Ulid::generate();
         $message = "Event registration successful!";
         $alert_class = 'alert-success';
         if($this->event->has_registration_fees){
-            DB::beginTransaction(); 
+            DB::beginTransaction();
             try {
                 $mpesaController = new MpesaController();
                 $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);
@@ -58,12 +60,12 @@ class Show extends Component
                 DB::commit();
                 $message = "An Mpesa prompt has been sent to your phone number. Your receipt for reference is CEMS-$event_guest->id.";
                 $alert_class = 'alert-success';
-                
+
             } catch (\Throwable $th) {
                 DB::rollBack();
                 $message  = $th->getMessage();
                 $alert_class = 'alert-danger';
-            }            
+            }
 
         } else {
             $event_guest = EventGuest::firstOrcreate(['email'=>$this->email, 'event_id'=>$this->event_id],$validatedData);

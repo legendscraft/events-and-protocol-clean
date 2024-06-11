@@ -2,8 +2,8 @@
 
 namespace App\Http\Livewire\Department;
 
-use App\Http\Livewire\Department;
 use Livewire\Component;
+use App\Models\Department;
 
 class Index extends Component
 {
@@ -16,12 +16,13 @@ class Index extends Component
 
     public function render()
     {
+        // $manageApprovals = $this->getAllDepartments();
         $departments = $this->getAllDepartments();
         return view('livewire.department.index',compact('departments'));
     }
 
     public static function getAllDepartments()
     {
-        return \App\Models\Department::leftJoin('users', 'users.id', '=', 'departments.created_by') ->get(['departments.*','users.other_names']);
+        return Department::leftJoin('users', 'users.id', '=', 'departments.created_by') ->get(['departments.*','users.other_names']);
     }
 }

@@ -102,6 +102,13 @@
                                         <input class="form-control" id="id_passport_no" wire:model.defer="id_passport_no" type="text" placeholder="ID/Passport No" required>
                                     </div>
                                 </div>
+                                <div class="col-md-6 mb-1">
+                                    <div class="form-group">
+                                        <label for="consent">I give my consent to be photographed during the event by the photography team.</label>
+                                            <input type="checkbox" class="form-check-input" id="consent" wire:model.defer="consent" checked>
+                                            <label class="form-check-label" for="consent">Yes</label>
+                                    </div>
+                                </div>
                             </div>
                             <div wire:loading>
                                 Please wait...

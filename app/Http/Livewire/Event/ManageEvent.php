@@ -411,7 +411,7 @@ public function storeFacilitatorItems($itemId)
         $existingUpload = FileUpload::where('event_id', $this->eventId)->first();
         if ($existingUpload) {
             session()->flash('alert-class', 'alert-warning');
-            session()->flash('message', 'A file has already been uploaded for this event.');
+            session()->flash('message', 'The Guest List has already been uploaded for this event.');
             return;
         }
 
@@ -483,7 +483,7 @@ public function storeFacilitatorItems($itemId)
 
             if ($existingGuest) {
                 session()->flash('alert-class', 'alert-success');
-                session()->flash('message', 'Guest List was successfully uploaded!');
+                session()->flash('message', 'Guest List Uploaded Successfully!');
                 return;
             }
 
@@ -506,25 +506,12 @@ public function storeFacilitatorItems($itemId)
 
         // Flash a success message if the guest list is uploaded successfully
         session()->flash('alert-class', 'alert-success');
-        session()->flash('message', 'Guest list uploaded successfully.');
+        session()->flash('message', 'Guest List uploaded successfully.');
 
         // Store the file name in the session
         session()->put('fileName', $this->fileName);
         $this->emit('refreshComponent');
-    }
-
-
-    public function handleRequestAndNotify()
-    {
-        $ulid = $this->eventUlid;
-
-        // Call requestApprovalRequisition method
-        $this->requestApprovalRequisition($ulid);
-
-        // Call requestForApprovers method
-        $this->requestForApprovers();
-    }
-    public function requestForApprovers()
+    }    public function requestForApprovers()
     {
         // Find Event
         $event = Event::find($this->eventId);

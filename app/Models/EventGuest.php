@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notifiable;
 class EventGuest extends Model
 {
     use HasFactory, Notifiable;
-    protected $fillable = ['first_name','last_name', 'phone', 'email', 'id_passport_no', 'ulid', 'event_id','file_path','via_fileupload'];
+    protected $fillable = ['first_name','last_name', 'phone', 'email', 'id_passport_no', 'ulid', 'event_id','file_path','via_fileupload','consent'];
 
     public function payments(){
         return $this->hasMany(Payment::class, 'guest_id');

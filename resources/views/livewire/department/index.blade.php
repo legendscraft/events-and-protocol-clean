@@ -52,6 +52,7 @@
                     <!-- Item -->
                     @php $count = 0; @endphp
                     @foreach($departments as $department)
+
                         <tr>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
@@ -109,12 +110,16 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-department'))  
+                                        @if (Gate::allows('permission','edit-department'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-department', $department->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
-                                    @endif
+                                        @endif
+                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('manage-approval', $department->id) }}">
+                                            <i class="fa fa-pen" aria-hidden="true"></i>
+                                            &nbsp;Manage Approval
+                                        </a>
                                     </div>
                                 </div>
                             </td>

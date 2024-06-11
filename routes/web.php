@@ -18,6 +18,7 @@ use App\Http\Livewire\Lock;
 use App\Http\Livewire\Auth\Login;
 use App\Http\Livewire\Profile;
 use App\Http\Livewire\Auth\Register;
+use App\Http\Livewire\Department\ManageApproval;
 use App\Http\Livewire\ForgotPasswordExample;
 use App\Http\Livewire\Index;
 use App\Http\Livewire\LoginExample;
@@ -111,7 +112,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/department', \App\Http\Livewire\Department\Index::class)->name('department');
     Route::get('/create-department', Create::class)->name('create-department');
     Route::get('/edit-department/{id}', Edit::class)->name('edit-department');
-
+    Route::get('/manage-approval/{id}', ManageApproval::class)->name('manage-approval');
+    
     # Facilitator
     Route::get('/facilitator', \App\Http\Livewire\Facilitator\Index::class)->name('facilitator');
     Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');

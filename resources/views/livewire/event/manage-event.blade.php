@@ -149,6 +149,7 @@
                                 <label for="comment" class="text-gray-800">Comment:</label>
                                 <textarea wire:model="comment" class="form-control" id="comment" rows="1"></textarea>
                             </div>
+                            @error('comment') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
                         <div class="col-md-2 m-1 p-1">
                             <div class="mb-3">
