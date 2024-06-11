@@ -110,6 +110,30 @@
                     </div>
                     <!-- End of Modal Content -->
 
+                    <!-- Error Modal Content -->
+                    <div class="modal fade" id="error-modal" tabindex="-1" role="dialog" aria-labelledby="modal-title-error" aria-hidden="true">
+                        <div class="modal-dialog modal-white modal-dialog-centered modal-lg" role="document">
+                            <div class="modal-content">
+                                <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+                                <div class="modal-header" style="background-color: #e03c31 ; text-align: center;">
+                                    <h4 class="modal-title text-gray-200" id="modal-title-error" style="font-size: 22px;">Error</h4>
+                                </div>
+                                <div class="modal-body text-black" style="text-align: center;">
+                                    <div class="py-3">
+                                        <p id="error-message" style="font-size: 22px;">Reservations can't be made for past date & time:</p>
+                                        <p id="error-date-time" style="font-weight: bold; font-size: 26px; color: #e03c31;"></p>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- End of Error Modal Content -->
+
+
                     <!-- Notification Modal Content -->
                     <div class="modal fade" wire:ignore.self id="modal-booking" tabindex="-1" role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
                         <div class="modal-dialog modal-white modal-dialog-centered modal-lg" role="document">
@@ -831,6 +855,18 @@
                 eventBackgroundColor: eventColor,
                 // Selecting an empty slot on the calendar
                 select: function (start, end, allDay) {
+                    var now = new Date(); // Get current date and time
+                    if (start < now) {
+                        // If selected start time is in the past
+                        var options = {
+                            weekday: 'short', year: 'numeric', month: 'short', day: 'numeric',
+                            hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+                        };
+                        var formattedDate = start.toLocaleString('en-US', options) + " (East African Time)";
+                        $('#error-date-time').text(formattedDate); // Display formatted date in the error modal
+                        $('#error-modal').modal('show'); // Show error modal
+                        return false; // Prevent selection
+                    }
 
                     // Begin the form modal -----------------------------------
                     $('#modal-booking').modal('show');
