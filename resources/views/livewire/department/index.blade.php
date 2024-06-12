@@ -111,15 +111,17 @@
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
                                         @if (Gate::allows('permission','edit-department'))
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-department', $department->id)}}">
-                                            <i class="fa fa-pen" aria-hidden="true"></i>
-                                            &nbsp;Edit
-                                        </a>
+                                            <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-department', $department->id)}}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Edit
+                                            </a>
                                         @endif
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('manage-approval', $department->id) }}">
-                                            <i class="fa fa-pen" aria-hidden="true"></i>
-                                            &nbsp;Manage Approval
-                                        </a>
+                                        @if(Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Admin'))
+                                            <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('manage-approval', $department->id) }}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Manage Approval
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>

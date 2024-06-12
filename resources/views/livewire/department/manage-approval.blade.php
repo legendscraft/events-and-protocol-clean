@@ -1,3 +1,4 @@
+@if(Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Admin'))
 <div>
     <title>{{env('APP_NAME')}} - Manage Approvals</title>
     <div class="py-4">
@@ -254,3 +255,4 @@
         });
     }
 </script>
+@endif
