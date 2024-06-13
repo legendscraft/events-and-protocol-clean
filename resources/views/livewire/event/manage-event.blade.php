@@ -101,6 +101,110 @@
         </div>
     </div>
 
+    <!-- Conditional Registration Charges Card -->
+    @if($hasRegistrationFees)
+    <div class="row mt-3">
+        <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
+            <!-- Title and Divider -->
+            <h1 class="h6 text-center text-gray-700">Event Registration Charges</h1>
+            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+
+            <div class="card-header bg-gray-50">
+                <div class="col-lg-12 p-2">
+                    <div class="row">
+                        <!-- Header with Title -->
+                        <div class="col-md-5 m-1 p-1">
+                            <h4>Enter Registration Charges</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <form wire:submit.prevent="submitCharges">
+                    <div class="col-lg-12 p-2">
+                        <div class="row">
+                            <!-- Event Category Select Field -->
+                            <div class="col-md-4 m-1 p-1">
+                                <label>Event Category:</label>
+                                <select id="eventCategory" class="form-control" wire:model="eventCategoryId" disabled>
+                                    @foreach($eventCategories as $category)
+                                        <option value="{{ $category->id }}" {{ $category->id == $eventCategoryId ? 'selected' : '' }}>
+                                            {{ $category->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <!-- Single Registration Charges Input for Non-Blended Events -->
+                            @if($eventCategoryId != $blendedCategoryId)
+                                <div class="col-md-4 m-1 p-1">
+                                    <div class="form-group">
+                                        <label for="registrationCharges">Registration Charges</label>
+                                        <input type="number" class="form-control" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges" min="0">
+                                        @error('registration_charges')
+                                        <span class="error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            @endif
+
+                            <!-- Additional Section for Blended Events -->
+                            @if($eventCategoryId == $blendedCategoryId)
+                                <div class="col-md-6 m-1 p-1">
+                                    <label>Select Categories and Enter Charges</label>
+                                    <div wire:ignore class="form-group">
+                                        <select class="form-control" id="selectedCategories" multiple>
+                                            @foreach($categories as $category)
+                                                @if($category->id != $blendedCategoryId)
+                                                    <option value="{{ $category->id }}" {{ in_array($category->id, $selectedCategories) ? 'selected' : '' }}>
+                                                        {{ str_replace(' Events', '', $category->name) }}
+                                                    </option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                        @error('selectedCategories')
+                                        <span class="error">{{ $message }}</span>
+                                        @enderror
+                                    </div>
+
+                                    @foreach($selectedCategories as $categoryId)
+                                        @if($categoryId != $blendedCategoryId)
+                                            <div class="form-group">
+                                                <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge</label>
+                                                <input type="number" class="form-control" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges" min="0">
+                                                @error('categoryCharges.' . $categoryId)
+                                                <span class="error">{{ $message }}</span>
+                                                @enderror
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            <!-- Submit Button -->
+                            <div class="col-md-2 m-1 p-1">
+                                <label>&nbsp;</label> <!-- Empty label for alignment -->
+                                <button type="submit" class="btn btn-gray-500">
+                                    <i class="fa fa-money-bill-wave" aria-hidden="true"></i>
+                                    Submit charges
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                @if(session()->has('success'))
+                    <div class="col-md-12">
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+    @endif
+
     <div class="row mt-3">
         <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
             <h1 class="h6 text-center text-gray-700">Upload Your Guests List File Below</h1>
@@ -149,7 +253,6 @@
                                 <label for="comment" class="text-gray-800">Comment:</label>
                                 <textarea wire:model="comment" class="form-control" id="comment" rows="1"></textarea>
                             </div>
-                            @error('comment') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
                         <div class="col-md-2 m-1 p-1">
                             <div class="mb-3">
@@ -344,6 +447,19 @@
     </div>
 
 </div>
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+
+<script>
+    document.addEventListener('livewire:load', function () {
+        $('#selectedCategories').select2({
+            theme: 'bootstrap4'
+        }).on('change', function () {
+        @this.set('selectedCategories', $(this).val());
+        });
+    });
+</script>
 
 <script>
     Livewire.on('refreshComponent', () => {

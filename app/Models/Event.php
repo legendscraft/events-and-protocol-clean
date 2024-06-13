@@ -25,6 +25,7 @@ class Event extends Model
         'purpose',
         'event_department',
         'venue_type',
+        'event_category',
         'event_sub_category',
         'no_of_attendees',
         'vip_present',
@@ -83,5 +84,10 @@ class Event extends Model
     {
         return $this->belongsToMany(Facilitator::class, 'event_facilitators', 'event_id', 'facilitator_id')
                     ->withTimestamps();
+    }
+
+    public function eventCategory(): BelongsToMany
+    {
+        return $this->belongsToMany(EventCategory::class);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Models\EventCategory;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Event;
@@ -29,7 +30,6 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
-use App\Jobs\CreatorEmailNotifications;
 use App\Traits\NotificationForApprovals;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Database\Eloquent\Builder;
@@ -42,8 +42,11 @@ class ManageEvent extends Component
     use WithFileUploads;
     use NotificationForApprovals;
 
-    public $eventId, $eventUlid, $facilitators, $eventFacilitationDetails,  $eventDetails, $comment, $file, $fileName ,$filePath,$fileUpload, $eventItemTotals, $eventVenueCharges, $eventTypeAndVenue;
+    public $eventId, $eventUlid, $eventCategoryId, $registration_charges, $categoryCharges = [];
+    public $categories, $selectedCategories = [], $blendedCategoryId;
     public $selectedFacilitatorItems = [];
+    public $hasRegistrationFees;
+
 
     protected $listeners = ['refresh' => '$refresh'];
 
@@ -55,6 +58,21 @@ class ManageEvent extends Component
         if (is_null($this->eventId)) {
             return redirect()->to('/dashboard');
         }
+
+        $event = Event::find($this->eventId);
+        $this->eventCategoryId = $event->event_category;
+        $this->hasRegistrationFees = $event->has_registration_fees;
+        $this->blendedCategoryId = EventCategory::where('name', 'Blended Events')->value('id');
+        $this->categories = EventCategory::all();
+
+        // Load previously selected categories if any
+        $selectedCategories = DB::table('event_category_event')
+            ->where('event_id', $this->eventId)
+            ->pluck('event_category_id')
+            ->toArray();
+
+        $this->selectedCategories = $selectedCategories;
+
         // Retrieve the file uploads for the current event
         $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
 
@@ -116,17 +134,6 @@ class ManageEvent extends Component
             ->whereIn('event_type_id', $eventTypes)
             ->value('charges');
 
-        // dd($this->eventCharges);
-
-        // Check if the item already exists for this event
-        /*$items = $thisEvent->facilitatorItems()->get();
-        if ($items != null) {
-            foreach($items as $item){
-                $this->requestedUnits[$item->id] = $item->pivot->requested_units;
-            }
-        }*/
-        // $this->event = Event::where('ulid',$ulid)->get();
-
         $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
             // ->join('event_items','event_items.event_id','=','events.id')
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
@@ -158,24 +165,6 @@ class ManageEvent extends Component
 
             ))->get();
 
-
-        /*$this->facilitators = DB::table('event_facilitators')
-            ->join('facilitators','facilitators.id','=','event_facilitators.facilitator_id')
-            ->join('facilitator_items', 'facilitator_items.facilitator_id','=','facilitators.id')
-            ->join('users', 'facilitators.contact_person','=','users.id')
-            ->where('event_id',$this->eventId)
-            ->select(array(
-                'event_facilitators.*',
-                'facilitators.name',
-                'facilitators.email',
-                'facilitator_items.id as item_id',
-                'facilitator_items.name as item_name',
-                'facilitator_items.units as item_units',
-                DB::raw("CONCAT(other_names,' ',last_name) AS contact_person"),
-            ))->get();*/
-        // dd($this->facilitators);
-
-        # $this->selectedFacilitatorItems = session()->get('selectedFacilitatorItems', []);
         $this->selectedFacilitatorItems = DB::table('event_items')->where('event_items.event_id', $this->eventId)
             ->join('users', 'users.id', '=', 'event_items.added_by')
             ->join('facilitator_items', 'facilitator_items.id', '=', 'event_items.facilitator_item_id')
@@ -187,23 +176,11 @@ class ManageEvent extends Component
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
 
-        # dd($this->selectedFacilitatorItems);
-
-        // $this->file = session()->get('file');
-        // $this->comment = session()->get('comment', '');
     }
 
     public function addFacilitatorItemToCart(Request $request)
     {
-        /*if (!in_array($request->get('itemIDValue'), $this->selectedFacilitatorItems)) {
-            // Push the value to the array
-            $this->selectedFacilitatorItems[] = $request->get('itemIDValue');
-            // Store the updated array back in the session
-            session()->put('selectedFacilitatorItems', $this->selectedFacilitatorItems);
-        }
-        dd(session()->get('selectedFacilitatorItems'));*/
-        // dd((int) str_replace(',', '', $request->get('itemChargeValue')));
-        // dd($request->get('itemUnitsValue'));
+
         if (!is_numeric($request->get('itemUnitsValue'))) {
             return response()->json(["error" => true, "message" => "Error: Only numeric values are allowed."]);
         }
@@ -277,18 +254,6 @@ class ManageEvent extends Component
 
     }
 
-//    public function updatedFile($value)
-//    {
-//        if ($value) {
-//            $this->filePath = $this->file->store('guestList');
-//            session()->put('filePath', $this->filePath);
-////            dd($value->getClientOriginalName());
-//            $this->dispatchBrowserEvent('hide-input', ['fileName' => $value->getClientOriginalName()]);
-//        }
-//
-//    }
-
-
 public function storeFacilitatorItems($itemId)
     {
         $validatedData = $this->validate([
@@ -346,7 +311,44 @@ public function storeFacilitatorItems($itemId)
 
     public function render()
     {
-        return view('livewire.event.manage-event');
+        $eventCategories = EventCategory::all();
+        return view('livewire.event.manage-event', [
+            'eventCategories' => $eventCategories,
+            'eventCategoryId' => $this->eventCategoryId,
+            'blendedCategoryId' => $this->blendedCategoryId,
+            'hasRegistrationFees' => $this->hasRegistrationFees,
+        ]);
+    }
+
+    public function submitCharges()
+    {
+        if ($this->eventCategoryId == $this->blendedCategoryId) {
+            // Validate input for multiple charges
+            $this->validate([
+                'selectedCategories' => 'required|array|min:1',
+                'categoryCharges.*' => 'required|numeric|min:0',
+            ]);
+
+            foreach ($this->selectedCategories as $categoryId) {
+                DB::table('event_category_event')->updateOrInsert(
+                    ['event_id' => $this->eventId, 'event_category_id' => $categoryId],
+                    ['registration_charge' => $this->categoryCharges[$categoryId], 'created_at' => now(), 'updated_at' => now()]
+                );
+            }
+        } else {
+            // Validate single charge input
+            $this->validate([
+                'registration_charges' => 'required|numeric|min:0',
+            ]);
+
+            DB::table('event_category_event')->updateOrInsert(
+                ['event_id' => $this->eventId],
+                ['registration_charge' => $this->registration_charges, 'created_at' => now(), 'updated_at' => now()]
+            );
+        }
+
+        // Success message
+        session()->flash('success', 'Charges submitted successfully.');
     }
 
     public function downloadGuestListTemplate()
@@ -365,17 +367,6 @@ public function storeFacilitatorItems($itemId)
 
     }
 
-    // public function updatedFile($value)
-    // {
-    //     if ($value) {
-    //         // Store the file path in the session
-    //         $this->filePath = $this->file->store('guestList', 'public');
-    //         session()->put('filePath', $this->filePath);
-
-    //         // Dispatch a browser event to update UI if needed
-    //         $this->dispatchBrowserEvent('hide-input', ['fileName' => $this->file->getClientOriginalName()]);
-    //     }
-    // }
     public function updatedFile()
     {
         // Set the fileName property when the file is updated
@@ -411,7 +402,7 @@ public function storeFacilitatorItems($itemId)
         $existingUpload = FileUpload::where('event_id', $this->eventId)->first();
         if ($existingUpload) {
             session()->flash('alert-class', 'alert-warning');
-            session()->flash('message', 'The Guest List has already been uploaded for this event.');
+            session()->flash('message', 'A file has already been uploaded for this event.');
             return;
         }
 
@@ -483,7 +474,7 @@ public function storeFacilitatorItems($itemId)
 
             if ($existingGuest) {
                 session()->flash('alert-class', 'alert-success');
-                session()->flash('message', 'Guest List Uploaded Successfully!');
+                session()->flash('message', 'Guest List was successfully uploaded!');
                 return;
             }
 
@@ -506,12 +497,25 @@ public function storeFacilitatorItems($itemId)
 
         // Flash a success message if the guest list is uploaded successfully
         session()->flash('alert-class', 'alert-success');
-        session()->flash('message', 'Guest List uploaded successfully.');
+        session()->flash('message', 'Guest list uploaded successfully.');
 
         // Store the file name in the session
         session()->put('fileName', $this->fileName);
         $this->emit('refreshComponent');
-    }    public function requestForApprovers()
+    }
+
+
+    public function handleRequestAndNotify()
+    {
+        $ulid = $this->eventUlid;
+
+        // Call requestApprovalRequisition method
+        $this->requestApprovalRequisition($ulid);
+
+        // Call requestForApprovers method
+        $this->requestForApprovers();
+    }
+    public function requestForApprovers()
     {
         // Find Event
         $event = Event::find($this->eventId);
@@ -521,7 +525,7 @@ public function storeFacilitatorItems($itemId)
             return redirect()->back()->with('error', 'Event not found.');
         }
 
-        Log::info("Requesting approvers for event: $event->title");
+//        Log::info("Requesting approvers for event: $event->title");
 
 
         $data = [

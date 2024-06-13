@@ -139,6 +139,7 @@ class Dashboard extends Component
                     'purpose' => $request->purpose,
                     'event_department' => $request->event_owning_department,
                     'venue_type' => $request->venue_type,
+                    'event_category' => $request->event_category,
                     'event_sub_category' => $request->event_sub_category,
                     'no_of_attendees' => $request->no_of_attendees_value,
                     'vip_present' => (int) $request->vip_present,
