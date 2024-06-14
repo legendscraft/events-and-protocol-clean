@@ -42,10 +42,8 @@ class ManageEvent extends Component
     use WithFileUploads;
     use NotificationForApprovals;
 
-    public $eventId, $eventUlid, $eventCategoryId, $registration_charges, $categoryCharges = [];
-    public $categories, $selectedCategories = [], $blendedCategoryId;
+    public $eventId, $eventUlid, $eventCategoryId, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges;
     public $selectedFacilitatorItems = [];
-    public $hasRegistrationFees;
 
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -65,13 +63,23 @@ class ManageEvent extends Component
         $this->blendedCategoryId = EventCategory::where('name', 'Blended Events')->value('id');
         $this->categories = EventCategory::all();
 
-        // Load previously selected categories if any
+        // Load previously selected categories and their charges
         $selectedCategories = DB::table('event_category_event')
             ->where('event_id', $this->eventId)
-            ->pluck('event_category_id')
-            ->toArray();
+            ->get(['event_category_id', 'registration_charge']);
 
-        $this->selectedCategories = $selectedCategories;
+        foreach ($selectedCategories as $category) {
+            $this->selectedCategories[] = $category->event_category_id;
+            $this->categoryCharges[$category->event_category_id] = $category->registration_charge;
+        }
+
+        // If the event is not in the blended category, load the registration charges
+        if ($this->eventCategoryId != $this->blendedCategoryId) {
+            $this->registration_charges = DB::table('event_category_event')
+                ->where('event_id', $this->eventId)
+                ->where('event_category_id', $this->eventCategoryId)
+                ->value('registration_charge');
+        }
 
         // Retrieve the file uploads for the current event
         $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
@@ -317,6 +325,7 @@ public function storeFacilitatorItems($itemId)
             'eventCategoryId' => $this->eventCategoryId,
             'blendedCategoryId' => $this->blendedCategoryId,
             'hasRegistrationFees' => $this->hasRegistrationFees,
+            'eventCharges' => $this->eventCharges,
         ]);
     }
 
@@ -341,7 +350,6 @@ public function storeFacilitatorItems($itemId)
                 'registration_charges' => 'required|numeric|min:0',
             ]);
 
-            // Assuming $this->eventCategoryId is set correctly for non-blended events
             DB::table('event_category_event')->updateOrInsert(
                 ['event_id' => $this->eventId, 'event_category_id' => $this->eventCategoryId],
                 ['registration_charge' => $this->registration_charges, 'created_at' => now(), 'updated_at' => now()]
