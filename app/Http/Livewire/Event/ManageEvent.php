@@ -341,8 +341,9 @@ public function storeFacilitatorItems($itemId)
                 'registration_charges' => 'required|numeric|min:0',
             ]);
 
+            // Assuming $this->eventCategoryId is set correctly for non-blended events
             DB::table('event_category_event')->updateOrInsert(
-                ['event_id' => $this->eventId],
+                ['event_id' => $this->eventId, 'event_category_id' => $this->eventCategoryId],
                 ['registration_charge' => $this->registration_charges, 'created_at' => now(), 'updated_at' => now()]
             );
         }
@@ -350,6 +351,7 @@ public function storeFacilitatorItems($itemId)
         // Success message
         session()->flash('success', 'Charges submitted successfully.');
     }
+
 
     public function downloadGuestListTemplate()
     {
