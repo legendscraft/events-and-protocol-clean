@@ -20,4 +20,4 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 // Callback URL
-Route::post('/payments/stk-callback', [MpesaController::class,'stkCallBack'])->name('stkCallback')->middleware('checkcallbackip');
+Route::post('/payments/stk-callback', [MpesaController::class,'stkCallBack'])->name('stkCallback');
