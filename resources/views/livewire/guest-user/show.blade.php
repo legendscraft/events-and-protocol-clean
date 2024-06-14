@@ -49,7 +49,40 @@
                             <p class="text-muted mb-1"><strong>Venue:</strong> {{$event->name}}</p>
                             <p class="text-muted mb-1"><strong>Start:</strong> {{date('j M, Y h:i A', strtotime($event->start)) }}</p>
                             <p class="text-muted mb-1"><strong>End:</strong> {{date('j M, Y h:i A', strtotime($event->end)) }}</p>
-                            <p class="text-muted mb-3"><strong>Registration Fees:</strong> {{$event->has_registration_fees ? "KES 1,000" : "Free"}}</p>
+                            @if($event->has_registration_fees == 1)
+                            <p class="text-muted mb-3"><strong>Registration Fees</strong></p>
+                            <table class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                <thead class="thead-light">
+                                <tr>
+                                    <th class="border-0 rounded-start">Category Name</th>
+                                    <th class="border-0 rounded-end">Charges</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <!-- Item -->
+                                @php
+                                    $count = 0;
+                                @endphp
+                                @foreach($eventCharges as $eventCharge)
+                                    <tr>
+                                        <td class="border-0">
+                                            <a href="#" class="d-flex align-items-center">
+                                                <div><span>{{ str_replace('Events','',$eventCharge->category_name)}}</span></div>
+                                            </a>
+                                        </td>
+                                        <td class="border-0">
+                                            <a href="#" class="d-flex align-items-center">
+                                                <div><span>{{ $eventCharge->charges}}</span></div>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <!-- End of Item -->
+                                @endforeach
+                                </tbody>
+                            </table>
+                            @else
+                            <p class="text-muted mb-1"><strong>Registration Fees:</strong> Free</p>
+                            @endif
                             <hr>
                             <h5 class="card-title">Event Purpose</h5>
                             <p class="card-text">{{$event->purpose}}</p>

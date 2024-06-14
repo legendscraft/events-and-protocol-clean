@@ -108,7 +108,7 @@
                                     <span class="font-weight-bold text-primary">{{$event->title}}</span> <br/>
                                     <span class="text-muted">{{$event->name}}</span><br/>
                                     <span class="text-muted">{{date('j M, Y', strtotime($event->start)) }}</span> <br/>
-                                    <span class="status-color {{$event->has_registration_fees ? "paid" : "free" }}">{{$event->has_registration_fees ? "KES 1,000" : "Open" }}</span><br>
+                                    <span class="status-color {{$event->has_registration_fees ? "paid" : "free" }}">{{$event->has_registration_fees ? "Has Charges" : "Open" }}</span><br>
                                 </a>
                             @endforeach
 

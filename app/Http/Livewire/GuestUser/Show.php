@@ -21,7 +21,7 @@ class Show extends Component
     public $id_passport_no;
     public $event_id;
     public $consent;
-    public $amount = 1;
+    public $amount;
     protected $event;
 
     protected $rules = [
@@ -41,8 +41,18 @@ class Show extends Component
     public function render()
     {
         $event = $this->event;
-        return view('livewire.guest-user.show', compact('event'));
+        $eventCharges = DB::table('event_category_event')
+                    ->join('events', 'event_category_event.event_id', '=', 'events.id')
+                    ->join('event_categories', 'event_category_event.event_category_id', '=', 'event_categories.id')
+                    ->where('events.id', $this->event->id)
+                    ->get(['event_category_event.registration_charge as charges',
+                           'event_categories.name as category_name',
+                           'events.title as title']);
+
+        return view('livewire.guest-user.show', compact('event','eventCharges'));
     }
+
+
 
     public function submitForm()
     {
