@@ -42,7 +42,7 @@ class ManageEvent extends Component
     use WithFileUploads;
     use NotificationForApprovals;
 
-    public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals,$file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges;
+    public $eventId, $eventUlid, $eventCategoryId, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges;
     public $selectedFacilitatorItems = [];
 
 
@@ -536,22 +536,20 @@ public function storeFacilitatorItems($itemId)
         }
 
 //        Log::info("Requesting approvers for event: $event->title");
-
-
-        $data = [
-            'event_name' => $event->title,
-            'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
-            'url' => route('event-approval', ['ulid' => $event->ulid]),
-            'event_details' => [
-                'title' => $event->title,
-                'start' => Carbon::parse($event->start)->format('l, F j, Y g:i A'),
-                'end' => Carbon::parse($event->end)->format('l, F j, Y g:i A'),
-                'purpose' => $event->purpose,
-                'no_of_attendees' => $event->no_of_attendees,
-                'vip_present' => $event->vip_present,
-                'venue_name' => Venue::find($event->venue)->name,
-            ],
-        ];
+//        $data = [
+//            'event_name' => $event->title,
+//            'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
+//            'url' => route('event-approval', ['ulid' => $event->ulid]),
+//            'event_details' => [
+//                'title' => $event->title,
+//                'start' => Carbon::parse($event->start)->format('l, F j, Y g:i A'),
+//                'end' => Carbon::parse($event->end)->format('l, F j, Y g:i A'),
+//                'purpose' => $event->purpose,
+//                'no_of_attendees' => $event->no_of_attendees,
+//                'vip_present' => $event->vip_present,
+//                'venue_name' => Venue::find($event->venue)->name,
+//            ],
+//        ];
 
         // Send email to the event creator
         $creator = User::find($event->user_id);
