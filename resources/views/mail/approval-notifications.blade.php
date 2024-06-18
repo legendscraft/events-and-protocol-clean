@@ -5,7 +5,7 @@ Dear {{ $data['name'] }},
 
 Your event **{{ $data['event_name'] }}** has been submitted for approval.
 
- ## Event Details Summary
+## Event Details Summary
  <table style="width: 100%; border-collapse: collapse;">
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Title</th>

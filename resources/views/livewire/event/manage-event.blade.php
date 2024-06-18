@@ -103,106 +103,106 @@
 
     <!-- Conditional Registration Charges Card -->
     @if($hasRegistrationFees)
-    <div class="row mt-3">
-        <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
-            <!-- Title and Divider -->
-            <h1 class="h6 text-center text-gray-700">Event Registration Charges</h1>
-            <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+        <div class="row mt-3">
+            <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
+                <!-- Title and Divider -->
+                <h1 class="h6 text-center text-gray-700">Event Registration Charges</h1>
+                <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
 
-            <div class="card-header bg-gray-50">
-                <div class="col-lg-12 p-2">
-                    <div class="row">
-                        <!-- Header with Title -->
-                        <div class="col-md-5 m-1 p-1">
-                            <h4>Enter Registration Charges</h4>
+                <div class="card-header bg-gray-50">
+                    <div class="col-lg-12 p-2">
+                        <div class="row">
+                            <!-- Header with Title -->
+                            <div class="col-md-5 m-1 p-1">
+                                <h4>Enter Registration Charges</h4>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="card-body">
-                <form wire:submit.prevent="submitCharges">
-                    <div class="col-lg-12 p-2">
-                        <div class="row">
-                            <!-- Event Category Select Field -->
-                            <div class="col-md-4 m-1 p-1">
-                                <label>Event Category:</label>
-                                <select id="eventCategory" class="form-control" wire:model="eventCategoryId" disabled>
-                                    @foreach($eventCategories as $category)
-                                        <option value="{{ $category->id }}" {{ $category->id == $eventCategoryId ? 'selected' : '' }}>
-                                            {{ $category->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <!-- Single Registration Charges Input for Non-Blended Events -->
-                            @if($eventCategoryId != $blendedCategoryId)
+                <div class="card-body">
+                    <form wire:submit.prevent="submitCharges">
+                        <div class="col-lg-12 p-2">
+                            <div class="row">
+                                <!-- Event Category Select Field -->
                                 <div class="col-md-4 m-1 p-1">
-                                    <div class="form-group">
-                                        <label for="registrationCharges">Registration Charges</label>
-                                        <input type="number" class="form-control" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges" min="0">
-                                        @error('registration_charges')
-                                        <span class="error">{{ $message }}</span>
-                                        @enderror
-                                    </div>
+                                    <label>Event Category:</label>
+                                    <select id="eventCategory" class="form-control" wire:model="eventCategoryId" disabled>
+                                        @foreach($eventCategories as $category)
+                                            <option value="{{ $category->id }}" {{ $category->id == $eventCategoryId ? 'selected' : '' }}>
+                                                {{ $category->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
-                            @endif
 
-                            <!-- Additional Section for Blended Events -->
-                            @if($eventCategoryId == $blendedCategoryId)
-                                <div class="col-md-6 m-1 p-1">
-                                    <label>Select Categories and Enter Charges</label>
-                                    <div wire:ignore class="form-group">
-                                        <select class="form-control" id="selectedCategories" multiple>
-                                            @foreach($categories as $category)
-                                                @if($category->id != $blendedCategoryId)
-                                                    <option value="{{ $category->id }}" {{ in_array($category->id, $selectedCategories) ? 'selected' : '' }}>
-                                                        {{ str_replace(' Events', '', $category->name) }}
-                                                    </option>
-                                                @endif
-                                            @endforeach
-                                        </select>
-                                        @error('selectedCategories')
-                                        <span class="error">{{ $message }}</span>
-                                        @enderror
+                                <!-- Single Registration Charges Input for Non-Blended Events -->
+                                @if($eventCategoryId != $blendedCategoryId)
+                                    <div class="col-md-4 m-1 p-1">
+                                        <div class="form-group">
+                                            <label for="registrationCharges">Registration Charges</label>
+                                            <input type="number" class="form-control" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges" min="0">
+                                            @error('registration_charges')
+                                            <span class="error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
                                     </div>
+                                @endif
 
-                                    @foreach($selectedCategories as $categoryId)
-                                        @if($categoryId != $blendedCategoryId)
-                                            <div class="form-group">
-                                                <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge</label>
-                                                <input type="number" class="form-control" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges" min="0">
-                                                @error('categoryCharges.' . $categoryId)
-                                                <span class="error">{{ $message }}</span>
-                                                @enderror
-                                            </div>
-                                        @endif
-                                    @endforeach
+                                <!-- Additional Section for Blended Events -->
+                                @if($eventCategoryId == $blendedCategoryId)
+                                    <div class="col-md-6 m-1 p-1">
+                                        <label>Select Categories and Enter Charges</label>
+                                        <div wire:ignore class="form-group">
+                                            <select class="form-control" id="selectedCategories" multiple>
+                                                @foreach($categories as $category)
+                                                    @if($category->id != $blendedCategoryId)
+                                                        <option value="{{ $category->id }}" {{ in_array($category->id, $selectedCategories) ? 'selected' : '' }}>
+                                                            {{ str_replace(' Events', '', $category->name) }}
+                                                        </option>
+                                                    @endif
+                                                @endforeach
+                                            </select>
+                                            @error('selectedCategories')
+                                            <span class="error">{{ $message }}</span>
+                                            @enderror
+                                        </div>
+
+                                        @foreach($selectedCategories as $categoryId)
+                                            @if($categoryId != $blendedCategoryId)
+                                                <div class="form-group">
+                                                    <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge</label>
+                                                    <input type="number" class="form-control" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges" min="0">
+                                                    @error('categoryCharges.' . $categoryId)
+                                                    <span class="error">{{ $message }}</span>
+                                                    @enderror
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                <!-- Submit Button -->
+                                <div class="col-md-2 m-1 p-1">
+                                    <label>&nbsp;</label> <!-- Empty label for alignment -->
+                                    <button type="submit" class="btn btn-gray-500">
+                                        <i class="fa fa-money-bill-wave" aria-hidden="true"></i>
+                                        Submit charges
+                                    </button>
                                 </div>
-                            @endif
-
-                            <!-- Submit Button -->
-                            <div class="col-md-2 m-1 p-1">
-                                <label>&nbsp;</label> <!-- Empty label for alignment -->
-                                <button type="submit" class="btn btn-gray-500">
-                                    <i class="fa fa-money-bill-wave" aria-hidden="true"></i>
-                                    Submit charges
-                                </button>
                             </div>
                         </div>
-                    </div>
-                </form>
-                @if(session()->has('success'))
-                    <div class="col-md-12">
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            {{ session('success') }}
+                    </form>
+                    @if(session()->has('success'))
+                        <div class="col-md-12">
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ session('success') }}
+                            </div>
                         </div>
-                    </div>
-                @endif
+                    @endif
+                </div>
             </div>
         </div>
-    </div>
     @endif
 
     <div class="row mt-3">
@@ -232,18 +232,18 @@
                                 <label for="file">Upload Document *</label>
                                 <div>
                                     @if($fileName)
-                                    @if(is_array($fileName))
-                                        @foreach($fileName as $name)
-                                            <span id="fileName" class="text-gray-700">{{ $name }}</span>
+                                        @if(is_array($fileName))
+                                            @foreach($fileName as $name)
+                                                <span id="fileName" class="text-gray-700">{{ $name }}</span>
+                                                <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
+                                            @endforeach
+                                        @else
+                                            <span id="fileName" class="text-gray-700">{{ $fileName }}</span>
                                             <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
-                                        @endforeach
+                                        @endif
                                     @else
-                                        <span id="fileName" class="text-gray-700">{{ $fileName }}</span>
-                                        <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
+                                        <input type="file" class="form-control" id="file" wire:model="file">
                                     @endif
-                                @else
-                                    <input type="file" class="form-control" id="file" wire:model="file">
-                                @endif
                                 </div>
                                 @error('filePath') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
@@ -481,7 +481,7 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 // Trigger the Livewire method to clear the file and delete guests
-                @this.call('confirmClearFile');
+            @this.call('confirmClearFile');
                 Swal.fire({
                     title: 'Deleted!',
                     text: 'Delete Operation was Successful.',

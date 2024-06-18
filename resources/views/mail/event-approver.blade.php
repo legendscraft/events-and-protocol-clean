@@ -3,7 +3,7 @@
 
 Dear {{ $data['name'] }},
 
-You have a new approval request for **{{ $data['event_name'] }}** event. Please review the details below and take the necessary action.
+You have a new approval request for **{{ $data['event_name'] }}** . Please review the details below and take the necessary action.
 
  ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">
@@ -38,7 +38,7 @@ You have a new approval request for **{{ $data['event_name'] }}** event. Please 
 </table>
 
 
-<x-mail::button :url="$data['url']" color="success">
+<x-mail::button :url="$data['url']" color="primary">
 Review Event
 </x-mail::button>
 
