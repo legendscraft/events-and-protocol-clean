@@ -645,7 +645,9 @@
     $(document).ready(function () {
 
         // Set the total cost as the total venue cost if no facilitator items have been selected
-        var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
+        // var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
+        var venueCharges = parseFloat('<?php echo $eventVenueCharges; ?>').toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        // console.log(venueCharges);
         var totalCostHTML = '<h3 id="totalVenueCost" class="text-center text-gray-500">' + 'The Total Cost is: '+ venueCharges +' Ksh </h3>';
         $('.total-cost-div').append(totalCostHTML);
         document.getElementById('totalVenueCost').style.display = 'block';
@@ -698,13 +700,24 @@
                         $('.items-in-cart-list').append(tableHtml);
 
                         // Begin Calculate the total cost for the event ------------------
-                        let totalCost = parseInt(totalFacilitatorItemCost)  + parseInt(venueCharges) ;
 
-                        var totalCostFormattedValue = (totalCost).toLocaleString(
+                        totalFacilitatorItemCost = parseFloat(totalFacilitatorItemCost).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+                        // Remove commas and convert to numbers
+                        let totalFacilitatorItemCostNumber = parseFloat(totalFacilitatorItemCost.replace(/,/g, ''));
+                        let venueChargesNumber = parseFloat(venueCharges.replace(/,/g, ''));
+
+                        // Perform the addition
+                        let totalCost = totalFacilitatorItemCostNumber + venueChargesNumber;
+
+                        /*var totalCostFormattedValue = (totalCost).toLocaleString(
                             undefined, // leave undefined to use the visitor's browser
                             'en-US', // locale or a string like 'en-US' to override it.
                             { minimumFractionDigits: 2 }
-                        );
+                        );*/
+
+                        // Format the result
+                        let totalCostFormattedValue = totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
                         document.getElementById('totalVenueCost').style.display = 'none';
                         var totalCostHTML = '<h3 class="text-center text-gray-500">' + 'The Total Cost is: ' + totalCostFormattedValue + 'Ksh </h3>';

@@ -260,6 +260,10 @@
 
                 @foreach($approvalLevels as $approvalLevel)
                     <!-- BEGIN redesign the approval process flow ------------------------------------------------ -->
+
+                    <!-- Check if the current level is the one that should action the request -->
+                    @php $isLevelNextInLineInTheWorkflow = \App\Http\Livewire\Event\EventApproval::checkIfApprovalWorkflowLevelIsNextInLine($this->eventUlid, $this->eventDepartment, $approvalLevel->id); @endphp
+
                     <div class="row mb-4 shadow-lg border-1 border-warning p-4">
                         <div class="col-md-12">
                             <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
@@ -289,7 +293,7 @@
                                 @php $approvalWorkflowStatuses = \App\Http\Livewire\Event\EventApproval::getApprovalWorkflowForThisLevel($this->eventUlid, $approvalLevel->id); @endphp
                                 @if(!$approvalWorkflowStatuses) <!-- If this approval level for this event was not found in the workflow -->
                                     <!-- Check if the current level is the one that should action the request -->
-                                    @php $isLevelNextInLineInTheWorkflow = \App\Http\Livewire\Event\EventApproval::checkIfApprovalWorkflowLevelIsNextInLine($this->eventUlid, $this->eventDepartment, $approvalLevel->id); @endphp
+                                    {{--@php $isLevelNextInLineInTheWorkflow = \App\Http\Livewire\Event\EventApproval::checkIfApprovalWorkflowLevelIsNextInLine($this->eventUlid, $this->eventDepartment, $approvalLevel->id); @endphp--}}
                                     <div class="col-md-6 p-2 border border-1 border-gray-300">
                                         <p class="h6 text-center text-secondary">Actions</p>
                                         <div role="separator" class="dropdown-divider border-1 border-warning"></div>
@@ -313,23 +317,25 @@
                                             <!-- Begin check if approval level is next -->
                                             @if($isLevelNextInLineInTheWorkflow)
                                                 @if($canActionOwnEvent == 1)
-                                                    @foreach($approvalLevelStatuses as $approvalLevelStatus)
-                                                        @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
-                                                            @foreach($approvalLevelStatus['approval_levels'] as $approval_level_status)
-                                                                @if($approval_level_status['is_green_light'] == 1)
-                                                                    <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
-                                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                                                                        {{$approval_level_status['status']}}
-                                                                    </button>
-                                                                @elseif($approval_level_status['is_green_light'] == 0)
-                                                                    <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
-                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                        {{$approval_level_status['status']}}
-                                                                    </button>
-                                                                @endif
-                                                            @endforeach
-                                                        @endif
-                                                    @endforeach
+                                                    @if($approvalLevel->is_facilitator_approver != 1) <!-- Begin don't show the buttons for facilitator approvers -->
+                                                        @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                                            @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
+                                                                @foreach($approvalLevelStatus['approval_levels'] as $approval_level_status)
+                                                                    @if($approval_level_status['is_green_light'] == 1)
+                                                                        <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
+                                                                            <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                                            {{$approval_level_status['status']}}
+                                                                        </button>
+                                                                    @elseif($approval_level_status['is_green_light'] == 0)
+                                                                        <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
+                                                                            <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                            {{$approval_level_status['status']}}
+                                                                        </button>
+                                                                    @endif
+                                                                @endforeach
+                                                            @endif
+                                                        @endforeach
+                                                    @endif <!-- End don't show the buttons for facilitator approvers -->
                                                 @else
                                                     <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
                                                         <h6 class="text-gray-500 text-center">
@@ -482,11 +488,94 @@
                     </div>
 
                     @if($approvalLevel->is_facilitator_approver == 1)
-                        <div class="row mb-4 border border-3 border-gray-300 p-4">
+                        <div class="row mb-4 border border-3 border-red-100 p-4">
                             <div class="col-md-12">
                                 <h6 class="text-center text-gray-600">Facilitator Items Management</h6>
                             </div>
                             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                            <table id="facilitator_items" @if($isLevelNextInLineInTheWorkflow != 1) style="pointer-events: none;" @endif class="table table-centered table-nowrap mb-0 rounded table-bordered table-hover">
+                                <thead>
+                                <tr>
+                                    <th class="border-0 rounded-start">#</th>
+                                    <th class="border-0">Facilitator Name</th>
+                                    <th class="border-0">Item Name</th>
+                                    <th class="border-0">Units</th>
+                                    <th class="border-0">Charges (KSh)</th>
+                                    <th class="border-0">Total (KSh)</th>
+                                    <th class="border-0">Status</th>
+                                    <th class="border border-1 border-gray-300">Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @php
+                                    $count = 0;
+                                    $charges = 0;
+                                @endphp
+                                @foreach($facilitatorItemsUserCanApprove as $facilitatorItemUserCanApprove)
+                                    @if(isset($facilitatorItemUserCanApprove->charges))
+                                        @php
+                                            $charges += ($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units);
+                                        @endphp
+                                        <tr>
+                                            <td class="border-0">
+                                                <div><span class="h6">{{++$count}}</span></div>
+                                            </td>
+                                            <td class="border-0">
+                                                <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->name}}</span></div>
+                                            </td>
+
+                                            <td class="border-0">
+                                                <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->item_name}}</span></div>
+                                            </td>
+                                            <td class="border-0">
+                                                <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->units}}</span></div>
+                                            </td>
+                                            <td class="border-0">
+                                                <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->charges}}</span></div>
+                                            </td>
+                                            <td class="border-0">
+                                                <a href="#" class="d-flex align-items-center">
+                                                    <div>
+                                                    <span class="h6 fw-bolder text-secondary">
+                                                        {{number_format(($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units), 2)}}
+                                                    </span>
+                                                    </div>
+                                                </a>
+                                            </td>
+                                            <td class="border-0">
+                                                {{--<div>
+                                                    <span class="h6 fw-bolder">{{$eventFacilitationDetail->charges}}</span>
+                                                </div>--}}
+                                                <div class="d-flex align-items-center">
+                                                    @if($facilitatorItemUserCanApprove->accepted == 1)
+                                                        <span class="h6 text-success">Accepted</span>
+                                                    @else
+                                                        <span class="h6 text-danger">Rejected</span>
+                                                    @endif
+                                                </div>
+                                            </td>
+                                            <td class="border border-1 border-gray-300">
+                                                <div class="form-check">
+                                                        <input class="form-check-input border border-3 border-success" {{--wire:model="facilitator_item_action" --}}type="radio" name="facilitator_item_action" id="facilitator_item_action" value="1"
+                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)">
+                                                    <label class="form-check-label text-success" for="facilitator_item_action">
+                                                        Accept
+                                                        {{--<button class="btn-success btn-xs">Accept</button>--}}
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input border border-3 border-danger" {{--wire:model="facilitator_item_action" --}}type="radio" name="facilitator_item_action" id="facilitator_item_action" value="0"
+                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)">
+                                                    <label class="form-check-label text-danger" for="facilitator_item_action">
+                                                        Reject
+                                                    </label>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endif
+                                @endforeach
+                                </tbody>
+                            </table>
                         </div>
                     @endif
 

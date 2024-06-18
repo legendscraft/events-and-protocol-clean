@@ -7,8 +7,12 @@ use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\Approver;
 use App\Models\Event;
+use App\Models\EventItem;
+use App\Models\EventItemsManagement;
+use App\Models\FacilitatorApproval;
 use App\Models\UserDepartment;
 use App\Traits\NotificationForApprovals;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
@@ -18,6 +22,7 @@ class EventApproval extends Component
 {
     use NotificationForApprovals;
     public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelsForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
+    public $facilitatorsUserCanApprove, $facilitatorItemsUserCanApprove;
 
     protected $listeners = ['refresh' => '$refresh'] ;
     public function mount($ulid)
@@ -86,7 +91,7 @@ class EventApproval extends Component
             }
         }
 
-        $this->eventFacilitationDetails = DB::table('event_items')->where('event_items.event_id', $this->eventId)
+        $this->eventFacilitationDetails = EventItem::where(['event_items.event_id' => $this->eventId, 'event_items.active' => 1])
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
             ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
             ->select(array(
@@ -99,7 +104,7 @@ class EventApproval extends Component
             ))->get();
 
         $this->eventDate = Event::where(['ulid' => $ulid, 'active' => 1])->value('end');
-        $dateOnly = date('Y-m-d', strtotime( $this->eventDate));
+        $dateOnly = date('Y-m-d', strtotime($this->eventDate));
 
         $this->sharableEvents = DB::table('events')
             ->whereDate('events.start', '>=', DB::raw("DATE_SUB('$dateOnly', INTERVAL 1 DAY)"))
@@ -112,6 +117,26 @@ class EventApproval extends Component
 
         # Get the Event Department that Owns the Event
         $this->eventDepartment = Event::where(['ulid' => $ulid, 'active' => 1])->value('event_department');
+
+        # Get event facilitator items (facilitator approvers and facilitator items for the event)
+        $this->facilitatorsUserCanApprove = FacilitatorApproval::where(['approver_id' => auth()->user()->id, 'active' => 1])->select(array('facilitator_id'))->get()->toArray();
+        $facilitatorIds = array_column($this->facilitatorsUserCanApprove, 'facilitator_id');
+
+        $this->facilitatorItemsUserCanApprove = EventItem::where(['event_items.event_id' => $this->eventId, 'event_items.active' => 1])
+            ->whereIn('facilitators.id', $facilitatorIds)
+            ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
+            ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
+            ->select(array(
+                'facilitator_items.id as item_id',
+                'facilitators.name as name',
+                'facilitator_items.name as item_name',
+                'facilitator_items.is_sharable as is_sharable',
+                'event_items.units as units',
+                'event_items.approved as accepted',
+                'event_items.charges as charges',
+            ))->get();
+
+        // dd($this->facilitatorItemsUserCanApprove);
 
         # $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
         /*foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
@@ -197,25 +222,30 @@ class EventApproval extends Component
                     # ...the approval level in the first position should be the current approval level...
                     $currentApprovalLevel = $allApprovalLevelsInDepartmentByPosition[0];
                 }else{
-                    # ...first, check that there's no 'Decline<' action in the workflow...
+                    # ...first, check that there's no 'Decline' action in the workflow...
                     if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approved' => 0])->exists()){
                         # ...then get all approval levels in the workflow...
                         $approvalLevelsInTheWorkflow = ApprovalWorkflow::where(['request_ulid' => $requestUlid])
                             ->groupby('request_ulid', 'approval_level_id')->distinct()
                             ->select('request_ulid', 'approval_level_id')->get()->toArray();
 
-                        # ...and add them in the $appApprovalLevelsNotInQueue since they are not needed in the current approval level
-                        foreach($approvalLevelsInTheWorkflow as $approvalLevelInTheWorkflow){
-                            $appApprovalLevelsNotInQueue[] = $approvalLevelInTheWorkflow['approval_level_id'];
+                        # If all applicable approval levels have not been added in the workflow
+                        if(sizeof($allApprovalLevelsInDepartment) != sizeof($approvalLevelsInTheWorkflow)){
+                            # ...and add them in the $appApprovalLevelsNotInQueue since they are not needed in the current approval level
+                            foreach($approvalLevelsInTheWorkflow as $approvalLevelInTheWorkflow){
+                                $appApprovalLevelsNotInQueue[] = $approvalLevelInTheWorkflow['approval_level_id'];
+                            }
+
+                            # Use array_diff() to get the difference
+                            $difference = array_diff($appApprovalLevelsInQueue, $appApprovalLevelsNotInQueue);
+                            # Reindex the resulting array
+                            $difference = array_values($difference);
+
+                            # Set the first array index as the current approval level
+                            if(!empty($difference) || !is_null($difference)){
+                                $currentApprovalLevel = $difference[0];
+                            }
                         }
-
-                        # Use array_diff() to get the difference
-                        $difference = array_diff($appApprovalLevelsInQueue, $appApprovalLevelsNotInQueue);
-                        # Reindex the resulting array
-                        $difference = array_values($difference);
-
-                        # Set the first array index as the current approval level
-                        $currentApprovalLevel = $difference[0];
                     }
                 }
             }
@@ -251,6 +281,45 @@ class EventApproval extends Component
         }
 
         # $this->emitSelf('refresh');
+        $this->emit('pageReload'); // Emit the pageReload event
+    }
+
+    public function handleEventItemAction($event_id, $ulid, $facilitator_item_id, $approval_level_id, $action_type){
+
+        //----------------------Set the Default Time Zone
+        date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
+
+        $totalActiveEventItems = EventItem::where(['event_id' => $event_id, 'active' => 1])->count();
+
+        if(EventItem::where(['event_id' => $event_id, 'facilitator_item_id' => $facilitator_item_id])->update(['approved' => $action_type, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))])){
+            $eventItemManagementArray = array(
+                'event_ulid' => $ulid,
+                'actioned_by' => auth()->user()->id,
+                'facilitator_item_id' => $facilitator_item_id,
+                'action' => $action_type,
+            );
+            if(EventItemsManagement::create($eventItemManagementArray)){
+                $actionedEventItems = EventItemsManagement::where('event_ulid', $ulid)->groupby('event_ulid', 'facilitator_item_id')->distinct()->select('event_ulid', 'facilitator_item_id')->get();
+
+                # If the total number of actioned event items equals the total number of event items, add the facilitator approval in the workflow
+                if($actionedEventItems->count() == $totalActiveEventItems){
+                    $approvalStatus = ApprovalLevelStatus::where(['approval_level_id' => $approval_level_id, 'active' => 1, 'is_green_light' => 1])->value('id');
+                    $workflowArray = array(
+                        'ulid' => uniqid(), // Generate a unique id
+                        'approver_id' => auth()->user()->id,
+                        // 'approval_level_status_id' => $approval_level_status_id,
+                        'approval_level_status_id' => $approvalStatus,
+                        'request_ulid' => $ulid,
+                        'approval_level_id' => $approval_level_id,
+                        'action_by' => auth()->user()->id,
+                        // 'approved' => $approved,
+                        'approved' => 1,
+                    );
+                    ApprovalWorkflow::create($workflowArray);
+                }
+            }
+        }
+
         $this->emit('pageReload'); // Emit the pageReload event
     }
 
