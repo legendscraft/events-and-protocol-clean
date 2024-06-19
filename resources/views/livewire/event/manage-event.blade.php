@@ -699,7 +699,7 @@
                         tableHtml += '</tbody></table>';
                         $('.items-in-cart-list').append(tableHtml);
 
-                        // BEGIN Calculate the total cost for the event ------------------
+                        // BEGIN Calculate the total cost for the event ------------------|
 
                         totalFacilitatorItemCost = parseFloat(totalFacilitatorItemCost).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -716,7 +716,7 @@
                         document.getElementById('totalVenueCost').style.display = 'none';
                         var totalCostHTML = '<h3 class="text-center text-gray-500">' + 'The Total Cost is: ' + totalCostFormattedValue + 'Ksh </h3>';
                         $('.total-cost-div').append(totalCostHTML);
-                        // END Calculate the total cost for the event --------------------
+                        // END Calculate the total cost for the event --------------------|
 
                         // Attach click event listener to remove buttons
                         $('.remove-item-btn').click(function() {
