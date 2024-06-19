@@ -721,7 +721,8 @@
     $(document).ready(function () {
 
         // Set the total cost as the total venue cost if no facilitator items have been selected
-        var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
+        // var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
+        var venueCharges = parseFloat('<?php echo $eventVenueCharges; ?>').toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         var totalCostHTML = '<h3 id="totalVenueCost" class="text-center text-gray-500">' + 'The Total Cost is: '+ venueCharges +' Ksh </h3>';
         $('.total-cost-div').append(totalCostHTML);
         document.getElementById('totalVenueCost').style.display = 'block';

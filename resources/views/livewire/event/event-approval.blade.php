@@ -515,6 +515,7 @@
                                     @if(isset($facilitatorItemUserCanApprove->charges))
                                         @php
                                             $charges += ($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units);
+                                            $eventItemActionStatus = \App\Http\Livewire\Event\EventApproval::checkEventItemActionStatus($eventUlid, $facilitatorItemUserCanApprove->item_id);
                                         @endphp
                                         <tr>
                                             <td class="border-0">
@@ -547,25 +548,29 @@
                                                     <span class="h6 fw-bolder">{{$eventFacilitationDetail->charges}}</span>
                                                 </div>--}}
                                                 <div class="d-flex align-items-center">
-                                                    @if($facilitatorItemUserCanApprove->accepted == 1)
-                                                        <span class="h6 text-success">Accepted</span>
+                                                    @if($eventItemActionStatus == 2)
+                                                        <span class="h6 text-gray-400">Pending</span>
                                                     @else
-                                                        <span class="h6 text-danger">Rejected</span>
+                                                        @if($facilitatorItemUserCanApprove->accepted == 1)
+                                                            <span class="h6 text-success">Accepted</span>
+                                                        @else
+                                                            <span class="h6 text-danger">Rejected</span>
+                                                        @endif
                                                     @endif
                                                 </div>
                                             </td>
                                             <td class="border border-1 border-gray-300">
                                                 <div class="form-check">
-                                                        <input class="form-check-input border border-3 border-success" {{--wire:model="facilitator_item_action" --}}type="radio" name="facilitator_item_action" id="facilitator_item_action" value="1"
-                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)">
+                                                        <input class="form-check-input border border-3 border-success" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
+                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)" @if($eventItemActionStatus == 1) checked @endif>
                                                     <label class="form-check-label text-success" for="facilitator_item_action">
                                                         Accept
                                                         {{--<button class="btn-success btn-xs">Accept</button>--}}
                                                     </label>
                                                 </div>
                                                 <div class="form-check">
-                                                    <input class="form-check-input border border-3 border-danger" {{--wire:model="facilitator_item_action" --}}type="radio" name="facilitator_item_action" id="facilitator_item_action" value="0"
-                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)">
+                                                    <input class="form-check-input border border-3 border-danger" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="0"
+                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)" @if($eventItemActionStatus == 0) checked @endif>
                                                     <label class="form-check-label text-danger" for="facilitator_item_action">
                                                         Reject
                                                     </label>
