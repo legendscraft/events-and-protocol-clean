@@ -680,7 +680,8 @@
 
                         cartItems.forEach(function(item) {
 
-                            totalFacilitatorItemCost += (item.units * item.charges); // Total Facilitator Items Cost
+                            // Total Facilitator Items Cost
+                            totalFacilitatorItemCost += (item.units * item.charges);
 
                             tableHtml += '<tr>' +
                                 '<td hidden>' + item.id + '</td>' +
