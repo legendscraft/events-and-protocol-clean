@@ -116,6 +116,15 @@
                             <div class="col-md-5 m-1 p-1">
                                 <h4>Enter Registration Charges</h4>
                             </div>
+                            @if($eventCategoryId == $blendedCategoryId)
+                                <div class="col-md-4 m-1 p-1">
+                                    <h4 class="small text-gray-700">To dismiss a category, please unselect it from the list.</h4>
+                                </div>
+                            @else
+                                <div class="col-md-4 m-1 p-1">
+                                    <h4 class="small text-gray-700">Please input the registration charges below.</h4>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -125,7 +134,7 @@
                         <div class="col-lg-12 p-2">
                             <div class="row">
                                 <!-- Event Category Select Field -->
-                                <div class="col-md-4 m-1 p-1">
+                                <div class="col-md-3 m-1 p-1">
                                     <label>Event Category:</label>
                                     <select id="eventCategory" class="form-control" wire:model="eventCategoryId" disabled>
                                         @foreach($eventCategories as $category)
@@ -140,8 +149,8 @@
                                 @if($eventCategoryId != $blendedCategoryId)
                                     <div class="col-md-4 m-1 p-1">
                                         <div class="form-group">
-                                            <label for="registrationCharges">Registration Charges</label>
-                                            <input type="number" class="form-control" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges" min="0">
+                                            <label for="registrationCharges">Registration Charges (KSh)</label>
+                                            <input type="number" class="form-control border-warning" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges (KSh)" min="1">
                                             @error('registration_charges')
                                             <span class="error">{{ $message }}</span>
                                             @enderror
@@ -152,58 +161,110 @@
                                 <!-- Additional Section for Blended Events -->
                                 @if($eventCategoryId == $blendedCategoryId)
                                     <div class="col-md-6 m-1 p-1">
-                                        <label>Select Categories and Enter Charges</label>
-                                        <div wire:ignore class="form-group">
-                                            <select class="form-control" id="selectedCategories" multiple>
-                                                @foreach($categories as $category)
-                                                    @if($category->id != $blendedCategoryId)
-                                                        <option value="{{ $category->id }}" {{ in_array($category->id, $selectedCategories) ? 'selected' : '' }}>
-                                                            {{ str_replace(' Events', '', $category->name) }}
-                                                        </option>
-                                                    @endif
-                                                @endforeach
-                                            </select>
-                                            @error('selectedCategories')
-                                            <span class="error">{{ $message }}</span>
-                                            @enderror
-                                        </div>
-
-                                        @foreach($selectedCategories as $categoryId)
-                                            @if($categoryId != $blendedCategoryId)
-                                                <div class="form-group">
-                                                    <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge</label>
-                                                    <input type="number" class="form-control" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges" min="0">
-                                                    @error('categoryCharges.' . $categoryId)
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <label class="text-gray-800">Select Categories and Enter Charges (KSh)</label>
+                                                <div wire:ignore class="form-group">
+                                                    <select class="form-control" id="selectedCategories" multiple>
+                                                        @foreach($categories as $category)
+                                                            @if($category->id != $blendedCategoryId)
+                                                                <option value="{{ $category->id }}" {{ in_array($category->id, $selectedCategories) ? 'selected' : '' }}>
+                                                                    {{ str_replace(' Events', '', $category->name) }}
+                                                                </option>
+                                                            @endif
+                                                        @endforeach
+                                                    </select>
+                                                    @error('selectedCategories')
                                                     <span class="error">{{ $message }}</span>
                                                     @enderror
                                                 </div>
-                                            @endif
-                                        @endforeach
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                @foreach($selectedCategories as $categoryId)
+                                                    @if($categoryId != $blendedCategoryId)
+                                                        <div class="form-group">
+                                                            <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge (KSh)</label>
+                                                            <input type="number" class="form-control border-warning" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges (KSh)" min="1">
+                                                            @error('categoryCharges.' . $categoryId)
+                                                            <span class="error">{{ $message }}</span>
+                                                            @enderror
+                                                        </div>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        </div>
                                     </div>
                                 @endif
 
                                 <!-- Submit Button -->
                                 <div class="col-md-2 m-1 p-1">
-                                    <label>&nbsp;</label> <!-- Empty label for alignment -->
-                                    <button type="submit" class="btn btn-gray-500">
-                                        <i class="fa fa-money-bill-wave" aria-hidden="true"></i>
-                                        Submit charges
-                                    </button>
+                                    <div class="mb-3">
+                                        <label class="text-gray-800">&nbsp;</label>
+                                        <button type="submit" class="btn btn-gray-500">
+                                            <i class="fa fa-money-bill-wave" aria-hidden="true"></i>
+                                            Submit Charges
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </form>
+
+                    <!-- Display Selected Charges -->
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-gray-50">
+                                    <h4 class="h6 text-gray-700">Selected Charges</h4>
+                                </div>
+                                <div class="card-body">
+                                    <table  class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                        <thead>
+                                        <tr>
+                                            <th class="border-0 rounded-start">#</th>
+                                            <th  class="border-0">Category</th>
+                                            <th  class="border-0">Charge (KSh)</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @php $count = 0; @endphp
+                                        @if($eventCategoryId != $blendedCategoryId)
+                                            <tr>
+                                                <td>{{ ++$count }}</td>
+                                                <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
+                                                <td class="formatted-number" data-number="{{ $registration_charges }}">{{ number_format((float)$registration_charges) }}</td>
+                                            </tr>
+                                        @else
+                                            @foreach($selectedCategories as $categoryId)
+                                                @if($categoryId != $blendedCategoryId)
+                                                    <tr>
+                                                        <td>{{ ++$count }}</td>
+                                                        <td>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }}</td>
+                                                        <td class="formatted-number" data-number="{{ $categoryCharges[$categoryId] ?? 'N/A' }}">{{ number_format((float)($categoryCharges[$categoryId] ?? 0)) }}</td>
+                                                    </tr>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     @if(session()->has('success'))
                         <div class="col-md-12">
                             <div class="alert alert-success alert-dismissible fade show" role="alert">
                                 {{ session('success') }}
                             </div>
+                            @endif
                         </div>
-                    @endif
                 </div>
             </div>
         </div>
     @endif
+
 
     <div class="row mt-3">
         <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
@@ -452,6 +513,21 @@
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
 
 <script>
+    function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    document.addEventListener('livewire:load', function () {
+        Livewire.hook('message.processed', (message, component) => {
+            document.querySelectorAll('.formatted-number').forEach(function(element) {
+                let num = element.getAttribute('data-number');
+                element.textContent = formatNumber(num);
+            });
+        });
+    });
+</script>
+
+<script>
     document.addEventListener('livewire:load', function () {
         $('#selectedCategories').select2({
             theme: 'bootstrap4'
@@ -645,9 +721,7 @@
     $(document).ready(function () {
 
         // Set the total cost as the total venue cost if no facilitator items have been selected
-        // var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
-        var venueCharges = parseFloat('<?php echo $eventVenueCharges; ?>').toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        // console.log(venueCharges);
+        var venueCharges = (parseInt('<?php echo $eventVenueCharges; ?>')).toLocaleString(undefined, 'en-US', { minimumFractionDigits: 2 });
         var totalCostHTML = '<h3 id="totalVenueCost" class="text-center text-gray-500">' + 'The Total Cost is: '+ venueCharges +' Ksh </h3>';
         $('.total-cost-div').append(totalCostHTML);
         document.getElementById('totalVenueCost').style.display = 'block';
@@ -700,24 +774,13 @@
                         $('.items-in-cart-list').append(tableHtml);
 
                         // Begin Calculate the total cost for the event ------------------
+                        let totalCost = parseInt(totalFacilitatorItemCost)  + parseInt(venueCharges) ;
 
-                        totalFacilitatorItemCost = parseFloat(totalFacilitatorItemCost).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-                        // Remove commas and convert to numbers
-                        let totalFacilitatorItemCostNumber = parseFloat(totalFacilitatorItemCost.replace(/,/g, ''));
-                        let venueChargesNumber = parseFloat(venueCharges.replace(/,/g, ''));
-
-                        // Perform the addition
-                        let totalCost = totalFacilitatorItemCostNumber + venueChargesNumber;
-
-                        /*var totalCostFormattedValue = (totalCost).toLocaleString(
+                        var totalCostFormattedValue = (totalCost).toLocaleString(
                             undefined, // leave undefined to use the visitor's browser
                             'en-US', // locale or a string like 'en-US' to override it.
                             { minimumFractionDigits: 2 }
-                        );*/
-
-                        // Format the result
-                        let totalCostFormattedValue = totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                        );
 
                         document.getElementById('totalVenueCost').style.display = 'none';
                         var totalCostHTML = '<h3 class="text-center text-gray-500">' + 'The Total Cost is: ' + totalCostFormattedValue + 'Ksh </h3>';
