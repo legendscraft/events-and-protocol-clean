@@ -709,12 +709,6 @@
                         // Perform the addition
                         let totalCost = totalFacilitatorItemCostNumber + venueChargesNumber;
 
-                        /*var totalCostFormattedValue = (totalCost).toLocaleString(
-                            undefined, // leave undefined to use the visitor's browser
-                            'en-US', // locale or a string like 'en-US' to override it.
-                            { minimumFractionDigits: 2 }
-                        );*/
-
                         // Format the result
                         let totalCostFormattedValue = totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
