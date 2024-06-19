@@ -323,6 +323,14 @@ class EventApproval extends Component
         $this->emit('pageReload'); // Emit the pageReload event
     }
 
+    public function checkEventItemActionStatus($ulid, $facilitator_item_id){
+        $ventItemActionStatus = 2;
+        if(EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->exists()){
+            $ventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->value('action');
+        }
+        return $ventItemActionStatus;
+    }
+
     /*public function approve($ulid, $approval_level_id)
     {
         // dd($approval_level_id);
