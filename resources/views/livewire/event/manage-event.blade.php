@@ -774,14 +774,17 @@
                         tableHtml += '</tbody></table>';
                         $('.items-in-cart-list').append(tableHtml);
 
-                        // Begin Calculate the total cost for the event ------------------
-                        let totalCost = parseInt(totalFacilitatorItemCost)  + parseInt(venueCharges) ;
+                        totalFacilitatorItemCost = parseFloat(totalFacilitatorItemCost).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-                        var totalCostFormattedValue = (totalCost).toLocaleString(
-                            undefined, // leave undefined to use the visitor's browser
-                            'en-US', // locale or a string like 'en-US' to override it.
-                            { minimumFractionDigits: 2 }
-                        );
+                        // Remove commas and convert to numbers
+                        let totalFacilitatorItemCostNumber = parseFloat(totalFacilitatorItemCost.replace(/,/g, ''));
+                        let venueChargesNumber = parseFloat(venueCharges.replace(/,/g, ''));
+
+                        // Perform the addition
+                        let totalCost = totalFacilitatorItemCostNumber + venueChargesNumber;
+
+                        // Format the result
+                        let totalCostFormattedValue = totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
                         document.getElementById('totalVenueCost').style.display = 'none';
                         var totalCostHTML = '<h3 class="text-center text-gray-500">' + 'The Total Cost is: ' + totalCostFormattedValue + 'Ksh </h3>';
