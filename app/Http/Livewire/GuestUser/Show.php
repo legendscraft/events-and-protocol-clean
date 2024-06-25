@@ -7,13 +7,14 @@ use App\Models\Payment;
 use Livewire\Component;
 use App\Models\EventGuest;
 use App\Mail\GuestNotification;
+use App\Mail\VerifyEmail;
 use Symfony\Component\Uid\Ulid;
+use App\Models\EventRegisterEmail;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Http\Controllers\MpesaController;
-use Illuminate\Support\Facades\Log;
-
 class Show extends Component
 {
     public $first_name;
@@ -22,6 +23,7 @@ class Show extends Component
     public $email;
     public $id_passport_no;
     public $event_id;
+    public $verify_email;
     public $category;
     public $username;
     public $password;
@@ -65,9 +67,110 @@ class Show extends Component
         if (in_array($category_name, ['Staff Events', 'Student Events'])) {
             $this->dispatchBrowserEvent('show-auth-modal');
         } else {
-            $this->dispatchBrowserEvent('show-register-modal');
+            $this->dispatchBrowserEvent('show-verify-email-modal');
         }
     }
+
+    public function sendVerificationEmail()
+    {
+        $this->validate(['verify_email' => 'required|email']);
+
+        $isRegistered = EventGuest::where('event_id', $this->event_id)
+                                  ->where('email', $this->verify_email)
+                                  ->exists();
+
+        if ($isRegistered) {
+            return redirect()->to("/guest/events/{$this->event_id}")->with('auth-message', 'You have already Registered for this event');
+        }
+
+        $verification = EventRegisterEmail::where('event_id', $this->event_id)
+                                          ->where('email', $this->verify_email)
+                                          ->first();
+
+        if ($verification && $verification->verified === 1) {
+            $isRegistered = EventGuest::where('event_id', $this->event_id)
+                                      ->where('email', $verification->email)
+                                      ->exists();
+            if ($isRegistered) {
+                session()->flash('verify-email-message', 'You have already registered for this event.');
+                $this->dispatchBrowserEvent('show-verify-email-modal');
+                return;
+            }
+
+            $this->email = $verification->email;
+            $this->dispatchBrowserEvent('show-register-modal');
+            session()->flash('verify-email-message', 'Email already verified. You can now register for the event.');
+        } else {
+            if (!$verification) {
+                $verification = EventRegisterEmail::create([
+                    'ulid' => Ulid::generate(),
+                    'event_id' => $this->event_id,
+                    'email' => $this->verify_email,
+                ]);
+            }
+
+            Mail::to($this->verify_email)->send(new VerifyEmail($verification));
+
+            session()->flash('verify-email-message', 'Verification email sent. Please check your email.');
+            $this->dispatchBrowserEvent('refresh-page');
+        }
+    }
+
+    public function verifyEmail($ulid)
+    {
+        $verification = EventRegisterEmail::where('ulid', $ulid)->first();
+
+        if ($verification && !$verification->verified) {
+            $verification->verified = true;
+            $verification->save();
+
+            session()->flash('alert-success', 'Email verified. You can now register for the event.');
+            $this->email = $verification->email;  // Prefill the email field in the registration form
+
+            return redirect()->route('guest.events.show', ['id' => $verification->event_id]);
+        } else {
+            session()->flash('auth-message', 'Invalid verification link.');
+            return redirect()->back();
+        }
+    }
+
+    public function checkEmailVerification()
+    {
+        $this->validate(['verify_email' => 'required|email']);
+
+        $isRegistered = EventGuest::where('event_id', $this->event_id)
+                                  ->where('email', $this->verify_email)
+                                  ->exists();
+
+        if ($isRegistered) {
+            session()->flash('verify-email-message', 'You have already registered for this event.');
+            $this->dispatchBrowserEvent('show-verify-email-modal');
+            return;
+        }
+
+        $verification = EventRegisterEmail::where('event_id', $this->event_id)
+                                          ->where('email', $this->verify_email)
+                                          ->first();
+
+        if ($verification && $verification->verified === 1) {
+            $isRegistered = EventGuest::where('event_id', $this->event_id)
+                                      ->where('email', $verification->email)
+                                      ->exists();
+            if ($isRegistered) {
+                session()->flash('verify-email-message', 'You have already registered for this event.');
+                $this->dispatchBrowserEvent('show-verify-email-modal');
+                return;
+            }
+
+            $this->email = $verification->email;
+            $this->dispatchBrowserEvent('show-register-modal');
+        } else {
+            session()->flash('verify-email-message', 'Email not verified for this event.');
+            $this->dispatchBrowserEvent('show-verify-email-modal');
+        }
+    }
+
+
 
     public function authenticate()
     {

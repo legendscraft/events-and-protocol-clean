@@ -53,11 +53,13 @@ Route::get('/login', Login::class)->name('login');
 #Guest Views
 Route::get('/view-calendar', \App\Http\Livewire\GuestUser\Index::class)->name('view-calendar');
 Route::get('/guest/view-calendar', \App\Http\Livewire\GuestUser\Index::class);
-Route::get('/guest/calendar/events', [\App\Http\Livewire\GuestUser\Index::class, "mount"]);
+Route::get('/guest/calendar/events', [\App\Http\Livewire\GuestUser\Index::class, 'mount']);
 Route::get('/guest/home', \App\Http\Livewire\GuestUser\Home::class)->name('guest.home');
 Route::get('/guest/events', \App\Http\Livewire\GuestUser\Events::class)->name('guest.events');
 Route::get('/guest/events/{id}', \App\Http\Livewire\GuestUser\Show::class)->name('guest.events.show');
 Route::get('/guest/receipts', \App\Http\Livewire\GuestUser\Receipt::class)->name('guest.events.receipts');
+Route::get('/verify-email/{ulid}', [\App\Http\Livewire\GuestUser\Show::class, 'verifyEmail'])->name('verify.email');
+
 
 Route::get('/forgot-password', ForgotPassword::class)->name('forgot-password');
 
@@ -113,7 +115,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-department', Create::class)->name('create-department');
     Route::get('/edit-department/{id}', Edit::class)->name('edit-department');
     Route::get('/manage-approval/{id}', ManageApproval::class)->name('manage-approval');
-    
+
     # Facilitator
     Route::get('/facilitator', \App\Http\Livewire\Facilitator\Index::class)->name('facilitator');
     Route::get('/create-facilitator', \App\Http\Livewire\Facilitator\Create::class)->name('create-facilitator');
