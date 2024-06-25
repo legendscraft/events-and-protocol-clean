@@ -29,7 +29,7 @@ class Show extends Component
     public $password;
     public $authenticated = false;
     public $consent;
-    public $amount = 1;
+    public $amount;
     protected $event;
     public $eventCharges = [];
 
@@ -240,6 +240,12 @@ class Show extends Component
         $validatedData['ulid'] = Ulid::generate();
         $message = "Event registration successful!";
         $alert_class = 'alert-success';
+
+        $categoryCharge = collect($this->eventCharges)
+            ->firstWhere('category_name', $this->category);
+        $this->amount = $categoryCharge ? intval($categoryCharge->charges) : 0;
+
+        // dd($this->amount);
 
         if ($this->event->has_registration_fees) {
             DB::beginTransaction();
