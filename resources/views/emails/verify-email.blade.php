@@ -1,12 +1,14 @@
 <x-mail::message>
-# Verify Your Email
+# Email Verification Required
 
-Please click the link below to verify your email:
+You have requested to verify your email address to register for the event **{{ $event->title }}**. Please click the button below to confirm your email and proceed with the registration.
 
 <x-mail::button :url="$verificationUrl">
 Verify Email
 </x-mail::button>
 
-Thanks,<br>
+If you did not request this verification, please ignore this email.
+
+Thank you,<br>
 {{ config('app.name') }}
 </x-mail::message>

@@ -32,6 +32,7 @@ class Show extends Component
     public $amount;
     protected $event;
     public $eventCharges = [];
+    public $isStaffOrStudentEvent = false;
 
     protected $rules = [
         'first_name' => 'required',
@@ -65,8 +66,10 @@ class Show extends Component
         $this->category = $category_name;
 
         if (in_array($category_name, ['Staff Events', 'Student Events'])) {
+            $this->isStaffOrStudentEvent = true;
             $this->dispatchBrowserEvent('show-auth-modal');
         } else {
+            $this->isStaffOrStudentEvent = false;
             $this->dispatchBrowserEvent('show-verify-email-modal');
         }
     }
@@ -92,7 +95,7 @@ class Show extends Component
                                       ->where('email', $verification->email)
                                       ->exists();
             if ($isRegistered) {
-                session()->flash('verify-email-message', 'You have already registered for this event.');
+                session()->flash('auth-message', 'You have already registered for this event.');
                 $this->dispatchBrowserEvent('show-verify-email-modal');
                 return;
             }
@@ -109,10 +112,16 @@ class Show extends Component
                 ]);
             }
 
-            Mail::to($this->verify_email)->send(new VerifyEmail($verification));
+            $event = Event::find($this->event_id);
+            try {
+                Mail::to($this->verify_email)->send(new VerifyEmail($verification, $event));
+            } catch (\Exception $e) {
+                Log::error('Error sending verification email: ' . $e->getMessage());
+                return redirect()->to("/guest/events/{$this->event_id}")->with('verify-email-error', 'Verification email could not be sent. Please try again later.');
+            }
 
-            session()->flash('verify-email-message', 'Verification email sent. Please check your email.');
-            $this->dispatchBrowserEvent('refresh-page');
+            return redirect()->to("/guest/events/{$this->event_id}")->with('verify-email-message', 'Verification email sent. Please check your email.');
+
         }
     }
 

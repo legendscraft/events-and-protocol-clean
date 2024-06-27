@@ -2,9 +2,10 @@
 
 namespace App\Mail;
 
-use App\Models\EventRegisterEmail;
+use App\Models\Event;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use App\Models\EventRegisterEmail;
 use Illuminate\Queue\SerializesModels;
 
 class VerifyEmail extends Mailable
@@ -12,10 +13,12 @@ class VerifyEmail extends Mailable
     use Queueable, SerializesModels;
 
     public $verification;
+    public $event;
 
-    public function __construct(EventRegisterEmail $verification)
+    public function __construct(EventRegisterEmail $verification, Event $event)
     {
         $this->verification = $verification;
+        $this->event = $event;
     }
 
     public function build()
@@ -24,6 +27,7 @@ class VerifyEmail extends Mailable
                     ->markdown('emails.verify-email')
                     ->with([
                         'verificationUrl' => route('verify.email', $this->verification->ulid),
+                        'event' => $this->event,
                     ]);
     }
 }

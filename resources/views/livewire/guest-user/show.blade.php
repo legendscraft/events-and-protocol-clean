@@ -44,12 +44,29 @@
                     </div>
                     <div class="m-2">
                         @if (session()->has('alert-success'))
-                            <div class="alert alert-danger {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                            <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
                                 {{ session('alert-success') }}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         @endif
                     </div>
+                    <div class="m-2">
+                        @if (session()->has('verify-email-message'))
+                            <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                                {{ session('verify-email-message') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="m-2">
+                        @if (session()->has('verify-email-error'))
+                            <div class="alert alert-danger {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                                {{ session('verify-email-error') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+                    </div>
+
 
                     @if ($event)
                     <p class="fw-bolder">{{ $event?->title }}</p>
@@ -257,12 +274,12 @@
         <div class="modal-content">
             <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
             <div class="m-2">
-            @if (session()->has('verify-email-message'))
-                <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
-                    {{ session('verify-email-message') }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-            @endif
+                @if (session()->has('verify-email-message'))
+                    <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                        {{ session('verify-email-message') }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
             </div>
             <div class="modal-header">
                 <h4 class="modal-title" id="modal-title-notification">Register for {{ $event?->title }}</h4>
@@ -273,12 +290,14 @@
                     <div class="row mb-3 mt-3">
                         <div class="col-md-6">
                             <label for="first_name" class="form-label">First Name</label>
-                            <input type="text" class="form-control @error('first_name') is-invalid @enderror" id="first_name" wire:model.defer="first_name">
+                            <input type="text" class="form-control @error('first_name') is-invalid @enderror" id="first_name" wire:model.defer="first_name"
+                                @if($isStaffOrStudentEvent) readonly @endif>
                             @error('first_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                         <div class="col-md-6">
                             <label for="last_name" class="form-label">Last Name</label>
-                            <input type="text" class="form-control @error('last_name') is-invalid @enderror" id="last_name" wire:model.defer="last_name">
+                            <input type="text" class="form-control @error('last_name') is-invalid @enderror" id="last_name" wire:model.defer="last_name"
+                                @if($isStaffOrStudentEvent) readonly @endif>
                             @error('last_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                     </div>
@@ -290,7 +309,7 @@
                         </div>
                         <div class="col-md-6">
                             <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" wire:model.defer="email" value="{{ $email }}">
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email" wire:model.defer="email" value="{{ $email }}" readonly>
                             @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>
                     </div>
@@ -321,6 +340,7 @@
 </div>
 
 
+
             </div>
         </div>
     </div>
@@ -336,7 +356,7 @@
         });
 
         window.addEventListener('show-register-modal', event => {
-            $('#modal-register').modal('show'); 
+            $('#modal-register').modal('show');
         });
 
         window.addEventListener('show-auth-modal', event => {
