@@ -103,7 +103,7 @@
 
     <!-- Conditional Registration Charges Card -->
     @if($hasRegistrationFees)
-        <div class="row mt-3">
+        <div class="row mt-3" >
             <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
                 <!-- Title and Divider -->
                 <h1 class="h6 text-center text-gray-700">Event Registration Charges</h1>
@@ -118,7 +118,8 @@
                             </div>
                             @if($eventCategoryId == $blendedCategoryId)
                                 <div class="col-md-4 m-1 p-1">
-                                    <h4 class="small text-gray-700">To dismiss a category, please unselect it from the list.</h4>
+                                    <h4 class="small text-gray-700">To dismiss a category, please unselect it from the list below.</h4>
+                                    <h4 class="small text-secondary">Please note this action is irreversible: dismiss with caution</h4>
                                 </div>
                             @else
                                 <div class="col-md-4 m-1 p-1">
@@ -150,7 +151,7 @@
                                     <div class="col-md-4 m-1 p-1">
                                         <div class="form-group">
                                             <label for="registrationCharges">Registration Charges (KSh)</label>
-                                            <input type="number" class="form-control border-warning" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges (KSh)" min="1">
+                                            <input type="number" class="form-control border-warning" id="registrationCharges" wire:model="registration_charges" placeholder="Enter Registration Charges (KSh)" min="1" required>
                                             @error('registration_charges')
                                             <span class="error">{{ $message }}</span>
                                             @enderror
@@ -180,12 +181,12 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4">
+                                            <div class="col-md-4" >
                                                 @foreach($selectedCategories as $categoryId)
                                                     @if($categoryId != $blendedCategoryId)
-                                                        <div class="form-group">
+                                                        <div class="form-group" >
                                                             <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge (KSh)</label>
-                                                            <input type="number" class="form-control border-warning" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges (KSh)" min="1">
+                                                            <input  type="number" class="form-control border-warning" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges (KSh)" min="1" required>
                                                             @error('categoryCharges.' . $categoryId)
                                                             <span class="error">{{ $message }}</span>
                                                             @enderror
@@ -200,7 +201,7 @@
                                 <!-- Submit Button -->
                                 <div class="col-md-2 m-1 p-1">
                                     <div class="mb-3">
-                                        <label class="text-gray-800">&nbsp;</label>
+                                        <label class="text-gray-800">Submit: </label>
                                         <button type="submit" class="btn btn-gray-500">
                                             <i class="fa fa-money-bill-wave" aria-hidden="true"></i>
                                             Submit Charges
@@ -211,60 +212,87 @@
                         </div>
                     </form>
 
-                    <!-- Display Selected Charges -->
-                    <div class="row mt-3">
-                        <div class="col-12">
-                            <div class="card">
-                                <div class="card-header bg-gray-50">
-                                    <h4 class="h6 text-gray-700">Selected Charges</h4>
-                                </div>
-                                <div class="card-body">
-                                    <table  class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                        <thead>
-                                        <tr>
-                                            <th class="border-0 rounded-start">#</th>
-                                            <th  class="border-0">Category</th>
-                                            <th  class="border-0">Charge (KSh)</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @php $count = 0; @endphp
-                                        @if($eventCategoryId != $blendedCategoryId)
+                    <!-- Display Selected Charges for Blended Events -->
+                    @if($eventCategoryId == $blendedCategoryId && !empty($selectedCategories))
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header bg-gray-50">
+                                        <h4 class="h6 text-gray-700">Selected Charges</h4>
+                                    </div>
+
+
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table id="blended_category_charges" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                            <thead>
                                             <tr>
-                                                <td>{{ ++$count }}</td>
-                                                <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
-                                                <td class="formatted-number" data-number="{{ $registration_charges }}">{{ number_format((float)$registration_charges) }}</td>
+                                                <th  class="border-0">Category</th>
+                                                <th  class="border-0">Charge (KSh)</th>
                                             </tr>
-                                        @else
+                                            </thead>
+                                            <tbody>
                                             @foreach($selectedCategories as $categoryId)
                                                 @if($categoryId != $blendedCategoryId)
                                                     <tr>
-                                                        <td>{{ ++$count }}</td>
                                                         <td>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }}</td>
-                                                        <td class="formatted-number" data-number="{{ $categoryCharges[$categoryId] ?? 'N/A' }}">{{ number_format((float)($categoryCharges[$categoryId] ?? 0)) }}</td>
+                                                        <td class="formatted-number" data-number="{{ $categoryCharges[$categoryId] ?? 'N/A' }}">
+                                                            {{ number_format((float) ($categoryCharges[$categoryId] ?? 0)) }}
+                                                        </td>
                                                     </tr>
                                                 @endif
                                             @endforeach
-                                        @endif
-                                        </tbody>
-                                    </table>
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    @endif
 
-                    @if(session()->has('success'))
+                    <!-- Display Charges for Non-Blended Events -->
+                    @if($eventCategoryId != $blendedCategoryId && isset($registration_charges))
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header bg-gray-50">
+                                        <h4 class="h6 text-gray-700">Registration Charges</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                        <table   id="single_category_charges"class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                            <thead>
+                                            <tr>
+                                                <th class="border-0">Category</th>
+                                                <th class="border-0">Charge (KSh)</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
+                                                <td class="formatted-number" data-number="{{ $registration_charges }}">
+                                                    {{ number_format((float) $registration_charges) }}
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endif
+
+                @if(session()->has('success'))
                         <div class="col-md-12">
                             <div class="alert alert-success alert-dismissible fade show" role="alert">
                                 {{ session('success') }}
                             </div>
-                            @endif
                         </div>
+                    @endif
                 </div>
             </div>
         </div>
     @endif
-
 
     <div class="row mt-3">
         <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
@@ -330,14 +358,14 @@
         </div>
     </div>
 
-    <div class="row mt-3">
+    <div class="row mt-3"  wire:ignore>
         <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
             <h1 class="h6 text-center text-gray-700">
                 Add Your Event Facilitation Items Below
             </h1>
             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
             <div class="card-header">
-                <div class="col-lg-12 p-2">
+                <div class="col-lg-12 p-2" >
                     <div class="row">
                         <div class="col-md-4 m-1 p-1">
                             <h4 class="text-left">
@@ -424,7 +452,7 @@
         </div>
     </div>
 
-    <div class="row mt-3" id="basketItems">
+    <div class="row mt-3" id="basketItems"  wire:ignore>
         <div class="col-11 rounded-1 shadow-lg pt-3 card event-details-basket-items-custom" style="margin:0 auto;">
             <h1 class="h6 text-center text-gray-700">
                 Below are Your Event Facilitation Items
@@ -495,44 +523,65 @@
                 <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                 Submit for Approval
             </button>--}}
-            <button wire:click="handleRequestAndNotify" class="btn btn-block btn-md btn-info shadow-lg">
+
+
+
+            <div class=" d-flex justify-content-between">
+            <!-- Delete this Event Request -->
+                <button onclick="confirmDelete()" class="btn btn-block btn-md btn-danger shadow-lg">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                    Delete this Event Request
+                </button>
+                <!-- Submit this Event Request -->
+            <button wire:click="handleRequestAndNotify" class="btn btn-block btn-md btn-info shadow-lg ml-auto">
                 <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                 Submit for Approval
             </button>
-
-            <button wire:click="" class="btn btn-block btn-md btn-danger shadow-lg">
-                <i class="fa fa-trash" aria-hidden="true"></i>
-                Delete this Event Request
-            </button>
+        </div>
         </div>
     </div>
-
 </div>
 
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
-
 <script>
-    function formatNumber(num) {
-        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    }
-
-    document.addEventListener('livewire:load', function () {
-        Livewire.hook('message.processed', (message, component) => {
-            document.querySelectorAll('.formatted-number').forEach(function(element) {
-                let num = element.getAttribute('data-number');
-                element.textContent = formatNumber(num);
-            });
+    function confirmDelete() {
+        Swal.fire({
+            title: 'Are you sure you want to delete this?',
+            text: "This action cannot be undone! Your event details will be removed from the records.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#e03c31',
+            cancelButtonColor: '#354f9e',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'No, cancel!',
+        }).then((result) => {
+            if (result.isConfirmed) {
+            @this.call('deleteEventRequest'); // Call the Livewire method to delete the event
+                Swal.fire({
+                    title: 'Deleted!',
+                    text: 'Delete operation was successful. You will be redirected to the dashboard shortly.',
+                    icon: 'success',
+                    timer: 65000,
+                    timerProgressBar: true,
+                    willClose: () => {
+                        window.location.href = '/dashboard'; // Redirect to the dashboard
+                    }
+                });
+            }
         });
-    });
+    }
 </script>
 
 <script>
     document.addEventListener('livewire:load', function () {
         $('#selectedCategories').select2({
             theme: 'bootstrap4'
-        }).on('change', function () {
-        @this.set('selectedCategories', $(this).val());
+        }).on('select2:select', function () {
+            var selectedCategories = $(this).val() || [];
+        @this.set('selectedCategories', selectedCategories);
+        }).on('select2:unselect', function (e) {
+            var removedCategory = e.params.data.id;
+            console.log(removedCategory);
+        @this.call('removeCategory', removedCategory)
         });
     });
 </script>
@@ -557,7 +606,7 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 // Trigger the Livewire method to clear the file and delete guests
-            @this.call('confirmClearFile');
+            @this.call('deleteEventRequest');
                 Swal.fire({
                     title: 'Deleted!',
                     text: 'Delete Operation was Successful.',
@@ -846,41 +895,17 @@
             }
         });
     }
-    //    // Approval Submission
-    //     document.getElementById('submitForApprovalButton').addEventListener('click', function(event) {
-    //     event.preventDefault(); // Prevent the default action
-    //
-    //     let timerInterval;
-    //     Swal.fire({
-    //     title: "Processing...",
-    //     html: "Please wait while we submit  your approval request.<br/><br/><div class='spinner-border m-3 text-primary' style='width: 3rem; height: 3rem; ' role='status'><span class='sr-only'>Loading...</span></div>",
-    //     timer: 20000,
-    //     timerProgressBar: true,
-    //     showConfirmButton: false, // Hide the OK button
-    //     allowOutsideClick: false, // Prevent the user from closing the dialog
-    //     didOpen: () => {
-    //     Swal.showLoading();
-    //     const timer = Swal.getPopup().querySelector("b");
-    //     timerInterval = setInterval(() => {
-    //     timer.textContent = `${Swal.getTimerLeft()}`;
-    // }, 100);
-    // },
-    //     willClose: () => {
-    //     clearInterval(timerInterval);
-    // }
-    // }).then((result) => {
-    //     if (result.dismiss === Swal.DismissReason.timer) {
-    //     // Trigger the Livewire action manually
-    //     Livewire.emit('triggerLivewire');
-    // }
-    // });
-    // });
-    //
-    //     // Listen for custom event to trigger the Livewire method
-    //     Livewire.on('triggerLivewire', function() {
-    // @this.call('requestForApprovers');
-    // });
 
+        function formatNumber(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+        document.addEventListener('livewire:load', function () {
+        Livewire.hook('message.processed', (message, component) => {
+            document.querySelectorAll('.formatted-number').forEach(function(element) {
+                let num = element.getAttribute('data-number');
+                element.textContent = formatNumber(num);
+            });
+        });
+    });
 </script>
-
-

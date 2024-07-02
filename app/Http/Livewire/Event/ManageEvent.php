@@ -63,6 +63,7 @@ class ManageEvent extends Component
         $this->blendedCategoryId = EventCategory::where('name', 'Blended Events')->value('id');
         $this->categories = EventCategory::all();
 
+
         // Load previously selected categories and their charges
         $selectedCategories = DB::table('event_category_event')
             ->where('event_id', $this->eventId)
@@ -80,6 +81,7 @@ class ManageEvent extends Component
                 ->where('event_category_id', $this->eventCategoryId)
                 ->value('registration_charge');
         }
+
 
         // Retrieve the file uploads for the current event
         $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
@@ -334,25 +336,55 @@ public function storeFacilitatorItems($itemId)
         if ($this->eventCategoryId == $this->blendedCategoryId) {
             // Validate input for multiple charges
             $this->validate([
-                'selectedCategories' => 'required|array|min:1',
-                'categoryCharges.*' => 'required|numeric|min:0',
+                'selectedCategories' => 'required|array',
+                'categoryCharges.*' => 'required|numeric',
             ]);
 
+            // Fetch all existing charges from the database for this event
+            $existingCharges = DB::table('event_category_event')
+                ->where('event_id', $this->eventId)
+                ->pluck('registration_charge', 'event_category_id')
+                ->toArray();
+
+            // Update or insert the charges for selected categories
             foreach ($this->selectedCategories as $categoryId) {
                 DB::table('event_category_event')->updateOrInsert(
-                    ['event_id' => $this->eventId, 'event_category_id' => $categoryId],
-                    ['registration_charge' => $this->categoryCharges[$categoryId], 'created_at' => now(), 'updated_at' => now()]
+                    [
+                        'event_id' => $this->eventId,
+                        'event_category_id' => $categoryId
+                    ],
+                    [
+                        'registration_charge' => $this->categoryCharges[$categoryId],
+                        'created_at' => now(),
+                        'updated_at' => now()
+                    ]
                 );
+            }
+
+            // Remove charges for unselected categories
+            $unselectedCategories = array_diff(array_keys($existingCharges), $this->selectedCategories);
+            if (!empty($unselectedCategories)) {
+                DB::table('event_category_event')
+                    ->where('event_id', $this->eventId)
+                    ->whereIn('event_category_id', $unselectedCategories)
+                    ->delete();
             }
         } else {
             // Validate single charge input
             $this->validate([
-                'registration_charges' => 'required|numeric|min:0',
+                'registration_charges' => 'required|numeric',
             ]);
 
             DB::table('event_category_event')->updateOrInsert(
-                ['event_id' => $this->eventId, 'event_category_id' => $this->eventCategoryId],
-                ['registration_charge' => $this->registration_charges, 'created_at' => now(), 'updated_at' => now()]
+                [
+                    'event_id' => $this->eventId,
+                    'event_category_id' => $this->eventCategoryId
+                ],
+                [
+                    'registration_charge' => $this->registration_charges,
+                    'created_at' => now(),
+                    'updated_at' => now()
+                ]
             );
         }
 
@@ -360,6 +392,42 @@ public function storeFacilitatorItems($itemId)
         session()->flash('success', 'Charges submitted successfully.');
     }
 
+
+    public function removeCategory($categoryId)
+    {
+        Log::info('Removing category', [
+            'event_id' => $this->eventId,
+            'category_id' => $categoryId,
+            'selectedCategories' => $this->selectedCategories,
+            'categoryCharges' => $this->categoryCharges
+        ]);
+
+        // Validate the category ID
+        if (in_array($categoryId, $this->selectedCategories)) {
+            // Remove the category from the selected categories array
+            $this->selectedCategories = array_diff($this->selectedCategories, [$categoryId]);
+
+            // Remove the category charge
+            unset($this->categoryCharges[$categoryId]);
+
+            // Update the database
+            DB::table('event_category_event')
+                ->where('event_id', $this->eventId)
+                ->where('event_category_id', $categoryId)
+                ->delete();
+
+            Log::info('Category removed successfully', [
+                'event_id' => $this->eventId,
+                'category_id' => $categoryId
+            ]);
+        } else {
+            Log::warning('Attempted to remove non-selected category', [
+                'event_id' => $this->eventId,
+                'category_id' => $categoryId,
+                'selectedCategories' => $this->selectedCategories
+            ]);
+        }
+    }
 
     public function downloadGuestListTemplate()
     {
@@ -589,6 +657,13 @@ public function storeFacilitatorItems($itemId)
             Log::warning('This request was already submitted for approval');
             return redirect()->back()->with('warning', 'This request was already submitted for approval');
         }
+    }
+
+    public function deleteEventRequest()
+    {
+        Event::find($this->eventId)->delete();
+        session()->flash('message', 'Event request deleted successfully.');
+        return redirect()->route('dashboard');
     }
 
 }

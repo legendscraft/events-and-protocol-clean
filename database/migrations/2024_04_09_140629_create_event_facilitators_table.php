@@ -18,8 +18,8 @@ return new class extends Migration
             $table->unsignedBigInteger('dropped_by')->nullable();
             $table->boolean('active')->default(true);
             $table->timestamps();
-            $table->foreign('created_by')->references('id')->on('users');
-            $table->foreign('event_id')->references('id')->on('events');
+            $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('event_id')->references('id')->on('events')->onDelete('cascade');
             $table->foreign('facilitator_id')->references('id')->on('facilitators');
         });
     }
