@@ -163,7 +163,7 @@
                                 @if($eventCategoryId == $blendedCategoryId)
                                     <div class="col-md-6 m-1 p-1">
                                         <div class="row">
-                                            <div class="col-md-8">
+                                            <div class="col-md-8 w-100">
                                                 <label class="text-gray-800">Select Categories and Enter Charges (KSh)</label>
                                                 <div wire:ignore class="form-group">
                                                     <select class="form-control" id="selectedCategories" multiple>
@@ -575,7 +575,8 @@
 <script>
     document.addEventListener('livewire:load', function () {
         $('#selectedCategories').select2({
-            theme: 'bootstrap4'
+            theme: 'bootstrap4',
+            width: 'resolve' // This makes the select2 dropdown responsive
         }).on('select2:select', function () {
             var selectedCategories = $(this).val() || [];
         @this.set('selectedCategories', selectedCategories);
