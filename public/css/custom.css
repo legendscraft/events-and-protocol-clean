@@ -60,6 +60,11 @@
 .event-details-title-text-custom{
     /*color: #5d5d5d !important;*/
 }
+
+.select2-container {
+    width: 100% !important;
+}
+
 #about-event-facilitation:hover::after {
     content: "This section allows you to add facilitation item(s) for each facilitator you selected.";
     position: absolute;
