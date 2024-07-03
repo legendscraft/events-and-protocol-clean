@@ -62,7 +62,7 @@ class Edit extends Component
         $updatedItem = FacilitatorItemCharge::where('id', $this->facilitator_item_charges->id)->update($updateArray);
 
         if ($updatedItem) {
-            $message = 'Facilitator Item Updated Successfully';
+            $message = 'Facilitator Item Charge Updated Successfully';
             $alert_class = 'alert-success';
         }
 

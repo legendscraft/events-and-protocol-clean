@@ -26,7 +26,7 @@ class Create extends Component
         $alert_class = 'alert-danger';
 
         if (FacilitatorItemCharge::create($validatedData)) {
-            $message = 'Venue Charge Successfully Added';
+            $message = 'Facilitator Item Charge Successfully Added';
             $alert_class = 'alert-success';
         }
 
@@ -47,10 +47,10 @@ class Create extends Component
         $this->facilitator_items = FacilitatorItem::all();
         $this->event_types = EventType::all();
         // $VenueCharges = Create::getAllVenueCharges();
-    
+
         return view('livewire.facilitator-item-charges.create');
     }
-    
+
     // public static function getAllVenueCharges()
     // {
     //     $activeVenueCharges = FacilitatorItemCharge::where('active', '=', 1)->count();
