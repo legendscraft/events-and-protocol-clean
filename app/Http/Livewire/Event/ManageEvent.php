@@ -63,7 +63,6 @@ class ManageEvent extends Component
         $this->blendedCategoryId = EventCategory::where('name', 'Blended Events')->value('id');
         $this->categories = EventCategory::all();
 
-
         // Load previously selected categories and their charges
         $selectedCategories = DB::table('event_category_event')
             ->where('event_id', $this->eventId)
@@ -81,8 +80,6 @@ class ManageEvent extends Component
                 ->where('event_category_id', $this->eventCategoryId)
                 ->value('registration_charge');
         }
-
-
         // Retrieve the file uploads for the current event
         $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
 
@@ -391,7 +388,6 @@ public function storeFacilitatorItems($itemId)
         // Success message
         session()->flash('success', 'Charges submitted successfully.');
     }
-
 
     public function removeCategory($categoryId)
     {

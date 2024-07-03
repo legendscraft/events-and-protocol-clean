@@ -103,7 +103,7 @@
 
     <!-- Conditional Registration Charges Card -->
     @if($hasRegistrationFees)
-        <div class="row mt-3" >
+        <div class="row mt-3">
             <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
                 <!-- Title and Divider -->
                 <h1 class="h6 text-center text-gray-700">Event Registration Charges</h1>
@@ -181,12 +181,12 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4" >
+                                            <div class="col-md-4">
                                                 @foreach($selectedCategories as $categoryId)
                                                     @if($categoryId != $blendedCategoryId)
-                                                        <div class="form-group" >
+                                                        <div class="form-group">
                                                             <label>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charge (KSh)</label>
-                                                            <input  type="number" class="form-control border-warning" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges (KSh)" min="1" required>
+                                                            <input type="number" class="form-control border-warning" wire:model="categoryCharges.{{ $categoryId }}" placeholder="Enter {{ str_replace(' Events', '', $categories->find($categoryId)->name) }} Charges (KSh)" min="1" required>
                                                             @error('categoryCharges.' . $categoryId)
                                                             <span class="error">{{ $message }}</span>
                                                             @enderror
@@ -221,74 +221,75 @@
                                         <h4 class="h6 text-gray-700">Selected Charges</h4>
                                     </div>
 
-
                                     <div class="card-body">
                                         <div class="table-responsive">
                                             <table id="blended_category_charges" class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                            <thead>
-                                            <tr>
-                                                <th  class="border-0">Category</th>
-                                                <th  class="border-0">Charge (KSh)</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            @foreach($selectedCategories as $categoryId)
-                                                @if($categoryId != $blendedCategoryId)
-                                                    <tr>
-                                                        <td>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }}</td>
-                                                        <td class="formatted-number" data-number="{{ $categoryCharges[$categoryId] ?? 'N/A' }}">
-                                                            {{ number_format((float) ($categoryCharges[$categoryId] ?? 0)) }}
-                                                        </td>
-                                                    </tr>
-                                                @endif
-                                            @endforeach
-                                            </tbody>
-                                        </table>
+                                                <thead>
+                                                <tr>
+                                                    <th class="border-0">Category</th>
+                                                    <th class="border-0">Charge (KSh)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @foreach($selectedCategories as $categoryId)
+                                                    @if($categoryId != $blendedCategoryId)
+                                                        <tr>
+                                                            <td>{{ str_replace(' Events', '', $categories->find($categoryId)->name) }}</td>
+                                                            <td class="formatted-number" data-number="{{ $categoryCharges[$categoryId] ?? 'N/A' }}">
+                                                                {{ number_format((float) ($categoryCharges[$categoryId] ?? 0)) }}
+                                                            </td>
+                                                        </tr>
+                                                    @endif
+                                                @endforeach
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    @endif
+                            @endif
 
-                    <!-- Display Charges for Non-Blended Events -->
-                    @if($eventCategoryId != $blendedCategoryId && isset($registration_charges))
-                        <div class="row mt-3">
-                            <div class="col-12">
-                                <div class="card">
-                                    <div class="card-header bg-gray-50">
-                                        <h4 class="h6 text-gray-700">Registration Charges</h4>
-                                    </div>
-                                    <div class="card-body">
-                                        <div class="table-responsive">
-                                        <table   id="single_category_charges"class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                            <thead>
-                                            <tr>
-                                                <th class="border-0">Category</th>
-                                                <th class="border-0">Charge (KSh)</th>
-                                            </tr>
-                                            </thead>
-                                            <tbody>
-                                            <tr>
-                                                <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
-                                                <td class="formatted-number" data-number="{{ $registration_charges }}">
-                                                    {{ number_format((float) $registration_charges) }}
-                                                </td>
-                                            </tr>
-                                            </tbody>
-                                        </table>
+                            <!-- Display Charges for Non-Blended Events -->
+                            @if($eventCategoryId != $blendedCategoryId && isset($registration_charges))
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header bg-gray-50">
+                                                <h4 class="h6 text-gray-700">Registration Charges</h4>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="table-responsive">
+                                                    <table id="single_category_charges" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                                        <thead>
+                                                        <tr>
+                                                            <th class="border-0">Category</th>
+                                                            <th class="border-0">Charge (KSh)</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        <tr>
+                                                            <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
+                                                            <td class="formatted-number" data-number="{{ $registration_charges }}">
+                                                                {{ number_format((float) $registration_charges) }}
+                                                            </td>
+                                                        </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    @endif
+                            @endif
 
-                @if(session()->has('success'))
-                        <div class="col-md-12">
-                            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                {{ session('success') }}
-                            </div>
+                            @if(session()->has('success'))
+                                <div class="col-md-12">
+                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                        {{ session('success') }}
+                                    </div>
+                                </div>
+                            @endif
                         </div>
-                    @endif
                 </div>
             </div>
         </div>
