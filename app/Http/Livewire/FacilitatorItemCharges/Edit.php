@@ -25,7 +25,7 @@ class Edit extends Component
         $this->facilitator_item_charges = FacilitatorItemCharge::find($id);
         $this->facilitator_item_id = $this->facilitator_item_charges->facilitator_item_id;
         $this->event_type_id = $this->facilitator_item_charges->event_type_id;
-        $this->charges = $this->facilitator_item_charges->charges;
+        $this->charges = (float) $this->facilitator_item_charges->charges;
         // $this->charge_per_capacity = $this->venue_charges->charge_per_capacity;
         // $this->active = $this->venue_charges->active;
         // $this->facilitator_items = FacilitatorItem::all();
@@ -41,20 +41,15 @@ class Edit extends Component
         $validatedData = $this->validate([
             'facilitator_item_id' => 'required',
             'event_type_id' => 'required',
-            'charges' => 'required|max:255',
+            'charges' => 'required|numeric', 
         ]);
 
         $updateArray = [
             'facilitator_item_id' => $validatedData['facilitator_item_id'],
             'event_type_id' => $validatedData['event_type_id'],
             'charges' => $validatedData['charges'],
-            'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
+            'updated_at' => Carbon::now()
         ];
-
-        $findVenueCharge= FacilitatorItemCharge::where('charges', $validatedData['charges'])->first();
-        if (!is_null($findVenueCharge)) {
-            unset($updateArray['charges']);
-        }
 
         $message = 'Failed to Update Facilitator Item Charge';
         $alert_class = 'alert-danger';
@@ -71,6 +66,7 @@ class Edit extends Component
 
         return redirect('facilitator-item-charge');
     }
+
 
     public function render()
     {

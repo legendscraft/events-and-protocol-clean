@@ -44,7 +44,7 @@
                                     @endif
                                 </select>
                                 @error('facilitator_item') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div> 
+                            </div>
                             <div class="form-group">
                                 <label for="active">Select Event Type</label>
                                 <select class="form-control" id="event_type" wire:model="event_type_id">
@@ -57,10 +57,10 @@
                                 </select>
                                 @error('event_type') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-                                                        
+
                             <div class="form-group">
-                                <label for="name">Facilitator Item Charge</label>
-                                <input type="text" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
+                                <label for="charges">Facilitator Item Charge</label>
+                                <input type="number" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
                                 @error('charges') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="mt-3">

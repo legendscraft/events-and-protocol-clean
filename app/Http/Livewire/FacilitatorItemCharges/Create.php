@@ -19,7 +19,7 @@ class Create extends Component
         $validatedData = $this->validate([
             'facilitator_item_id' => 'required',
             'event_type_id' => 'required',
-            'charges' => 'required|max:255',
+            'charges' => 'required',
         ]);
 
         $message = 'Failed to Add Venue Charge';
