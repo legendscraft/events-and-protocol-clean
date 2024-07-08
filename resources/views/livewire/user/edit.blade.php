@@ -149,24 +149,32 @@
                                                 <div class="accordion-item">
                                                     <h2 class="accordion-header" id="heading{{$role->id}}">
                                                         <label class="accordion-button collapsed" for="role{{$role->id}}" data-bs-toggle="collapse" data-bs-target="#collapse{{$role->id}}" aria-expanded="true" aria-controls="collapse{{$role->id}}">
-                                                           <input class="form-check-input"
-                                                            wire:model="selected_role"
-                                                            type="radio"
-                                                            name="exampleRadios"
-                                                            id="rolesRadios{{$role->id}}"
-                                                            value="{{$role->id}}"
-                                                            style="margin-right:5px;"
-                                                            @if($user->hasRole($role->name)) checked @endif>
-                                                                {{$role->name}}
+                                                            <input class="form-check-input"
+                                                                wire:model="selected_role"
+                                                                type="radio"
+                                                                name="exampleRadios"
+                                                                id="rolesRadios{{$role->id}}"
+                                                                value="{{$role->id}}"
+                                                                style="margin-right:5px;"
+                                                                @if($user->hasRole($role->name)) checked @endif>
+                                                            {{$role->name}}
                                                         </label>
                                                     </h2>
                                                     <div id="collapse{{$role->id}}" class="accordion-collapse collapse" aria-labelledby="heading{{$role->id}}" data-bs-parent="#rolesAccordion">
                                                         <div class="accordion-body">
-                                                            {{ implode(', ', $role->permissions->pluck('name')->toArray()) }}
+                                                            @foreach($role->permissions as $permission)
+                                                                <span class="permission">{{ $permission->name }}</span>@if (!$loop->last), @endif
+                                                            @endforeach
                                                         </div>
                                                     </div>
                                                 </div>
                                             @endforeach
+                                            <div style="margin-top: 5px; text-align: right;">
+                                                <a href="{{ route('eventApprover') }}" class="btn btn-danger d-inline-flex align-items-center mr-0">
+                                                    <i class="fa fa-plus" aria-hidden="true"></i>
+                                                    &nbsp;Add Approver
+                                                </a>
+                                            </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-12 col-xl-12 p-2">
@@ -190,3 +198,15 @@
     </div>
 </div>
 
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const colors = ['#2F4F4F', '#556B2F', '#8B0000', '#8B4513', '#4B0082', '#00008B'];
+        const permissions = document.querySelectorAll('.permission');
+
+        permissions.forEach((permission, index) => {
+            const colorIndex = index % colors.length;
+            permission.style.color = colors[colorIndex];
+        });
+    });
+</script>
