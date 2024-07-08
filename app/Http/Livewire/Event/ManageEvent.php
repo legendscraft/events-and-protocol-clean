@@ -581,6 +581,24 @@ public function storeFacilitatorItems($itemId)
 
     public function handleRequestAndNotify()
     {
+        if ($this->hasRegistrationFees) {
+            if ($this->eventCategoryId != $this->blendedCategoryId) {
+                // Check if registration charges for non-blended event is set
+                if (!isset($this->registration_charges)) {
+                    session()->flash('error', 'Please enter the registration charges for the event.');
+                    return;
+                }
+            } else {
+                // Check if charges for selected categories are set for blended event
+                foreach ($this->selectedCategories as $categoryId) {
+                    if (!isset($this->categoryCharges[$categoryId])) {
+                        session()->flash('error', 'Please enter the charges for all selected categories.');
+                        return;
+                    }
+                }
+            }
+        }
+
         $ulid = $this->eventUlid;
 
         // Call requestApprovalRequisition method
@@ -588,7 +606,11 @@ public function storeFacilitatorItems($itemId)
 
         // Call requestForApprovers method
         $this->requestForApprovers();
+
+        session()->flash('success', 'Event submitted for approval successfully.');
     }
+
+
     public function requestForApprovers()
     {
         // Find Event

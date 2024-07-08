@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - My Requests</title>
+    <title>{{env('APP_NAME')}} -My Approved Requests</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -9,7 +9,7 @@
                     </a>
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
-                <li class="breadcrumb-item active" aria-current="page">My Requests</li>
+                <li class="breadcrumb-item active" aria-current="page">My Approved Requests</li>
             </ol>
         </nav>
         <div>
@@ -19,15 +19,11 @@
                 </div>
             @endif
         </div>
-        <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b;">
-            <strong>Please note: </strong>
-           These are all approved events .  <strong>Click on the view event details button to view more details</strong>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
+
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px"> My Requests</h1>
-                <p class="mb-0" style="margin-left: 15px">View My Requests </p>
+                <h1 class="h4" style="margin-left: 15px"> My Approved Requests</h1>
+                <p class="mb-0" style="margin-left: 15px">View all  my Approved Requests </p>
             </div>
             <div>
                 <a href="{{ route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
@@ -35,6 +31,14 @@
                     &nbsp;Dashboard
                 </a>
             </div>
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="alert alert-warning alert-dismissible fade show col-11 rounded-1 shadow-lg pt-3" role="alert" style="margin:0 auto;">
+            <strong>Please note: </strong>
+            These are requests that are  approved.  <strong>Click on the view event details button to view more details</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </div>
 
@@ -84,12 +88,12 @@
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
+                                <a href="#" class="d-flex align-items-center text-success">
                                     <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->start))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
+                                <a href="#" class="d-flex align-items-center text-danger">
                                     <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->end))}}</span></div>
                                 </a>
                             </td>

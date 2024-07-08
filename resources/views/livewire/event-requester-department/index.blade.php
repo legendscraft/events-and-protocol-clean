@@ -31,14 +31,12 @@
                 <h1 class="h4" style="margin-left: 15px">Event Requester Department</h1>
                 <p class="mb-0" style="margin-left: 15px">Create, Edit or Deactivate a Event Requester Department</p>
             </div>
-{{--            @if (Gate::allows('permission','create-facilitation-item-charge'))--}}
                 <div>
                     <a href="{{route('create-event-requester-department')}}" class="btn btn-danger d-inline-flex align-items-center">
                         <i class="fa fa-plus" aria-hidden="true"></i>
                         &nbsp;Create Requester Department
                     </a>
                 </div>
-{{--            @endif--}}
         </div>
     </div>
 
@@ -70,7 +68,6 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
                                     <div><span class="h6">{{$getAllEventRequesterDepartment->name}}</span></div>
                                 </a>
                             </td>

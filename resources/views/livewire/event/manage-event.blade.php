@@ -131,6 +131,17 @@
                 </div>
 
                 <div class="card-body">
+                    <!-- Notification Alert -->
+                    <div class="row mb-2" style="margin-left:10px; width:99%">
+                        <div class="col-12 col-xl-12">
+                            <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center border border-warning border-2" role="alert" style="color: #8a6d3b;">
+                        <span>
+                            <strong>Please note: </strong>You are required to enter registration charges for your event.
+                        </span>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        </div>
+                    </div>
                     <form wire:submit.prevent="submitCharges">
                         <div class="col-lg-12 p-2">
                             <div class="row">
@@ -247,49 +258,49 @@
                                     </div>
                                 </div>
                             </div>
-                            @endif
+                        </div>
+                    @endif
 
-                            <!-- Display Charges for Non-Blended Events -->
-                            @if($eventCategoryId != $blendedCategoryId && isset($registration_charges))
-                                <div class="row mt-3">
-                                    <div class="col-12">
-                                        <div class="card">
-                                            <div class="card-header bg-gray-50">
-                                                <h4 class="h6 text-gray-700">Registration Charges</h4>
-                                            </div>
-                                            <div class="card-body">
-                                                <div class="table-responsive">
-                                                    <table id="single_category_charges" class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                                        <thead>
-                                                        <tr>
-                                                            <th class="border-0">Category</th>
-                                                            <th class="border-0">Charge (KSh)</th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        <tr>
-                                                            <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
-                                                            <td class="formatted-number" data-number="{{ $registration_charges }}">
-                                                                {{ number_format((float) $registration_charges) }}
-                                                            </td>
-                                                        </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-                                            </div>
+                    <!-- Display Charges for Non-Blended Events -->
+                    @if($eventCategoryId != $blendedCategoryId && isset($registration_charges))
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header bg-gray-50">
+                                        <h4 class="h6 text-gray-700">Registration Charges</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table id="single_category_charges" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                                                <thead>
+                                                <tr>
+                                                    <th class="border-0">Category</th>
+                                                    <th class="border-0">Charge (KSh)</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                <tr>
+                                                    <td>{{ $eventCategories->find($eventCategoryId)->name }}</td>
+                                                    <td class="formatted-number" data-number="{{ $registration_charges }}">
+                                                        {{ number_format((float) $registration_charges) }}
+                                                    </td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
-                            @endif
-
-                            @if(session()->has('success'))
-                                <div class="col-md-12">
-                                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                                        {{ session('success') }}
-                                    </div>
-                                </div>
-                            @endif
+                            </div>
                         </div>
+                    @endif
+
+                    @if(session()->has('success'))
+                        <div class="col-md-12">
+                            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ session('success') }}
+                            </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -561,7 +572,7 @@
                     title: 'Deleted!',
                     text: 'Delete operation was successful. You will be redirected to the dashboard shortly.',
                     icon: 'success',
-                    timer: 65000,
+                    timer: 30000, // Display success message for 30 seconds
                     timerProgressBar: true,
                     willClose: () => {
                         window.location.href = '/dashboard'; // Redirect to the dashboard

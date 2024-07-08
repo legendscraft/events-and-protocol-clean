@@ -21,8 +21,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px"> My Requests</h1>
-                <p class="mb-0" style="margin-left: 15px">View My Requests  <small class="small text-info"> - <strong>Please note: </strong> These are events that have one or more approvals</small> </p>
+                <h1 class="h4" style="margin-left: 15px"> My Approved Requests</h1>
+                <p class="mb-0" style="margin-left: 15px">View all  my Approved Requests  </p>
             </div>
             <div>
                 <a href="{{ route('dashboard')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
@@ -30,6 +30,14 @@
                     &nbsp;Dashboard
                 </a>
             </div>
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="alert alert-warning alert-dismissible fade show col-11 rounded-1 shadow-lg pt-3" role="alert" style="margin:0 auto;">
+            <strong>Please note: </strong>
+            These are requests that are  approved.  <strong>Click on the view event details button to view more details</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </div>
 
@@ -44,8 +52,8 @@
                         <th class="border-0">Event Department</th>
                         <th class="border-0">Venue</th>
                         <th class="border-0">No. of Attendees</th>
-                        <th class="border-0">Start Date</th>
-                        <th class="border-0">End Date</th>
+                        <th class="border-0"><span class="text-success">Start Date</span></th>
+                        <th class="border-0"><span class="text-danger">End Date</span></th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
                     </thead>
@@ -79,13 +87,13 @@
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($event->start))}}</span></div>
+                                <a href="#" class="d-flex align-items-center text-success">
+                                    <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->start))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($event->end))}}</span></div>
+                                <a href="#" class="d-flex align-items-center text-danger">
+                                    <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->end))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
