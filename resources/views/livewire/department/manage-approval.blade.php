@@ -93,10 +93,14 @@
             </div>
         </div>
 
+
         <div class="col-12 col-sm-6 col-xl-6 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
+                        <div id="noApproversMessage" style="display:none;">
+                            No approvers found in this department.
+                        </div>
                         <div class="chart-area" wire:ignore>
                             <canvas id="approvalLevelsChart" height="300"></canvas>
                         </div>
@@ -211,6 +215,15 @@
     function initApprovalLevelsChart(data) {
         var levels = [];
         var counts = [];
+
+        if (data.length === 0) {
+            document.getElementById('noApproversMessage').style.display = 'block';
+            document.getElementById('approvalLevelsChart').style.display = 'none';
+            return;
+        } else {
+            document.getElementById('noApproversMessage').style.display = 'none';
+            document.getElementById('approvalLevelsChart').style.display = 'block';
+        }
 
         data.forEach(function(item) {
             levels.push(item.level);
