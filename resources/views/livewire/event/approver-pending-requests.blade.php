@@ -36,7 +36,7 @@
     <div class="row mb-2">
         <div class="alert alert-warning alert-dismissible fade show col-11 rounded-1 shadow-lg pt-3" role="alert" style="margin:0 auto;">
             <strong>Please note: </strong>
-            These are requests that are pending approval.  <strong>Click on the view event details button to view more details on the progress of your request</strong>
+            These are requests that are pending approval.  <strong>Click on the view event details button to view more details on the progress</strong>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </div>

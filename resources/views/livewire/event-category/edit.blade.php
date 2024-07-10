@@ -62,7 +62,7 @@
                                     <div class="col-12">
                                         <select class="form-control" id="subcategories" multiple>
                                             @foreach($event_subcategories as $subcategory)
-                                                <option value="{{ $subcategory->id }}" {{ in_array($subcategory->id, $selectedSubcategories) ? 'selected' : '' }}>{{ $subcategory->name }}</option>
+                                                <option value="{{ $subcategory->id }}" {{ in_array($subcategory->id,  $selectedSubcategories) ? 'selected' : '' }}>{{ $subcategory->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -108,14 +108,6 @@
 
     </div>
 </div>
-
-{{--<script type="text/javascript">
-    window.$wireui.notify({
-        title: 'Profile saved!',
-        description: 'Your profile was successfully saved',
-        icon: 'success'
-    })
-</script>--}}
 
 <script>
     document.addEventListener('livewire:load', function () {

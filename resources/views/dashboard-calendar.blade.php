@@ -86,23 +86,30 @@
 
                     <!-- Notification Modal Content -->
                     <div class="modal fade" id="notification-modal" tabindex="-1" role="dialog" aria-labelledby="notification-modal" aria-hidden="true">
-                        <div class="modal-dialog modal-info modal-dialog-centered modal-lg" role="document">
-                            <div class="modal-content booking-instruction-modal-custom" style="background-color: #354f9e!important;">
-                            {{--<div class="modal-content booking-instruction-modal-custom" >--}}
+                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                            <div class="modal-content">
                                 <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
-                                <div class="modal-header">
-                                    <h4 class="modal-title text-gray-200" id="modal-title-notification">How do I schedule an event?</h4>
+                                <div class="modal-header" style="background-color: #354f9e; text-align: center; color: white; border-bottom: 2px solid #cba052;">
+                                    <h4 class="modal-title text-gray-200" id="modal-title-notification" style="font-size: 30px;">How to Create an Event!</h4>
                                 </div>
-                                <div class="modal-body text-white">
+                                <div class="modal-body" style="font-size: 20px; text-align: justify;">
                                     <div class="py-3">
-                                        <ol>
-                                            <li>Click on your preferred start date/time on the calendar</li>
-                                            <li>Fill in the popup form with your event details</li>
-                                            <li>Submit for the requisite approval(s)</li>
+                                        <p style="margin-bottom: 18px; font-size: 22px;"><strong style="color: black;">Note:</strong> Before creating an event, you must submit a <strong style="color: black;">Request for Event Creation</strong>.</p>
+                                        <p style="font-size: 20px;">This request must be approved by  <strong style="color: black;">Various Approvers and Facilitators</strong> responsible for managing different aspects of the event.</p>
+
+                                        <p style="margin-bottom:10px; font-size: 20px; "><strong style="color: #354f9e;">Follow the steps below to create a request for an event:</strong></p>
+                                        <ol style="margin-top:12px; padding-left: 20px;">
+                                            <li style="margin-bottom: 10px; font-size: 20px;">At the <strong style="color: black;">top right corner</strong> of the calendar, set the display to <strong style="color: black;">Month, Week</strong>, or <strong style="color: black;">Day View</strong>.</li>
+                                            <li style="margin-bottom: 10px; font-size: 20px;">On your preferred day, click on the time when the event is to start. This will set the <strong style="color: black;">Start Time</strong>.</li>
+                                            <li style="margin-bottom: 10px; font-size: 20px;">Fill in the required fields in the form and double-check that all details are correct.</li>
+                                            <li style="margin-bottom: 10px; font-size: 20px;">Submit the form for approval. If approved, your event will be added to the calendar.</li>
+                                            <li style="margin-bottom: 10px; font-size: 20px;">The system will send email notifications to you and other stakeholders.</li>
+                                            <li style="margin-bottom: 10px; font-size: 20px;">If you encounter any issues, refer to the <a href="#" style="color: #e03c31; text-decoration: none;">user manual</a>.</li>
                                         </ol>
+                                        <p style="font-size: 20px; "> <strong style="color: #5bc0de">This is all Greek to me</strong> </p>
                                     </div>
                                 </div>
-                                <div class="modal-footer">
+                                <div class="modal-footer" style="text-align: right;">
                                     <button type="button" class="btn btn-sm btn-danger text-white ms-auto" data-bs-dismiss="modal">Close</button>
                                 </div>
                             </div>

@@ -31,7 +31,7 @@
                 <h1 class="h4" style="margin-left: 15px">Event Approver</h1>
                 <p class="mb-0" style="margin-left: 15px">Create, Edit or Deactivate a Event Approver</p>
             </div>
-            @if (Gate::allows('permission','create-facilitation-item-charge'))  
+            @if (Gate::allows('permission','create-facilitation-item-charge'))
             <div>
                 <a href="{{route('create-eventApprover')}}" class="btn btn-danger d-inline-flex align-items-center">
                     <i class="fa fa-plus" aria-hidden="true"></i>
@@ -52,6 +52,7 @@
                         <th class="border-0">Approver Name</th>
                         <th class="border-0">Approval Level</th>
                         <th class="border-0">Department name</th>
+                        <th class="border-0">Status</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -85,7 +86,15 @@
                                     <div><span class="h6">{{$getAllApprover->dept_name}}</span></div>
                                 </a>
                             </td>
-
+                            <td class="border-0">
+                                <div class="d-flex align-items-center">
+                                    @if($getAllApprover->active == 1)
+                                        <span class="h6 text-success">Active</span>
+                                    @else
+                                        <span class="h6 text-danger">Inactive</span>
+                                    @endif
+                                </div>
+                            </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($getAllApprover->created_at))}}</span></div>
@@ -113,7 +122,7 @@
                                     </div>
                                 </div>
                             </td>
-                        </tr>   
+                        </tr>
                         <!-- End of Item -->
                     @endforeach
                     </tbody>

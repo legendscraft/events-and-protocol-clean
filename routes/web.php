@@ -26,6 +26,8 @@ use App\Http\Livewire\ProfileExample;
 use App\Http\Livewire\RegisterExample;
 use App\Http\Livewire\TemplateUpload\GuestList;
 use App\Http\Livewire\Transactions;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Http\Livewire\ResetPasswordExample;
 use App\Http\Livewire\UpgradeToPro;
@@ -91,6 +93,35 @@ Route::middleware('auth')->group(function () {
     Route::post('fullcalendarAjax', [Dashboard::class, 'ajax']);
     Route::post('fetch-facilitator-items', [Dashboard::class, 'fetchFacilitatorItem']);
     Route::post('register-facilitator', [Dashboard::class, 'registerFacilitator']);
+
+    Route::get('/pending-tasks-count', function() {
+        // Get the current user's ID and role ID
+        $userId = Auth::id();
+        $roleId = DB::table('role_user')->where('user_id', $userId)->value('role_id');
+
+        // Get the role name
+        $roleName = DB::table('roles')->where('id', $roleId)->value('name');
+
+        // Get the approval level associated with the user's role
+        $approvalLevelId = DB::table('approval_levels')->where('level', function($query) use ($roleId) {
+            $query->select('display_name')->from('roles')->where('id', $roleId);
+        })->value('id');
+
+        // Get the count of events where the user's approval is pending
+        $pendingTasksCount = DB::table('events')
+            ->where('approved', 0) // Event is not fully approved
+            ->where(function($query) use ($approvalLevelId) {
+                $query->whereNotIn('ulid', function($subquery) use ($approvalLevelId) {
+                    $subquery->select('request_ulid')
+                        ->from('approval_workflows')
+                        ->where('approval_level_id', $approvalLevelId)
+                        ->where('approved', 1);
+                });
+            })
+            ->count();
+
+        return response()->json(['count' => $pendingTasksCount]);
+    });
 
     /*Livewire::component('calendar', Calendar::class);
 
