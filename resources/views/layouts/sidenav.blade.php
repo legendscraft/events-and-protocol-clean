@@ -77,13 +77,13 @@
                     </a>
                     <div  id="submenu-requester">
                     <ul class="flex-column nav" >
-                        <li class="nav-item {{ in_array(Request::segment(1), ['requester-requests', 'manage-event',  'event-approval' ]) ? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1), ['requester-requests', 'manage-event' ]) ? 'active' : '' }}">
                             <a href="{{ route('requester-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">All Requests</span>
                             </a>
                         </li>
-                        <li class="nav-item {{ in_array(Request::segment(1), ['requester-pending-requests', 'manage-event',  'event-approval']) ? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1), ['requester-pending-requests', 'manage-event']) ? 'active' : '' }}">
                             <a href="{{ route('requester-pending-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">Pending Requests</span>
@@ -111,13 +111,13 @@
                     </a>
                      <div    id="submenu-approver" >
                     <ul class="flex-column nav">
-                        <li class="nav-item {{ in_array(Request::segment(1) ,[ 'approver-requests' , 'manage-event', 'event-approval'])? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1) ,[ 'approver-requests' , 'manage-event'])? 'active' : '' }}">
                             <a href="{{ route('approver-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">All Requests</span>
                             </a>
                         </li>
-            <li class="nav-item {{ in_array(Request::segment(1), ['approver-pending-requests', 'manage-event', 'event-approval']) ? 'active' : '' }}">
+            <li class="nav-item {{ in_array(Request::segment(1), ['approver-pending-requests', 'manage-event']) ? 'active' : '' }}">
                             <a href="{{ route('approver-pending-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">Pending Requests</span>
