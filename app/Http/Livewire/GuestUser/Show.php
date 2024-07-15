@@ -22,6 +22,8 @@ class Show extends Component
     public $phone;
     public $email;
     public $id_passport_no;
+    public $registeredGuestsCount;
+    public $availableSpots;
     public $event_id;
     public $verify_email;
     public $category;
@@ -99,7 +101,6 @@ class Show extends Component
                 $this->dispatchBrowserEvent('show-verify-email-modal');
                 return;
             }
-
             $this->email = $verification->email;
             $this->dispatchBrowserEvent('show-register-modal');
             session()->flash('verify-email-message', 'Email already verified. You can now register for the event.');
@@ -117,11 +118,12 @@ class Show extends Component
                 Mail::to($this->verify_email)->send(new VerifyEmail($verification, $event));
             } catch (\Exception $e) {
                 Log::error('Error sending verification email: ' . $e->getMessage());
-                return redirect()->to("/guest/events/{$this->event_id}")->with('verify-email-error', 'Verification email could not be sent. Please try again later.');
+                session()->flash('verify-email-error', 'Verification email could not be sent. Please try again later.');
+                return redirect()->to("/guest/events/{$this->event_id}");
             }
 
-            return redirect()->to("/guest/events/{$this->event_id}")->with('verify-email-message', 'Verification email sent. Please check your email.');
-
+            session()->flash('verify-email-message', 'Verification email sent. Please check your email.');
+            return redirect()->to("/guest/events/{$this->event_id}");
         }
     }
 
@@ -134,7 +136,7 @@ class Show extends Component
             $verification->save();
 
             session()->flash('alert-success', 'Email verified. You can now register for the event.');
-            $this->email = $verification->email;  // Prefill the email field in the registration form
+            $this->email = $verification->email;
 
             return redirect()->route('guest.events.show', ['id' => $verification->event_id]);
         } else {
@@ -142,6 +144,7 @@ class Show extends Component
             return redirect()->back();
         }
     }
+
 
     public function checkEmailVerification()
     {
@@ -304,6 +307,11 @@ class Show extends Component
                        'event_categories.name as category_name',
                        'events.title as title'])
                 ->toArray(); // Convert to array of objects
+        $this->registeredGuestsCount = DB::table('event_guests')
+            ->where('event_id', $this->event->id)
+            ->count();
+
+        $this->availableSpots = $this->event->no_of_attendees - $this->registeredGuestsCount;
         } else {
             session()->flash('message', 'Event not found.');
         }

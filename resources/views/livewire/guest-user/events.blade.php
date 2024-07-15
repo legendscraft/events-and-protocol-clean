@@ -108,9 +108,14 @@
                                     <span class="font-weight-bold text-primary">{{$event->title}}</span> <br/>
                                     <span class="text-muted">{{$event->name}}</span><br/>
                                     <span class="text-muted">{{date('j M, Y', strtotime($event->start)) }}</span> <br/>
-                                    <span class="status-color {{$event->has_registration_fees ? "paid" : "free" }}">{{$event->has_registration_fees ? "Has Charges" : "Open" }}</span><br>
+                                    @if ($event->availableSpots > 0)
+                                        <span class="status-color {{$event->has_registration_fees ? "paid" : "free" }}">{{$event->has_registration_fees ? "Has Charges" : "Open" }}</span><br>
+                                    @else
+                                        <span class="status-color" style="background-color:rgb(250, 220, 220); color:red ">Fully Booked</span><br>
+                                    @endif
                                 </a>
                             @endforeach
+
 
                             @if($events->count()==0)
                                 <p class="my-3">No events found.</p>

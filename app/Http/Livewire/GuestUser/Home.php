@@ -23,9 +23,9 @@ class Home extends Component
         $query = DB::table('events')
             ->join('venues', 'events.venue', '=', 'venues.id')
             ->where('events.approved', 1)
-            ->where('events.start', '>=', now()) 
+            ->where('events.start', '>=', now())
             ->orderBy('events.start', 'asc');
-            
+
         $categories = EventCategory::all();
         if ($this->selectedCategory!=null) {
             $subcategoryIds = $categories
@@ -39,15 +39,22 @@ class Home extends Component
             $query->where('events.title', 'like', '%' . $this->searchQuery . '%');
         }
 
-        $events = $query->select('events.id', 'events.title', 'events.has_registration_fees', 'events.start', 'venues.name')
+        $events = $query->select('events.id', 'events.title', 'events.has_registration_fees', 'events.no_of_attendees', 'events.start', 'venues.name')
             ->paginate(12);
+
+        foreach ($events as $event) {
+            $registeredGuestsCount = DB::table('event_guests')
+                ->where('event_id', $event->id)
+                ->count();
+            $event->availableSpots = $event->no_of_attendees - $registeredGuestsCount;
+        }
 
         return view('livewire.guest-user.home', compact('events', 'categories'));
     }
 
     public function filterEvents()
     {
-        $this->resetPage(); 
+        $this->resetPage();
     }
     public function selectCategory($categoryId)
     {

@@ -329,17 +329,17 @@
                                                     <small class="small text-info">You are required to upload a list of all invited guests.</small>
                                                     @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
-                                                <div class="col-md-6 mb-1">
+                                                {{-- <div class="col-md-6 mb-1">
                                                     <label for="has_registration_fees">12. Has Registration Charges</label>
                                                     <div class="form-check">
-                                                        <input class="form-check-input border-dark" {{--wire:model="has_registration_fees"--}} type="checkbox" name="has_registration_fees" id="has_registration_fees" value="">
-                                                        <label class="form-check-label" for="has_registration_fees">
+                                                        <input class="form-check-input border-dark" wire:model="has_registration_fees" type="checkbox" name="has_registration_fees" id="has_registration_fees" value="">
+                                                        {{-- <label class="form-check-label" for="has_registration_fees">
                                                             Tick here if this Event has Registration Fees{{--has_registration_fees--}}
-                                                        </label>
-                                                        <small class="small text-secondary" id="registration_fee_description" style="display: none;"></small>
-                                                    </div>
-                                                    @error('has_registration_fees') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                                                </div>
+                                                        {{-- </label> --}}
+                                                        {{-- <small class="small text-secondary" id="registration_fee_description" style="display: none;"></small>
+                                                    </div> --}}
+                                                    {{-- @error('has_registration_fees') <div class="invalid-feedback">{{ $message }}</div> @enderror --}}
+                                                {{-- </div> --}}
                                             </div>
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                             <div class="alert alert-warning alert-dismissible fade show mt-2 border border-1 border-gray-300" role="alert">

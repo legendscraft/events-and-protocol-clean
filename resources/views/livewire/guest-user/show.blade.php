@@ -90,6 +90,8 @@
                             <p class="text-muted mb-1"><strong>Location:</strong> {{ $event?->name }}</p>
                             <p class="text-muted mb-1"><strong>Start:</strong> {{ date('j M, Y h:i A', strtotime($event?->start)) }}</p>
                             <p class="text-muted mb-1"><strong>End:</strong> {{ date('j M, Y h:i A', strtotime($event?->end)) }}</p>
+                            <p class="text-muted mb-1"><strong>No of Guests Attending:</strong> {{ $event?->no_of_attendees }}</p>
+                            <p class="text-muted mb-1"><strong>Available Spots:</strong> {{ $availableSpots }}</p>
                             @if ($event->has_registration_fees == 1)
                             <p class="text-muted mb-3"><strong>Registration Fees</strong></p>
                             <table class="table table-centered table-nowrap mb-0 rounded table-hover">
@@ -123,10 +125,14 @@
                             <h5 class="card-title">Event Purpose</h5>
                             <p class="card-text">{{ $event?->purpose }}</p>
                         </div>
-                    </div>
-                    <div class="d-flex my-3">
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-category">Register</button>
-                    </div>
+                        @if ($availableSpots > 0)
+                            <div class="d-flex my-3">
+                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal-verify-email">Register</button>
+                            </div>
+                        @else
+                            <p class="text-danger">This event is fully booked.</p>
+                        @endif
+
                     @endif
                 </div>
 
@@ -171,7 +177,7 @@
                         </div>
                     </div>
                 </div>
-                <div wire:ignore.self class="modal" id="verifyEmailModal" tabindex="-1" role="dialog" aria-labelledby="verifyEmailModalLabel" aria-hidden="true">
+                {{-- <div wire:ignore.self class="modal" id="verifyEmailModal" tabindex="-1" role="dialog" aria-labelledby="verifyEmailModalLabel" aria-hidden="true">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
                             <div class="modal-header">
@@ -186,7 +192,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
                 <!-- Authentication Modal -->
                 <div class="modal fade" id="modal-auth" tabindex="-1" role="dialog" aria-labelledby="modal-auth" aria-hidden="true" wire:ignore.self>
@@ -266,7 +272,6 @@
         </div>
     </div>
 </div>
-
 
 <!-- Registration Modal -->
 <div class="modal fade" id="modal-register" tabindex="-1" role="dialog" aria-labelledby="modal-register" aria-hidden="true">

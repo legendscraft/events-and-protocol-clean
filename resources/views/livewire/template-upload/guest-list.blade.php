@@ -43,9 +43,10 @@
                                 <tr>
                                     <th class="border-0 rounded-start">#</th>
                                     <th class="border-0">Event Name</th>
+                                    <th class="border-0">No of Guests</th>
                                     <th class="border-0">Event Description</th>
-                                    <th class="border-0">Start Date/Time</th>
-                                    <th class="border-0">End Date/Time</th>
+                                    <th class="text text-success">Start Date/Time</th>
+                                    <th class="text text-danger">End Date/Time</th>
                                     <th class="border-0">Export</th>
                                 </tr>
                             </thead>
@@ -55,9 +56,10 @@
                                         <tr>
                                             <td class="border-0">{{ $loop->iteration }}</td>
                                             <td class="border-0">{{ $event->title ?? 'Unknown Event' }}</td>
+                                            <td class="border-0">{{ $event->no_of_attendees ?? 0 }}</td>
                                             <td class="border-0">{{ \Illuminate\Support\Str::limit($event->purpose, 15, '...') }}</td>
-                                            <td class="border-0">{{ \Carbon\Carbon::parse($event->start)->format('jS M Y H:i A') }}</td>
-                                            <td class="border-0">{{ \Carbon\Carbon::parse($event->end)->format('jS M Y H:i A') }}</td>
+                                            <td class="text text-success">{{ \Carbon\Carbon::parse($event->start)->format('jS M Y H:i A') }}</td>
+                                            <td class="text text-danger">{{ \Carbon\Carbon::parse($event->end)->format('jS M Y H:i A') }}</td>
 
                                             @if($event->user_id === Auth::user()->id || Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Security') || Auth::user()->hasRole('Admin'))
                                                 <td class="border-0">
