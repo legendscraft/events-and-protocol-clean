@@ -443,7 +443,6 @@ public function storeFacilitatorItems($itemId)
 
     public function updatedFile()
     {
-        // Set the fileName property when the file is updated
         if ($this->file instanceof UploadedFile) {
             $this->fileName = $this->file->getClientOriginalName();
         }
@@ -451,59 +450,44 @@ public function storeFacilitatorItems($itemId)
 
     public function confirmClearFile()
     {
-        // Clear the file and reset the properties
         $this->file = null;
         $this->fileName = null;
         $this->filePath = null;
 
-        // Delete associated records in the event_guests table for the particular event
         EventGuest::where('event_id', $this->eventId)->delete();
         FileUpload::where('event_id', $this->eventId)->delete();
 
-        // Forget the session variables
         session()->forget('fileName');
 
-        // Dispatch browser event and refresh the component
         $this->dispatchBrowserEvent('clear-file');
-        // $this->emitSelf('refresh');
         $this->reset('file');
     }
 
-
     public function uploadDocument()
     {
-        // Check if a file has already been uploaded for the event
         $existingUpload = FileUpload::where('event_id', $this->eventId)->first();
         if ($existingUpload) {
             session()->flash('alert-class', 'alert-warning');
-            session()->flash('message', 'A file has already been uploaded for this event.');
+            session()->flash('auth-message', 'A file has already been uploaded for this event.');
             return;
         }
 
-        // Validate the uploaded file
         $this->validate([
             'file' => 'required|file|mimes:xlsx',
             'eventId' => 'required|exists:events,id',
             'comment' => 'required',
         ]);
 
-        // Retrieve the uploaded file
         $file = $this->file;
-
-        // Get the original file name
         $originalFileName = $file->getClientOriginalName();
-
-        // Save the file to a specific directory with the original filename
         $filePath = $file->storeAs('guestList', $originalFileName);
 
-        // Check if the file path is not empty
         if (!$filePath) {
             session()->flash('alert-class', 'alert-danger');
-            session()->flash('message', 'Failed to store the file.');
+            session()->flash('auth-message', 'Failed to store the file.');
             return;
         }
 
-        // Create a new file upload record
         $fileUpload = new FileUpload([
             'event_id' => $this->eventId,
             'created_by' => Auth::user()->id,
@@ -512,40 +496,30 @@ public function storeFacilitatorItems($itemId)
         ]);
         $fileUpload->save();
 
-        // Get the filename from the path
         $this->fileName = basename($originalFileName);
 
-        // Read the content of the Excel file
         $excelData = Excel::toCollection([], $file)->first();
-
-        // Check if Excel data is empty or null
         if (!$excelData || $excelData->isEmpty()) {
             session()->flash('alert-class', 'alert-warning');
-            session()->flash('message', 'Warning: Uploaded file is empty.');
+            session()->flash('auth-message', 'Warning: Uploaded file is empty.');
             return;
         }
 
-        // Get the header row (first row)
         $headerRow = $excelData->shift()->toArray();
-
-        // Process the guest list and save guests to the database
         $guestCount = 0;
         foreach ($excelData as $row) {
-            // Increment guest count
             $guestCount++;
 
-            // Validate required fields for each guest
             $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number'];
             foreach ($requiredFields as $index => $field) {
                 if (empty($row[$index])) {
                     session()->flash('alert-class', 'alert-warning');
-                    session()->flash('message', 'Warning: Required fields are missing in the uploaded file.');
+                    session()->flash('auth-message', 'Warning: Required fields are missing in the uploaded file.');
                     return;
                 }
             }
 
             $existingGuest = EventGuest::where('email', $row[3])->where('event_id', $this->eventId)->first();
-
             if ($existingGuest) {
                 session()->flash('alert-class', 'alert-success');
                 session()->flash('message', 'Guest List was successfully uploaded!');
@@ -562,22 +536,17 @@ public function storeFacilitatorItems($itemId)
                 'id_passport_no' => $row[5],
                 'type' => strtoupper($row[6]),
                 'event_id' => $this->eventId,
-                // 'file_path' => $filePath,
                 'via_fileupload' => true,
             ]);
-            // $guest->comment = $this->comment;
             $guest->save();
         }
 
-        // Flash a success message if the guest list is uploaded successfully
         session()->flash('alert-class', 'alert-success');
         session()->flash('message', 'Guest list uploaded successfully.');
 
-        // Store the file name in the session
         session()->put('fileName', $this->fileName);
         $this->emit('refreshComponent');
     }
-
 
     public function handleRequestAndNotify()
     {

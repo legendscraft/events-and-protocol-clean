@@ -12,6 +12,7 @@ class ApprovalLevel extends Model
     protected $fillable = [
         'ulid',
         'level',
+        'slug',
         'position',
         'active',
         'can_upload_files',

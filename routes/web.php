@@ -208,6 +208,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-eventApprover', \App\Http\Livewire\EventApprover\Create::class)->name('create-eventApprover');
     Route::get('/edit-eventApprover/{id}', \App\Http\Livewire\EventApprover\Edit::class)->name('edit-eventApprover');
 
+    #Event Approvers
+    Route::get('/approverPosition', \App\Http\Livewire\ApproverPosition\Index::class)->name('approverPosition');
+    Route::get('/create-approverPosition', \App\Http\Livewire\ApproverPosition\Create::class)->name('create-approverPosition');
+    Route::get('/edit-approverPosition/{id}', \App\Http\Livewire\ApproverPosition\Edit::class)->name('edit-approverPosition');
     #Event Requester Departments
     Route::get('/event-requester-department', \App\Http\Livewire\EventRequesterDepartment\Index::class)->name('event-requester-department');
     Route::get('/create-event-requester-department', \App\Http\Livewire\EventRequesterDepartment\Create::class)->name('create-event-requester-department');

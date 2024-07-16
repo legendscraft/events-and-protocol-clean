@@ -365,6 +365,22 @@
                             </div>
                         </div>
                     </div>
+                    <div class="m-2">
+                        @if (session()->has('message'))
+                            <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                                {{ session('message') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="m-2">
+                        @if (session()->has('auth-message'))
+                            <div class="alert alert-danger {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                                {{ session('auth-message') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
@@ -619,7 +635,7 @@
         }).then((result) => {
             if (result.isConfirmed) {
                 // Trigger the Livewire method to clear the file and delete guests
-            @this.call('deleteEventRequest');
+            @this.call('confirmClearFile');
                 Swal.fire({
                     title: 'Deleted!',
                     text: 'Delete Operation was Successful.',

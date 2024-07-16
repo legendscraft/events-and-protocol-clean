@@ -71,6 +71,7 @@
     <!-- Vendor JS -->
     {{-- jQuery --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/livewire/sortable@v0.x.x/dist/livewire-sortable.js"></script>
 
     {{-- Select2 --}}
     <script src="/assets/plugins/select2/js/select2.full.min.js"></script>    <script src="/assets/js/on-screen.umd.min.js"></script>

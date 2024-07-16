@@ -161,22 +161,28 @@
               </svg>
             </span>
           </span>
-            <div class="multi-level collapse {{  in_array(Request::segment(1), ['eventApprover', 'edit-eventApprover','event-requester-department', 'edit-event-requester-department']) ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
+            <div class="multi-level collapse {{  in_array(Request::segment(1), ['eventApprover', 'edit-eventApprover','event-requester-department', 'edit-event-requester-department','approverPosition','edit-approverPosition']) ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
               <ul class="flex-column nav">
-                  <li class="nav-item {{ in_array(Request::segment(1) ,[ 'eventApprover' , 'edit-eventApprover'])? 'active' : '' }}">
-                      <a href="{{route('eventApprover')}}" class="nav-link">
-                          <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                          <span class="sidebar-text">Event Approver List</span>
-                      </a>
-                  </li>
+                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'eventApprover' , 'edit-eventApprover'])? 'active' : '' }}">
+                        <a href="{{route('eventApprover')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Event Approver List</span>
+                        </a>
+                    </li>
                   <!-- Start Event Requester Section-->
 {{--                  @if (Gate::allows('permission','view-event-requester-department'))--}}
-                  <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'edit-event-requester-department'])? 'active' : '' }}">
-                          <a href="{{route('event-requester-department')}}" class="nav-link">
-                              <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                              <span class="sidebar-text">Event Requester Department</span>
-                          </a>
-                      </li>
+                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'edit-event-requester-department'])? 'active' : '' }}">
+                        <a href="{{route('event-requester-department')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Event Requester Department</span>
+                        </a>
+                    </li>
+                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'edit-event-requester-department'])? 'active' : '' }}">
+                        <a href="{{route('approverPosition')}}" class="nav-link">
+                            <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                            <span class="sidebar-text">Event Approver Positions</span>
+                        </a>
+                    </li>
 {{--                  @endif--}}
                   <!-- End Event Requester Section -->
               </ul>
