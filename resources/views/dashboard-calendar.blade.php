@@ -89,24 +89,24 @@
                         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                             <div class="modal-content">
                                 <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
-                                <div class="modal-header" style="background-color: #354f9e; text-align: center; color: white; border-bottom: 2px solid #cba052;">
-                                    <h4 class="modal-title text-gray-200" id="modal-title-notification" style="font-size: 30px;">How to Create an Event!</h4>
+                                <div class="modal-header booking-guide-modal-header">
+                                    <h4 class="modal-title text-gray-200 h3" id="modal-title-notification">How to Create an Event!</h4>
                                 </div>
-                                <div class="modal-body" style="font-size: 20px; text-align: justify;">
-                                    <div class="py-3">
-                                        <p style="margin-bottom: 18px; font-size: 22px;"><strong style="color: black;">Note:</strong> Before creating an event, you must submit a <strong style="color: black;">Request for Event Creation</strong>.</p>
-                                        <p style="font-size: 20px;">This request must be approved by  <strong style="color: black;">Various Approvers and Facilitators</strong> responsible for managing different aspects of the event.</p>
+                                <div class="modal-body">
+                                    <div class="py-3 booking-guide-modal-content-div">
+                                        <p class="h5 text-gray-700">Before creating an event, you must submit a <span class="text-info">Request for Event Creation</span>.</p>
+                                        <p class="h5 text-gray-500">Depending on venue, facilitation, and budget considerations, the request may require approval from the appropriate <span class="text-secondary">Approvers and Facilitators,</span> who are responsible for different event management aspects.</p>
 
-                                        <p style="margin-bottom:10px; font-size: 20px; "><strong style="color: #354f9e;">Follow the steps below to create a request for an event:</strong></p>
-                                        <ol style="margin-top:12px; padding-left: 20px;">
-                                            <li style="margin-bottom: 10px; font-size: 20px;">At the <strong style="color: black;">top right corner</strong> of the calendar, set the display to <strong style="color: black;">Month, Week</strong>, or <strong style="color: black;">Day View</strong>.</li>
-                                            <li style="margin-bottom: 10px; font-size: 20px;">On your preferred day, click on the time when the event is to start. This will set the <strong style="color: black;">Start Time</strong>.</li>
-                                            <li style="margin-bottom: 10px; font-size: 20px;">Fill in the required fields in the form and double-check that all details are correct.</li>
-                                            <li style="margin-bottom: 10px; font-size: 20px;">Submit the form for approval. If approved, your event will be added to the calendar.</li>
-                                            <li style="margin-bottom: 10px; font-size: 20px;">The system will send email notifications to you and other stakeholders.</li>
-                                            <li style="margin-bottom: 10px; font-size: 20px;">If you encounter any issues, refer to the <a href="#" style="color: #e03c31; text-decoration: none;">user manual</a>.</li>
+                                        <p class="text-info h4">Follow the steps below to create a request for an event:</p>
+                                        <ol class="h2">
+                                            <li>In the <span class="text-info">top right corner</span> of the calendar, set the display to <span class="text-info">Month, Week</span>, or <span class="text-info">Day View</span>.</li>
+                                            <li>On your preferred day, click on the time when the event is to start. This will set the <span class="text-info">Start Time</span>.</li>
+                                            <li>Fill in the required fields in the form and double-check that all details are correct.</li>
+                                            <li>Submit the form for approval. If approved, your event will be added to the calendar.</li>
+                                            <li>The system will send email notifications to you and other stakeholders.</li>
+                                            <li>If you encounter any issues, refer to the <a href="#" class="text-secondary">user manual</a>.</li>
                                         </ol>
-                                        <p style="font-size: 20px; "> <strong style="color: #5bc0de">This is all Greek to me</strong> </p>
+                                        <p> <strong style="display: none;">This is all Greek to me</strong> </p>
                                     </div>
                                 </div>
                                 <div class="modal-footer" style="text-align: right;">
@@ -122,13 +122,14 @@
                         <div class="modal-dialog modal-white modal-dialog-centered modal-lg" role="document">
                             <div class="modal-content">
                                 <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
-                                <div class="modal-header" style="background-color: #e03c31 ; text-align: center;">
-                                    <h4 class="modal-title text-gray-200" id="modal-title-error" style="font-size: 22px;">Error</h4>
+                                <div class="modal-header bg-danger text-center border-bottom border-4 border-warning">
+                                    <h4 class="modal-title text-gray-200 h4" id="modal-title-error">Error</h4>
                                 </div>
-                                <div class="modal-body text-black" style="text-align: center;">
+                                <div class="modal-body text-black text-center">
                                     <div class="py-3">
-                                        <p id="error-message" style="font-size: 22px;">Reservations can't be made for past date & time:</p>
-                                        <p id="error-date-time" style="font-weight: bold; font-size: 26px; color: #e03c31;"></p>
+                                        <p id="error-message" class="h4">Reservations cannot be made for past dates and times.</p>
+                                        <small class="text-gray-600">Your selected date/time is as below:</small>
+                                        <p id="error-date-time" class="h5 font-weight-bolder text-danger"></p>
                                     </div>
                                 </div>
                                 <div class="modal-footer">

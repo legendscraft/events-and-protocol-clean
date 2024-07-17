@@ -49,6 +49,16 @@
     background-color: #354f9e !important;
     /* background-color: #cba052 !important; */
 }
+.booking-guide-modal-header{
+    background-color: #354f9e !important;
+    border-bottom: 2px solid #cba052;
+}
+.booking-guide-modal-content-div{
+    text-align: justify;
+}
+.booking-guide-modal-content-div, ol, li{
+    font-size: 18px !important;
+}
 /* --------------------- Manage Event Page --------------------- */
 .event-details-banner-custom{
     background-color: #354f9e !important;
