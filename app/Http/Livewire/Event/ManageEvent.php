@@ -102,7 +102,7 @@ class ManageEvent extends Component
             ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
             ->join('campuses', 'campuses.id', '=', 'venue_types.campus')
             ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
-            ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
+            ->join('event_categories', 'event_categories.id', '=', 'events.event_category')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
             ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')

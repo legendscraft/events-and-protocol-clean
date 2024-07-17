@@ -146,7 +146,7 @@ class Dashboard extends Component
                     'event_type' => $request->event_type,
                     'user_id' => auth()->user()->id,
                     'venue' => $request->venue,
-                    'has_registration_fees' => (int) $request->has_registration_fees,
+//                    'has_registration_fees' => (int) $request->has_registration_fees,
                 ]);
 
                 $registeredFacilitators = array();
@@ -287,7 +287,15 @@ class Dashboard extends Component
         # If selected type is an event category
         if(request()->get('type') == 3){
             $description = EventCategory::where('id', request()->get('parent'))->value('description');
-            $eventSubCategories =  EventSubCategory::where(['event_category_id' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+              // Join the pivot table with the subcategories table
+            $eventSubCategories = DB::table('event_category_event_sub_category')
+                ->join('event_sub_categories', 'event_category_event_sub_category.event_sub_category_id', '=', 'event_sub_categories.id')
+                ->where('event_category_event_sub_category.event_category_id', request()->get('parent'))
+                ->where('event_sub_categories.active', 1)
+                ->select('event_sub_categories.id', 'event_sub_categories.name')
+                ->inRandomOrder() // Randomize the order of the results
+                ->get()
+                ->toArray();
             if(empty($eventSubCategories)){
                 return response()->json(['message' => 'There are no event sub-categories for the selected event category', 'status' => 0, 'description' => $description, 'venue_areas' => ''],200);
             }else{

@@ -88,7 +88,10 @@ class Edit extends Component
         // Fetch all associated subcategories of the event category
         $associatedSubcategories = $this->event_category->event_subcategories;
         // Fetch all event subcategories
-        $event_subcategories = EventSubCategory::orderBy('name')->distinct()->get(['id', 'name', 'description']);
+        $event_subcategories = EventSubCategory::where('active', '=', 1)
+            ->orderBy('name')
+            ->distinct()
+            ->get(['id', 'name', 'description']);
         return view('livewire.event-category.edit', compact('event_categories', 'event_subcategories', 'associatedSubcategories'));
     }
 }

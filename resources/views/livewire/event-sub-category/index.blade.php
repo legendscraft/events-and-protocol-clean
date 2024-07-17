@@ -40,11 +40,9 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
-                        <th class="border-0">Event Category Name</th>
                         <th class="border-0">Event SubCategory Name</th>
                         <th class="border-0">Event SubCategory Description</th>
                         <th class="border-0">Date Created/Updated</th>
-                        {{--                        <th class="border-0">Created/Updated By</th>--}}
                         <th class="border-0">Active/Inactive</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -57,11 +55,6 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{++$count}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$event_subcategory->event_category_name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -79,20 +72,6 @@
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($event_subcategory->created_at))}}</span></div>
                                 </a>
                             </td>
-                            {{--                            <td class="border-0">--}}
-                            {{--                                <a href="#" class="d-flex align-items-center">--}}
-                            {{--                                    <div>--}}
-                            {{--                                        @if(is_null($event_subcategories->created_by))--}}
-                            {{--                                            <span class="h6">--}}
-                            {{--                                            <i class="fa fa-cog" aria-hidden="true"></i>--}}
-                            {{--                                            System--}}
-                            {{--                                        </span>--}}
-                            {{--                                        @else--}}
-                            {{--                                            <span class="h6">{{$event_subcategories->other_names}}</span>--}}
-                            {{--                                        @endif--}}
-                            {{--                                    </div>--}}
-                            {{--                                </a>--}}
-                            {{--                            </td>--}}
                             <td class="border-0">
                                 <div class="d-flex align-items-center">
                                     @if($event_subcategory->active == 1)

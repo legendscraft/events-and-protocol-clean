@@ -326,21 +326,23 @@
                                                         </label>
                                                     </div>
                                                     {{--<small class="small text-info" id="vip_feedback"></small>--}}
+
                                                     <small class="small text-info">You are required to upload a list of all invited guests.</small>
                                                     @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
-                                                {{-- <div class="col-md-6 mb-1">
-                                                    <label for="has_registration_fees">12. Has Registration Charges</label>
-                                                    <div class="form-check">
-                                                        <input class="form-check-input border-dark" wire:model="has_registration_fees" type="checkbox" name="has_registration_fees" id="has_registration_fees" value="">
-                                                        {{-- <label class="form-check-label" for="has_registration_fees">
-                                                            Tick here if this Event has Registration Fees{{--has_registration_fees--}}
-                                                        {{-- </label> --}}
-                                                        {{-- <small class="small text-secondary" id="registration_fee_description" style="display: none;"></small>
-                                                    </div> --}}
-                                                    {{-- @error('has_registration_fees') <div class="invalid-feedback">{{ $message }}</div> @enderror --}}
-                                                {{-- </div> --}}
+{{--                                                 <div class="col-md-6 mb-1">--}}
+{{--                                                    <label for="has_registration_fees">12. Has Registration Charges</label>--}}
+{{--                                                    <div class="form-check">--}}
+{{--                                                        <input class="form-check-input border-dark" wire:model="has_registration_fees" type="checkbox" name="has_registration_fees" id="has_registration_fees" value="">--}}
+{{--                                                         <label class="form-check-label" for="has_registration_fees">--}}
+{{--                                                            Tick here if this Event has Registration Fees has_registration_fees--}}
+{{--                                                         </label>--}}
+{{--                                                         <small class="small text-secondary" id="registration_fee_description" style="display: none;"></small>--}}
+{{--                                                    </div>--}}
+{{--                                                     @error('has_registration_fees') <div class="invalid-feedback">{{ $message }}</div> @enderror--}}
+{{--                                                 </div>--}}
                                             </div>
+
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-warning"></div>
                                             <div class="alert alert-warning alert-dismissible fade show mt-2 border border-1 border-gray-300" role="alert">
                                                 <small><strong>Please note: </strong>Ensure to account for set-up and set-down time when selecting time for your event.</small>
@@ -810,15 +812,15 @@
                 }
             });
 
-            $("#has_registration_fees").change(function() {
-                if (this.checked) {
-                    document.getElementById('registration_fee_description').style.display = 'block';
-                    document.getElementById('registration_fee_description').innerHTML = 'Ensure to provide the details as you finalize your event request';
-                }else{
-                    document.getElementById('registration_fee_description').style.display = 'none';
-                    document.getElementById('registration_fee_description').innerHTML = '';
-                }
-            });
+            // $("#has_registration_fees").change(function() {
+            //     if (this.checked) {
+            //         document.getElementById('registration_fee_description').style.display = 'block';
+            //         document.getElementById('registration_fee_description').innerHTML = 'Ensure to provide the details as you finalize your event request';
+            //     }else{
+            //         document.getElementById('registration_fee_description').style.display = 'none';
+            //         document.getElementById('registration_fee_description').innerHTML = '';
+            //     }
+            // });
 
             var SITEURL = '<?=url('/');?>';
             var eventColor = '#354f9e';
@@ -924,10 +926,10 @@
                             vip_present = 1;
                         }
 
-                        var has_registration_fees = 0;
-                        if (document.getElementById('has_registration_fees').checked) {
-                            has_registration_fees = 1;
-                        }
+                        // var has_registration_fees = 0;
+                        // if (document.getElementById('has_registration_fees').checked) {
+                        //     has_registration_fees = 1;
+                        // }
 
                         var start = document.getElementById('start_date_time').value;
                         var end = document.getElementById('end_date_time').value;
@@ -963,7 +965,7 @@
                                 title: title,
                                 purpose: purpose,
                                 vip_present: vip_present,
-                                has_registration_fees: has_registration_fees,
+                                // has_registration_fees: has_registration_fees,
                                 start: start,
                                 end: end,
                                 no_of_attendees_value: no_of_attendees_value,
