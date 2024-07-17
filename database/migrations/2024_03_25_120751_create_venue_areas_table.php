@@ -19,6 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('venue_type');
             $table->unsignedBigInteger('campus');
             $table->boolean('active')->default(true);
+            $table->boolean('managed_locally')->default(false);
             $table->timestamps();
             $table->foreign('venue_type')->references('id')->on('venue_types');
             $table->foreign('campus')->references('id')->on('campuses');

@@ -13,7 +13,7 @@ class Venue extends Model
     use HasFactory;
 
     protected $fillable = [
-        'ulid', 'name', 'description', 'venue_area', 'capacity','requires_notification','min_booking_hours', 'requires_approval', 'active'
+        'ulid', 'name', 'description', 'venue_area', 'capacity','requires_notification','min_booking_hours', 'requires_approval', 'active', 'default_display_managed_venues',
     ];
 
     public function events(){

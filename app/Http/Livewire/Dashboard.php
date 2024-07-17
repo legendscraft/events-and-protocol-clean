@@ -274,9 +274,16 @@ class Dashboard extends Component
 
         # If selected type is venue area
         if(request()->get('type') == 2){
-            // dd(request()->get('parent'));
+            $managedLocally = VenueArea::where('id', request()->get('parent'))->value('managed_locally');
             $description = VenueArea::where('id', request()->get('parent'))->value('description');
-            $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+
+            # If the venue area is managed locally, select only the default display for the venues
+            if($managedLocally){
+                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1, 'default_display_managed_venues' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+            }else{
+                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+            }
+
             if(empty($venues)){
                 return response()->json(['message' => 'There are no venues for the selected venue area', 'status' => 0, 'description' => $description, 'venue_areas' => ''],200);
             }else{

@@ -98,7 +98,7 @@
                                         <p class="h5 text-gray-500">Depending on venue, facilitation, and budget considerations, the request may require approval from the appropriate <span class="text-secondary">Approvers and Facilitators,</span> who are responsible for different event management aspects.</p>
 
                                         <p class="text-tertiary h4">Follow the steps below to create a request for an event:</p>
-                                        <ol class="h2">
+                                        <ol>
                                             <li>In the <span class="text-info">top right corner</span> of the calendar, set the display to <span class="text-info">Month, Week</span>, or <span class="text-info">Day View</span>.</li>
                                             <li>On your preferred day, click on the time when the event is to start. This will set the <span class="text-info">Start Time</span>.</li>
                                             <li>Fill in the required fields in the form and double-check that all details are correct.</li>
@@ -138,9 +138,7 @@
                             </div>
                         </div>
                     </div>
-
                     <!-- End of Error Modal Content -->
-
 
                     <!-- Notification Modal Content -->
                     <div class="modal fade" wire:ignore.self id="modal-booking" tabindex="-1" role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
@@ -352,7 +350,7 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="start_date_time">13. Event Start Date and Time *</label>
+                                                        <label for="start_date_time">{{--13.--}} 12. Event Start Date and Time *</label>
                                                         <input {{--wire:model="start_date_time"--}} class="form-control border-success" id="start_date_time" type="text" placeholder="Select Date and Time" disabled>
                                                     </div>
                                                     <small class="small text-info" id="about-event-start-date-time">
@@ -363,7 +361,7 @@
                                                 </div>
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="end_date_time text-danger">14. Event End Date and Time *</label>
+                                                        <label for="end_date_time text-danger">{{--14.--}} 13. Event End Date and Time *</label>
                                                         <input {{--wire:model="end_date_time"--}} class="form-control border-danger" id="end_date_time" type="text" placeholder="Select Date and Time">
                                                     </div>
                                                     @error('end_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -374,7 +372,7 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="no_of_attendees">15. Number of Attendees *</label>
+                                                        <label for="no_of_attendees">{{--15.--}} 14. Number of Attendees *</label>
                                                         <input {{--wire:model="no_of_attendees"--}} class="form-control" id="no_of_attendees" {{--onkeyup="checkRoomCapacity(this)"--}} type="number" min="1" placeholder="No of Attendees">
                                                     </div>
                                                     <small class="small text-danger" style="display: none;" id="attendees_feedback"></small>
@@ -382,7 +380,7 @@
                                                 </div>
 
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="facilitator">16. Facilitator of the Event</label>
+                                                    <label for="facilitator">{{--16.--}} 15. Facilitator of the Event</label>
 
                                                     {{-- ------------Multiple Select------------ --}}
                                                     <div class="multiselect form-group">

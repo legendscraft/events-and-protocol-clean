@@ -11,7 +11,7 @@ class VenueArea extends Model
 {
     use HasFactory;
     protected $fillable = [
-         'ulid', 'campus','name', 'description', 'venue_type', 'active'
+         'ulid', 'campus','name', 'description', 'venue_type', 'active', 'managed_locally',
     ];
 
     public function venue()

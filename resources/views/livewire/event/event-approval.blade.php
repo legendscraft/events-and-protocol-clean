@@ -561,7 +561,7 @@
                                             </td>
                                             <td class="border border-1 border-gray-300">
                                                 <div class="form-check">
-                                                        <input class="form-check-input border border-3 border-success" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
+                                                        <input class="form-check-input border border-3 border-success rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
                                                            wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)" @if($eventItemActionStatus == 1) checked @endif>
                                                     <label class="form-check-label text-success" for="facilitator_item_action">
                                                         Accept
@@ -569,7 +569,7 @@
                                                     </label>
                                                 </div>
                                                 <div class="form-check">
-                                                    <input class="form-check-input border border-3 border-danger" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="0"
+                                                    <input class="form-check-input border border-3 border-danger rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="0"
                                                            wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)" @if($eventItemActionStatus == 0) checked @endif>
                                                     <label class="form-check-label text-danger" for="facilitator_item_action">
                                                         Reject

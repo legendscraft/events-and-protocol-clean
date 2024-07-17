@@ -23,6 +23,7 @@ return new class extends Migration
             $table->boolean('requires_notification')->default(false);
             $table->integer('min_booking_hours')->default(0);
             $table->boolean('active')->default(false);
+            $table->boolean('default_display_managed_venues')->default(false);
             $table->timestamps();
         });
     }
