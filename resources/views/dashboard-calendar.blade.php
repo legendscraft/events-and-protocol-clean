@@ -97,7 +97,7 @@
                                         <p class="h5 text-gray-700">Before creating an event, you must submit a <span class="text-info">Request for Event Creation</span>.</p>
                                         <p class="h5 text-gray-500">Depending on venue, facilitation, and budget considerations, the request may require approval from the appropriate <span class="text-secondary">Approvers and Facilitators,</span> who are responsible for different event management aspects.</p>
 
-                                        <p class="text-info h4">Follow the steps below to create a request for an event:</p>
+                                        <p class="text-tertiary h4">Follow the steps below to create a request for an event:</p>
                                         <ol class="h2">
                                             <li>In the <span class="text-info">top right corner</span> of the calendar, set the display to <span class="text-info">Month, Week</span>, or <span class="text-info">Day View</span>.</li>
                                             <li>On your preferred day, click on the time when the event is to start. This will set the <span class="text-info">Start Time</span>.</li>
