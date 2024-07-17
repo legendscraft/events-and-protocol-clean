@@ -86,8 +86,8 @@ class Event extends Model
                     ->withTimestamps();
     }
 
-    public function eventCategory(): BelongsToMany
+    public function eventCategory(): BelongsTo
     {
-        return $this->belongsToMany(EventCategory::class);
+        return $this->belongsTo(EventCategory::class);
     }
 }

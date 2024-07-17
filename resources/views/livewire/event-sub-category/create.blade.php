@@ -34,17 +34,6 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
                             <div class="form-group">
-                                <label for="active">Event Category name</label>
-                                <select class="form-control" id="status" wire:model="event_category_id">
-                                    <option value="">Select Event Category Name</option>
-                                    @foreach($event_categories as $event_category)
-                                        <option value="{{$event_category->id}}">{{ $event_category->name }}</option>
-                                    @endforeach
-                                </select>
-                                @error('event_category_id') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div class="form-group">
                                 <label for="name">Event SubCategories Name</label>
                                 <input type="text" class="form-control" id="name" placeholder="E.g. Graduation" wire:model="name">
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror

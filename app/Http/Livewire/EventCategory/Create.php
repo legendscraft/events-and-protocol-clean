@@ -13,7 +13,6 @@ class Create extends Component
     public $description;
     public $selectedSubcategories = [];
 
-
     public function submit()
     {
         $validatedData = $this->validate([
@@ -21,6 +20,7 @@ class Create extends Component
             'description' => 'required|max:255',
         ]);
 
+        // Generate ULID for the event category
         $validatedData['ulid'] = (string) Str::ulid();
 
         $message = 'Failed to Create Event Category';
@@ -43,17 +43,24 @@ class Create extends Component
         return redirect('event-category');
     }
 
-
     public function render()
     {
-        $event_subcategories = EventSubCategory::orderBy('name')->get();
-        $event_categories = Create::getAllEventCategories();
+        // Fetch distinct subcategories with IDs
+        // Fetch only active subcategories
+        $event_subcategories = EventSubCategory::select('id', 'name')
+            ->where('active', '=', 1)
+            ->distinct()
+            ->orderBy('name')
+            ->get();
+        $event_categories = self::getAllEventCategories();
+
         return view('livewire.event-category.create', compact('event_categories', 'event_subcategories'));
     }
+
     public static function getAllEventCategories()
     {
-        $activeEventCategories = EventCategory::where( 'active','=',1)->count();
-        $inactiveEventCategories = EventCategory::where( 'active','=',0)->count();
+        $activeEventCategories = EventCategory::where('active', '=', 1)->count();
+        $inactiveEventCategories = EventCategory::where('active', '=', 0)->count();
         $event_categories['Active_EventCategories'] = $activeEventCategories;
         $event_categories['Inactive_EventCategories'] = $inactiveEventCategories;
 

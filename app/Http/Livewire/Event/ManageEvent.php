@@ -102,7 +102,7 @@ class ManageEvent extends Component
             ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
             ->join('campuses', 'campuses.id', '=', 'venue_types.campus')
             ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
-            ->join('event_categories', 'event_categories.id', '=', 'event_sub_categories.event_category_id')
+            ->join('event_categories', 'event_categories.id', '=', 'events.event_category')
             ->join('event_types', 'event_types.id', '=', 'events.event_type')
             ->join('venues', 'venues.id', '=', 'events.venue')
             ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
@@ -467,15 +467,17 @@ public function storeFacilitatorItems($itemId)
     {
         $existingUpload = FileUpload::where('event_id', $this->eventId)->first();
         if ($existingUpload) {
-            session()->flash('alert-class', 'alert-warning');
-            session()->flash('auth-message', 'A file has already been uploaded for this event.');
+            $existingUpload->comment = $this->comment ?: $existingUpload->comment;
+            $existingUpload->save();
+
+            session()->flash('alert-class', 'alert-info');
+            session()->flash('message', 'Updated Successfully!');
             return;
         }
 
         $this->validate([
             'file' => 'required|file|mimes:xlsx',
             'eventId' => 'required|exists:events,id',
-            'comment' => 'required',
         ]);
 
         $file = $this->file;
@@ -510,9 +512,26 @@ public function storeFacilitatorItems($itemId)
         foreach ($excelData as $row) {
             $guestCount++;
 
+            // Check if the row is completely empty (all fields are null)
+            if (empty(array_filter($row->toArray(), function ($value) {
+                return $value !== null;
+            }))) {
+                // Log or dump to debug
+                Log::info('Skipping empty row:', ['row' => $row->toArray()]);
+                continue; // Skip this row and proceed with next iteration
+            }
+
+            // Check each required field
             $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number'];
             foreach ($requiredFields as $index => $field) {
-                if (empty($row[$index])) {
+                // Skip empty fields if not required
+                if (!isset($row[$index])) {
+                    continue;
+                }
+
+
+                if (empty($row[$index]) && in_array($field, $requiredFields)) {
+                    Log::info('Missing required field:', ['index' => $index, 'field' => $field, 'row' => $row->toArray()]);
                     session()->flash('alert-class', 'alert-warning');
                     session()->flash('auth-message', 'Warning: Required fields are missing in the uploaded file.');
                     return;
@@ -528,25 +547,26 @@ public function storeFacilitatorItems($itemId)
 
             $guest = new EventGuest([
                 'ulid' => Ulid::generate(),
-                'last_name' => $row[0],
-                'first_name' => $row[1],
-                'phone' => $row[2],
-                'email' => $row[3],
-                'is_vip' => strtoupper($row[4]) == 'YES',
-                'id_passport_no' => $row[5],
-                'type' => strtoupper($row[6]),
+                'last_name' => $row[0] ?? null,
+                'first_name' => $row[1] ?? null,
+                'phone' => $row[2] ?? null,
+                'email' => $row[3] ?? null,
+                'is_vip' => isset($row[4]) && strtoupper($row[4]) === 'YES' ? true : false,
+                'id_passport_no' => $row[5] ?? null,
+                'type' => $row[6] ?? null,
                 'event_id' => $this->eventId,
                 'via_fileupload' => true,
             ]);
+            Log::info($guest);
             $guest->save();
         }
-
-        session()->flash('alert-class', 'alert-success');
-        session()->flash('message', 'Guest list uploaded successfully.');
+        // session()->flash('alert-class', 'alert-success');
+        return redirect()->back()->with('message','Guest List was successfully uploaded!');
 
         session()->put('fileName', $this->fileName);
         $this->emit('refreshComponent');
     }
+
 
     public function handleRequestAndNotify()
     {

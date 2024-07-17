@@ -23,6 +23,7 @@ class GuestsExport implements FromCollection, WithHeadings, WithColumnWidths
             'last_name', 'first_name', 'phone', 'email', 'is_vip', 'id_passport_no','consent','via_fileupload'
         ])->map(function ($guest) {
             $guest->via_fileupload = $guest->via_fileupload == 1 ? 'Yes' : 'No';
+            $guest->is_vip = $guest->is_vip == 1 ? 'Yes' : 'No';
             $guest->consent = $guest->consent == 1 ? 'Yes' : 'No';
             return $guest;
         });
@@ -52,6 +53,7 @@ class GuestsExport implements FromCollection, WithHeadings, WithColumnWidths
             'E' => 10,
             'F' => 20,
             'G' => 30,
+            'H' => 30,
         ];
     }
 }
