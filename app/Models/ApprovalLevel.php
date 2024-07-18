@@ -18,6 +18,7 @@ class ApprovalLevel extends Model
         'can_upload_files',
         'is_facilitator_approver',
         'is_requester_confirmation',
+        'is_admin_approver',
     ];
 
     public function users(): BelongsToMany

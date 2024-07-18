@@ -11,6 +11,7 @@ use App\Models\EventItem;
 use App\Models\EventItemsManagement;
 use App\Models\FacilitatorApproval;
 use App\Models\UserDepartment;
+use App\Models\Venue;
 use App\Traits\NotificationForApprovals;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -63,7 +64,9 @@ class EventApproval extends Component
                 'event_categories.name as event_category_name',
                 'event_types.name as event_type_name',
                 'venues.name as venue_name',
+                'venues.id as venue_id',
                 'venue_areas.name as venue_area_name',
+                'venue_areas.id as venue_area_id',
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
 
@@ -143,6 +146,15 @@ class EventApproval extends Component
         }*/
         # dd($this->approvalLevels );
         # dd($this->approvalLevelsForThisDepartment);
+    }
+
+    public static function getLocallyManagedVenues($eventVenueID, $eventVenueAreaID){
+        $doesVenueExist = Venue::where(['id' => $eventVenueID, 'default_display_managed_venues' => 1])->first();
+        if(!is_null($doesVenueExist)){
+            $venues = Venue::where(['venue_area' => $eventVenueAreaID, 'active' => 1, 'default_display_managed_venues' => 0])->get();
+            return $venues;
+        }
+        return false;
     }
 
     public static function getDepartmentApproversAtAGivenLevel($approvalLevel, $department){

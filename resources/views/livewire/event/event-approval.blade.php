@@ -1,5 +1,7 @@
 <div>
     <title>{{env('APP_NAME')}} - Event Approval Management</title>
+    {{--Custom Select--}}
+    <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
     <div class="py-2">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -60,6 +62,8 @@
                         @foreach($eventDetails  as $eventDetail)
                             <p class="h6 text-warning">Venue Type: <span class="text-white">{{$eventDetail->venue_type_name}}</span></p>
                             <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name}}</span></p>
+                            @php $eventVenueID = $eventDetail->venue_id; @endphp
+                            @php $eventVenueAreaID = $eventDetail->venue_area_id; @endphp
                         @endforeach
                     </div>
                 </div>
@@ -561,7 +565,7 @@
                                             </td>
                                             <td class="border border-1 border-gray-300">
                                                 <div class="form-check">
-                                                        <input class="form-check-input border border-3 border-success rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
+                                                    <input class="form-check-input border border-3 border-success rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
                                                            wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)" @if($eventItemActionStatus == 1) checked @endif>
                                                     <label class="form-check-label text-success" for="facilitator_item_action">
                                                         Accept
@@ -582,6 +586,36 @@
                                 </tbody>
                             </table>
                         </div>
+                    @endif
+
+
+                    {{-- Check if this event requires a locally managed venue --}}
+                    @if($approvalLevel->is_admin_approver == 1)
+                        @php
+                            $locallyManagedVenues = \App\Http\Livewire\Event\EventApproval::getLocallyManagedVenues($eventVenueID, $eventVenueAreaID);
+                        @endphp
+                        @if($locallyManagedVenues)
+                            <div class="row mb-4 border border-3 border-gray-300 p-4">
+                                <div class="col-md-12">
+                                    <h6 class="text-center text-gray-600">Admin Venue Management</h6>
+                                </div>
+                                <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-1">
+                                        <label for="locally_managed_venues">Select the Venue to Allocate</label>
+                                        <select class="form-control mt-1 custom-select" id="locally_managed_venues">
+                                            <option selected value="">Select...</option>
+                                            @foreach($locallyManagedVenues as $locallyManagedVenue)
+                                                <option data-location="{{$locallyManagedVenue->id}}" value="{{$locallyManagedVenue->id}}">
+                                                    {{$locallyManagedVenue->name.' - '.$locallyManagedVenue->description.' | Cap: '.$locallyManagedVenue->capacity}}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        {{--<small class="small text-info">Feedback here</small>--}}
+                                    </div>
+                                </div>
+                            </div>
+                       @endif
                     @endif
 
                     @if($approvalLevel->is_requester_confirmation == 1)
@@ -1113,6 +1147,12 @@
     </div>
 <div role="separator" class="dropdown-divider border-3 border-gray-400 col-md-12 py-2"></div>--}}
     {{-- HoD Approval --}}
+    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#locally_managed_venues").customselect();
+        });
+    </script>
     <script>
         document.addEventListener('livewire:load', function () {
             Livewire.on('pageReload', () => {
@@ -1120,5 +1160,6 @@
             });
         });
     </script>
+
 </div>
 

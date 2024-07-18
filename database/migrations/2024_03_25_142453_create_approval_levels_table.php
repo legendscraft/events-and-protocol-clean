@@ -21,6 +21,7 @@ return new class extends Migration
             $table->boolean('can_upload_files')->default(true);
             $table->boolean('is_facilitator_approver')->default(false);
             $table->boolean('is_requester_confirmation')->default(false);
+            $table->boolean('is_admin_approver')->default(false);
             $table->timestamps();
         });
     }
