@@ -784,8 +784,13 @@
 
 <script>
     function updatePendingTasksCount() {
-        fetch('/pending-tasks-count')
-            .then(response => response.json())
+        fetch('{{ action([App\Http\Controllers\TaskController::class, 'getPendingTasksCount']) }}')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
             .then(data => {
                 document.querySelector('.badge-sm.bg-secondary.ms-1').textContent = data.count;
             })
@@ -798,5 +803,7 @@
     // Call it once on page load
     updatePendingTasksCount();
 </script>
+
+
 
 
