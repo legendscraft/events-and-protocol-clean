@@ -557,6 +557,7 @@
                                                     @else
                                                         @if($facilitatorItemUserCanApprove->accepted == 1)
                                                             <span class="h6 text-success">Accepted</span>
+                                                            <span class="small text-gray-600">&nbsp; By {{$eventItemActionStatus[0]['username']}}</span>
                                                         @else
                                                             <span class="h6 text-danger">Rejected</span>
                                                         @endif
@@ -566,7 +567,7 @@
                                             <td class="border border-1 border-gray-300">
                                                 <div class="form-check">
                                                     <input class="form-check-input border border-3 border-success rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
-                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)" @if($eventItemActionStatus == 1) checked @endif>
+                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)" @if(is_array($eventItemActionStatus)) @if($eventItemActionStatus[0]['action'] == 1) checked @endif @endif>
                                                     <label class="form-check-label text-success" for="facilitator_item_action">
                                                         Accept
                                                         {{--<button class="btn-success btn-xs">Accept</button>--}}
@@ -574,7 +575,7 @@
                                                 </div>
                                                 <div class="form-check">
                                                     <input class="form-check-input border border-3 border-danger rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="0"
-                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)" @if($eventItemActionStatus == 0) checked @endif>
+                                                           wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)" @if(is_array($eventItemActionStatus)) @if($eventItemActionStatus[0]['action'] == 0) checked @endif @endif>
                                                     <label class="form-check-label text-danger" for="facilitator_item_action">
                                                         Reject
                                                     </label>
@@ -595,7 +596,7 @@
                             $locallyManagedVenues = \App\Http\Livewire\Event\EventApproval::getLocallyManagedVenues($eventVenueID, $eventVenueAreaID);
                         @endphp
                         @if($locallyManagedVenues)
-                            <div class="row mb-4 border border-3 border-gray-300 p-4">
+                            <div class="row mb-4 border border-3 border-gray-300 p-4" @if($isLevelNextInLineInTheWorkflow != 1) style="pointer-events: none;" @endif>
                                 <div class="col-md-12">
                                     <h6 class="text-center text-gray-600">Admin Venue Management</h6>
                                 </div>

@@ -336,11 +336,22 @@ class EventApproval extends Component
     }
 
     public function checkEventItemActionStatus($ulid, $facilitator_item_id){
-        $ventItemActionStatus = 2;
+        $eventItemActionStatus = 2;
         if(EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->exists()){
-            $ventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->value('action');
+            $eventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])
+                ->join('users', 'users.id', '=', 'event_items_management.actioned_by')
+                ->get(array(
+                    'users.id as user_id',
+                    'users.last_name',
+                    'users.other_names',
+                    'users.username',
+                    'event_items_management.action',
+                ))->toArray();
         }
-        return $ventItemActionStatus;
+        if(empty($eventItemActionStatus)){
+            $eventItemActionStatus = 2;
+        }
+        return $eventItemActionStatus;
     }
 
     /*public function approve($ulid, $approval_level_id)
