@@ -247,4 +247,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-event-subcategory', \App\Http\Livewire\EventSubCategory\Create::class)->name('create-event-subcategory');
     Route::get('/edit-event-subcategory/{id}', \App\Http\Livewire\EventSubCategory\Edit::class)->name('edit-event-subcategory');
 
+    #Event Pending Task count
+    Route::get('/pending-tasks-count', [App\Http\Controllers\TaskController::class, 'getPendingTasksCount']);
 });
