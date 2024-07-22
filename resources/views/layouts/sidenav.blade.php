@@ -161,9 +161,9 @@
               </svg>
             </span>
           </span>
-            <div class="multi-level collapse {{  in_array(Request::segment(1), ['eventApprover', 'edit-eventApprover','event-requester-department', 'edit-event-requester-department','approverPosition','edit-approverPosition']) ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
+            <div class="multi-level collapse {{  in_array(Request::segment(1), ['eventApprover', 'edit-eventApprover','create-eventApprover','event-requester-department','create-event-requester-department', 'edit-event-requester-department','approverPosition','edit-approverPosition', 'create-approverPosition']) ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
               <ul class="flex-column nav">
-                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'eventApprover' , 'edit-eventApprover'])? 'active' : '' }}">
+                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'eventApprover' , 'create-eventApprover', 'edit-eventApprover'])? 'active' : '' }}">
                         <a href="{{route('eventApprover')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Event Approver List</span>
@@ -171,13 +171,14 @@
                     </li>
                   <!-- Start Event Requester Section-->
 {{--                  @if (Gate::allows('permission','view-event-requester-department'))--}}
-                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'edit-event-requester-department'])? 'active' : '' }}">
+                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'create-event-requester-department','edit-event-requester-department'])? 'active' : '' }}">
                         <a href="{{route('event-requester-department')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Event Requester Department</span>
                         </a>
                     </li>
-                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'edit-event-requester-department'])? 'active' : '' }}">
+                  <!-- Start Event Approver Positions Section-->
+                    <li class="nav-item {{ in_array(Request::segment(1) ,[ 'approverPosition' , 'create-approverPosition'])? 'active' : '' }}">
                         <a href="{{route('approverPosition')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Event Approver Positions</span>
@@ -231,6 +232,25 @@
                         @endif
                             <!-- End Event Classification Section -->
 
+                        <!-- Start Event Subcategory Section-->
+                        @if (Gate::allows('permission','add-event-subcategory'))
+                            <li class="nav-item {{ Request::segment(1) == 'create-event-subcategory' ? 'active' : '' }}">
+                                <a href="{{route('create-event-subcategory')}}" class="nav-link">
+                                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                    <span class="sidebar-text">Create Event Subcategory</span>
+                                </a>
+                            </li>
+                        @endif
+                        @if (Gate::allows('permission','view-event-subcategory-list'))
+                            <li class="nav-item {{ in_array(Request::segment(1) ,['event-subcategory' , 'edit-event-subcategory'])? 'active' : '' }}">
+                                <a href="{{route('event-subcategory')}}" class="nav-link">
+                                    <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                    <span class="sidebar-text">Event Subcategory List</span>
+                                </a>
+                            </li>
+                        @endif
+                        <!-- End Event Subcategory Section -->
+
                             <!-- Start Event Category Section-->
                             @if (Gate::allows('permission','add-event-category'))
                                 <li class="nav-item {{ Request::segment(1) == 'create-event-category' ? 'active' : '' }}">
@@ -249,25 +269,6 @@
                                 </li>
                             @endif
                             <!-- End Event Category Section -->
-
-                            <!-- Start Event Subcategory Section-->
-                            @if (Gate::allows('permission','add-event-subcategory'))
-                                <li class="nav-item {{ Request::segment(1) == 'create-event-subcategory' ? 'active' : '' }}">
-                                    <a href="{{route('create-event-subcategory')}}" class="nav-link">
-                                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                                        <span class="sidebar-text">Create Event Subcategory</span>
-                                    </a>
-                                </li>
-                            @endif
-                            @if (Gate::allows('permission','view-event-subcategory-list'))
-                            <li class="nav-item {{ in_array(Request::segment(1) ,['event-subcategory' , 'edit-event-subcategory'])? 'active' : '' }}">
-                                    <a href="{{route('event-subcategory')}}" class="nav-link">
-                                        <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
-                                        <span class="sidebar-text">Event Subcategory List</span>
-                                    </a>
-                                </li>
-                            @endif
-                            <!-- End Event Subcategory Section -->
                     </ul>
                 </div>
             </li>
@@ -303,7 +304,7 @@
                   </li>
                 @endif
                 @if (Gate::allows('permission','view-department-list'))
-                        <li class="nav-item {{ in_array(Request::segment(1) ,['department' , 'manage-approval', ''])? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1) ,['department' ,'edit-department' ,'manage-approval', ''])? 'active' : '' }}">
                         <a href="{{route('department')}}" class="nav-link">
                           <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                           <span class="sidebar-text">Departments List</span>
@@ -335,7 +336,7 @@
             </span>
           </span>
         @endif
-            <div class="multi-level collapse {{ in_array(Request::segment(1), ['campus','edit-campus', '','venueType', 'edit-venueType', 'create-venue-area', 'edit-venues-area', 'venue-area', 'create-venue', 'venue',  'edit-venue','venueCharge', 'edit-venueCharge', 'venueApproval']) ? 'show' : '' }}" role="list" id="submenu-Venues" aria-expanded="false">
+            <div class="multi-level collapse {{ in_array(Request::segment(1), ['campus','edit-campus', '','venueType', 'create-venueType','edit-venueType', 'create-venue-area', 'edit-venues-area', 'venue-area', 'create-venue', 'venue',  'edit-venue','venueCharge','create-venueCharge', 'edit-venueCharge', 'venueApproval']) ? 'show' : '' }}" role="list" id="submenu-Venues" aria-expanded="false">
                 <ul class="flex-column nav">
                   {{-- @if (Gate::allows('permission','add-venue-charge'))
                   <li class="nav-item {{ Request::segment(1) == 'create-venueCharge' ? 'active' : '' }}">
@@ -354,7 +355,7 @@
                   </li>
                   @endif
                   @if (Gate::allows('permission','view-venue-type'))
-                        <li class="nav-item {{ in_array(Request::segment(1) ,['venueType' , 'edit-venueType', ''])? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1) ,['venueType' ,'create-venueType', 'edit-venueType', ''])? 'active' : '' }}">
                         <a href="{{route('venueType')}}" class="nav-link">
                         <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                         <span class="sidebar-text">Venue Type List</span>
@@ -395,7 +396,7 @@
                     </li>
                   @endif
                   @if (Gate::allows('permission','view-venue-charge'))
-                        <li class="nav-item {{ in_array(Request::segment(1) ,['venueCharge' , 'edit-venueCharge', ''])? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1) ,['venueCharge' ,'create-venueCharge', 'edit-venueCharge', ''])? 'active' : '' }}">
                         <a href="{{route('venueCharge')}}" class="nav-link">
                         <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                         <span class="sidebar-text">Venue Charge List</span>
@@ -436,7 +437,7 @@
             </span>
           </span>
         @endif
-            <div class="multi-level collapse {{ in_array(Request::segment(1), ['create-facilitator', 'facilitator','edit-facilitator' ,'create-facilitator-item', 'facilitator-item', 'edit-facilitator-item','facilitator-item-charge','edit-facilitator-item-charge', 'facilitatorApproval']) ? 'show' : '' }}" role="list" id="submenu-Facilitators" aria-expanded="false">
+            <div class="multi-level collapse {{ in_array(Request::segment(1), ['create-facilitator', 'facilitator','edit-facilitator' ,'create-facilitator-item', 'facilitator-item', 'edit-facilitator-item','facilitator-item-charge','create-facilitator-item-charge','edit-facilitator-item-charge', 'facilitatorApproval']) ? 'show' : '' }}" role="list" id="submenu-Facilitators" aria-expanded="false">
                 <ul class="flex-column nav">
                   @if (Gate::allows('permission','add-facilitator'))
                     <li class="nav-item {{ Request::segment(1) == 'create-facilitator' ? 'active' : '' }}">
@@ -473,7 +474,7 @@
                     </li>
                   @endif
                   @if (Gate::allows('permission','view-facilitation-item-charge-list'))
-                          <li class="nav-item {{ in_array(Request::segment(1) ,['facilitator-item-charge' , 'edit-facilitator-item-charge', ''])? 'active' : '' }}">
+                          <li class="nav-item {{ in_array(Request::segment(1) ,['facilitator-item-charge' , 'create-facilitator-item-charge','edit-facilitator-item-charge', ''])? 'active' : '' }}">
                           <a href="{{route('facilitator-item-charge')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Facilitators Item Charges</span>
@@ -623,7 +624,7 @@
             </span>
           </span>
       @endif
-          <div class="multi-level collapse {{ in_array(Request::segment(1), ['create-user', 'users', 'edit-user']) ? 'show' : '' }}" role="list" id="submenu-users" aria-expanded="false">
+          <div class="multi-level collapse {{ in_array(Request::segment(1), ['create-user', 'users', 'edit-user', 'profile']) ? 'show' : '' }}" role="list" id="submenu-users" aria-expanded="false">
         <ul class="flex-column nav">
           @if (Gate::allows('permission','add-user'))
                 <li class="nav-item {{ Request::segment(1) == 'create-user' ? 'active' : '' }}">
@@ -634,7 +635,7 @@
             </li>
           @endif
           @if (Gate::allows('permission','view-user-list'))
-                  <li class="nav-item {{ in_array(Request::segment(1) ,['users' , 'edit-user', ''])? 'active' : '' }}">
+                  <li class="nav-item {{ in_array(Request::segment(1) ,['users' , 'edit-user', 'profile'])? 'active' : '' }}">
               <a href="/users" class="nav-link">
                   <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                 <span class="sidebar-text">Users List</span>

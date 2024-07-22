@@ -18,6 +18,7 @@ class Create extends Component
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
+            'active' => 'required',
         ]);
 
         $validatedData['ulid'] = (string) Str::ulid();

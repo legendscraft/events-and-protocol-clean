@@ -32,6 +32,16 @@
                             </div>
                             <!-- Subcategory Selection -->
 
+                            <div class="form-group">
+                                <label for="active">Status</label>
+                                <select class="form-control" id="status" wire:model="active">
+                                    <option value="">Select Status</option>
+                                    <option value="1">Active</option>
+                                    <option value="0">Inactive</option>
+                                </select>
+                                @error('active') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Event Category</button>
                             </div>

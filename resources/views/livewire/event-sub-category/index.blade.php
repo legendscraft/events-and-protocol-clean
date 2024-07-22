@@ -69,7 +69,7 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($event_subcategory->created_at))}}</span></div>
+                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($event_subcategory->updated_at))}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">

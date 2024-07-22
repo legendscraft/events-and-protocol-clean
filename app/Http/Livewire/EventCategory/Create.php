@@ -11,6 +11,7 @@ class Create extends Component
 {
     public $name;
     public $description;
+    public $active;
     public $selectedSubcategories = [];
 
     public function submit()
@@ -18,6 +19,7 @@ class Create extends Component
         $validatedData = $this->validate([
             'name' => 'required|min:1|max:255',
             'description' => 'required|max:255',
+            'active' => 'required',
         ]);
 
         // Generate ULID for the event category
