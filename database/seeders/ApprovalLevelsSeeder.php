@@ -108,7 +108,7 @@ class ApprovalLevelsSeeder extends Seeder
                 'active' => true,
                 'is_facilitator_approver' => false,
                 'is_requester_confirmation' => true,
-                'is_admin_approver' => true,
+                'is_admin_approver' => false,
                 'can_upload_files' => true,
                 "created_at" => Carbon::parse(date('Y-m-d H:i:s')),
                 "updated_at" => Carbon::parse(date('Y-m-d H:i:s')),
