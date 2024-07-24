@@ -65,8 +65,11 @@
             How do I create an event?
         </button>
     </div>
-    <div id="weeklyTotalAttendeesContainer" style="margin-left:auto;">
-        <h5 style="padding:5px; border-radius:3px; background-color:#354f9e; color:white;">Total Expected Guests This Week: <span id="weeklyTotalAttendees">0</span></h5>
+    <div id="weeklyTotalAttendeesContainer" class="dropdown" style="margin-left:auto;">
+        {{-- <h6 style="padding:10px; border-radius:10px; background-color:#3b62d6; color:white;">Total Expected Guests This Week: <span id="weeklyTotalAttendees">0</span></h6> --}}
+        <button class="btn btn-info d-inline-flex align-items-center me-2" aria-expanded="false">
+            Total Expected Guests This Week: <span id="weeklyTotalAttendees" style="margin-left: 5px">0</span>
+        </button>
     </div>
     <div class="dropdown" style="margin-left: auto;">
         <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">

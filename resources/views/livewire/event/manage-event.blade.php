@@ -374,6 +374,14 @@
                         @endif
                     </div>
                     <div class="m-2">
+                        @if (session()->has('update-message'))
+                            <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
+                                {{ session('update-message') }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        @endif
+                    </div>
+                    <div class="m-2">
                         @if (session()->has('auth-message'))
                             <div class="alert alert-danger {{ session('alert-class') }} alert-dismissible fade show" role="alert">
                                 {{ session('auth-message') }}

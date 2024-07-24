@@ -471,7 +471,7 @@ public function storeFacilitatorItems($itemId)
             $existingUpload->save();
 
             session()->flash('alert-class', 'alert-info');
-            session()->flash('message', 'Updated Successfully!');
+            session()->flash('update-message', 'Updated Successfully!');
             return;
         }
 
@@ -529,7 +529,6 @@ public function storeFacilitatorItems($itemId)
                     continue;
                 }
 
-
                 if (empty($row[$index]) && in_array($field, $requiredFields)) {
                     Log::info('Missing required field:', ['index' => $index, 'field' => $field, 'row' => $row->toArray()]);
                     session()->flash('alert-class', 'alert-warning');
@@ -538,11 +537,11 @@ public function storeFacilitatorItems($itemId)
                 }
             }
 
+            // Check for unique email
             $existingGuest = EventGuest::where('email', $row[3])->where('event_id', $this->eventId)->first();
             if ($existingGuest) {
-                session()->flash('alert-class', 'alert-success');
-                session()->flash('message', 'Guest List was successfully uploaded!');
-                return;
+                Log::info('Skipping duplicate email:', ['email' => $row[3]]);
+                continue; // Skip this row and proceed with next iteration
             }
 
             $guest = new EventGuest([
@@ -557,11 +556,11 @@ public function storeFacilitatorItems($itemId)
                 'event_id' => $this->eventId,
                 'via_fileupload' => true,
             ]);
-            Log::info($guest);
+            // Log::info($guest);
             $guest->save();
         }
-        // session()->flash('alert-class', 'alert-success');
-        return redirect()->back()->with('message','Guest List was successfully uploaded!');
+
+        return redirect()->back()->with('message', 'Guest List was successfully uploaded!');
 
         session()->put('fileName', $this->fileName);
         $this->emit('refreshComponent');
