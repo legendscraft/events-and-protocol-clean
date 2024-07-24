@@ -70,6 +70,7 @@
                             <div class="form-group mt-2">
                                 <div class="mb-3">
                                     <span class="h6 fw-bold">Is Shareable?</span>
+                                    <small  class="small text-info">This is an item that can be shared by two events that require the same resource without needing to book another. For example, a tent.</small>
                                 </div>
                                 <div class="form-group">
                                     <select class="form-control" wire:model="is_sharable">
@@ -80,19 +81,19 @@
                                     @error('is_sharable') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-                            <div class="form-group mt-2">
-                                <div class="mb-3">
-                                    <span class="h6 fw-bold">Outsourced?</span>
-                                </div>
-                                <div class="form-group">
-                                    <select class="form-control" wire:model="outsourced">
-                                        <option value="">Select...</option>
-                                        <option value="1">Yes</option>
-                                        <option value="0">No</option>
-                                    </select>
-                                    @error('outsourced') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
+{{--                            <div class="form-group mt-2">--}}
+{{--                                <div class="mb-3">--}}
+{{--                                    <span class="h6 fw-bold">Outsourced?</span>--}}
+{{--                                </div>--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <select class="form-control" wire:model="outsourced">--}}
+{{--                                        <option value="">Select...</option>--}}
+{{--                                        <option value="1">Yes</option>--}}
+{{--                                        <option value="0">No</option>--}}
+{{--                                    </select>--}}
+{{--                                    @error('outsourced') <span class="text-danger">{{ $message }}</span> @enderror--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
 
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Facilitator Item</button>--}}

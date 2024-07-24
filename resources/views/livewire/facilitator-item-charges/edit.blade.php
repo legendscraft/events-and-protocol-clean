@@ -70,7 +70,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="charges">Facilitator Item Charge</label>
+                                <label for="charges">Facilitator Item Charge (KSh)</label>
                                 <input type="number" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
                                 @error('charges') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>

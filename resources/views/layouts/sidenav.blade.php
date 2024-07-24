@@ -465,7 +465,6 @@
                     </li>
                   @endif
                   @if (Gate::allows('permission','view-facilitation-item-list'))
-                    <li class="nav-item {{ Request::segment(1) == 'facilitator-item' ? 'active' : '' }}">
                           <li class="nav-item {{ in_array(Request::segment(1) ,['facilitator-item' , 'edit-facilitator-item', ''])? 'active' : '' }}">
                           <a href="{{route('facilitator-item')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -473,8 +472,16 @@
                         </a>
                     </li>
                   @endif
+                      @if (Gate::allows('permission','create-facilitation-item-charge'))
+                          <li class="nav-item {{ Request::segment(1) == 'create-facilitator-item-charge' ? 'active' : '' }}">
+                              <a href="{{route('create-facilitator-item-charge')}}" class="nav-link">
+                                  <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
+                                  <span class="sidebar-text"> Create Facilitators Item Charge</span>
+                              </a>
+                          </li>
+                      @endif
                   @if (Gate::allows('permission','view-facilitation-item-charge-list'))
-                          <li class="nav-item {{ in_array(Request::segment(1) ,['facilitator-item-charge' , 'create-facilitator-item-charge','edit-facilitator-item-charge', ''])? 'active' : '' }}">
+                          <li class="nav-item {{ in_array(Request::segment(1) ,['facilitator-item-charge','edit-facilitator-item-charge', ''])? 'active' : '' }}">
                           <a href="{{route('facilitator-item-charge')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Facilitators Item Charges</span>
@@ -782,6 +789,17 @@
     </ul>
   </div>
 </nav>
+
+{{--<script>--}}
+{{--    document.addEventListener('DOMContentLoaded', function () {--}}
+{{--        // Select the active nav item--}}
+{{--        const activeItem = document.querySelector('.nav-item.active');--}}
+{{--        if (activeItem) {--}}
+{{--            // Scroll the active item into view, centered in the viewport--}}
+{{--            activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });--}}
+{{--        }--}}
+{{--    });--}}
+{{--</script>--}}
 
 <script>
     function updatePendingTasksCount() {

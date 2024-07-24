@@ -20,7 +20,7 @@ class Edit extends Component
     public $facilitators;
     public $facilitator_id;
     public $is_sharable;
-    public $outsourced;
+//    public $outsourced;
 
     public function mount($id)
     {
@@ -36,7 +36,7 @@ class Edit extends Component
         # $this->facilitators = Facilitator::all();
         $this->facilitator_id = $this->facilitator_item->facilitator_id;
         $this->is_sharable = $this->facilitator_item->is_sharable;
-        $this->outsourced = $this->facilitator_item->outsourced;
+//        $this->outsourced = $this->facilitator_item->outsourced;
         # $this->selectedFacilitators = $this->facilitator_item->facilitators->last()?->id;
     }
 
@@ -49,7 +49,7 @@ class Edit extends Component
             'facilitator_id' => 'required',
             'name' => 'required|min:1|max:255',
             'is_sharable' => 'required',
-            'outsourced' => 'required',
+//            'outsourced' => 'required',
             // 'charges' => 'max:255',
             'description' => 'nullable',
         ]);
@@ -60,7 +60,7 @@ class Edit extends Component
             // 'charges' => $validatedData['charges'],
             'description' => $validatedData['description'],
             'is_sharable' => $validatedData['is_sharable'],
-            'outsourced' => $validatedData['outsourced'],
+//            'outsourced' => $validatedData['outsourced'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 

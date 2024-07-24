@@ -32,13 +32,13 @@
                 <p class="mb-0" style="margin-left: 15px">Create, Edit or Deactivate a Facilitator Item Charge</p>
             </div>
             @if (Gate::allows('permission','create-facilitation-item-charge'))
-            <div>
-                <a href="{{route('create-facilitator-item-charge')}}" class="btn btn-danger d-inline-flex align-items-center">
-                    <i class="fa fa-plus" aria-hidden="true"></i>
-                    &nbsp;Create a Facilitator Item Charge
-                </a>
-            </div>
-            @endif
+                <div>
+                    <a href="{{route('create-facilitator-item-charge')}}" class="btn btn-danger d-inline-flex align-items-center">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                        &nbsp;Create a Facilitator Item Charge
+                    </a>
+                    @endif
+                </div>
         </div>
     </div>
 
@@ -49,9 +49,9 @@
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
-                        <th class="border-0">Event Type</th>
                         <th class="border-0">Facilitator Package Name</th>
-                        <th class="border-0">Charge</th>
+                        <th class="border-0">Event Type</th>
+                        <th class="border-0">Charge (KSh)</th>
                         <th class="border-0">Date Created/Updated</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
@@ -71,18 +71,18 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
-                                    <div><span class="h6">{{$facilitatorItemCharge->event_type_name}}</span></div>
-                                </a>
-                            </td>
-                            <td class="border-0">
-                                <a href="#" class="d-flex align-items-center">
-                                    {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
                                     <div><span class="h6">{{$facilitatorItemCharge->facilitator_item_name}}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{$facilitatorItemCharge->charges}}</span></div>
+                                    {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
+                                    <div><span class="h6">{{$facilitatorItemCharge->event_type_name}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{ number_format($facilitatorItemCharge->charges) }}</span></div>
                                 </a>
                             </td>
 
@@ -105,10 +105,10 @@
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
                                         @if (Gate::allows('permission','edit-facilitation-item-charge'))
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator-item-charge', $facilitatorItemCharge->id)}}">
-                                            <i class="fa fa-pen" aria-hidden="true"></i>
-                                            &nbsp;Edit
-                                        </a>
+                                            <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator-item-charge', $facilitatorItemCharge->id)}}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Edit
+                                            </a>
                                         @endif
                                     </div>
                                 </div>
