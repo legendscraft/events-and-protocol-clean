@@ -111,10 +111,25 @@
                                     </button> --}}
                                     {{-- <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200"> --}}
                                         {{-- @if (Gate::allows('permission','edit-facilitation-item')) --}}
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-approverPosition', $approvalLevel->id)}}">
+                                        <a class="align-items-center text-info " href="{{route('edit-approverPosition', $approvalLevel->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
+                                        @if(Auth::user()->hasRole('Admin'))
+                                            <a class="align-items-center text-danger p-3" wire:click="deleteApprovalLevel({{ $approvalLevel->id }})">
+                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                &nbsp;Delete
+                                            </a>
+                                        @endif
+                                        @if($approvalLevel->trashed())
+                                        @if(Auth::user()->hasRole('Admin'))
+                                            <a class="align-items-center text-info" wire:click="restoreApprovalLevel({{ $approvalLevel->id }})">
+                                                <i class="fas fa-undo" aria-hidden="true"></i>
+                                                &nbsp;Restore
+                                            </a>
+                                        @endif
+                                    @endif
+
                                         {{-- @endif --}}
                                     {{-- </div>
                                 </div> --}}

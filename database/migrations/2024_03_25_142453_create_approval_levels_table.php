@@ -23,6 +23,7 @@ return new class extends Migration
             $table->boolean('is_requester_confirmation')->default(false);
             $table->boolean('is_admin_approver')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

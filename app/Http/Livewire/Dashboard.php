@@ -36,9 +36,9 @@ class Dashboard extends Component
         );
         dd($event);*/
         if($request->ajax()) {
-            # $data = NewEvent::get(['id', 'title', 'start', 'end']);
-            $data = Event::where('approved',1)->get(['id', 'title', 'start', 'end']);
-            // dd($data);
+            $data = Event::where('approved', 1)
+                ->join('venues', 'events.venue', '=', 'venues.id')
+                ->get(['events.id', 'events.title', 'events.start', 'events.end', 'events.venue', 'venues.venue_area','events.no_of_attendees']);
             return response()->json($data);
         }
     }
@@ -210,6 +210,27 @@ class Dashboard extends Component
         session()->put('registeredFacilitator',$request->checkedValues);
         # dd(session()->get('registeredFacilitator'));
     }
+    public function getEvents(Request $request)
+{
+    $query = Event::query();
+
+    if ($request->filled('venueArea')) {
+        $query->where('venue_area', $request->venueArea);
+    }
+
+    if ($request->filled('venue')) {
+        $query->where('venue', $request->venue);
+    }
+
+    if ($request->filled('date')) {
+        $query->whereDate('start', $request->date);
+    }
+
+    $events = $query->get();
+
+    return response()->json($events);
+}
+
 
     public function render()
     {
