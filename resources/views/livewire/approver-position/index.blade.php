@@ -35,12 +35,14 @@
                 <h1 class="h4" style="margin-left: 15px">Approver Position</h1>
                 <p class="mb-0" style="margin-left: 15px">Create, Edit or Deactivate a Approver Position</p>
             </div>
-            <div>
-                <a href="{{route('create-approverPosition')}}" class="btn btn-danger d-inline-flex align-items-center">
-                    <i class="fa fa-plus" aria-hidden="true"></i>
-                    &nbsp;Create a Approver Position
-                </a>
-            </div>
+            @if(Gate::allows('permission','create-event-approver-positions'))
+                <div>
+                    <a href="{{route('create-approverPosition')}}" class="btn btn-danger d-inline-flex align-items-center">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                        &nbsp;Create a Approver Position
+                    </a>
+                </div>
+            @endif
         </div>
     </div>
 
@@ -110,12 +112,13 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button> --}}
                                     {{-- <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200"> --}}
-                                        {{-- @if (Gate::allows('permission','edit-facilitation-item')) --}}
-                                        <a class="align-items-center text-info " href="{{route('edit-approverPosition', $approvalLevel->id)}}">
-                                            <i class="fa fa-pen" aria-hidden="true"></i>
-                                            &nbsp;Edit
-                                        </a>
-                                        @if(Auth::user()->hasRole('Admin'))
+                                        @if (Gate::allows('permission','edit-event-approver-positions'))
+                                            <a class="align-items-center text-info " href="{{route('edit-approverPosition', $approvalLevel->id)}}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Edit
+                                            </a>
+                                        @endif
+                                        @if(Auth::user()->hasRole('Admin') && Gate::allows('permission','delete-event-approver-positions'))
                                             <a class="align-items-center text-danger p-3" wire:click="deleteApprovalLevel({{ $approvalLevel->id }})">
                                                 <i class="fa fa-trash" aria-hidden="true"></i>
                                                 &nbsp;Delete

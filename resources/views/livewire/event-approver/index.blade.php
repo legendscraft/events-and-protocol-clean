@@ -31,13 +31,13 @@
                 <h1 class="h4" style="margin-left: 15px">Event Approver</h1>
                 <p class="mb-0" style="margin-left: 15px">Create, Edit or Deactivate a Event Approver</p>
             </div>
-            @if (Gate::allows('permission','create-facilitation-item-charge'))
-            <div>
-                <a href="{{route('create-eventApprover')}}" class="btn btn-danger d-inline-flex align-items-center">
-                    <i class="fa fa-plus" aria-hidden="true"></i>
-                    &nbsp;Create Approver
-                </a>
-            </div>
+            @if (Gate::allows('permission','create-event-approver'))
+                <div>
+                    <a href="{{route('create-eventApprover')}}" class="btn btn-danger d-inline-flex align-items-center">
+                        <i class="fa fa-plus" aria-hidden="true"></i>
+                        &nbsp;Create Approver
+                    </a>
+                </div>
             @endif
         </div>
     </div>
@@ -113,12 +113,12 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        {{-- @if (Gate::allows('permission','edit-facilitation-item-charge'))   --}}
+                                        @if (Gate::allows('permission','edit-event-approver'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-eventApprover', $getAllApprover->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
-                                        {{-- @endif --}}
+                                        @endif
                                     </div>
                                 </div>
                             </td>

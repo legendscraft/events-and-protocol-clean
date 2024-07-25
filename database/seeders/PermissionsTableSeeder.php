@@ -149,9 +149,27 @@ class PermissionsTableSeeder extends Seeder
             ['id' => 88,'uuid' => Str::uuid(),'name' => 'edit-facilitation-item-charge','display_name'=>'edit-facilitation-item-charge','description'=>'edit facilitation item charge'],
             ['id' => 89,'uuid' => Str::uuid(),'name' => 'view-venue-approval','display_name'=>'view-venue-approval','description'=>'view venue approval'],
             ['id' => 90,'uuid' => Str::uuid(),'name' => 'view-facilitator-approval','display_name'=>'view-facilitator-approval','description'=>'view facilitator approval'],
+            ['id' => 91,'uuid' => Str::uuid(),'name' => 'view-uploaded-guest-list','display_name'=>'view-uploaded-guest-list','description'=>'view uploaded guest list'],
 
             // Event Approver permissions
-            ['id' => 91,'uuid' => Str::uuid(),'name' => 'manage-event-approver','display_name'=>'manage-event-approver','description'=>'Manage event approver'],
+            ['id' => 92,'uuid' => Str::uuid(),'name' => 'manage-event-approver','display_name'=>'manage-event-approver','description'=>'Manage event approver'],
+
+            //Event Requester Department
+            ['id' => 93,'uuid' => Str::uuid(),'name' => 'event-requester-department','display_name'=>'event-requester-department','description'=>'event requester department'],
+            ['id' => 94,'uuid' => Str::uuid(),'name' => 'create-event-requester-department','display_name'=>'create-event-requester-department','description'=>'create event requester department'],
+            ['id' => 95,'uuid' => Str::uuid(),'name' => 'edit-event-requester-department','display_name'=>'edit-event-requester-department','description'=>'edit event requester department'],
+
+            //Event Approvers
+            ['id' => 96,'uuid' => Str::uuid(),'name' => 'event-approver-list','display_name'=>'event-approver-list','description'=>'event approver list'],
+            ['id' => 97,'uuid' => Str::uuid(),'name' => 'create-event-approver','display_name'=>'create-event-approver','description'=>'create event approver'],
+            ['id' => 98,'uuid' => Str::uuid(),'name' => 'edit-event-approver','display_name'=>'edit-event-approver','description'=>'edit event approver list'],
+
+            //Event Approver Positions permissions
+            ['id' => 99,'uuid' => Str::uuid(),'name' => 'event-approver-positions-list','display_name'=>'event-approver-positions-list','description'=>'event approver positions list'],
+            ['id' => 100,'uuid' => Str::uuid(),'name' => 'create-event-approver-positions','display_name'=>'create-event-approver-positions','description'=>'create event approver positions'],
+            ['id' => 101,'uuid' => Str::uuid(),'name' => 'edit-event-approver-positions','display_name'=>'edit-event-event-approver-positions','description'=>'edit event approver positions'],
+            ['id' => 102,'uuid' => Str::uuid(),'name' => 'delete-event-approver-positions','display_name'=>'delete-event-approver-positions','description'=>'delete event approver positions'],
+
         ];
 
         foreach ($permissions as &$permission) {

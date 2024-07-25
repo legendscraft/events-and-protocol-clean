@@ -117,7 +117,7 @@
                                 <span class="sidebar-text">All Requests</span>
                             </a>
                         </li>
-            <li class="nav-item {{ in_array(Request::segment(1), ['approver-pending-requests']) ? 'active' : '' }}">
+                        <li class="nav-item {{ in_array(Request::segment(1), ['approver-pending-requests']) ? 'active' : '' }}">
                             <a href="{{ route('approver-pending-requests') }}" class="nav-link">
                                 <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                                 <span class="sidebar-text">Pending Requests</span>
@@ -128,7 +128,7 @@
                 </li>
                 @endif
                     <!--End Approver Section-->
-            @if (Gate::allows('permission','view-uploaded-template-list'))
+            @if (Gate::allows('permission','view-uploaded-guest-list'))
             <li class="nav-item {{ Request::segment(1) == 'guest-list-template-upload' ? 'active' : '' }}">
                 <a href="{{ route('guest-list-template-upload') }}" class="nav-link">
                     <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
@@ -163,28 +163,32 @@
           </span>
             <div class="multi-level collapse {{  in_array(Request::segment(1), ['eventApprover', 'edit-eventApprover','create-eventApprover','event-requester-department','create-event-requester-department', 'edit-event-requester-department','approverPosition','edit-approverPosition', 'create-approverPosition']) ? 'show' : '' }}" role="list" id="submenu-EventApprover" aria-expanded="{{ Request::segment(1) == 'eventApprover' ? 'true' : 'false' }}">
               <ul class="flex-column nav">
+                @if (Gate::allows('permission','event-approver-list'))
                     <li class="nav-item {{ in_array(Request::segment(1) ,[ 'eventApprover' , 'create-eventApprover', 'edit-eventApprover'])? 'active' : '' }}">
                         <a href="{{route('eventApprover')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Event Approver List</span>
                         </a>
                     </li>
-                  <!-- Start Event Requester Section-->
-{{--                  @if (Gate::allows('permission','view-event-requester-department'))--}}
+                    @endif
+                  <!-- Start Event Requester Department Section-->
+                 @if (Gate::allows('permission','view-event-requester-department'))
                     <li class="nav-item {{ in_array(Request::segment(1) ,[ 'event-requester-department' , 'create-event-requester-department','edit-event-requester-department'])? 'active' : '' }}">
                         <a href="{{route('event-requester-department')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Event Requester Department</span>
                         </a>
                     </li>
+                @endif
                   <!-- Start Event Approver Positions Section-->
+                  @if (Gate::allows('permission','event-approver-positions-list'))
                     <li class="nav-item {{ in_array(Request::segment(1) ,[ 'approverPosition' , 'create-approverPosition'])? 'active' : '' }}">
                         <a href="{{route('approverPosition')}}" class="nav-link">
                             <i class="fa fa-caret-right sidebar-icon" aria-hidden="true"></i>
                             <span class="sidebar-text">Event Approver Positions</span>
                         </a>
                     </li>
-{{--                  @endif--}}
+                 @endif
                   <!-- End Event Requester Section -->
               </ul>
           </div>

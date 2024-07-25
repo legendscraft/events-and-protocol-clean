@@ -54,8 +54,12 @@ class Index extends Component
     public function updateApproverPosition($items)
     {
         foreach ($items as $item) {
-            ApprovalLevel::find($item['value'])->update(['position' => $item['order']]);
+            $approvalLevel = ApprovalLevel::find($item['value']);
+            if ($approvalLevel) {
+                $approvalLevel->update(['position' => $item['order']]);
+            }
         }
+        $this->resetPositions();
         session()->flash('auth-message', 'Approver Position Updated Successfully.');
     }
 
