@@ -17,6 +17,7 @@ return new class extends Migration
             $table->ulid('ulid')->unique();
             $table->string('name')->nullable();
             $table->text('description')->nullable();
+            $table->boolean('active')->default(true);
             $table->boolean('is_sharable')->default(false);
             $table->boolean('outsourced')->default(false);
             // $table->decimal('charges', 10, 2)->nullable();

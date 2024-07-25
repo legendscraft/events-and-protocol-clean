@@ -53,6 +53,7 @@
                         <th class="border-0">Event Type</th>
                         <th class="border-0">Charge (KSh)</th>
                         <th class="border-0">Date Created/Updated</th>
+                        <th class="border-0">Active/Inactive</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
                     </thead>
@@ -91,6 +92,17 @@
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($facilitatorItemCharge->created_at))}}</span></div>
                                 </a>
                             </td>
+
+                            <td class="border-0">
+                                <div class="d-flex align-items-center">
+                                    @if($facilitatorItemCharge->active == 1)
+                                        <span class="h6 text-success">Active</span>
+                                    @else
+                                        <span class="h6 text-danger">Inactive</span>
+                                    @endif
+                                </div>
+                            </td>
+
                             <td class="border-0">
                                 <div class="btn-group">
                                     <button class="btn btn-link text-dark dropdown-toggle dropdown-toggle-split m-0 p-0"

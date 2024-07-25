@@ -790,16 +790,18 @@
   </div>
 </nav>
 
-{{--<script>--}}
-{{--    document.addEventListener('DOMContentLoaded', function () {--}}
-{{--        // Select the active nav item--}}
-{{--        const activeItem = document.querySelector('.nav-item.active');--}}
-{{--        if (activeItem) {--}}
-{{--            // Scroll the active item into view, centered in the viewport--}}
-{{--            activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });--}}
-{{--        }--}}
-{{--    });--}}
-{{--</script>--}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function() {
+            const activeItem = document.querySelector('.nav-item.active');
+
+            if (activeItem) {
+                // Scroll the active item into view, centered in the viewport
+                activeItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 1000); // Delay of 1 second
+    });
+</script>
 
 <script>
     function updatePendingTasksCount() {

@@ -16,6 +16,7 @@ class Create extends Component
     public $facilitators;
     public $facilitator_id;
     public $is_sharable;
+    public $active;
 //    public $outsourced;
 
 
@@ -34,6 +35,7 @@ class Create extends Component
             // 'charges' => 'max:255',
             'description' => 'nullable',
             'is_sharable' => 'required',
+            'active' => 'required',
 //            'outsourced' => 'required',
         ]);
 

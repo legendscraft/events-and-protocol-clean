@@ -20,6 +20,7 @@ class Edit extends Component
     public $facilitators;
     public $facilitator_id;
     public $is_sharable;
+    public $active;
 //    public $outsourced;
 
     public function mount($id)
@@ -33,6 +34,7 @@ class Edit extends Component
         // $this->charges = $this->facilitator_item->charges;
         $this->description = $this->facilitator_item->description;
         $this->facilitators = Facilitator::where('active',1)->get();
+        $this->active = $this->facilitator_item->active;
         # $this->facilitators = Facilitator::all();
         $this->facilitator_id = $this->facilitator_item->facilitator_id;
         $this->is_sharable = $this->facilitator_item->is_sharable;
@@ -54,15 +56,24 @@ class Edit extends Component
             'description' => 'nullable',
         ]);
 
+        if($this->active){
+            $validatedData['active'] = 1;
+        }else{
+            $validatedData['active'] = 0;
+        }
+
+
         $updateArray = [
             'facilitator_id' => $validatedData['facilitator_id'],
             'name' => $validatedData['name'],
             // 'charges' => $validatedData['charges'],
             'description' => $validatedData['description'],
             'is_sharable' => $validatedData['is_sharable'],
+            'active' => $validatedData['active'],
 //            'outsourced' => $validatedData['outsourced'],
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
+
 
         $findFacilitatorItem = FacilitatorItem::where('name', $validatedData['name'])->first();
         if (!is_null($findFacilitatorItem)) {

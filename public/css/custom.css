@@ -123,3 +123,9 @@
 .event-details-basket-items-custom{
     border: 3px solid #cba052!important;
 }
+
+#sidebarMenu {
+    max-height: 100vh; /* Adjust according to your layout */
+    overflow-y: auto; /* Enables vertical scrolling */
+}
+

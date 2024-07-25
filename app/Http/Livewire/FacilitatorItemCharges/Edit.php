@@ -19,6 +19,8 @@ class Edit extends Component
     public $event_type;
     public $event_type_id;
     public $charges;
+    public $active;
+
 
     public function mount($id)
     {
@@ -26,6 +28,7 @@ class Edit extends Component
         $this->facilitator_item_id = $this->facilitator_item_charges->facilitator_item_id;
         $this->event_type_id = $this->facilitator_item_charges->event_type_id;
         $this->charges = (float) $this->facilitator_item_charges->charges;
+        $this->active = $this->facilitator_item_charges->active;
         // $this->charge_per_capacity = $this->venue_charges->charge_per_capacity;
         // $this->active = $this->venue_charges->active;
         // $this->facilitator_items = FacilitatorItem::all();
@@ -41,13 +44,20 @@ class Edit extends Component
         $validatedData = $this->validate([
             'facilitator_item_id' => 'required',
             'event_type_id' => 'required',
-            'charges' => 'required|numeric', 
+            'charges' => 'required|numeric',
         ]);
+
+        if($this->active){
+            $validatedData['active'] = 1;
+        }else{
+            $validatedData['active'] = 0;
+        }
 
         $updateArray = [
             'facilitator_item_id' => $validatedData['facilitator_item_id'],
             'event_type_id' => $validatedData['event_type_id'],
             'charges' => $validatedData['charges'],
+            'active' => $validatedData['active'],
             'updated_at' => Carbon::now()
         ];
 

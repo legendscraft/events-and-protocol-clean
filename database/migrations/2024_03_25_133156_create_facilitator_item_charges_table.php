@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('facilitator_item_id');
             $table->unsignedBigInteger('event_type_id');
             $table->decimal('charges',10,2)->nullable();
+            $table->boolean('active')->default(true);
             $table->timestamps();
             $table->foreign('facilitator_item_id')->references('id')->on('facilitator_items');
             $table->foreign('event_type_id')->references('id')->on('event_types');

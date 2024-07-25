@@ -14,12 +14,15 @@ class Create extends Component
     public $event_types;
     public $event_type_id;
     public $charges;
+    public $active;
+
     public function submit()
     {
         $validatedData = $this->validate([
             'facilitator_item_id' => 'required',
             'event_type_id' => 'required',
             'charges' => 'required|numeric',
+            'active' => 'required',
         ]);
 
         $message = 'Failed to Add Venue Charge';

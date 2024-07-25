@@ -52,6 +52,7 @@
                         <th class="border-0">Facilitator Package Description</th>
                         <th class="border-0">Is Sharable</th>
                         <th class="border-0">Date Created/Updated</th>
+                        <th class="border-0">Active/Inactive</th>
                         <th class="border-0 rounded-end">Actions</th>
                     </tr>
                     </thead>
@@ -69,7 +70,6 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    {{--<div><span class="h6">{{$facilitatorItem->facilitators->last()?->name}}</span></div>--}}
                                     <div><span class="h6">{{$facilitatorItem->facilitator_name}}</span></div>
                                 </a>
                             </td>
@@ -80,24 +80,33 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{ \Illuminate\Support\Str::limit($facilitatorItem->description,15,'...')}}</span></div>
+                                    <div><span class="h6">{{ \Illuminate\Support\Str::limit($facilitatorItem->description, 15, '...') }}</span></div>
                                 </a>
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div>
                                         @if($facilitatorItem->is_sharable === 0)
-                                            <span class="h6">NO</span></div>
+                                            <span class="h6">NO</span>
                                         @else
-                                            <span class="h6">YES</span></div>
+                                            <span class="h6">YES</span>
                                         @endif
+                                    </div>
                                 </a>
                             </td>
-
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
-                                    <div><span class="h6">{{date('jS M Y H:i',strtotime($facilitatorItem->created_at))}}</span></div>
+                                    <div><span class="h6">{{ date('jS M Y H:i', strtotime($facilitatorItem->created_at)) }}</span></div>
                                 </a>
+                            </td>
+                            <td class="border-0">
+                                <div class="d-flex align-items-center">
+                                    @if($facilitatorItem->active == 1)
+                                        <span class="h6 text-success">Active</span>
+                                    @else
+                                        <span class="h6 text-danger">Inactive</span>
+                                    @endif
+                                </div>
                             </td>
                             <td class="border-0">
                                 <div class="btn-group">
@@ -112,11 +121,11 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-facilitation-item'))
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator-item', $facilitatorItem->id)}}">
-                                            <i class="fa fa-pen" aria-hidden="true"></i>
-                                            &nbsp;Edit
-                                        </a>
+                                        @if (Gate::allows('permission', 'edit-facilitation-item'))
+                                            <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-facilitator-item', $facilitatorItem->id)}}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Edit
+                                            </a>
                                         @endif
                                     </div>
                                 </div>
