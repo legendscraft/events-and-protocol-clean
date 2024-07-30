@@ -237,7 +237,7 @@ class Dashboard extends Component
         # return view('dashboard');
         # return view('fullcalender');
         $venueAreas = VenueArea::where('active',1)->get();
-        $venues = Venue::where('active', 1)->get();
+        $venues = Venue::where('active', 1)->get(['id', 'name', 'venue_area']);
         $facilitators = Facilitator::all();
         $eventTypes = EventType::where('active', 1)->get();
         $eventCategories = EventCategory::where('active', 1)->get();

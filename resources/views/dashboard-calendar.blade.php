@@ -96,9 +96,9 @@
                     <label for="venueSelect" class="form-label">Venue</label>
                     <select class="form-select" id="venueSelect" name="venue">
                         <option value="">Select Venue</option>
-                        @foreach($venues as $venue)
-                        <option data-location="{{ $venue->id }}" value="{{ $venue->id }}">{{ $venue->name }}</option>
-                        @endforeach
+                        {{-- @foreach($venues as $venue)
+                        <option data-location="{{ $venue->venue_area }}" value="{{ $venue->id }}">{{ $venue->name }}</option>
+                        @endforeach --}}
                     </select>
                 </div>
                 <div class="col-md-4 mb-3">
@@ -534,6 +534,28 @@
     {{--Custom Select--}}
     <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
 
+    <script>
+        $(document).ready(function() {
+            $('#venueAreaSelect').change(function() {
+                var venueAreaId = $(this).val();
+                var venues = @json($venues);
+
+                $('#venueSelect').empty();
+                $('#venueSelect').append('<option value="">Select Venue</option>');
+
+                if (venueAreaId) {
+                    var filteredVenues = venues.filter(function(venue) {
+                        return venue.venue_area == venueAreaId;
+                    });
+                    console.log(filterVenues);
+                    filteredVenues.forEach(function(venue) {
+                        $('#venueSelect').append('<option value="' + venue.id + '">' + venue.name + '</option>');
+                    });
+                }
+            });
+        });
+
+    </script>
     <script>
 
         $(document).ready(function() {
