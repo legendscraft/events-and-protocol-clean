@@ -61,7 +61,7 @@
 
 <div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
     <div class="dropdown" style="margin-left: 5px;">
-        <button class="btn btn-info d-inline-flex align-items-center me-2" id="createEventBtn" data-bs-toggle="modal" data-bs-target="#modal-create-event">
+        <button class="btn btn-info d-inline-flex align-items-center me-2" id="createEventBtn" data-bs-toggle="modal" data-bs-target="#notification-modal">
             How do I create an event?
         </button>
     </div>
