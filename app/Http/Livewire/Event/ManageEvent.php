@@ -517,12 +517,12 @@ public function storeFacilitatorItems($itemId)
                 return $value !== null;
             }))) {
                 // Log or dump to debug
-                Log::info('Skipping empty row:', ['row' => $row->toArray()]);
+                // Log::info('Skipping empty row:', ['row' => $row->toArray()]);
                 continue; // Skip this row and proceed with next iteration
             }
 
             // Check each required field
-            $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number'];
+            $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number', 'Photography Consent? (Yes/No)'];
             foreach ($requiredFields as $index => $field) {
                 // Skip empty fields if not required
                 if (!isset($row[$index])) {
@@ -552,7 +552,7 @@ public function storeFacilitatorItems($itemId)
                 'email' => $row[3] ?? null,
                 'is_vip' => isset($row[4]) && strtoupper($row[4]) === 'YES' ? true : false,
                 'id_passport_no' => $row[5] ?? null,
-                'type' => $row[6] ?? null,
+                'consent' => isset($row[6]) && strtoupper($row[6]) === 'YES' ? true : false,
                 'event_id' => $this->eventId,
                 'via_fileupload' => true,
             ]);
