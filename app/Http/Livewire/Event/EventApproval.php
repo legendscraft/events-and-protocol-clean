@@ -25,7 +25,7 @@ class EventApproval extends Component
     public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelsForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
     public $facilitatorsUserCanApprove, $facilitatorItemsUserCanApprove;
 
-    protected $listeners = ['refresh' => '$refresh'] ;
+    protected $listeners = ['refresh' => '$refresh'];
     public function mount($ulid)
     {
         $this->eventUlid = $ulid;

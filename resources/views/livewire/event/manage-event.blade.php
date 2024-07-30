@@ -9,8 +9,8 @@
                              fill="none"
                              stroke="currentColor"
                              viewBox="0 0 24 24"
-                             xmlns="http://www.w3.org/2000/svg"><path
-                                stroke-linecap="round" stroke-linejoin="round"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round"
                                 stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
                             </path>
                         </svg>
@@ -560,20 +560,25 @@
                 Submit for Approval
             </button>--}}
 
-
-
             <div class=" d-flex justify-content-between">
-            <!-- Delete this Event Request -->
+                <!-- Delete this Event Request -->
                 <button onclick="confirmDelete()" class="btn btn-block btn-md btn-danger shadow-lg">
                     <i class="fa fa-trash" aria-hidden="true"></i>
                     Delete this Event Request
                 </button>
                 <!-- Submit this Event Request -->
-            <button wire:click="handleRequestAndNotify" class="btn btn-block btn-md btn-info shadow-lg ml-auto">
-                <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                Submit for Approval
-            </button>
-        </div>
+                <button {{--wire:click="handleRequestAndNotify"--}} id="submitForApprovalBtn" class="btn btn-block btn-md btn-info shadow-lg ml-auto">
+                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                    Submit for Approval
+                </button>
+            </div>
+            <div>
+                @if (!empty($this->message))
+                    <div class="alert {{$this->alert_class}}">
+                        {{ $this->message }}
+                    </div>
+                @endif
+            </div>
         </div>
     </div>
 </div>
@@ -626,6 +631,72 @@
 <script>
     Livewire.on('refreshComponent', () => {
         window.location.reload();
+    });
+</script>
+
+<script>
+    // Check if event has no facilitation items
+    document.getElementById('submitForApprovalBtn').addEventListener('click', function() {
+        var SITEURL = '{{ url('/') }}';
+        var eventUlid = '<?=$eventUlid;?>';
+        var eventId = '<?=$eventId;?>';
+        console.log('Event ID:', eventUlid);
+
+        $.ajax({
+            url: SITEURL + "/check-if-present-event-items/"+eventUlid,
+            data: {
+                "_token": "{{ csrf_token() }}",
+                eventUlid: eventUlid,
+                eventId: eventId,
+            },
+            type: "POST",
+            success: function (data) {
+                if (data.error) {
+                    /*// Handle error scenario
+                    console.error("Error:", data.message);
+                    // displayMessage("Error: " + data.message);
+                    displayNotification(data.message, 0);*/
+                }else{
+                    console.log(data.message);
+                    /*displayNotification(data.message, 1);
+                    // window.reload();
+                    setTimeout(function (){
+                        location.reload();
+                    }, 1000);*/
+                    Swal.fire({
+                        title: data.title,
+                        text: data.message,
+                        icon: 'info',
+                        showCancelButton: true,
+                        confirmButtonColor: '#e03c31',
+                        cancelButtonColor: '#354f9e',
+                        confirmButtonText: data.confirmButtonText,
+                        cancelButtonText: data.cancelButtonText,
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                        @this.call('handleRequestAndNotify'); // Call the Livewire method to delete the event
+                            Swal.fire({
+                                title: 'Submitted!',
+                                text: 'Your approval request was submitted successfully!.',
+                                icon: 'success',
+                                timer: 30000, // Display success message for 30 seconds
+                                timerProgressBar: true,
+                                willClose: () => {
+                                    // window.location.href = '/dashboard'; // Redirect to the dashboard
+                                }
+                            });
+                        }
+                    });
+                }
+            },
+            error: function (error) {
+                // Handle the error here
+            },
+            complete: function () {
+                // This block will be executed regardless of success or failure
+                console.log("Request completed");
+            }
+        });
     });
 </script>
 

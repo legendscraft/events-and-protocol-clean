@@ -67,14 +67,14 @@
     </div>
     <div id="weeklyTotalAttendeesContainer" class="dropdown" style="margin-left:auto;">
         {{-- <h6 style="padding:10px; border-radius:10px; background-color:#3b62d6; color:white;">Total Expected Guests This Week: <span id="weeklyTotalAttendees">0</span></h6> --}}
-        <button class="btn btn-info d-inline-flex align-items-center me-2" aria-expanded="false">
+        <button class="btn btn-gray-300 d-inline-flex align-items-center me-2 border border-2 border-gray-400" aria-expanded="false">
             Total Expected Guests This Week: <span id="weeklyTotalAttendees" style="margin-left: 5px">0</span>
         </button>
     </div>
     <div class="dropdown" style="margin-left: auto;">
         <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">
             <i class="fa fa-filter me-1"></i>
-            Filter
+            Filter Calendar
         </button>
     </div>
 </div>

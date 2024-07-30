@@ -57,6 +57,9 @@ class ManageEvent extends Component
             return redirect()->to('/dashboard');
         }
 
+        $this->message = '';
+        $this->alert_class = '';
+
         $event = Event::find($this->eventId);
         $this->eventCategoryId = $event->event_category;
         $this->hasRegistrationFees = $event->has_registration_fees;
@@ -129,7 +132,6 @@ class ManageEvent extends Component
                 'venue_areas.name as venue_area_name',
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
-        // dd($this->eventDetails);
 
         $this->eventTypeAndVenue = Event::where('events.ulid', $ulid)->select(array('venue', 'event_type'))->get()->toArray();
 
@@ -187,12 +189,15 @@ class ManageEvent extends Component
 
     public function addFacilitatorItemToCart(Request $request)
     {
-
         if (!is_numeric($request->get('itemUnitsValue'))) {
             return response()->json(["error" => true, "message" => "Error: Only numeric values are allowed."]);
         }
+
+        $facilitatorID = FacilitatorItem::where('id', $request->get('itemIDValue'))->value('facilitator_id');
+
         $insertArray = array(
             'event_id' => $request->get('eventId'),
+            'facilitator_id' => $facilitatorID,
             'facilitator_item_id' => $request->get('itemIDValue'),
             'added_by' => auth()->user()->id,
             'units' => $request->get('itemUnitsValue'),
@@ -566,9 +571,50 @@ public function storeFacilitatorItems($itemId)
         $this->emit('refreshComponent');
     }
 
+    public function checkIfPresentEventItems(){
+        $eventFacilitators = DB::table('event_facilitators')
+            ->where(['event_facilitators.event_id' => request()->get('eventId'), 'event_facilitators.active' => 1])
+            ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+            ->select(array(
+                'facilitators.id as facilitator_id',
+                'facilitators.description as facilitator_name',
+            ))
+            ->get();
+
+        $facilitatorNames = [];
+        $i = $eventFacilitators->count();
+        $facilitatorsList = '';
+        foreach($eventFacilitators as $eventFacilitator){
+            $facilitatorNames[$i] = $eventFacilitator->facilitator_name;
+            $i -= 1;
+
+            if(!DB::table('event_items')->where(['event_id' => request()->get('eventId'), 'active' => 1, 'facilitator_id' => $eventFacilitator->facilitator_id])->exists()){
+                $facilitatorsList .= $eventFacilitator->facilitator_name.'. ';
+            }
+        }
+
+        if(empty($facilitatorsList)){
+            return response()->json(["error" => false, "title" => "You are all set!", "confirmButtonText" => "Submit", "cancelButtonText" => "Let me double-check", "message" => ""]);
+        }
+
+        return response()->json(["error" => false, "title" => "Facilitator Items Missing!", "confirmButtonText" => "Submit anyway", "cancelButtonText" => "Let me add the items", "message" => "You have not added any items for the following facilitators to your cart: ".$facilitatorsList]);
+    }
 
     public function handleRequestAndNotify()
     {
+        // DB::table('event_items')->where(['event_id' => $request->get('eventId'), 'facilitator_item_id' => $request->get('itemIDValue')])->exists()
+
+        /*if(!DB::table('event_items')->where(['event_id' => $this->eventUlid, 'active' => 1])->exists()){
+            $this->message = 'Test';
+            $this->alert_class = 'alert-danger';
+        }*/
+
+        /*dd('Hit Submit');
+
+        session()->flash('error', 'Please enter the registration charges for the event.');
+        $this->emit('refreshComponent');*/
+        /*return back();*/
+        // dd($this->eventUlid);
         if ($this->hasRegistrationFees) {
             if ($this->eventCategoryId != $this->blendedCategoryId) {
                 // Check if registration charges for non-blended event is set
