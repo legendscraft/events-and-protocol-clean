@@ -42,7 +42,9 @@ class DepartmentsSeeder extends Seeder
                         $departmentDetail->shortName == 'HOUSEKEEPING' ||
                         $departmentDetail->shortName == 'ICTS'||
                         $departmentDetail->shortName == 'UR' ||
-                        $departmentDetail->shortName == 'CLINIC'
+                        $departmentDetail->shortName == 'CLINIC'||
+                        $departmentDetail->shortName == 'AER'
+
                 ){
                     $isFacilitator = 1;
                 }
