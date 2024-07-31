@@ -59,67 +59,62 @@
         }
     </style>
 
-<div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
-    <div class="dropdown" style="margin-left: 5px;">
-        <button class="btn btn-info d-inline-flex align-items-center me-2" id="createEventBtn" data-bs-toggle="modal" data-bs-target="#notification-modal">
-            How do I create an event?
-        </button>
-    </div>
-    <div id="weeklyTotalAttendeesContainer" class="dropdown" style="margin-left:auto;">
-        {{-- <h6 style="padding:10px; border-radius:10px; background-color:#3b62d6; color:white;">Total Expected Guests This Week: <span id="weeklyTotalAttendees">0</span></h6> --}}
-        <button class="btn btn-gray-300 d-inline-flex align-items-center me-2 border border-2 border-gray-400" aria-expanded="false">
-            Total Expected Guests This Week: <span id="weeklyTotalAttendees" style="margin-left: 5px">0</span>
-        </button>
-    </div>
-    <div class="dropdown" style="margin-left: auto;">
-        <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">
-            <i class="fa fa-filter me-1"></i>
-            Filter Calendar
-        </button>
-    </div>
-</div>
-
-<div class="collapse m-3" id="filterContainer">
-    <div class="card card-body">
-        <form id="filterForm">
-            <div class="row">
-                <div class="col-md-4 mb-3">
-                    <label for="venueAreaSelect" class="form-label">Venue Area</label>
-                    <select class="form-select" id="venueAreaSelect" name="venueArea">
-                        <option value="">Select Venue Area</option>
-                        @foreach($venueAreas as $venue_area)
-                        <option value="{{ $venue_area->id }}">{{ $venue_area->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <label for="venueSelect" class="form-label">Venue</label>
-                    <select class="form-select" id="venueSelect" name="venue">
-                        <option value="">Select Venue</option>
-                        {{-- @foreach($venues as $venue)
-                        <option data-location="{{ $venue->venue_area }}" value="{{ $venue->id }}">{{ $venue->name }}</option>
-                        @endforeach --}}
-                    </select>
-                </div>
-                <div class="col-md-4 mb-3">
-                    <label for="datePicker" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="datePicker" name="date">
-                </div>
+    <div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
+        <div class="dropdown" style="margin-left: 5px;">
+            <button class="btn btn-info d-inline-flex align-items-center me-2" id="createEventBtn" data-bs-toggle="modal" data-bs-target="#notification-modal">
+                How do I create an event?
+            </button>
+        </div>
+        <div id="weeklyTotalAttendeesContainer" class="dropdown" style="margin-left:auto;">
+            {{-- <h6 style="padding:10px; border-radius:10px; background-color:#3b62d6; color:white;">Total Expected Guests This Week: <span id="weeklyTotalAttendees">0</span></h6> --}}
+            <div class="alert alert-gray-200 d-inline-flex align-items-center me-1 shadow shadow-lg" aria-expanded="false">
+                Total Guests Expected This Week: <span id="weeklyTotalAttendees" style="margin-left: 5px">0</span>
             </div>
-            <div class="m-3" id="activeFiltersContainer">
-                <h5>Active Filters:</h5>
-                <ul id="activeFiltersList"></ul>
-            </div>
-            <button type="button" class="btn btn-primary" id="applyFilterBtn">Apply Filter</button>
-            <button type="button" class="btn btn-secondary" id="resetFilterBtn">Reset Filters</button>
-        </form>
+        </div>
+        <div class="dropdown" style="margin-left: auto;">
+            <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">
+                <i class="fa fa-filter me-1"></i>
+                Filter Calendar
+            </button>
+        </div>
     </div>
-</div>
 
-
-
-
-
+    <div class="collapse m-3" id="filterContainer">
+        <div class="card card-body">
+            <form id="filterForm">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="venueAreaSelect" class="form-label">Venue Area</label>
+                        <select class="form-select" id="venueAreaSelect" name="venueArea">
+                            <option value="">Select Venue Area</option>
+                            @foreach($venueAreas as $venue_area)
+                            <option value="{{ $venue_area->id }}">{{ $venue_area->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="venueSelect" class="form-label">Venue</label>
+                        <select class="form-select" id="venueSelect" name="venue">
+                            <option value="">Select Venue</option>
+                            {{-- @foreach($venues as $venue)
+                            <option data-location="{{ $venue->venue_area }}" value="{{ $venue->id }}">{{ $venue->name }}</option>
+                            @endforeach --}}
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="datePicker" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="datePicker" name="date">
+                    </div>
+                </div>
+                <div class="m-3" id="activeFiltersContainer">
+                    <h5>Active Filters:</h5>
+                    <ul id="activeFiltersList"></ul>
+                </div>
+                <button type="button" class="btn btn-primary" id="applyFilterBtn">Apply Filter</button>
+                <button type="button" class="btn btn-secondary" id="resetFilterBtn">Reset Filters</button>
+            </form>
+        </div>
+    </div>
 
     <div class="row mb-2" style="margin-left:10px; width:99%">
         <div class="col-12 col-xl-12">
@@ -131,7 +126,6 @@
             </div>
         </div>
     </div>
-
 
     <div class="row" style="margin-left:10px; width:99%">
         <div class="col-12 col-xl-12">

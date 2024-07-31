@@ -25,6 +25,7 @@ class ApprovalLevelStatusesSeeder extends Seeder
                         'status' => 'Decline',
                         'approval_level_id' => $approvalLevel->id,
                         'is_green_light' => false,
+                        'implies_skip_level' => false,
                         'active' => true,
                     ],
                     [
@@ -32,6 +33,15 @@ class ApprovalLevelStatusesSeeder extends Seeder
                         'status' => 'Approve',
                         'approval_level_id' => $approvalLevel->id,
                         'is_green_light' => true,
+                        'implies_skip_level' => false,
+                        'active' => true,
+                    ],
+                    [
+                        'ulid' => Ulid::generate(),
+                        'status' => 'Skip',
+                        'approval_level_id' => $approvalLevel->id,
+                        'is_green_light' => false,
+                        'implies_skip_level' => true,
                         'active' => true,
                     ],
                 ];
