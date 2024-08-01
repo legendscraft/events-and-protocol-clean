@@ -94,6 +94,61 @@ class EventApproval extends Component
             }
         }
 
+        # Begin SKIP FACILITATOR APPROVAL if no facilitators selected ---------------------------------------------------------
+        # Get the approval level that is a 'Facilitator Approver' level
+        $facilitatorApproverID = ApprovalLevel::where(['is_facilitator_approver' => 1, 'active' => 1])->value('id');
+        if(!is_null($facilitatorApproverID)){
+            # Check in the Workflow if this approval level already exists - for this event request
+            $doesThisApprovalExist = ApprovalWorkflow::where(['approval_level_id' => $facilitatorApproverID, 'request_ulid' => $this->eventUlid])->exists();
+            if(!$doesThisApprovalExist){
+                # Get all the facilitators selected for this event
+                $eventFacilitators = DB::table('event_facilitators')->where(['active' => 1, 'event_id' => $this->eventId])->get();
+                # Get the 'approval' level status that implies skip a given level
+                $skipLevelStatusID = ApprovalLevelStatus::where(['implies_skip_level' => 1, 'active' => 1])->value('id');
+                # If there are event facilitators selected for this event
+                if($eventFacilitators->count() > 0){
+                    # Initialise the event facilitators items count
+                    $eventFacilitatorItems = 0;
+                    # For each event facilitator selected
+                    foreach($eventFacilitators as $eventFacilitator){
+                        # Check if there's any whose item has been selected (added to cart) for this event
+                        if(DB::table('event_items')->where(['active' => 1, 'event_id' => $this->eventId, 'facilitator_id' => $eventFacilitator->facilitator_id])->exists()){
+                            # If there is, increase the count
+                            $eventFacilitatorItems = 1;
+                        }
+                    }
+                    # If for each facilitator, there are no facilitator items selected (added to cart) for this event, SKIP THE FACILITATOR APPROVAL LEVEL
+                    # ====================================================================================================================================
+                    if($eventFacilitatorItems == 0){
+                        // Create a new record in the approval_workflows table
+                        ApprovalWorkflow::create([
+                            'ulid' => uniqid(), // Generate a unique id
+                            'approver_id' => Event::where('ulid', $ulid)->value('user_id'),
+                            'approval_level_status_id' => $skipLevelStatusID,
+                            'request_ulid' => $ulid,
+                            'approval_level_id' => $facilitatorApproverID,
+                            'action_by' => Event::where('ulid', $ulid)->value('user_id'),
+                            'approved' => 1,
+                        ]);
+                    }
+                }else{
+                    # If there are no facilitators selected for this event, SKIP THE FACILITATOR APPROVAL LEVEL
+                    # ==========================================================================================
+                    // Create a new record in the approval_workflows table
+                    ApprovalWorkflow::create([
+                        'ulid' => uniqid(), // Generate a unique id
+                        'approver_id' => Event::where('ulid', $ulid)->value('user_id'),
+                        'approval_level_status_id' => $skipLevelStatusID,
+                        'request_ulid' => $ulid,
+                        'approval_level_id' => $facilitatorApproverID,
+                        'action_by' => Event::where('ulid', $ulid)->value('user_id'),
+                        'approved' => 1,
+                    ]);
+                }
+            }
+        }
+        # End SKIP FACILITATOR APPROVAL if no facilitators selected ---------------------------------------------------------
+
         $this->eventFacilitationDetails = EventItem::where(['event_items.event_id' => $this->eventId, 'event_items.active' => 1])
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
             ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
@@ -192,6 +247,7 @@ class EventApproval extends Component
                     'approval_workflows.updated_at',
                     'approval_level_statuses.status',
                     'approval_level_statuses.is_green_light',
+                    'approval_level_statuses.implies_skip_level',
                 ));
             return $actionByAtThisLevel;
         }else{

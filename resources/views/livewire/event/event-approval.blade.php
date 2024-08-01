@@ -330,7 +330,7 @@
                                                                             <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                                                                             {{$approval_level_status['status']}}
                                                                         </button>
-                                                                    @elseif($approval_level_status['is_green_light'] == 0)
+                                                                    @elseif($approval_level_status['is_green_light'] == 0 && $approval_level_status['implies_skip_level'] == 0)
                                                                         <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                             <i class="fa fa-thumbs-down" aria-hidden="true"></i>
                                                                             {{$approval_level_status['status']}}
@@ -428,7 +428,7 @@
 
                                             @if($approvalWorkflowStatuses->count() > 0)
                                                 @foreach($approvalWorkflowStatuses as $approvalWorkflowStatus)
-                                                    <div class="alert alert-success alert-dismissible fade show mt-2" role="alert">
+                                                    <div class="alert @if($approvalWorkflowStatus->implies_skip_level == 1) alert-warning @else alert-success @endif alert-dismissible fade show mt-2" role="alert">
                                                         <h6 class="text-gray-500 text-center">
                                                             <strong>
                                                                 This request has been actioned by <span class="text-success">{{$approvalWorkflowStatus->last_name.', '.$approvalWorkflowStatus->other_names}}</span> on <span class="text-secondary">{{date('jS M Y H:i A',strtotime($approvalWorkflowStatus->updated_at))}}</span>
@@ -444,13 +444,23 @@
                                                                     </strong>
                                                                 </span>
                                                             @else
-                                                                Action Taken:
-                                                                <span class="text-danger">
-                                                                    <strong>
-                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                        {{$approvalWorkflowStatus->status}}
-                                                                    </strong>
-                                                                </span>
+                                                                @if($approvalWorkflowStatus->implies_skip_level == 1)
+                                                                    Action Taken:
+                                                                    <span class="text-gray-400">
+                                                                        <strong>
+                                                                            <i class="fa fa-fast-forward" aria-hidden="true"></i>
+                                                                            {{$approvalWorkflowStatus->status}}
+                                                                        </strong>
+                                                                    </span>
+                                                                @else
+                                                                    Action Taken:
+                                                                    <span class="text-danger">
+                                                                        <strong>
+                                                                            <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                            {{$approvalWorkflowStatus->status}}
+                                                                        </strong>
+                                                                    </span>
+                                                               @endif
                                                             @endif
                                                         </h4>
                                                     </div>
