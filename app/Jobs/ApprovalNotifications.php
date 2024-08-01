@@ -60,6 +60,7 @@ class ApprovalNotifications implements ShouldQueue
 
             $workflow = ApprovalWorkflow::query()
                 ->where('request_ulid', $event->ulid)
+                ->orderBy('id', 'desc')
                 ->latest()
                 ->first();
             Log::info("Last workflow for event $event->id: " . ($workflow ? $workflow->id : 'none'));
@@ -72,6 +73,7 @@ class ApprovalNotifications implements ShouldQueue
 
             if ($workflow != null) {
                 $approvalLevel = ApprovalLevel::query()->where('id', $workflow->approval_level_id)->first();
+                Log::info($approvalLevel);
                 $nextApprovalLevel = ApprovalLevel::query()->where('position', $approvalLevel->position + 1)->first();
 
                 if ($nextApprovalLevel != null) {
