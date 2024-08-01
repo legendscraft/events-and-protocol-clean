@@ -143,12 +143,32 @@ class ManageEvent extends Component
             ->whereIn('event_type_id', $eventTypes)
             ->value('charges');
 
+//        $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
+//            // ->join('event_items','event_items.event_id','=','events.id')
+//            ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
+//            ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+//            ->join('facilitator_items', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
+//            ->join('facilitator_item_charges', 'facilitator_item_charges.facilitator_item_id', '=', 'facilitator_items.id')
+//            ->select(array(
+//                'events.*',
+//                'facilitators.name',
+//                'facilitator_items.id as item_id',
+//                'facilitator_items.name as item_name',
+//                'facilitator_items.description as item_description',
+//                'facilitator_item_charges.charges as item_charge',
+//                'facilitator_item_charges.event_type_id as event_type_charged',
+//            ))->get();
+
         $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
-            // ->join('event_items','event_items.event_id','=','events.id')
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
             ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
             ->join('facilitator_items', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
             ->join('facilitator_item_charges', 'facilitator_item_charges.facilitator_item_id', '=', 'facilitator_items.id')
+            ->leftJoin('event_items', function($join) {
+                $join->on('event_items.facilitator_item_id', '=', 'facilitator_items.id')
+                    ->on('event_items.event_id', '=', 'events.id');
+            })
+            ->leftJoin('event_request_approval_requisitions', 'event_request_approval_requisitions.request_ulid', '=', 'events.ulid')
             ->select(array(
                 'events.*',
                 'facilitators.name',
@@ -157,7 +177,13 @@ class ManageEvent extends Component
                 'facilitator_items.description as item_description',
                 'facilitator_item_charges.charges as item_charge',
                 'facilitator_item_charges.event_type_id as event_type_charged',
-            ))->get();
+                'event_items.approved',
+                'event_request_approval_requisitions.id as submitted'
+            ))
+            ->distinct()
+            ->get();
+
+
 
         $this->eventItemTotals = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
@@ -249,7 +275,9 @@ class ManageEvent extends Component
 
     public function getCartItems(Request $request){
 
-        $this->selectedFacilitatorItems = DB::table('event_items')->where('event_items.event_id', $request->get('eventId'))
+        $this->selectedFacilitatorItems = DB::table('event_items')
+            ->where('event_items.event_id', $request->get('eventId'))
+            ->where('approved', 0)
             ->join('users', 'users.id', '=', 'event_items.added_by')
             ->join('facilitator_items', 'facilitator_items.id', '=', 'event_items.facilitator_item_id')
             ->join('facilitators', 'facilitators.id', '=', 'facilitator_items.facilitator_id')

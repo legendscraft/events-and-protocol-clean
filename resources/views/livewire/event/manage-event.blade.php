@@ -427,6 +427,17 @@
             </div>
 
             <div class="card-body">
+                <!-- Dismissible Alert Notification -->
+{{--                @if($this->eventFacilitationDetails->where('approved', 0)->isNotEmpty())--}}
+{{--                    <div class="col-12 col-xl-12">--}}
+{{--                        <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center border border-warning border-2" role="alert" style="color: #8a6d3b;">--}}
+{{--                    <span>--}}
+{{--                        <strong>Please note: </strong>Some items have been rejected and need adjustment. <span class="text-secondary"> Please review them.</span>--}}
+{{--                    </span>--}}
+{{--                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                @endif--}}
                 <div class="table-responsive">
                     <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-hover">
                         <thead>
