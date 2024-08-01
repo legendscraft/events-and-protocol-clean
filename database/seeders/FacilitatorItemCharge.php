@@ -264,13 +264,6 @@ class FacilitatorItemCharge extends Seeder
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
             [
-                'facilitator_item_id' => 27,
-                'event_type_id' => 1,
-                'charges' => 3000.00,
-                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
-                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
-            ],
-            [
                 'facilitator_item_id' => 24,
                 'event_type_id' => 2,
                 'charges' => 1800.00,
@@ -288,13 +281,6 @@ class FacilitatorItemCharge extends Seeder
                 'facilitator_item_id' => 26,
                 'event_type_id' => 2,
                 'charges' => 1600.00,
-                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
-                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
-            ],
-            [
-                'facilitator_item_id' => 27,
-                'event_type_id' => 2,
-                'charges' => 3000.00,
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
