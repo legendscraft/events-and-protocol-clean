@@ -2,22 +2,23 @@
 
 namespace App\Http\Livewire;
 
-use App\Models\Campus;
+use DateTime;
+use Carbon\Carbon;
 use App\Models\Event;
-use App\Models\EventCategory;
-use App\Models\EventSubCategory;
-use App\Models\EventType;
-use App\Models\Facilitator;
-use App\Models\FacilitatorItem;
 use App\Models\Venue;
+use App\Models\Campus;
+use Livewire\Component;
+use App\Models\EventType;
 use App\Models\VenueArea;
 use App\Models\VenueType;
-use Carbon\Carbon;
-use DateTime;
+use App\Models\Facilitator;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Livewire\Component;
+use App\Models\EventCategory;
+use App\Models\FacilitatorItem;
 use Symfony\Component\Uid\Ulid;
+use App\Models\EventSubCategory;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class Dashboard extends Component
 {
@@ -45,138 +46,182 @@ class Dashboard extends Component
 
     public function ajax(Request $request)
     {
-        //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         switch ($request->type) {
             case 'add':
-                /* -----------------Begin Validation Checks----------------- */
-                if(empty($request->campus)){ return response()->json(["error" => true, "message" => "Error: Campus is a required field"]); }
-                if(empty($request->venue_type)){ return response()->json(["error" => true, "message" => "Error: Venue Type is a required field"]); }
-                if(empty($request->venue_area)){ return response()->json(["error" => true, "message" => "Error: Venue Area is a required field"]); }
-                if(empty($request->venue)){ return response()->json(["error" => true, "message" => "Error: Venue is a required field"]); }
-                if(empty($request->event_category)){ return response()->json(["error" => true, "message" => "Error: Event Category is a required field"]); }
-                if(empty($request->event_sub_category)){ return response()->json(["error" => true, "message" => "Error: Event Subcategory is a required field"]); }
-                if(empty($request->event_type)){ return response()->json(["error" => true, "message" => "Error: Event Type is a required field"]); }
-                if(empty($request->event_owning_department)){ return response()->json(["error" => true, "message" => "Error: Event Owning Department is a required field"]); }
-                if(empty($request->title)){ return response()->json(["error" => true, "message" => "Error: Event Name is a required field"]); }
-                if(empty($request->end)){ return response()->json(["error" => true, "message" => "Error: Event End Date and Time is a required field"]); }
-                if(empty($request->no_of_attendees_value)){ return response()->json(["error" => true, "message" => "Error: Please provide the number of attendees"]); }
-                if($request->no_of_attendees_value > $request->selected_venue_capacity_value){ return response()->json(["error" => true, "message" => "Error: The event attendees exceed the selected venue capacity"]); }
-                /* -----------------End Validation Checks----------------- */
+                $validationErrors = [];
+
+                // Validation checks
+                if (empty($request->campus)) $validationErrors[] = "Campus is a required field";
+                if (empty($request->venue_type)) $validationErrors[] = "Venue Type is a required field";
+                if (empty($request->venue_area)) $validationErrors[] = "Venue Area is a required field";
+                if (empty($request->venue)) $validationErrors[] = "Venue is a required field";
+                if (empty($request->event_category)) $validationErrors[] = "Event Category is a required field";
+                if (empty($request->event_sub_category)) $validationErrors[] = "Event Subcategory is a required field";
+                if (empty($request->event_type)) $validationErrors[] = "Event Type is a required field";
+                if (empty($request->event_owning_department)) $validationErrors[] = "Event Owning Department is a required field";
+                if (empty($request->title)) $validationErrors[] = "Event Name is a required field";
+                if (empty($request->end)) $validationErrors[] = "Event End Date and Time is a required field";
+                if (empty($request->no_of_attendees_value)) $validationErrors[] = "Please provide the number of attendees";
+                if ($request->no_of_attendees_value > $request->selected_venue_capacity_value) $validationErrors[] = "The event attendees exceed the selected venue capacity";
+
+                if (!empty($validationErrors)) {
+                    return response()->json(["error" => true, "message" => implode(", ", $validationErrors)]);
+                }
 
                 $selectedVenue = Venue::findOrFail($request->venue);
+
                 if ($selectedVenue->min_booking_hours > 0) {
-                    // Calculate the minimum allowed booking start time
                     $minBookingStartTime = Carbon::now()->addHours($selectedVenue->min_booking_hours);
-
-                    // Convert start time from request to Carbon instance
                     $eventStartTime = Carbon::parse($request->start);
-
-                    // Calculate the maximum allowed booking start time
                     $maxBookingStartTime = $eventStartTime->subHours($selectedVenue->min_booking_hours);
 
-                    // Check if the current time is within the acceptable booking window
                     if (Carbon::now()->gt($maxBookingStartTime)) {
+
                         return response()->json([
                             "error" => true,
-                            "message" => "Error:  You cannot create an event with this venue less than {$selectedVenue->min_booking_hours} hours before the event start time. Pick another venue or adjust your timing"
+                            "message" => "Error: You cannot create an event with this venue less than {$selectedVenue->min_booking_hours} hours before the event start time. Pick another venue or adjust your timing"
                         ]);
                     }
                 }
 
-                /*$vip_present = 0;
-                if($request->vip_present){
-                    $vip_present = 1;
-                }*/
+                try {
 
-                /*$has_registration_fees = 0;
-                if($request->has_registration_fees){
-                    $has_registration_fees = 1;
-                }*/
+                    $start = new DateTime($request->start);
+                    $end = new DateTime($request->end);
+                    $venue = $request->venue;
+                    $title = $request->title;
+                    $today = new DateTime();
 
-                /*$event = NewEvent::create([
-                    'title' => $request->title,
-                    'start' => $request->start,
-                    'end' => $request->end,
-                ]);*/
-                $start = new DateTime($request->start);
-                $end = new DateTime($request->end);
-                $today = date('Y-m-d H:i:sA');
+                    Log::debug('Parsed date and time for event', [
+                        'start' => $start,
+                        'end' => $end,
+                        'today' => $today
+                    ]);
 
-                if($today > $start){
-                    return response()->json(["error" => true, "message" => "Error: Start date must be in the future"]);
-                }
+                    $venueRequests = Event::where(function ($query) use ($venue, $start, $end) {
+                        $query->where('venue', $venue)
+                              ->where(function ($query) use ($start, $end) {
+                                  $query->whereBetween('start', [$start, $end])
+                                        ->orWhereBetween('end', [$start, $end])
+                                        ->orWhere(function ($query) use ($start, $end) {
+                                            $query->where('start', '<=', $start)
+                                                  ->where('end', '>=', $end);
+                                        });
+                              });
+                    })
+                    ->where(function ($query) {
+                        $query->where('approved', 0)
+                              ->orWhere('active', 0);
+                    })
+                    ->get();
 
-                // Calculate the difference between $end and $start
-                $interval = $end->diff($start);
 
-                if ($start > $end) {
-                    return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
-                }
+                    foreach ($venueRequests as $venueRequest) {
+                        $existing_event_start_time = new DateTime($venueRequest->start);
+                        $existing_event_end_time = new DateTime($venueRequest->end);
 
-                if ($start == $end) {
-                    return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
-                }
 
-                // Get the difference in total minutes
-                $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
+                        if (($start < $existing_event_start_time && $end > $existing_event_end_time) ||
+                            ($start > $existing_event_start_time && $end < $existing_event_end_time) ||
+                            ($start == $existing_event_start_time && $end == $existing_event_end_time) ||
+                            ($start >= $existing_event_start_time && $start <= $existing_event_end_time) ||
+                            ($end >= $existing_event_start_time && $end <= $existing_event_end_time)) {
+                            Log::debug('Conflict found: Event timings overlap with existing request', [
+                                'existing_event' => $venueRequest->title,
+                            ]);
 
-                if($request->event_type == 1 && $diffInMinutes < 240){
-                    return response()->json(["error" => true, "message" => "Error: You selected 'Full Day' but your event duration is LESS THAN 4 hours"]);
-                }
+                            return response()->json(['error'=>true,'message' => 'Failed! Your request overlaps with an existing request: ' . strtoupper($venueRequest->title) . ', STARTS: ' . $venueRequest->start . ', ENDS: ' . $venueRequest->end . ' at the same venue']);
+                        }
+                    }
 
-                if($request->event_type == 2 && $diffInMinutes >= 240){
-                    return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
-                }
+                    Log::debug('No conflicts found, proceeding to create event');
 
-                $event = Event::create([
-                    // 'uuid' => (string) \Illuminate\Support\Str::uuid(),
-                    'ulid' => Ulid::generate(),
-                    'title' => $request->title,
-                    'start' => Carbon::parse($request->start),
-                    'end' => Carbon::parse($request->end),
-                    'purpose' => $request->purpose,
-                    'event_department' => $request->event_owning_department,
-                    'venue_type' => $request->venue_type,
-                    'event_category' => $request->event_category,
-                    'event_sub_category' => $request->event_sub_category,
-                    'no_of_attendees' => $request->no_of_attendees_value,
-                    'vip_present' => (int) $request->vip_present,
-                    'event_type' => $request->event_type,
-                    'user_id' => auth()->user()->id,
-                    'venue' => $request->venue,
-//                    'has_registration_fees' => (int) $request->has_registration_fees,
-                ]);
+                    $existingRequest = Event::where([
+                        ['title', '=', $title],
+                        ['start', '=', $start],
+                        ['venue', '=', $venue],
+                        ['active', '=', 0]
+                    ])->first();
 
-                $registeredFacilitators = array();
-                if(session()->has('registeredFacilitator')){
-                    $registeredFacilitators = session()->get('registeredFacilitator');
-                }
+                    if (!is_null($existingRequest)) {
 
-                if(!empty($registeredFacilitators)){
-                    foreach ($registeredFacilitators as $registeredFacilitator){
-                        DB::table('event_facilitators')->insert([
-                            [
+                        return response()->json(['message' => 'Seems like this event request has already been created.']);
+                    }
+
+                    if ($today > $start) {
+
+                        return response()->json(["error" => true, "message" => "Error: Start date must be in the future"]);
+                    }
+
+                    $interval = $end->diff($start);
+
+                    if ($start > $end) {
+
+                        return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
+                    }
+
+                    if ($start == $end) {
+
+                        return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
+                    }
+
+                    $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
+
+                    if ($request->event_type == 1 && $diffInMinutes < 240) {
+
+                        return response()->json(["error" => true, "message" => "Error: You selected 'Full Day' but your event duration is LESS THAN 4 hours"]);
+                    }
+
+                    if ($request->event_type == 2 && $diffInMinutes >= 240) {
+
+                        return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
+                    }
+
+                    // Event creation
+                    $event = Event::create([
+                        'ulid' => Ulid::generate(),
+                        'title' => $request->title,
+                        'start' => Carbon::parse($request->start),
+                        'end' => Carbon::parse($request->end),
+                        'purpose' => $request->purpose,
+                        'event_department' => $request->event_owning_department,
+                        'venue_type' => $request->venue_type,
+                        'event_category' => $request->event_category,
+                        'event_sub_category' => $request->event_sub_category,
+                        'no_of_attendees' => $request->no_of_attendees_value,
+                        'vip_present' => (int) $request->vip_present,
+                        'event_type' => $request->event_type,
+                        'user_id' => auth()->user()->id,
+                        'venue' => $request->venue,
+                    ]);
+
+
+                    if (session()->has('registeredFacilitator')) {
+                        $registeredFacilitators = session()->get('registeredFacilitator');
+
+                        foreach ($registeredFacilitators as $registeredFacilitator) {
+                            DB::table('event_facilitators')->insert([
                                 'event_id' => $event->id,
                                 'facilitator_id' => $registeredFacilitator,
                                 'created_by' => auth()->user()->id,
-                                'created_at' => Carbon::parse(date('Y-m-d H:i:s')),
-                                'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))
-                            ],
-                        ]);
+                                'created_at' => Carbon::now(),
+                                'updated_at' => Carbon::now()
+                            ]);
+
+                        }
+
+                        session()->forget('registeredFacilitator');
                     }
-                    session()->forget('registeredFacilitator');
+
+                    return response()->json($event);
+                } catch (\Throwable $e) {
+
+                    return response()->json(["error" => true, "message" => "Internal Server Error: " . $e->getMessage()], 500);
                 }
 
-                return response()->json($event);
-                break;
             case 'update':
-                /*$event = NewEvent::find($request->id)->update([
-                    'title' => $request->title,
-                    'start' => $request->start,
-                    'end' => $request->end,
-                ]);*/
 
                 $event = Event::find($request->id)->update([
                     'title' => $request->title,
@@ -184,16 +229,19 @@ class Dashboard extends Component
                     'end' => Carbon::parse($request->end),
                 ]);
 
+
                 return response()->json($event);
-                break;
+
             case 'delete':
-                # $event = NewEvent::find($request->id)->delete();
+
                 $event = Event::find($request->id)->delete();
+
                 return response()->json($event);
-                break;
+
             default:
-                # code...
-                break;
+                Log::debug('Invalid request type', ['type' => $request->type]);
+
+                return response()->json(["error" => true, "message" => "Invalid request type"], 400);
         }
     }
 
