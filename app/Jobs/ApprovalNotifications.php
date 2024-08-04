@@ -98,7 +98,7 @@ class ApprovalNotifications implements ShouldQueue
 
                     $emailSent = false;
 
-                    // Send one notification per approval level, and only send department-level email if requisition exists
+                    // Send one notification per approval level, and only send  email if requisition exists
                     if ($nextApprovalLevel->slug == 'facilitator-approval') {
                         Log::info("Sending facilitator approval notifications for event $event->id");
                         $this->sendFacilitatorsApprovalNotifications($event, $nextApprovalLevel->id);

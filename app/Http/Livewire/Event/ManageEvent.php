@@ -178,6 +178,7 @@ class ManageEvent extends Component
                 'facilitator_item_charges.charges as item_charge',
                 'facilitator_item_charges.event_type_id as event_type_charged',
                 'event_items.approved',
+                'event_items.rejected',
                 'event_request_approval_requisitions.id as submitted'
             ))
             ->distinct()

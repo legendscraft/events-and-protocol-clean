@@ -394,21 +394,21 @@
         </div>
     </div>
 
-    <div class="row mt-3"  wire:ignore>
+    <div class="row mt-3" wire:ignore>
         <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
             <h1 class="h6 text-center text-gray-700">
                 Add Your Event Facilitation Items Below
             </h1>
             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
             <div class="card-header">
-                <div class="col-lg-12 p-2" >
+                <div class="col-lg-12 p-2">
                     <div class="row">
                         <div class="col-md-4 m-1 p-1">
                             <h4 class="text-left">
                                 Add Facilitator Items
                                 <span>
-                                    <i class="fa fa-question-circle text-warning" id="about-event-facilitation" style="cursor:pointer" aria-hidden="true"></i>
-                                </span>
+                                <i class="fa fa-question-circle text-warning" id="about-event-facilitation" style="cursor:pointer" aria-hidden="true"></i>
+                            </span>
                             </h4>
                         </div>
                         <div class="col-md-4 m-1 p-1">
@@ -427,17 +427,6 @@
             </div>
 
             <div class="card-body">
-                <!-- Dismissible Alert Notification -->
-{{--                @if($this->eventFacilitationDetails->where('approved', 0)->isNotEmpty())--}}
-{{--                    <div class="col-12 col-xl-12">--}}
-{{--                        <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center border border-warning border-2" role="alert" style="color: #8a6d3b;">--}}
-{{--                    <span>--}}
-{{--                        <strong>Please note: </strong>Some items have been rejected and need adjustment. <span class="text-secondary"> Please review them.</span>--}}
-{{--                    </span>--}}
-{{--                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                @endif--}}
                 <div class="table-responsive">
                     <table id="facilitator_items" class="table table-centered table-nowrap mb-0 rounded table-hover">
                         <thead>
@@ -457,7 +446,7 @@
                         @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
                             @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
                             @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
-                                <tr>
+                                <tr class="{{ $eventFacilitationDetail->approved == 1 ? 'table-success' : '' }}">
                                     <td>{{ ++$count }}</td>
                                     <td>{{ $eventFacilitationDetail->name }}</td>
                                     <td>{{ $eventFacilitationDetail->item_id }}</td>
@@ -471,7 +460,11 @@
                                     @endphp
 
                                     <td>
-                                        <input class="form-control border-warning item-units" type="number" min="1" placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}">
+                                        <input class="form-control {{ $eventFacilitationDetail->approved == 1 ? 'border-success' : 'border-warning' }} item-units"
+                                               type="number"
+                                               min="1"
+                                               placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}"
+                                            {{ $eventFacilitationDetail->approved == 1 ? 'disabled' : '' }}>
                                     </td>
 
                                     <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
@@ -486,7 +479,6 @@
                                                 Add
                                             </button>
                                         @endif
-
                                     </td>
                                 </tr>
                             @endif
@@ -499,8 +491,10 @@
         </div>
     </div>
 
+
     <div class="row mt-3" id="basketItems"  wire:ignore>
         <div class="col-11 rounded-1 shadow-lg pt-3 card event-details-basket-items-custom" style="margin:0 auto;">
+
             <h1 class="h6 text-center text-gray-700">
                 Below are Your Event Facilitation Items
             </h1>
@@ -516,8 +510,13 @@
                     </div>
                 </div>
             </div>
-
             <div class="card-body">
+                @if($this->eventFacilitationDetails->where('rejected', 1)->isNotEmpty())
+                    <div class="alert alert-danger alert-dismissible fade show  text-center" role="alert">
+                        <strong>Oops!</strong> Some  items in your basket have been rejected. Please remove them.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                @endif
                 <div class="table-responsive">
                     <div class="items-in-cart-list shadow-lg">
                     </div>

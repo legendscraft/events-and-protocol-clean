@@ -352,37 +352,50 @@ class EventApproval extends Component
         $this->emit('pageReload'); // Emit the pageReload event
     }
 
-    public function handleEventItemAction($event_id, $ulid, $facilitator_item_id, $approval_level_id, $action_type){
-
+    public function handleEventItemAction($event_id, $ulid, $facilitator_item_id, $approval_level_id, $action_type) {
         //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
-        $totalActiveEventItems = EventItem::where(['event_id' => $event_id, 'active' => 1])->count();
+        // Determine if the action is a rejection
+        $isRejected = ($action_type == 0); // '0' represents a rejection action
 
-        if(EventItem::where(['event_id' => $event_id, 'facilitator_item_id' => $facilitator_item_id])->update(['approved' => $action_type, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))])){
+        // Update the item with the approval or rejection status
+        if(EventItem::where(['event_id' => $event_id, 'facilitator_item_id' => $facilitator_item_id])
+            ->update(['approved' => $action_type, 'rejected' => $isRejected ? 1 : 0, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))])) {
+
             $eventItemManagementArray = array(
                 'event_ulid' => $ulid,
                 'actioned_by' => auth()->user()->id,
                 'facilitator_item_id' => $facilitator_item_id,
                 'action' => $action_type,
             );
-            if(EventItemsManagement::create($eventItemManagementArray)){
-                $actionedEventItems = EventItemsManagement::where('event_ulid', $ulid)->groupby('event_ulid', 'facilitator_item_id')->distinct()->select('event_ulid', 'facilitator_item_id')->get();
 
-                # If the total number of actioned event items equals the total number of event items, add the facilitator approval in the workflow
-                if($actionedEventItems->count() == $totalActiveEventItems){
-                    $approvalStatus = ApprovalLevelStatus::where(['approval_level_id' => $approval_level_id, 'active' => 1, 'is_green_light' => 1])->value('id');
+            if(EventItemsManagement::create($eventItemManagementArray)) {
+                $totalActiveEventItems = EventItem::where(['event_id' => $event_id, 'active' => 1])->count();
+                $actionedEventItems = EventItemsManagement::where('event_ulid', $ulid)
+                    ->groupBy('event_ulid', 'facilitator_item_id')
+                    ->distinct()
+                    ->select('event_ulid', 'facilitator_item_id')
+                    ->get();
+
+                // If the total number of actioned event items equals the total number of event items, add the facilitator approval in the workflow
+                if($actionedEventItems->count() == $totalActiveEventItems && !$isRejected) {
+                    $approvalStatus = ApprovalLevelStatus::where([
+                        'approval_level_id' => $approval_level_id,
+                        'active' => 1,
+                        'is_green_light' => 1
+                    ])->value('id');
+
                     $workflowArray = array(
                         'ulid' => uniqid(), // Generate a unique id
                         'approver_id' => auth()->user()->id,
-                        // 'approval_level_status_id' => $approval_level_status_id,
                         'approval_level_status_id' => $approvalStatus,
                         'request_ulid' => $ulid,
                         'approval_level_id' => $approval_level_id,
                         'action_by' => auth()->user()->id,
-                        // 'approved' => $approved,
                         'approved' => 1,
                     );
+
                     ApprovalWorkflow::create($workflowArray);
                 }
             }

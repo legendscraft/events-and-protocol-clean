@@ -21,6 +21,7 @@ return new class extends Migration
             $table->float('units')->nullable();
             $table->decimal('charges', 10, 2)->nullable();
             $table->boolean('approved')->default(false);
+            $table->boolean('rejected')->default(0);
             $table->boolean('active')->default(true);
             $table->boolean('replaced')->default(false);
             $table->unsignedBigInteger('replacing_item')->nullable();
