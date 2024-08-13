@@ -94,6 +94,38 @@ class Dashboard extends Component
                     $title = $request->title;
                     $today = new DateTime();
 
+                    /* Begin Check for Start and End Time Conflict */
+                    if ($today > $start) {
+
+                        return response()->json(["error" => true, "message" => "Error: Start date must be in the future"]);
+                    }
+
+                    $interval = $end->diff($start);
+
+                    if ($start > $end) {
+
+                        return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
+                    }
+
+                    if ($start == $end) {
+
+                        return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
+                    }
+
+                    $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
+
+                    if ($request->event_type == 1 && $diffInMinutes < 240) {
+
+                        return response()->json(["error" => true, "message" => "Error: You selected 'Full Day' but your event duration is LESS THAN 4 hours"]);
+                    }
+
+                    if ($request->event_type == 2 && $diffInMinutes >= 240) {
+
+                        return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
+                    }
+                    /* End Check for Start and End Time Conflict */
+
+                    /* Begin Check for Events Occurring at the Same Venue & Time */
                     Log::debug('Parsed date and time for event', [
                         'start' => $start,
                         'end' => $end,
@@ -142,42 +174,14 @@ class Dashboard extends Component
                         ['title', '=', $title],
                         ['start', '=', $start],
                         ['venue', '=', $venue],
-                        ['active', '=', 0]
+                        ['active', '=', 1]
                     ])->first();
 
                     if (!is_null($existingRequest)) {
 
                         return response()->json(['message' => 'Seems like this event request has already been created.']);
                     }
-
-                    if ($today > $start) {
-
-                        return response()->json(["error" => true, "message" => "Error: Start date must be in the future"]);
-                    }
-
-                    $interval = $end->diff($start);
-
-                    if ($start > $end) {
-
-                        return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
-                    }
-
-                    if ($start == $end) {
-
-                        return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
-                    }
-
-                    $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
-
-                    if ($request->event_type == 1 && $diffInMinutes < 240) {
-
-                        return response()->json(["error" => true, "message" => "Error: You selected 'Full Day' but your event duration is LESS THAN 4 hours"]);
-                    }
-
-                    if ($request->event_type == 2 && $diffInMinutes >= 240) {
-
-                        return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
-                    }
+                    /* End Check for Events Occurring at the Same Venue & Time */
 
                     // Event creation
                     $event = Event::create([

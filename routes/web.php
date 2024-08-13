@@ -217,6 +217,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/manage-event/{ulid}/store-facilitator-items', [\App\Http\Livewire\Event\ManageEvent::class, 'storeFacilitatorItems'])->name('storeFacilitatorItems');
     Route::post('/manage-event/{ulid}/submit-data', [\App\Http\Livewire\Event\ManageEvent::class, 'submitData'])->name('submitData');
     Route::post('/check-if-present-event-items/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'checkIfPresentEventItems']);
+    Route::post('/update-facilitator/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'updateFacilitator']);
     Route::post('/add-facilitator-item/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'addFacilitatorItemToCart']);
     Route::post('/remove-cart-item/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'removeCartItem']);
     Route::post('/get-cart-items/{ulid}', [\App\Http\Livewire\Event\ManageEvent::class, 'getCartItems']);

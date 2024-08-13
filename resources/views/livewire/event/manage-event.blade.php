@@ -487,6 +487,64 @@
                         </tbody>
                     </table>
                 </div>
+
+                <div role="separator" class="dropdown-divider border border-1 border-info"></div>
+
+                <h1 class="h5 text-center text-gray-700 mb-2 shadow pb-2 pt-2">
+                    Facilitator Management
+                </h1>
+                <div class="row shadow border border-gray-300 rounded">
+                    <div class="col-md-6 pb-2">
+                        <h6 class="text-info text-center mt-2">Selected Facilitators</h6>
+                        <table class="table table-hover">
+                            <thead>
+                                <th>Facilitator</th>
+                                <th><span class="text-danger">Drop</span></th>
+                            </thead>
+                            <tbody>
+                            @if($this->selectedFacilitators->count() > 0)
+                                @foreach($this->selectedFacilitators as $selectedFacilitator)
+                                    <tr>
+                                        <td>
+                                            {{$selectedFacilitator->name}}
+                                            <span class="text-info">Added by: {{$selectedFacilitator->username}}</span>
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-danger btn-xs" onclick="updateFacilitator({{$selectedFacilitator->id}}, 0)">
+                                                <i class="fa fa-minus" aria-hidden="true"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-danger text-center mt-2">Available Facilitators</h6>
+                        <table class="table table-hover">
+                            <thead>
+                                <th>Facilitator</th>
+                                <th><span class="text-success">Add</span></th>
+                            </thead>
+                            <tbody>
+                            @if($this->availableFacilitators->count() > 0)
+                                @foreach($this->availableFacilitators as $availableFacilitator)
+                                    <tr>
+                                        <td>{{$availableFacilitator->name}}</td>
+                                        <td>
+                                            <button class="btn btn-success btn-xs text-white" onclick="updateFacilitator({{$availableFacilitator->id}}, 1)">
+                                                <i class="fa fa-plus" aria-hidden="true"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
@@ -593,6 +651,53 @@
     </div>
 </div>
 
+<script>
+    function updateFacilitator(id, type){
+        var SITEURL = '{{ url('/') }}';
+        var eventUlid = '<?=$eventUlid;?>';
+        var eventId = '<?=$eventId;?>';
+        var icon = '';
+
+        $.ajax({
+            url: SITEURL + "/update-facilitator/" + eventUlid,
+            data: {
+                "_token": "{{ csrf_token() }}",
+                eventUlid: eventUlid,
+                eventId: eventId,
+                facilitatorId: id,
+                actionType: type,
+            },
+            type: "POST",
+            success: function (data) {
+
+                if (data.error) {
+                    icon = 'warning';
+                }else{
+                    icon = 'success';
+                }
+
+                Swal.fire({
+                    title: data.title,
+                    text: data.message,
+                    icon: icon,
+                    showCancelButton: false,
+                    cancelButtonColor: '#354f9e',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.reload();
+                    }
+                });
+            },
+            error: function (error) {
+                // Handle the error here
+            },
+            complete: function () {
+                // This block will be executed regardless of success or failure
+                console.log("Request completed");
+            }
+        });
+    }
+</script>
 <script>
     function confirmDelete() {
         Swal.fire({

@@ -3,6 +3,8 @@
 namespace App\Http\Livewire\Event;
 
 use App\Models\EventCategory;
+use App\Models\EventFacilitatorItem;
+use App\Models\EventItem;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Event;
@@ -42,7 +44,8 @@ class ManageEvent extends Component
     use WithFileUploads;
     use NotificationForApprovals;
 
-    public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals,$file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges;
+    public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals;
+    public $file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges, $availableFacilitators, $selectedFacilitators;
     public $selectedFacilitatorItems = [];
 
 
@@ -143,23 +146,7 @@ class ManageEvent extends Component
             ->whereIn('event_type_id', $eventTypes)
             ->value('charges');
 
-//        $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
-//            // ->join('event_items','event_items.event_id','=','events.id')
-//            ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
-//            ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
-//            ->join('facilitator_items', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
-//            ->join('facilitator_item_charges', 'facilitator_item_charges.facilitator_item_id', '=', 'facilitator_items.id')
-//            ->select(array(
-//                'events.*',
-//                'facilitators.name',
-//                'facilitator_items.id as item_id',
-//                'facilitator_items.name as item_name',
-//                'facilitator_items.description as item_description',
-//                'facilitator_item_charges.charges as item_charge',
-//                'facilitator_item_charges.event_type_id as event_type_charged',
-//            ))->get();
-
-        $this->eventFacilitationDetails = Event::where('events.ulid', $ulid)
+        $this->eventFacilitationDetails = Event::where(['events.ulid' => $ulid, 'event_facilitators.active' => 1])
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
             ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
             ->join('facilitator_items', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
@@ -184,8 +171,6 @@ class ManageEvent extends Component
             ->distinct()
             ->get();
 
-
-
         $this->eventItemTotals = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
             // ->join('events', 'events.id', '=', 'event_items.event_id')
@@ -198,7 +183,6 @@ class ManageEvent extends Component
                 'facilitator_items.name as item_name',
                 'event_items.units as units',
                 'facilitator_item_charges.charges as charges',
-
             ))->get();
 
         $this->selectedFacilitatorItems = DB::table('event_items')->where('event_items.event_id', $this->eventId)
@@ -212,6 +196,30 @@ class ManageEvent extends Component
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
 
+        $this->selectedFacilitators = DB::table('event_facilitators')->where(['event_facilitators.event_id' => $this->eventId, 'event_facilitators.active' => 1])
+            ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+            ->join('users', 'users.id', '=', 'event_facilitators.created_by')
+            ->select(array(
+                'facilitators.id',
+                'facilitators.name',
+                'facilitators.description',
+                'users.last_name',
+                'users.username',
+            ))
+            ->latest('event_facilitators.updated_at')
+            ->distinct()
+            ->get();
+
+        // dd($this->selectedFacilitators);
+
+        $count = 0;
+        $allSelectedFacilitators = [];
+        foreach($this->selectedFacilitators as $selectedFacilitator){
+            $allSelectedFacilitators[$count] = $selectedFacilitator->id;
+            $count += 1;
+        }
+
+        $this->availableFacilitators = Facilitator::where('active', 1)->whereNotIn('id', $allSelectedFacilitators)->select('id', 'name', 'description')->get();
     }
 
     public function addFacilitatorItemToCart(Request $request)
@@ -627,6 +635,38 @@ public function storeFacilitatorItems($itemId)
         }
 
         return response()->json(["error" => false, "title" => "Facilitator Items Missing!", "confirmButtonText" => "Submit anyway", "cancelButtonText" => "Let me add the items", "message" => "You have not added any items for the following facilitators to your cart: ".$facilitatorsList]);
+    }
+
+    public function updateFacilitator(){
+        //----------------------Set the Default Time Zone
+        date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
+
+        if(request()->get('actionType') == 0){
+            if(EventItem::where(['facilitator_id' => request()->get('facilitatorId'), 'active' => 1, 'event_id' => request()->get('eventId')])->exists()){
+                return response()->json(["error" => true, "title" => "Facilitator in Cart!", "message" => "A facilitator with items in your cart cannot be dropped."]);
+            }else{
+                $updateArray = array(
+                    'dropped_by' => auth()->user()->id,
+                    'updated_at' => Carbon::now(),
+                    'active' => 0,
+                );
+                if(DB::table('event_facilitators')->where(['facilitator_id' => request()->get('facilitatorId'), 'event_id' => request()->get('eventId')])->update($updateArray)){
+                    return response()->json(["error" => false, "title" => "Facilitator Dropped!", "message" => "The facilitator has been dropped successfully."]);
+                }
+            }
+        }else{
+            $addFacilitator = DB::table('event_facilitators')->insert([
+                'event_id' => request()->get('eventId'),
+                'facilitator_id' => request()->get('facilitatorId'),
+                'created_by' => auth()->user()->id,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+                'active' => 1,
+            ]);
+            if($addFacilitator){
+                return response()->json(["error" => false, "title" => "Facilitator Added!", "message" => "The facilitator has been added successfully."]);
+            }
+        }
     }
 
     public function handleRequestAndNotify()
