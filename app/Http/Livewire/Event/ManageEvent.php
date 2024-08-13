@@ -205,6 +205,7 @@ class ManageEvent extends Component
                 'facilitators.description',
                 'users.last_name',
                 'users.username',
+                'event_facilitators.updated_at' 
             ))
             ->latest('event_facilitators.updated_at')
             ->distinct()

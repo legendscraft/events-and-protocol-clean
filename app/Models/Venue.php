@@ -20,7 +20,7 @@ class Venue extends Model
         return $this->hasMany(Event::class,'venue');
     }
     public function VenueArea(){
-        return $this->belongsTo(VenueArea::class);
+        return $this->belongsTo(VenueArea::class,'venue_area');
     }
     public function venueCharge()
     {

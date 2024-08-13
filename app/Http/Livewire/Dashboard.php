@@ -54,12 +54,12 @@ class Dashboard extends Component
 
                 // Validation checks
                 if (empty($request->campus)) $validationErrors[] = "Campus is a required field";
-                if (empty($request->venue_type)) $validationErrors[] = "Venue Type is a required field";
+                if (empty($request->venue_type)) $validationErrors[] = "Event Location is a required field";
                 if (empty($request->venue_area)) $validationErrors[] = "Venue Area is a required field";
                 if (empty($request->venue)) $validationErrors[] = "Venue is a required field";
                 if (empty($request->event_category)) $validationErrors[] = "Event Category is a required field";
                 if (empty($request->event_sub_category)) $validationErrors[] = "Event Subcategory is a required field";
-                if (empty($request->event_type)) $validationErrors[] = "Event Type is a required field";
+                if (empty($request->event_type)) $validationErrors[] = "Event Timing is a required field";
                 if (empty($request->event_owning_department)) $validationErrors[] = "Event Owning Department is a required field";
                 if (empty($request->title)) $validationErrors[] = "Event Name is a required field";
                 if (empty($request->end)) $validationErrors[] = "Event End Date and Time is a required field";
@@ -126,49 +126,55 @@ class Dashboard extends Component
                     /* End Check for Start and End Time Conflict */
 
                     /* Begin Check for Events Occurring at the Same Venue & Time */
-                    Log::debug('Parsed date and time for event', [
-                        'start' => $start,
-                        'end' => $end,
-                        'today' => $today
-                    ]);
+                    $venueArea = $selectedVenue->venueArea;
 
-                    $venueRequests = Event::where(function ($query) use ($venue, $start, $end) {
-                        $query->where('venue', $venue)
-                              ->where(function ($query) use ($start, $end) {
-                                  $query->whereBetween('start', [$start, $end])
-                                        ->orWhereBetween('end', [$start, $end])
-                                        ->orWhere(function ($query) use ($start, $end) {
-                                            $query->where('start', '<=', $start)
-                                                  ->where('end', '>=', $end);
-                                        });
-                              });
-                    })
-                    ->where(function ($query) {
-                        $query->where('approved', 0)
-                              ->orWhere('active', 0);
-                    })
-                    ->get();
+                    if ($venueArea->managed_locally == 1) {
+                        Log::debug('Venue is managed locally, skipping conflict check');
+                    } else {
+                        Log::debug('Parsed date and time for event', [
+                            'start' => $start,
+                            'end' => $end,
+                            'today' => $today
+                        ]);
+
+                        $venueRequests = Event::where(function ($query) use ($venue, $start, $end) {
+                            $query->where('venue', $venue)
+                                  ->where(function ($query) use ($start, $end) {
+                                      $query->whereBetween('start', [$start, $end])
+                                            ->orWhereBetween('end', [$start, $end])
+                                            ->orWhere(function ($query) use ($start, $end) {
+                                                $query->where('start', '<=', $start)
+                                                      ->where('end', '>=', $end);
+                                            });
+                                  });
+                        })
+                        ->where(function ($query) {
+                            $query->where('approved', 0)
+                                  ->orWhere('active', 0);
+                        })
+                        ->get();
 
 
-                    foreach ($venueRequests as $venueRequest) {
-                        $existing_event_start_time = new DateTime($venueRequest->start);
-                        $existing_event_end_time = new DateTime($venueRequest->end);
+                        foreach ($venueRequests as $venueRequest) {
+                            $existing_event_start_time = new DateTime($venueRequest->start);
+                            $existing_event_end_time = new DateTime($venueRequest->end);
 
 
-                        if (($start < $existing_event_start_time && $end > $existing_event_end_time) ||
-                            ($start > $existing_event_start_time && $end < $existing_event_end_time) ||
-                            ($start == $existing_event_start_time && $end == $existing_event_end_time) ||
-                            ($start >= $existing_event_start_time && $start <= $existing_event_end_time) ||
-                            ($end >= $existing_event_start_time && $end <= $existing_event_end_time)) {
-                            Log::debug('Conflict found: Event timings overlap with existing request', [
-                                'existing_event' => $venueRequest->title,
-                            ]);
+                            if (($start < $existing_event_start_time && $end > $existing_event_end_time) ||
+                                ($start > $existing_event_start_time && $end < $existing_event_end_time) ||
+                                ($start == $existing_event_start_time && $end == $existing_event_end_time) ||
+                                ($start >= $existing_event_start_time && $start <= $existing_event_end_time) ||
+                                ($end >= $existing_event_start_time && $end <= $existing_event_end_time)) {
+                                Log::debug('Conflict found: Event timings overlap with existing request', [
+                                    'existing_event' => $venueRequest->title,
+                                ]);
 
-                            return response()->json(['error'=>true,'message' => 'Failed! Your request overlaps with an existing request: ' . strtoupper($venueRequest->title) . ', STARTS: ' . $venueRequest->start . ', ENDS: ' . $venueRequest->end . ' at the same venue']);
+                                return response()->json(['error'=>true,'message' => 'Failed! Your request overlaps with an existing request: ' . strtoupper($venueRequest->title) . ', STARTS: ' . $venueRequest->start . ', ENDS: ' . $venueRequest->end . ' at the same venue']);
+                            }
                         }
-                    }
 
-                    Log::debug('No conflicts found, proceeding to create event');
+                        Log::debug('No conflicts found, proceeding to create event');
+                    }
 
                     $existingRequest = Event::where([
                         ['title', '=', $title],
