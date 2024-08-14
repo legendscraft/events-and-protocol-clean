@@ -1105,12 +1105,15 @@
                             success: function (data) {
 
                                 if (data.error) {
-                                    // Handle error scenario
-                                    console.error("Error:", data.message);
-                                    $("#error-message-content").text(data.message);
-                                    $("#error-message-container").show();
+                                    if (data.type === 'overlap') {
+                                        // Display the specific overlapping error message
+                                        $("#error-message-content").text(data.message);
+                                        $("#error-message-container").show();
+                                    } else {
+                                        console.error("Error:", data.message);;
+                                        displayNotification(data.message);
+                                    }
                                     // displayMessage("Error: " + data.message);
-                                    displayNotification(data.message);
                                 } else {
                                     // Handle success scenario
                                     // displayMessage(data.message);

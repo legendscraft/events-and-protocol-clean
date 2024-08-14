@@ -504,17 +504,19 @@
                             <tbody>
                             @if($this->selectedFacilitators->count() > 0)
                                 @foreach($this->selectedFacilitators as $selectedFacilitator)
-                                    <tr>
-                                        <td>
-                                            {{$selectedFacilitator->name}}
-                                            <span class="text-info">Added by: {{$selectedFacilitator->username}}</span>
-                                        </td>
-                                        <td>
-                                            <button class="btn btn-danger btn-xs" onclick="updateFacilitator({{$selectedFacilitator->id}}, 0)">
-                                                <i class="fa fa-minus" aria-hidden="true"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
+                                    @if(is_object($selectedFacilitator))
+                                        <tr>
+                                            <td>
+                                                {{$selectedFacilitator->name}}
+                                                <span class="text-info">Added by: {{$selectedFacilitator->username}}</span>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-danger btn-xs" onclick="updateFacilitator({{$selectedFacilitator->id}}, 0)">
+                                                    <i class="fa fa-minus" aria-hidden="true"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    @endif
                                 @endforeach
                             @endif
                             </tbody>
@@ -530,6 +532,7 @@
                             <tbody>
                             @if($this->availableFacilitators->count() > 0)
                                 @foreach($this->availableFacilitators as $availableFacilitator)
+
                                     <tr>
                                         <td>{{$availableFacilitator->name}}</td>
                                         <td>

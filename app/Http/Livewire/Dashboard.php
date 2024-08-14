@@ -165,7 +165,7 @@ class Dashboard extends Component
                                     'existing_event' => $venueRequest->title,
                                 ]);
 
-                                return response()->json(['error'=>true,'message' => 'Failed! Your request overlaps with an existing request: ' . strtoupper($venueRequest->title) . ', STARTS: ' . $venueRequest->start . ', ENDS: ' . $venueRequest->end . ' at the same venue']);
+                                return response()->json(['error'=>true,'type'=>'overlap','message' => 'Failed! Your request overlaps with an existing request: ' . strtoupper($venueRequest->title) . ', STARTS: ' . $venueRequest->start . ', ENDS: ' . $venueRequest->end . ' at the same venue']);
                             }
                         }
 
