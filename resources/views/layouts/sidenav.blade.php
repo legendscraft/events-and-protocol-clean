@@ -765,7 +765,7 @@
         <span>
             <span class="sidebar-icon">
                 <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 012 2v2a2 2 01-2 2h-2a2 2 01-2-2v-2z"></path>
+                     <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
                 </svg>
             </span>
             <span class="sidebar-text">Approval Tasks</span>
@@ -809,15 +809,13 @@
 
 <script>
     function updatePendingTasksCount() {
-        fetch('{{ action([App\Http\Controllers\TaskController::class, 'getPendingTasksCount']) }}')
+        // Fetch the page to get the count from the headers
+        fetch('{{ url('/') }}')
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
+                const count = response.headers.get('X-Pending-Tasks-Count');
+                if (count !== null) {
+                    document.querySelector('.badge-sm.bg-secondary.ms-1').textContent = count;
                 }
-                return response.json();
-            })
-            .then(data => {
-                document.querySelector('.badge-sm.bg-secondary.ms-1').textContent = data.count;
             })
             .catch(error => console.error('Error fetching pending tasks count:', error));
     }
