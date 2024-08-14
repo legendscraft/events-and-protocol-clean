@@ -469,9 +469,14 @@
                                             </div>--}}
                                             {{--</form>--}}
                                         </div>
+                                        {{-- <div style="display: none;" class="alert alert-danger text-center"></div> --}}
+                                        <div id="error-message-container" style="display: none;" class="alert alert-danger alert-dismissible fade show" role="alert">
+                                            <span id="error-message-content"></span>
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                        </div>
                                     </div>
 
-                                </div>
+                                    </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-sm btn-danger text-white me-auto" data-bs-dismiss="modal" id="closeBookingModal">Close</button>
                                     @if($venues->isEmpty())
@@ -527,7 +532,22 @@
     <script src="/assets/plugins/full-calendar/js/toastr.min.js"></script>
     {{--Custom Select--}}
     <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
+    <script>
+        $.ajax({
+        // Your AJAX request configuration here
+        success: function(response) {
+            if(response.error) {
+                $('#error-message').text(response.message).show();
+            } else {
+                // Handle success
+            }
+        },
+        error: function(xhr, status, error) {
+            // Handle error if needed
+        }
+    });
 
+    </script>
     <script>
         $(document).ready(function() {
             $('#venueAreaSelect').change(function() {
@@ -867,7 +887,12 @@
             minDate: "today",
         });
     </script>
-
+    <script>
+        $('#modal-booking').on('hidden.bs.modal', function () {
+            $("#error-message-container").hide();
+            $("#error-message-content").text('');
+        });
+    </script>
     <script>
         $(document).ready(function () {
 
@@ -1082,6 +1107,8 @@
                                 if (data.error) {
                                     // Handle error scenario
                                     console.error("Error:", data.message);
+                                    $("#error-message-content").text(data.message);
+                                    $("#error-message-container").show();
                                     // displayMessage("Error: " + data.message);
                                     displayNotification(data.message);
                                 } else {

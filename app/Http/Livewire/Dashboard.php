@@ -50,25 +50,21 @@ class Dashboard extends Component
 
         switch ($request->type) {
             case 'add':
-                $validationErrors = [];
+                /* -----------------Begin Validation Checks----------------- */
+                if(empty($request->campus)){ return response()->json(["error" => true, "message" => "Error: Campus is a required field"]); }
+                if(empty($request->venue_type)){ return response()->json(["error" => true, "message" => "Error: Event Location is a required field"]); }
+                if(empty($request->venue_area)){ return response()->json(["error" => true, "message" => "Error: Venue Area is a required field"]); }
+                if(empty($request->venue)){ return response()->json(["error" => true, "message" => "Error: Venue is a required field"]); }
+                if(empty($request->event_category)){ return response()->json(["error" => true, "message" => "Error: Event Category is a required field"]); }
+                if(empty($request->event_sub_category)){ return response()->json(["error" => true, "message" => "Error: Event Subcategory is a required field"]); }
+                if(empty($request->event_type)){ return response()->json(["error" => true, "message" => "Error: Event Timing is a required field"]); }
+                if(empty($request->event_owning_department)){ return response()->json(["error" => true, "message" => "Error: Event Owning Department is a required field"]); }
+                if(empty($request->title)){ return response()->json(["error" => true, "message" => "Error: Event Name is a required field"]); }
+                if(empty($request->end)){ return response()->json(["error" => true, "message" => "Error: Event End Date and Time is a required field"]); }
+                if(empty($request->no_of_attendees_value)){ return response()->json(["error" => true, "message" => "Error: Please provide the number of attendees"]); }
+                if($request->no_of_attendees_value > $request->selected_venue_capacity_value){ return response()->json(["error" => true, "message" => "Error: The event attendees exceed the selected venue capacity"]); }
+                /* -----------------End Validation Checks----------------- */
 
-                // Validation checks
-                if (empty($request->campus)) $validationErrors[] = "Campus is a required field";
-                if (empty($request->venue_type)) $validationErrors[] = "Event Location is a required field";
-                if (empty($request->venue_area)) $validationErrors[] = "Venue Area is a required field";
-                if (empty($request->venue)) $validationErrors[] = "Venue is a required field";
-                if (empty($request->event_category)) $validationErrors[] = "Event Category is a required field";
-                if (empty($request->event_sub_category)) $validationErrors[] = "Event Subcategory is a required field";
-                if (empty($request->event_type)) $validationErrors[] = "Event Timing is a required field";
-                if (empty($request->event_owning_department)) $validationErrors[] = "Event Owning Department is a required field";
-                if (empty($request->title)) $validationErrors[] = "Event Name is a required field";
-                if (empty($request->end)) $validationErrors[] = "Event End Date and Time is a required field";
-                if (empty($request->no_of_attendees_value)) $validationErrors[] = "Please provide the number of attendees";
-                if ($request->no_of_attendees_value > $request->selected_venue_capacity_value) $validationErrors[] = "The event attendees exceed the selected venue capacity";
-
-                if (!empty($validationErrors)) {
-                    return response()->json(["error" => true, "message" => implode(", ", $validationErrors)]);
-                }
 
                 $selectedVenue = Venue::findOrFail($request->venue);
 
