@@ -248,6 +248,8 @@ class EventApproval extends Component
                     'approval_level_statuses.status',
                     'approval_level_statuses.is_green_light',
                     'approval_level_statuses.implies_skip_level',
+                    'approval_level_statuses.implies_revise_action',
+                    'approval_level_statuses.implies_rejection',
                 ));
             return $actionByAtThisLevel;
         }else{
@@ -353,16 +355,24 @@ class EventApproval extends Component
     }
 
     public function handleEventItemAction($event_id, $ulid, $facilitator_item_id, $approval_level_id, $action_type) {
-        //----------------------Set the Default Time Zone
+        #----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
-        // Determine if the action is a rejection
-        $isRejected = ($action_type == 0); // '0' represents a rejection action
+        # An item requisition can either be Accepted or Rejected
+        # Determine if the action is a rejection, '0' represents a rejection action
+        $isRejected = 1;
+        if($action_type == 1){
+            $isRejected = 0;
+        }
 
-        // Update the item with the approval or rejection status
-        if(EventItem::where(['event_id' => $event_id, 'facilitator_item_id' => $facilitator_item_id])
-            ->update(['approved' => $action_type, 'rejected' => $isRejected ? 1 : 0, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))])) {
+        # Update the item with the approval or rejection status
+        $updateEventItem = EventItem::where(['event_id' => $event_id, 'facilitator_item_id' => $facilitator_item_id])
+            ->update(['approved' => $action_type, 'rejected' => $isRejected, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))]);
 
+        # If the update was a success
+        if($updateEventItem){
+
+            # Initialise the event item management entry array capturing the action type
             $eventItemManagementArray = array(
                 'event_ulid' => $ulid,
                 'actioned_by' => auth()->user()->id,
@@ -370,22 +380,55 @@ class EventApproval extends Component
                 'action' => $action_type,
             );
 
+            # If the entry (creation) in the event management table was a success
             if(EventItemsManagement::create($eventItemManagementArray)) {
+                # Get the total active items requested for this event
                 $totalActiveEventItems = EventItem::where(['event_id' => $event_id, 'active' => 1])->count();
+
+                # Get the total items requested for this event that have been actioned (accepted or rejected)
                 $actionedEventItems = EventItemsManagement::where('event_ulid', $ulid)
-                    ->groupBy('event_ulid', 'facilitator_item_id')
-                    ->distinct()
-                    ->select('event_ulid', 'facilitator_item_id')
+                    ->groupBy('facilitator_item_id')
+                    ->select('facilitator_item_id')
+                    ->orderBy('created_at', 'desc')
                     ->get();
 
-                // If the total number of actioned event items equals the total number of event items, add the facilitator approval in the workflow
-                if($actionedEventItems->count() == $totalActiveEventItems && !$isRejected) {
+                # If the total number of actioned event items equals the total number of active event items, add the facilitator approval in the workflow
+                if($actionedEventItems->count() == $totalActiveEventItems) {
+
+                    # Before adding the approval in the workflow, check if there are any rejected items
+                    $rejectedItems = 0;
+                    foreach($actionedEventItems as $actionedEventItem){
+                        $itemActionedStatus = EventItemsManagement::where(['event_ulid' => $ulid, 'facilitator_item_id' => $actionedEventItem->facilitator_item_id])
+                            ->latest('created_at')->value('action');
+                        if($itemActionedStatus > 0){
+                            $rejectedItems = 1;
+                        }
+                    }
+
+                    # READ THIS!
+                    # Select the overall approval status for this level (The Facilitator Approval Level)
+                    # The default level is 'Approve' because 'Decline' DOES NOT APPLY due to the fact that "Rejected" items are meant to be 'Revised'
+                    # So, if all or a certain item was "Rejected," then the action required from the requester is 'Revise' or edit/modify
+                    # Only the 'Approve' status has the is_green_light set to TRUE
+                    $approved = 1;
                     $approvalStatus = ApprovalLevelStatus::where([
                         'approval_level_id' => $approval_level_id,
                         'active' => 1,
                         'is_green_light' => 1
                     ])->value('id');
 
+                    # If there were any rejected items (or all), then the approval status will be 'Revise' implying editing is required
+                    # Only the 'Revise' status has the implies_revise_action set to TRUE
+                    if($rejectedItems){
+                        $approved = 0;
+                        $approvalStatus = ApprovalLevelStatus::where([
+                            'approval_level_id' => $approval_level_id,
+                            'active' => 1,
+                            'implies_revise_action' => 1
+                        ])->value('id');
+                    }
+
+                    # Initialise the approval workflow entry array
                     $workflowArray = array(
                         'ulid' => uniqid(), // Generate a unique id
                         'approver_id' => auth()->user()->id,
@@ -393,15 +436,18 @@ class EventApproval extends Component
                         'request_ulid' => $ulid,
                         'approval_level_id' => $approval_level_id,
                         'action_by' => auth()->user()->id,
-                        'approved' => 1,
+                        'approved' => $approved,
                     );
 
+                    # Create a new approval workflow entry for the Facilitator Level
+                    # THIS WILL ONLY HAPPEN WHEN ALL REQUESTED ITEMS HAVE BEEN ACTIONED (WHETHER REJECTED OR ACCEPTED)
+                    # The other levels are handled by the addToApprovalWorkflow function
                     ApprovalWorkflow::create($workflowArray);
                 }
             }
         }
-
-        $this->emit('pageReload'); // Emit the pageReload event
+        # Once all is done, emit the pageReload event
+        $this->emit('pageReload');
     }
 
     public function checkEventItemActionStatus($ulid, $facilitator_item_id){
@@ -409,13 +455,15 @@ class EventApproval extends Component
         if(EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->exists()){
             $eventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])
                 ->join('users', 'users.id', '=', 'event_items_management.actioned_by')
+                ->latest('event_items_management.created_at')
                 ->get(array(
                     'users.id as user_id',
                     'users.last_name',
                     'users.other_names',
                     'users.username',
                     'event_items_management.action',
-                ))->toArray();
+                ))
+                ->toArray();
         }
         if(empty($eventItemActionStatus)){
             $eventItemActionStatus = 2;
@@ -423,54 +471,11 @@ class EventApproval extends Component
         return $eventItemActionStatus;
     }
 
-    /*public function approve($ulid, $approval_level_id)
-    {
-        // dd($approval_level_id);
-        // Get the current user's id
-        $approver_id = auth()->user()->id;
-
-        // Create a new record in the approval_workflows table
-        ApprovalWorkflow::create([
-            'ulid' => uniqid(), // Generate a unique id
-            'approver_id' => $approver_id,
-            'approval_level_status_id' => 2,
-            'request_ulid' => $ulid,
-            'approval_level_id' => $approval_level_id,
-            'action_by' => auth()->user()->id,
-            'approved' => 1, // Set approved to true
-        ]);
-
-        if($approval_level_id == 6){
-            Event::where('events.ulid', $ulid)->update(array('approved' => 1));
-        }
-
-        $this->emitSelf('refresh');
-    }*/
-
-    /*public function decline($ulid, $approval_level_id)
-    {
-        // Get the current user's id
-        $approver_id = auth()->user()->id;
-
-        // Create a new record in the approval_workflows table
-        ApprovalWorkflow::create([
-            'ulid' => uniqid(), // Generate a unique id
-            'approver_id' => $approver_id,
-            'approval_level_status_id' => 2,
-            'request_ulid' => $ulid,
-            'approval_level_id' => $approval_level_id,
-            'action_by' => auth()->user()->id,
-            'approved' => 0, // Set approved to false
-        ]);
-
-        $this->emitSelf('refresh');
-    }*/
-
     public function render()
     {
         // Check if HoD has approved
         $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
-        // dd($hodApprovalLevel);
+
         // Default status is 'Pending'
         $hodApprovalStatus = 'Pending';
         $showProtocol = 'Pending';
@@ -525,13 +530,14 @@ class EventApproval extends Component
 
 //        dd($hodApprovalStatus, $showProtocol,$Finance, $Admin, $Facilitator, $Requester);
 
+        // To be removed
         return view('livewire.event.event-approval', [
-            'hodApprovalStatus' => $hodApprovalStatus,
+            /*'hodApprovalStatus' => $hodApprovalStatus,
             'showProtocol' => $showProtocol,
             'Finance' => $Finance,
             'Admin' => $Admin,
             'Facilitator' => $Facilitator,
-            'Requester' => $Requester,
+            'Requester' => $Requester,*/
 
         ]);
     }

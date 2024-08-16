@@ -26,6 +26,8 @@ class ApprovalLevelStatusesSeeder extends Seeder
                         'approval_level_id' => $approvalLevel->id,
                         'is_green_light' => false,
                         'implies_skip_level' => false,
+                        'implies_revise_action' => false,
+                        'implies_rejection' => true,
                         'active' => true,
                     ],
                     [
@@ -34,6 +36,8 @@ class ApprovalLevelStatusesSeeder extends Seeder
                         'approval_level_id' => $approvalLevel->id,
                         'is_green_light' => true,
                         'implies_skip_level' => false,
+                        'implies_revise_action' => false,
+                        'implies_rejection' => false,
                         'active' => true,
                     ],
                     [
@@ -42,6 +46,18 @@ class ApprovalLevelStatusesSeeder extends Seeder
                         'approval_level_id' => $approvalLevel->id,
                         'is_green_light' => false,
                         'implies_skip_level' => true,
+                        'implies_revise_action' => false,
+                        'implies_rejection' => false,
+                        'active' => true,
+                    ],
+                    [
+                        'ulid' => Ulid::generate(),
+                        'status' => 'Revise',
+                        'approval_level_id' => $approvalLevel->id,
+                        'is_green_light' => false,
+                        'implies_skip_level' => false,
+                        'implies_revise_action' => true,
+                        'implies_rejection' => false,
                         'active' => true,
                     ],
                 ];

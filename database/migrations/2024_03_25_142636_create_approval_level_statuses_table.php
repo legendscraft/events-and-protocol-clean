@@ -18,6 +18,8 @@ return new class extends Migration
             $table->unsignedBigInteger('approval_level_id');
             $table->boolean('is_green_light')->default(false);
             $table->boolean('implies_skip_level')->default(false);
+            $table->boolean('implies_revise_action')->default(false);
+            $table->boolean('implies_rejection')->default(false);
             $table->boolean('active')->default(true);
             $table->timestamps();
 

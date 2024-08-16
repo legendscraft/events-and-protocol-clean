@@ -428,7 +428,17 @@
 
                                             @if($approvalWorkflowStatuses->count() > 0)
                                                 @foreach($approvalWorkflowStatuses as $approvalWorkflowStatus)
-                                                    <div class="alert @if($approvalWorkflowStatus->implies_skip_level == 1) alert-warning @else alert-success @endif alert-dismissible fade show mt-2" role="alert">
+                                                    <div class="alert
+                                                        @if($approvalWorkflowStatus->implies_skip_level == 1)
+                                                            alert-warning
+                                                        @elseif($approvalWorkflowStatus->implies_revise_action == 1)
+                                                            alert-info
+                                                        @elseif($approvalWorkflowStatus->implies_rejection == 1)
+                                                            alert-secondary
+                                                        @else
+                                                            alert-success
+                                                        @endif alert-dismissible fade show mt-2" role="alert">
+
                                                         <h6 class="text-gray-500 text-center">
                                                             <strong>
                                                                 This request has been actioned by <span class="text-success">{{$approvalWorkflowStatus->last_name.', '.$approvalWorkflowStatus->other_names}}</span> on <span class="text-secondary">{{date('jS M Y H:i A',strtotime($approvalWorkflowStatus->updated_at))}}</span>
@@ -443,26 +453,48 @@
                                                                         {{$approvalWorkflowStatus->status}}
                                                                     </strong>
                                                                 </span>
+                                                            @elseif($approvalWorkflowStatus->implies_skip_level == 1)
+                                                                Action Taken:
+                                                                <span class="text-gray-600">
+                                                                    <strong>
+                                                                        <i class="fa fa-fast-forward" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
+                                                            @elseif($approvalWorkflowStatus->implies_revise_action == 1)
+                                                                Action Taken:
+                                                                <span class="text-info">
+                                                                    <strong>
+                                                                        <i class="fa fa-pause" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
                                                             @else
-                                                                @if($approvalWorkflowStatus->implies_skip_level == 1)
-                                                                    Action Taken:
-                                                                    <span class="text-gray-400">
-                                                                        <strong>
-                                                                            <i class="fa fa-fast-forward" aria-hidden="true"></i>
-                                                                            {{$approvalWorkflowStatus->status}}
-                                                                        </strong>
-                                                                    </span>
-                                                                @else
-                                                                    Action Taken:
-                                                                    <span class="text-danger">
-                                                                        <strong>
-                                                                            <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                            {{$approvalWorkflowStatus->status}}
-                                                                        </strong>
-                                                                    </span>
-                                                               @endif
+                                                                Action Taken:
+                                                                <span class="text-danger">
+                                                                    <strong>
+                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                        {{$approvalWorkflowStatus->status}}
+                                                                    </strong>
+                                                                </span>
                                                             @endif
                                                         </h4>
+                                                    </div>
+                                                    <div>
+                                                        @if($approvalWorkflowStatus->implies_revise_action == 1)
+                                                            <p class="h5 text-info">
+                                                                For this event request to move to the next level in the approval chain, all items MUST BE ACCEPTED
+                                                            </p>
+                                                            <p class="h5 text-info">
+                                                                Therefore, you are required to REVISE or
+                                                                <a href="{{url('manage-event').'/'.$this->eventUlid}}" class="btn btn-xs btn-secondary" target="_blank">
+                                                                    <span class="h6 text-white p-2">
+                                                                        <i class="fas fa-edit"></i> EDIT
+                                                                    </span>
+                                                                </a>
+                                                                this event request
+                                                            </p>
+                                                        @endif
                                                     </div>
                                                 @endforeach
                                             @else
@@ -530,6 +562,7 @@
                                         @php
                                             $charges += ($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units);
                                             $eventItemActionStatus = \App\Http\Livewire\Event\EventApproval::checkEventItemActionStatus($eventUlid, $facilitatorItemUserCanApprove->item_id);
+                                            // var_dump($eventItemActionStatus[0]); echo "<br/>";
                                         @endphp
                                         <tr>
                                             <td class="border-0">
@@ -599,7 +632,6 @@
                         </div>
                     @endif
 
-
                     {{-- Check if this event requires a locally managed venue --}}
                     @if($approvalLevel->is_admin_approver == 1)
                         @php
@@ -640,9 +672,6 @@
 
                     <div role="separator" class="dropdown-divider border border-3 border-warning"></div>
                     <!-- END redesign the approval process flow ------------------------------------------------ -->
-
-
-
                 @endforeach
 
                 <div class="row mb-4 shadow-lg border border-2 border-success p-4">

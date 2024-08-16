@@ -18,13 +18,13 @@
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Event Management</li>
-                <li class="breadcrumb-item" aria-current="page">
+                {{--<li class="breadcrumb-item" aria-current="page">
                     <a href="#" class="btn btn-xs btn-success">
                         <span class="h6 text-white p-2">
                             <i class="fas fa-edit"></i> Edit
                         </span>
                     </a>
-                </li>
+                </li>--}}
             </ol>
         </nav>
         <div>
@@ -508,7 +508,7 @@
                                         <tr>
                                             <td>
                                                 {{$selectedFacilitator->name}}
-                                                <span class="text-info">Added by: {{$selectedFacilitator->username}}</span>
+                                                <span class="text-info"> - Added by: {{$selectedFacilitator->username}}</span>
                                             </td>
                                             <td>
                                                 <button class="btn btn-danger btn-xs" onclick="updateFacilitator({{$selectedFacilitator->id}}, 0)">
@@ -685,8 +685,11 @@
                     icon: icon,
                     showCancelButton: false,
                     cancelButtonColor: '#354f9e',
+                    allowOutsideClick: true,
                 }).then((result) => {
                     if (result.isConfirmed) {
+                        window.location.reload();
+                    } else if (result.dismiss === Swal.DismissReason.backdrop) { // If user clicked outside the modal
                         window.location.reload();
                     }
                 });
