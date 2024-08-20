@@ -1110,7 +1110,7 @@
                                         $("#error-message-content").text(data.message);
                                         $("#error-message-container").show();
                                     } else {
-                                        console.error("Error:", data.message);;
+                                        console.error("Error:", data.message);
                                         displayNotification(data.message);
                                     }
                                     // displayMessage("Error: " + data.message);
@@ -1119,6 +1119,7 @@
                                     // displayMessage(data.message);
                                     document.getElementById("submitEvent").style.display = 'none';
 
+                                    console.log(data);
                                     // alert(data.uuid);
 
                                     Swal.fire({
@@ -1135,19 +1136,16 @@
                                         didClose: () => {
                                             // This callback will be triggered when the popup is closed (including outside clicks)
                                             // manage-event
-                                            // window.location.href = '<?=url('/');?>';
                                             window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
                                         }
                                     }).then((result) => {
                                         if (!result.isConfirmed) {
                                             // If the user did not confirm, redirect after 1.5 seconds
                                             setTimeout(function () {
-                                                // window.location.href = '<?=url('/');?>';
                                                 window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
                                             }, 1500);
                                         } else {
                                             // If the user confirmed, redirect immediately
-                                            // window.location.href = '<?=url('/');?>';
                                             window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
                                         }
                                     });

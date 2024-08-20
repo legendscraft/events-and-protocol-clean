@@ -92,31 +92,26 @@ class Dashboard extends Component
 
                     /* Begin Check for Start and End Time Conflict */
                     if ($today > $start) {
-
                         return response()->json(["error" => true, "message" => "Error: Start date must be in the future"]);
                     }
 
                     $interval = $end->diff($start);
 
                     if ($start > $end) {
-
                         return response()->json(["error" => true, "message" => "Error: Start date is greater than End date"]);
                     }
 
                     if ($start == $end) {
-
                         return response()->json(["error" => true, "message" => "Error: Start and End dates are equal"]);
                     }
 
                     $diffInMinutes = ($interval->days * 24 * 60) + ($interval->h * 60) + $interval->i;
 
                     if ($request->event_type == 1 && $diffInMinutes < 240) {
-
                         return response()->json(["error" => true, "message" => "Error: You selected 'Full Day' but your event duration is LESS THAN 4 hours"]);
                     }
 
                     if ($request->event_type == 2 && $diffInMinutes >= 240) {
-
                         return response()->json(["error" => true, "message" => "Error: You selected 'Half Day' but your event duration is MORE THAN 4 hours"]);
                     }
                     /* End Check for Start and End Time Conflict */
