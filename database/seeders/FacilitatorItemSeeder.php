@@ -19,6 +19,8 @@ class FacilitatorItemSeeder extends Seeder
         $facilitator3 = DB::table('facilitators')->where('name', 'ADMIN')->value('id');
         $facilitator4 = DB::table('facilitators')->where('name', 'HOUSEKEEPING')->value('id');
         $facilitator5 = DB::table('facilitators')->where('name', 'AER')->value('id');
+        $facilitator6 = DB::table('facilitators')->where('name', 'STH-CAFE')->value('id');
+
 
         $data =[
             ['id'=>1,'facilitator_id'=>$facilitator1,'ulid' => Ulid::generate(),'name' => 'Breakfast Option 1','outsourced' => 0,'is_sharable'=>0, 'description' => 'Sliced Fruit Platter, Fresh Fruit Juices, Assorted Bakeries, Cereals, Dairy, Hot Dishes e.g. Plain Omellette/scrambled eggs, Condiments e.g. Jam, Marmalade, Honey, Maple syrup, Tea/Coffee/Chocolate'],
@@ -48,9 +50,33 @@ class FacilitatorItemSeeder extends Seeder
             ['id'=>25,'facilitator_id'=>$facilitator1,'ulid' => Ulid::generate(),'name' => 'VANILLA CAKE/PLAIN CAKE','outsourced' => 0,'is_sharable'=>0,'description' => 'VANILLA CAKE/PLAIN CAKE'],
             ['id'=>26,'facilitator_id'=>$facilitator1,'ulid' => Ulid::generate(),'name' => 'OREO CAKE','outsourced' => 0,'is_sharable'=>0,'description' => 'OREO CAKE'],
             ['id'=>27,'facilitator_id'=>$facilitator5,'ulid' => Ulid::generate(),'name' => 'Canvas leather Tote Bag','outsourced' => 1,'is_sharable'=>0,'description' => 'Canvas leather Tote Bag'],
-            ['id'=>28,'facilitator_id'=>$facilitator5,'ulid' => Ulid::generate(),'name' => 'Laptop sleeve','outsourced' => 1,'is_sharable'=>0,'description' => 'Laptop sleeve'],
+            ['id'=>28,'facilitator_id'=>$facilitator5,'ulid' => Ulid::generate(),'name' => 'Laptop sleeve','outsourced' => 91,'is_sharable'=>0,'description' => 'Laptop sleeve'],
             ['id'=>29,'facilitator_id'=>$facilitator5,'ulid' => Ulid::generate(),'name' => 'Ceramic Mug','outsourced' => 1,'is_sharable'=>0,'description' => 'Ceramic Mug'],
             ['id'=>30,'facilitator_id'=>$facilitator5,'ulid' => Ulid::generate(),'name' => 'Thermal Flask','outsourced' => 1,'is_sharable'=>0,'description' => 'Thermal Flask'],
+            ['id'=>31,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Tea Option A','outsourced' => 0,'is_sharable'=>0,'description' => 'One tea item ,Hot beverages (tea, coffee, chocolate)'],
+            ['id'=>32,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Tea Option B','outsourced' => 0,'is_sharable'=>0,'description' => 'Two tea items (1 savoury, 1 starch) Hot beverage (tea, coffee,chocolate)'],
+            ['id'=>33,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Tea Option C','outsourced' => 0,'is_sharable'=>0,'description' => 'Two tea items (1 savoury, 1 starch) , Hot beverage (tea, coffee, choco-late), Fruits or Juice'],
+            ['id'=>34,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Tea Option D','outsourced' => 0,'is_sharable'=>0,'description' => 'Three tea items ,(1 savoury, 2 starches) , Fruit/Yoghurt,Juice'],
+            ['id'=>35,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Main meal Option: LUNCH /DINNER: Option A','outsourced' => 0,'is_sharable'=>0,'description' => '1 protein(White), 2 starches, 1 vegetable, 1 dessert, juice,water'],
+            ['id'=>36,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Main meal Option: LUNCH /DINNER: Option B','outsourced' => 0,'is_sharable'=>0,'description' => '2 proteins(White & Red), 2 starches,  vegetable (1 cooked, 2 Salads), 2 desserts, juice,water'],
+            ['id'=>37,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Main meal Option: LUNCH /DINNER: Option C','outsourced' => 0,'is_sharable'=>0,'description' => '3 proteins, 3 starches,  vegetable (1 cooked, 2 Salads), 3 desserts, juice,water'],
+            ['id'=>38,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Aperitif Drinks: Option A','outsourced' => 0,'is_sharable'=>0,'description' => 'Martini Rosso'],
+            ['id'=>39,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Aperitif Drinks: Option B ','outsourced' => 0,'is_sharable'=>0,'description' => 'Martini Bianco'],
+            ['id'=>40,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Aperitif Drinks: Option C','outsourced' => 0,'is_sharable'=>0,'description' => 'Cinzano Rosso/Bianco'],
+            ['id'=>41,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Wines: Option A','outsourced' => 0,'is_sharable'=>0,'description' => 'Red/White wines (Cask)'],
+            ['id'=>42,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Wines : Option B','outsourced' => 0,'is_sharable'=>0,'description' => ' Red/White wines (Bottles)'],
+            ['id'=>43,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Beers : Option A','outsourced' => 0,'is_sharable'=>0,'description' => 'All local beers'],
+            ['id'=>44,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Beers: Option B','outsourced' => 0,'is_sharable'=>0,'description' => 'All imported beers'],
+            ['id'=>45,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Beers : Option C','outsourced' => 0,'is_sharable'=>0,'description' => 'Canned beers(local)'],
+
+
+
+
+
+
+
+
+
         ];
         DB::table('facilitator_items')->insert($data);
 

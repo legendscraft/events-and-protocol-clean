@@ -34,6 +34,7 @@ class DepartmentsSeeder extends Seeder
                 # HOUSEKEEPING - Housekeeping (SU)
                 # UR - University Relations and Communications (SU)
                 # CLINIC - Health Services (SU)
+                # STH-CAFE - Pate Cafeteria (SU)
                 $isFacilitator = 0;
                 if(
                         $departmentDetail->shortName == 'SC' ||
@@ -43,8 +44,8 @@ class DepartmentsSeeder extends Seeder
                         $departmentDetail->shortName == 'ICTS'||
                         $departmentDetail->shortName == 'UR' ||
                         $departmentDetail->shortName == 'CLINIC'||
-                        $departmentDetail->shortName == 'AER'
-
+                        $departmentDetail->shortName == 'AER'||
+                        $departmentDetail->shortName == 'STH-CAFE'
                 ){
                     $isFacilitator = 1;
                 }
