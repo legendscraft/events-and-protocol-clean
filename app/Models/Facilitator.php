@@ -42,4 +42,9 @@ class Facilitator extends Model
     {
         return $this->belongsTo(Department::class);
     }
+
+    public function events(): BelongsToMany
+    {
+        return $this->belongsToMany(Event::class, 'event_facilitators', 'facilitator_id', 'event_id')->withPivot('is_email_sent');
+    }
 }

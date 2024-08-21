@@ -24,7 +24,7 @@
                 <h1 class="h4" style="margin-left: 15px">Venue Charge</h1>
                 <p class="mb-0" style="margin-left: 15px">Create, Edit or Delete a Venue Charge</p>
             </div>
-            @if (Gate::allows('permission','add-venue-charge'))  
+            @if (Gate::allows('permission','add-venue-charge'))
             <div>
                 <a href="{{route('create-venueCharge')}}" class="btn btn-danger d-inline-flex align-items-center">
                     <i class="fa fa-plus" aria-hidden="true"></i>
@@ -44,6 +44,7 @@
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Venue Name</th>
                         <th class="border-0">Event Type</th>
+                        <th class="border-0">Event Owner</th>
                         <th class="border-0">Charges</th>
                         <th class="border-0">Charge Per Capacity</th>
                         <th class="border-0">Status</th>
@@ -120,19 +121,19 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-venue-charge'))  
+                                        @if (Gate::allows('permission','edit-venue-charge'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('edit-venueCharge', $venueCharge->id) }}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
                                         </a>
                                         @endif
-                                        {{-- @if (Gate::allows('permission','edit-venue-type'))  
+                                        {{-- @if (Gate::allows('permission','edit-venue-type'))
                                         <a class="dropdown-item d-flex align-items-center text-info" wire:click="deleteVenueArea({{ $venueArea->id }})">
                                             <i class="fa fa-trash" aria-hidden="true"></i>
                                             &nbsp;Delete
                                         </a>
                                         @endif --}}
-                                    </div>                                    
+                                    </div>
                                 </div>
                             </td>
                         </tr>

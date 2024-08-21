@@ -1,12 +1,12 @@
 <x-mail::message>
-    # Approval Request Notification
+ # Event Participation Notification
 
-    Dear {{ $data['name'] }},
+ Dear {{ $data['name'] }},
 
-    Your event **{{ $data['event_name'] }}** has been submitted for approval.
+We are pleased to inform you that your services are required for the upcoming event **{{$data['event_name']}}**. Please find the  event details below:
 
-    ## Event Details Summary
-    <table style="width: 100%; border-collapse: collapse;">
+## Event Details Summary
+<table style="width: 100%; border-collapse: collapse;">
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Title</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['title'] }}</td>
@@ -37,10 +37,10 @@
         </tr>
     </table>
 
-    <x-mail::button :url="$data['url']" color="success">
+<x-mail::button :url="$data['url']" color="success">
         View Approval Progress
-    </x-mail::button>
+</x-mail::button>
 
-    Thanks,<br>
-    {{ config('app.name') }}
+Thanks,<br>
+{{ config('app.name') }}
 </x-mail::message>

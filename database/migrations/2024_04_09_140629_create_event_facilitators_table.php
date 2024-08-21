@@ -17,6 +17,7 @@ return new class extends Migration
             $table->unsignedBigInteger('created_by');
             $table->unsignedBigInteger('dropped_by')->nullable();
             $table->boolean('active')->default(true);
+            $table->boolean('is_email_sent')->default(false);
             $table->timestamps();
             $table->foreign('created_by')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('event_id')->references('id')->on('events')->onDelete('cascade');

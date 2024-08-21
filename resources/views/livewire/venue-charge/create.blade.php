@@ -44,7 +44,7 @@
                                     @endif
                                 </select>
                                 @error('venue') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div> 
+                            </div>
                             <div class="form-group">
                                 <label for="active">Select Event Type</label>
                                 <select class="form-control" id="event_type" wire:model="event_type_id">
@@ -57,7 +57,20 @@
                                 </select>
                                 @error('event_type') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
-                                                        
+
+                            <div class="form-group">
+                                <label for="active">Select Event Owner</label>
+                                <select class="form-control" id="event_owner" wire:model="event_owner_id">
+                                    <option value="">Select Event Owner</option>
+                                    @if($event_owner_types)
+                                        @foreach($event_owner_types as $et)
+                                            <option value="{{$et->id}}">{{ $et->name }}</option>
+                                        @endforeach
+                                    @endif
+                                </select>
+                                @error('event_owner') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
                             <div class="form-group">
                                 <label for="name">Venue Charge</label>
                                 <input type="text" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
@@ -79,11 +92,11 @@
                                         <option value="">Select Status</option>
                                         <option value="1">Active</option>
                                         <option value="0">Inactive</option>
-                                    </select>                            
+                                    </select>
                                     @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-                            
+
 
                             <div class="mt-3">
                                 <button type="submit" class="btn btn-info">Save Venue Charge</button>

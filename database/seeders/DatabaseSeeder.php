@@ -36,6 +36,7 @@ class DatabaseSeeder extends Seeder
             EventSubCategoriesSeeder::class,
             EventRequestersDepartmentsTableSeeder::class,
             EventTypesSeeder::class,
+            EventOwnerSeeder::class,
             FacilitatorSeeder::class,
             FacilitatorItemSeeder::class,
             FacilitatorItemCharge::class,

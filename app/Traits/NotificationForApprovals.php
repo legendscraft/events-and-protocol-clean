@@ -5,10 +5,13 @@ use App\Mail\ApprovalNotifications;
 use App\Mail\EventApprover;
 use App\Mail\FacilitatorNotification;
 use App\Models\ApprovalLevel;
+use App\Models\EmailChecker;
+use App\Models\Facilitator;
 use App\Models\User;
 use App\Models\Venue;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -103,20 +106,32 @@ trait NotificationForApprovals
         $facilitators = $event->eventFacilitators;
 
         foreach ($facilitators as $facilitator) {
-            // Fetch facilitator details
+            Log::info('Facilitator: ' . $facilitator);
+
             if ($facilitator && $facilitator->email) {
                 // Prepare email data
                 $data = $this->prepareEmailData($event, $facilitator);
 
-                // Send email to facilitator
-                Mail::to($facilitator->email)->queue(new FacilitatorNotification($data));
-                Log::info("Sent facilitator approval notification to facilitator: $facilitator->email");
+                // Check if an email has already been sent to this facilitator for this event
+                $emailSent = $facilitator->events()->where('event_id', $event->id)->first()->pivot->is_email_sent;
 
-                // Flash success message
-                session()->flash('alert-class', 'alert-success');
-                session()->flash('message', 'Request for approval has been sent to the facilitator.');
+                if (!$emailSent) {
+                    // Send email to facilitator
+                    Mail::to($facilitator->email)->queue(new FacilitatorNotification($data));
+                    Log::info("Sent facilitator approval notification to:  $facilitator->email");
+
+                    $facilitator->events()->updateExistingPivot($event->id, [
+                        'is_email_sent' => 1,
+                    ]);
+
+                    // Flash success message
+                    session()->flash('alert-class', 'alert-success');
+                    session()->flash('message', 'Request for approval has been sent to the facilitator.');
+                } else {
+                    Log::info("Facilitator approval notification already sent to: {$facilitator->email}");
+                }
             } else {
-                Log::warning("Facilitator email not found for facilitator ID: $facilitator->facilitator_id");
+                Log::warning("Facilitator email not found or does not require notification for facilitator ID: {$facilitator->facilitator_id}");
             }
         }
 

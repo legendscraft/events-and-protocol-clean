@@ -42,7 +42,7 @@ class ApprovalNotifications implements ShouldQueue
         }
 
         foreach ($events as $event) {
-            Log::info("Processing event: {$event->id}");
+            Log::info("Processing event: $event->id");
 
             // Check if an entry exists in the event_request_approval_requisitions table
             $requisitionExists = EventRequestApprovalRequisition::query()
@@ -57,6 +57,10 @@ class ApprovalNotifications implements ShouldQueue
                 $event->is_email_sent = 1;
                 $event->save();
             }
+
+            // Send facilitator notifications immediately after creator's email
+            Log::info("Sending facilitator approval notifications for event $event->id");
+            $this->sendFacilitatorApprovalNotifications($event);
 
             $workflow = ApprovalWorkflow::query()
                 ->where('request_ulid', $event->ulid)
