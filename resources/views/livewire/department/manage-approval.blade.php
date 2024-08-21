@@ -1,5 +1,11 @@
 @if(Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Admin'))
 <div>
+    <style>
+        /* Ensure the table is scrollable horizontally */
+        .table-responsive {
+            overflow-x: auto;
+        }
+    </style>
     <title>{{env('APP_NAME')}} - Manage Approvals</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
@@ -188,7 +194,7 @@
             });
 
             $("#departments").DataTable({
-                "responsive": true,
+                "responsive": false,
                 "lengthChange": false,
                 "autoWidth": false,
                 "buttons": [],

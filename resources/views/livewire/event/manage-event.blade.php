@@ -1,4 +1,13 @@
 <div>
+    <style>
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .item-units {
+            width: 150px; 
+        }
+    </style>
     <title>{{env('APP_NAME')}} - Event Management</title>
     <div class="py-2">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
@@ -460,11 +469,9 @@
                                     @endphp
 
                                     <td>
-                                        <input class="form-control {{ $eventFacilitationDetail->approved == 1 ? 'border-success' : 'border-warning' }} item-units"
-                                               type="number"
-                                               min="1"
+                                        <input class="form-control item-units" type="number" min="1"
                                                placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}"
-                                            {{ $eventFacilitationDetail->approved == 1 ? 'disabled' : '' }}>
+                                               {{ $eventFacilitationDetail->approved == 1 ? 'disabled' : '' }}>
                                     </td>
 
                                     <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
@@ -858,7 +865,7 @@
 <script>
     $(document).ready(function() {
         var table = $("#facilitator_items").DataTable({
-            "responsive": true,
+            // "responsive": true,
             "lengthChange": false,
             "autoWidth": false,
             "pageLength": 5,
