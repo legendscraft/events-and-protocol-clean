@@ -76,6 +76,11 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6">{{$venueCharge->event_owner_types_name}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{$venueCharge->charges}}</span></div>
                                 </a>
                             </td>

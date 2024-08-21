@@ -2,59 +2,59 @@
 
 namespace Database\Seeders;
 
-use App\Models\EventOwnerType;
-use App\Models\EventType;
-use App\Models\Venue;
-use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class VenueChargeSeeder extends Seeder
 {
     /**
      * Run the database seeds.
      */
-    public function run(): void
+    public function run()
     {
-        $eventTypes = EventType::where('active', 1)->get();
-        $eventOwners = EventOwnerType::where('active', 1)->get();
-        $venues = Venue::where('active', 1)->get();
+        $venueCharges = [
+            // SBS TransCentury Auditorium
+            ['venue_id' => 3, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 2, 'charges' => 30000, 'charge_per_capacity' => 120, 'active' => 1],
+            ['venue_id' => 3, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 1, 'charges' => 50000, 'charge_per_capacity' => 120, 'active' => 1],
+            ['venue_id' => 3, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 1, 'charges' => 200000, 'charge_per_capacity' => 120, 'active' => 1],
+            ['venue_id' => 3, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 2, 'charges' => 200000, 'charge_per_capacity' => 120, 'active' => 1],
 
-        $min = 5000; // Minimum value for rand()
-        $max = 15000; // Starting maximum value for rand()
-        $multiplierValue = 2;
+            // Main Auditorium
+            ['venue_id' => 26, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 2, 'charges' => 30000, 'charge_per_capacity' => 450, 'active' => 1],
+            ['venue_id' => 26, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 1, 'charges' => 50000, 'charge_per_capacity' => 450, 'active' => 1],
+            ['venue_id' => 26, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 1, 'charges' => 120000, 'charge_per_capacity' => 450, 'active' => 1],
+            ['venue_id' => 26, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 2, 'charges' => 200000, 'charge_per_capacity' => 450, 'active' => 1],
 
-        if ($eventTypes->count() > 0) {
-            foreach ($eventTypes as $eventType) {
-                $randomCharge = rand($min, $max);
+            // Microsoft Auditorium
+            ['venue_id' => 13, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 2, 'charges' => 25000, 'charge_per_capacity' => 180, 'active' => 1],
+            ['venue_id' => 13, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 1, 'charges' => 35000, 'charge_per_capacity' => 180, 'active' => 1],
+            ['venue_id' => 13, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 1, 'charges' => 80000, 'charge_per_capacity' => 180, 'active' => 1],
+            ['venue_id' => 13, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 2, 'charges' => 100000, 'charge_per_capacity' => 180, 'active' => 1],
 
-                if ($venues->count() > 0) {
-                    foreach ($venues as $venue) {
-                        if ($eventOwners->count() > 0) {
-                            foreach ($eventOwners as $eventOwner) {
-                                // Insert data
-                                $venueCharge = array(
-                                    'venue_id' => $venue->id,
-                                    'event_type_id' => $eventType->id,
-                                    'event_owner_id' => $eventOwner->id,
-                                    'charges_type' => null, // Meant to capture whether the charge is per capacity or per venue
-                                    'charges' => ($randomCharge * $multiplierValue),
-                                    'charge_per_capacity' => ($randomCharge * $multiplierValue),
-                                    'active' => 1,
-                                    'created_at' => Carbon::now(),
-                                    'updated_at' => Carbon::now(),
-                                );
-                                DB::table('venue_charges')->insert($venueCharge);
-                            }
-                        }
-                    }
-                }
+            // Atrium
+            ['venue_id' => 5, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 2, 'charges' => 20000, 'charge_per_capacity' => 120, 'active' => 1],
+            ['venue_id' => 5, 'event_type_id' => 1, 'event_owner_id' => 1, 'charges_type' => 1, 'charges' => 20000, 'charge_per_capacity' => 120, 'active' => 1],
+            ['venue_id' => 5, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 1, 'charges' => 40000, 'charge_per_capacity' => 120, 'active' => 1],
+            ['venue_id' => 5, 'event_type_id' => 2, 'event_owner_id' => 2, 'charges_type' => 2, 'charges' => 80000, 'charge_per_capacity' => 120, 'active' => 1],
+        ];
 
-                // Decrease the upper bound for the next iteration and the multiplier value
-                $max--;
-                $multiplierValue -= 1;
-            }
+        // All other venues set to 0
+        $otherVenues = [
+            2, 4, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 27, 28
+        ];
+
+        foreach ($otherVenues as $venue) {
+            $venueCharges[] = [
+                'venue_id' => $venue,
+                'event_type_id' => 1,
+                'event_owner_id' => 1,
+                'charges_type' => 1,
+                'charges' => 0,
+                'charge_per_capacity' => 0,
+                'active' => 1,
+            ];
         }
+
+        DB::table('venue_charges')->insert($venueCharges);
     }
 }
