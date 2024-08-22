@@ -400,7 +400,7 @@ class EventApproval extends Component
                     foreach($actionedEventItems as $actionedEventItem){
                         $itemActionedStatus = EventItemsManagement::where(['event_ulid' => $ulid, 'facilitator_item_id' => $actionedEventItem->facilitator_item_id])
                             ->latest('created_at')->value('action');
-                        if($itemActionedStatus > 0){
+                        if($itemActionedStatus < 1){
                             $rejectedItems = 1;
                         }
                     }

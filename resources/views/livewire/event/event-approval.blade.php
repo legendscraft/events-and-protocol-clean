@@ -330,7 +330,8 @@
                                                                             <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                                                                             {{$approval_level_status['status']}}
                                                                         </button>
-                                                                    @elseif($approval_level_status['is_green_light'] == 0 && $approval_level_status['implies_skip_level'] == 0)
+                                                                    {{--@elseif($approval_level_status['is_green_light'] == 0 && $approval_level_status['implies_skip_level'] == 0)--}}
+                                                                    @elseif($approval_level_status['implies_rejection'] == 1)
                                                                         <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                             <i class="fa fa-thumbs-down" aria-hidden="true"></i>
                                                                             {{$approval_level_status['status']}}

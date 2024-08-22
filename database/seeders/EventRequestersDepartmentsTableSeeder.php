@@ -21,7 +21,8 @@ class EventRequestersDepartmentsTableSeeder extends Seeder
         // Fetch all active users
         $users = User::where('active',1)->get();
         // Fetch 5 random departments
-        $departments = Department::where('active', 1)->inRandomOrder()->limit(5)->get();
+        # $departments = Department::where('active', 1)->inRandomOrder()->limit(5)->get();
+        $departments = Department::where('active', 1)->get();
         // Get the id of ICTS department
         $ictsDepartment = Department::where(['active' => 1, 'dept_abbr' => 'ICTS'])->value('id');
 
