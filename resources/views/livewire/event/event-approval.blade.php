@@ -599,10 +599,13 @@
                                                         <span class="h6 text-gray-400">Pending</span>
                                                     @else
                                                         @if($facilitatorItemUserCanApprove->accepted == 1)
-                                                            <span class="h6 text-success">Accepted</span>
-                                                            <span class="small text-gray-600">&nbsp; By {{$eventItemActionStatus[0]['username']}}</span>
+                                                            <p class="h6 text-success">Accepted
+                                                                <span class="small text-gray-600">&nbsp; By {{$eventItemActionStatus[0]['username']}}</span>
+                                                            </p>
                                                         @else
-                                                            <span class="h6 text-danger">Rejected</span>
+                                                            <p class="h6 text-danger">Rejected
+                                                                <span class="small text-gray-600">&nbsp; By {{$eventItemActionStatus[0]['username']}}</span>
+                                                            </p>
                                                         @endif
                                                     @endif
                                                 </div>

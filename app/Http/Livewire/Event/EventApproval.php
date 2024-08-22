@@ -452,6 +452,7 @@ class EventApproval extends Component
 
     public function checkEventItemActionStatus($ulid, $facilitator_item_id){
         $eventItemActionStatus = 2;
+        # Check if a facilitator item was actioned (either accepted or rejected), then select the action type and also fetch the user who actioned it.
         if(EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->exists()){
             $eventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])
                 ->join('users', 'users.id', '=', 'event_items_management.actioned_by')
@@ -465,6 +466,7 @@ class EventApproval extends Component
                 ))
                 ->toArray();
         }
+        # If the facilitator event item has not been actioned (whether accepted or rejected), mark it as pending.
         if(empty($eventItemActionStatus)){
             $eventItemActionStatus = 2;
         }
