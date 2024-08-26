@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->boolean('active')->default(true);
             $table->boolean('blended')->default(false);
+            $table->boolean('for_external_event_owners')->default(false);
             $table->timestamps();
         });
     }

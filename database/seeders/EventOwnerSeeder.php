@@ -21,6 +21,7 @@ class EventOwnerSeeder extends Seeder
                 'name' => 'Internal',
                 'description' => 'Events owned by Strathmore, such as those organized by schools or departments.',
                 'active' => true,
+                'is_for_external_owners' => false,
             ],
             [
                 'id'=>2,
@@ -28,6 +29,7 @@ class EventOwnerSeeder extends Seeder
                 'name' => 'External',
                 'description' => 'Events owned by external entities, such as Microsoft or Zamara.',
                 'active' => true,
+                'is_for_external_owners' => true,
             ],
         ];
 

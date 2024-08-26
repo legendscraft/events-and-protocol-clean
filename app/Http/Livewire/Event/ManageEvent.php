@@ -136,15 +136,44 @@ class ManageEvent extends Component
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
 
+        # Begin Event Venue Charge Selection -----------------------------------
+
+        # Get event type and venue
         $this->eventTypeAndVenue = Event::where('events.ulid', $ulid)->select(array('venue', 'event_type'))->get()->toArray();
 
+        # Initialise the venue and the event type
         $venues = array_column($this->eventTypeAndVenue, 'venue');
         $eventTypes = array_column($this->eventTypeAndVenue, 'event_type');
 
-        $this->eventVenueCharges = DB::table('venue_charges')
-            ->whereIn('venue_id', $venues)
-            ->whereIn('event_type_id', $eventTypes)
-            ->value('charges');
+        # Get the category of this event and check if it's for External events
+        # If it is, the "for_external_event_owners" will be TRUE
+        $eventCategory = EventCategory::where('id', Event::where('ulid', $ulid)->value('event_category'))
+            ->select('id', 'name', 'for_external_event_owners')
+            ->get()
+            ->toArray();
+
+        $isCategoryForExternalEvents = array_column($eventCategory, 'for_external_event_owners');
+        # If category is for 'External events', use the event venue charge based on the Event Category Type, Venue and Event Type
+        # The charge per Venue and Event Type is for Strathmore owned events, charge that includes the Event Category Type is for external owners.
+        # Event Category Type will help determine the event owner (External | Internal)
+        if($isCategoryForExternalEvents[0]){
+            $this->eventVenueCharges = DB::table('venue_charges')
+                ->whereIn('venue_id', $venues)
+                ->whereIn('event_type_id', $eventTypes)
+                ->where('event_owner_id', DB::table('event_owner_types')->where('is_for_external_owners', 1)->value('id'))
+                ->value('charges');
+        }else{
+            # Foe any other category that is not 'External' use the event type charge (Event types: Full Day | Half Day)
+            $this->eventVenueCharges = DB::table('venue_charges')
+                ->whereIn('venue_id', $venues)
+                ->whereIn('event_type_id', $eventTypes)
+                ->value('charges');
+        }
+
+        if(is_null($this->eventVenueCharges)){
+            $this->eventVenueCharges = 0;
+        }
+        # End Event Venue Charge Selection -----------------------------------
 
         $this->eventFacilitationDetails = Event::where(['events.ulid' => $ulid, 'event_facilitators.active' => 1])
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
@@ -205,7 +234,7 @@ class ManageEvent extends Component
                 'facilitators.description',
                 'users.last_name',
                 'users.username',
-                'event_facilitators.updated_at' 
+                'event_facilitators.updated_at'
             ))
             ->latest('event_facilitators.updated_at')
             ->distinct()
@@ -228,6 +257,13 @@ class ManageEvent extends Component
         if (!is_numeric($request->get('itemUnitsValue'))) {
             return response()->json(["error" => true, "message" => "Error: Only numeric values are allowed."]);
         }
+
+        # Begin mark all approval workflows as relegated if this is an edit submission
+        $requestUlid = Event::where('id', $request->get('eventId'))->value('ulid');
+        if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'is_relegated' => 0])->exists()){
+            ApprovalWorkflow::where(['request_ulid' => $requestUlid])->update(['is_relegated' => 1]);
+        }
+        # End mark all approval workflows as relegated if this is an edit submission
 
         $facilitatorID = FacilitatorItem::where('id', $request->get('itemIDValue'))->value('facilitator_id');
 
@@ -756,12 +792,12 @@ public function storeFacilitatorItems($itemId)
         $canBeSubmitted = 0;
 
         // Check if the event request does not exist at all in the approval workflow
-        if (!ApprovalWorkflow::where('request_ulid', $ulid)->exists()) {
+        if (!ApprovalWorkflow::where(['request_ulid' => $ulid, 'is_relegated' => 0])->exists()) {
             $canBeSubmitted = 1;
         }
 
         // Check if the event request has been declined/rejected (at any level) and also didn't get fully approved across all levels, and accepted by the requester
-        if (ApprovalWorkflow::where(['request_ulid' => $ulid, 'approved' => 0])->exists() && Event::where(['ulid' => $ulid, 'approved' => 0])->exists()) {
+        if (ApprovalWorkflow::where(['request_ulid' => $ulid, 'approved' => 0, 'is_relegated' => 0])->exists() && Event::where(['ulid' => $ulid, 'approved' => 0])->exists()) {
             $canBeSubmitted = 1;
         }
 

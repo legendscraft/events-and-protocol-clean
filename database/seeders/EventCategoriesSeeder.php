@@ -46,6 +46,7 @@ class EventCategoriesSeeder extends Seeder
                 'description' => 'Events that are external to the university',
                 'active' => true,
                 'blended' => false,
+                'for_external_event_owners' => true,
             ],
             [
                 'id'=>5,

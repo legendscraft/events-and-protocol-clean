@@ -258,7 +258,7 @@ class EventApproval extends Component
     }
 
     public static function checkIfApprovalWorkflowLevelIsNextInLine($requestUlid, $department, $approvalLevel){
-        # Get all active approval levels for the given department
+        # Get all active approval levels for the given department, this is to ensure that a certain approval level is applicable to a given department
         $departmentApprovalLevels = Approver::where(['active' => 1, 'department_id' => $department])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
 
         $currentApprovalLevel = 0;
@@ -288,14 +288,17 @@ class EventApproval extends Component
             # Check if the current approval level is in the $allApprovalLevelsInDepartmentByPosition array
             if(in_array($approvalLevel, $allApprovalLevelsInDepartmentByPosition)){
                 # If there's nothing about this request in the workflow...
-                if(!ApprovalWorkflow::where('request_ulid', $requestUlid)->exists()){
+                // if(!ApprovalWorkflow::where('request_ulid', $requestUlid)->exists()){ // Was active until 2024.08.23, is_relegated = 0 means an active entry
+                if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'is_relegated' => 0])->exists()){
                     # ...the approval level in the first position should be the current approval level...
                     $currentApprovalLevel = $allApprovalLevelsInDepartmentByPosition[0];
                 }else{
                     # ...first, check that there's no 'Decline' action in the workflow...
-                    if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approved' => 0])->exists()){
+                    // if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approved' => 0])->exists()){ // Was active until 2024.08.23, is_relegated = 0 means an active entry
+                    if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approved' => 0, 'is_relegated' => 0])->exists()){
                         # ...then get all approval levels in the workflow...
-                        $approvalLevelsInTheWorkflow = ApprovalWorkflow::where(['request_ulid' => $requestUlid])
+                        // $approvalLevelsInTheWorkflow = ApprovalWorkflow::where(['request_ulid' => $requestUlid]) // Was active until 2024.08.23, is_relegated = 0 means an active entry
+                        $approvalLevelsInTheWorkflow = ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'is_relegated' => 0])
                             ->groupby('request_ulid', 'approval_level_id')->distinct()
                             ->select('request_ulid', 'approval_level_id')->get()->toArray();
 
@@ -321,6 +324,7 @@ class EventApproval extends Component
             }
         }
 
+        # If the approval level making an inquiry if it is next happens to be the current approval level, display the action buttons
         if($currentApprovalLevel == $approvalLevel){
             $isLevelNextInLineInTheWorkflow = 1;
         }
@@ -451,7 +455,7 @@ class EventApproval extends Component
     }
 
     public function checkEventItemActionStatus($ulid, $facilitator_item_id){
-        $eventItemActionStatus = 2;
+        // $eventItemActionStatus = 2;
         # Check if a facilitator item was actioned (either accepted or rejected), then select the action type and also fetch the user who actioned it.
         if(EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->exists()){
             $eventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])
@@ -469,13 +473,23 @@ class EventApproval extends Component
         # If the facilitator event item has not been actioned (whether accepted or rejected), mark it as pending.
         if(empty($eventItemActionStatus)){
             $eventItemActionStatus = 2;
+        }else{
+            # Hold up! If an item was actioned, but rejected, mark it as pending
+            # This is because rejected items are removed (hard deleted from the event_items table)
+            # Also, in the event_items_management table the record will appear but with an action status that read 0 meaning rejected
+            /*$actionType = array_column($eventItemActionStatus, 'action');
+            if($actionType[0] == 0){
+                $eventItemActionStatus = 2;
+            }*/
         }
         return $eventItemActionStatus;
     }
 
+
     public function render()
     {
-        // Check if HoD has approved
+        # To be removed
+        /*// Check if HoD has approved
         $hodApprovalLevel = ApprovalLevel::where('level', 'Level 1')->first();
 
         // Default status is 'Pending'
@@ -528,20 +542,20 @@ class EventApproval extends Component
                     }
                 }
             }
-        }
+        }*/
 
-//        dd($hodApprovalStatus, $showProtocol,$Finance, $Admin, $Facilitator, $Requester);
 
         // To be removed
-        return view('livewire.event.event-approval', [
-            /*'hodApprovalStatus' => $hodApprovalStatus,
+        /*return view('livewire.event.event-approval', [
+            'hodApprovalStatus' => $hodApprovalStatus,
             'showProtocol' => $showProtocol,
             'Finance' => $Finance,
             'Admin' => $Admin,
             'Facilitator' => $Facilitator,
-            'Requester' => $Requester,*/
+            'Requester' => $Requester,
 
-        ]);
+        ]);*/
+        return view('livewire.event.event-approval', []);
     }
 
 }
