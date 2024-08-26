@@ -5,7 +5,7 @@
         }
 
         .item-units {
-            width: 150px; 
+            width: 150px;
         }
     </style>
     <title>{{env('APP_NAME')}} - Event Management</title>
@@ -453,14 +453,20 @@
                         <tbody>
                         @php $count = 0; @endphp
                         @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
-                            @if(is_object($eventFacilitationDetail)) {{-- Check if $facilitator is an object --}}
+                            @if(is_object($eventFacilitationDetail)) {{-- Check if $eventFacilitationDetail is an object --}}
                             @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
+                                @php
+                                    $isRejected = $eventFacilitationDetail->rejected == 1;
+                                @endphp
                                 <tr class="{{ $eventFacilitationDetail->approved == 1 ? 'table-success' : '' }}">
                                     <td>{{ ++$count }}</td>
                                     <td>{{ $eventFacilitationDetail->name }}</td>
                                     <td>{{ $eventFacilitationDetail->item_id }}</td>
                                     <td>
-                                        <button class="btn btn-gray-100 border border-2 border-gray-200 shadow">{{ $eventFacilitationDetail->item_name }}</button>
+                                        <button class="btn btn-gray-100 border border-2 border-gray-200 shadow"
+                                            {{ $isRejected ? 'disabled' : '' }}>
+                                            {{ $eventFacilitationDetail->item_name }}
+                                        </button>
                                     </td>
                                     <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
 
@@ -471,7 +477,7 @@
                                     <td>
                                         <input class="form-control item-units" type="number" min="1"
                                                placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}"
-                                               {{ $eventFacilitationDetail->approved == 1 ? 'disabled' : '' }}>
+                                            {{ $eventFacilitationDetail->approved == 1 || $isRejected ? 'disabled' : '' }}>
                                     </td>
 
                                     <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
@@ -479,6 +485,10 @@
                                         @if($eventFacilitationDetail->approved == 1)
                                             <button class="btn btn-mb btn-success text-white" disabled="disabled">
                                                 Approved!
+                                            </button>
+                                        @elseif($isRejected)
+                                            <button class="btn btn-mb btn-danger text-white" disabled="disabled">
+                                                Rejected!
                                             </button>
                                         @else
                                             <button class="btn btn-mb btn-info text-white add-item-btn">
@@ -494,8 +504,9 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
 
-                <div role="separator" class="dropdown-divider border border-1 border-info"></div>
+            <div role="separator" class="dropdown-divider border border-1 border-info"></div>
 
                 <h1 class="h5 text-center text-gray-700 mb-2 shadow pb-2 pt-2">
                     Facilitator Management

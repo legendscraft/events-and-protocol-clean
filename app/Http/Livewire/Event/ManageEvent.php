@@ -175,6 +175,8 @@ class ManageEvent extends Component
         }
         # End Event Venue Charge Selection -----------------------------------
 
+
+
         $this->eventFacilitationDetails = Event::where(['events.ulid' => $ulid, 'event_facilitators.active' => 1])
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
             ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
@@ -197,8 +199,11 @@ class ManageEvent extends Component
                 'event_items.rejected',
                 'event_request_approval_requisitions.id as submitted'
             ))
+
             ->distinct()
-            ->get();
+            ->get()
+            ->unique('item_id');
+
 
         $this->eventItemTotals = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
