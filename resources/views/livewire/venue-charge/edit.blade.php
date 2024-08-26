@@ -83,13 +83,13 @@
 
                             <div class="form-group">
                                 <label for="name">Venue Charge</label>
-                                <input type="text" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
+                                <input type="number" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
                                 @error('charges') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-group">
                                 <label for="name">Charge Per Capacity</label>
-                                <input type="text" class="form-control" id="charge_per_capacity" placeholder="E.g Ksh 10000" wire:model="charge_per_capacity">
+                                <input type="number" class="form-control" id="charge_per_capacity" placeholder="E.g Ksh 10000" wire:model="charge_per_capacity">
                                 @error('charges_per_capacity') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
