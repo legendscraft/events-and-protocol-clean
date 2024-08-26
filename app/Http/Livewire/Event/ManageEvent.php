@@ -146,6 +146,8 @@ class ManageEvent extends Component
             ->whereIn('event_type_id', $eventTypes)
             ->value('charges');
 
+
+
         $this->eventFacilitationDetails = Event::where(['events.ulid' => $ulid, 'event_facilitators.active' => 1])
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
             ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
@@ -168,8 +170,11 @@ class ManageEvent extends Component
                 'event_items.rejected',
                 'event_request_approval_requisitions.id as submitted'
             ))
+
             ->distinct()
-            ->get();
+            ->get()
+            ->unique('item_id');
+
 
         $this->eventItemTotals = Event::where('events.ulid', $ulid)
             ->join('event_items','event_items.event_id','=','events.id')
@@ -205,7 +210,7 @@ class ManageEvent extends Component
                 'facilitators.description',
                 'users.last_name',
                 'users.username',
-                'event_facilitators.updated_at' 
+                'event_facilitators.updated_at'
             ))
             ->latest('event_facilitators.updated_at')
             ->distinct()
