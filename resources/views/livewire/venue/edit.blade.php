@@ -57,7 +57,7 @@
 
                             <div class="form-group">
                                 <label for="Capacity">Venue Capacity</label>
-                                <input type="text" class="form-control" id="capacity" placeholder="500" wire:model="capacity">
+                                <input type="number" class="form-control" id="capacity" placeholder="500" wire:model="capacity">
                                 @error('capacity') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
                             <div class="form-group">
