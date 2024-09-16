@@ -188,8 +188,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-event-requester-department', \App\Http\Livewire\EventRequesterDepartment\Create::class)->name('create-event-requester-department');
     Route::get('/edit-event-requester-department/{id}', \App\Http\Livewire\EventRequesterDepartment\Edit::class)->name('edit-event-requester-department');
 
-
-
     #Venues & Venue Areas
     Route::get('/venue', \App\Http\Livewire\Venue\Index::class)->name('venues');
     Route::get('/create-venue', \App\Http\Livewire\Venue\Create::class)->name('create-venues');
