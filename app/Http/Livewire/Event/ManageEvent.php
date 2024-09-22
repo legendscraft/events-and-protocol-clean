@@ -5,6 +5,7 @@ namespace App\Http\Livewire\Event;
 use App\Models\EventCategory;
 use App\Models\EventFacilitatorItem;
 use App\Models\EventItem;
+use App\Models\EventItemsManagement;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Event;
@@ -44,7 +45,7 @@ class ManageEvent extends Component
     use WithFileUploads;
     use NotificationForApprovals;
 
-    public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals;
+    public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals,$isEventRequestBeingRevised = FALSE,$eventRequestRevisionDetails = [];
     public $file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges, $availableFacilitators, $selectedFacilitators;
     public $selectedFacilitatorItems = [];
 
@@ -56,7 +57,7 @@ class ManageEvent extends Component
     {
         $this->eventUlid = $ulid;
         $this->eventId = Event::where(['ulid' => $ulid, 'active' => 1])->value('id');
-        if (is_null($this->eventId)) {
+        if(is_null($this->eventId)) {
             return redirect()->to('/dashboard');
         }
 
@@ -175,18 +176,16 @@ class ManageEvent extends Component
         }
         # End Event Venue Charge Selection -----------------------------------
 
-
-
         $this->eventFacilitationDetails = Event::where(['events.ulid' => $ulid, 'event_facilitators.active' => 1])
             ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
             ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
             ->join('facilitator_items', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
             ->join('facilitator_item_charges', 'facilitator_item_charges.facilitator_item_id', '=', 'facilitator_items.id')
-            ->leftJoin('event_items', function($join) {
+            /*->leftJoin('event_items', function($join) {
                 $join->on('event_items.facilitator_item_id', '=', 'facilitator_items.id')
                     ->on('event_items.event_id', '=', 'events.id');
             })
-            ->leftJoin('event_request_approval_requisitions', 'event_request_approval_requisitions.request_ulid', '=', 'events.ulid')
+            ->leftJoin('event_request_approval_requisitions', 'event_request_approval_requisitions.request_ulid', '=', 'events.ulid')*/
             ->select(array(
                 'events.*',
                 'facilitators.name',
@@ -195,17 +194,15 @@ class ManageEvent extends Component
                 'facilitator_items.description as item_description',
                 'facilitator_item_charges.charges as item_charge',
                 'facilitator_item_charges.event_type_id as event_type_charged',
-                'event_items.approved',
+                /*'event_items.approved',
                 'event_items.rejected',
-                'event_request_approval_requisitions.id as submitted'
+                'event_request_approval_requisitions.id as submitted'*/
             ))
+            // ->distinct()
+            ->get();
+            // ->unique('item_id');
 
-            ->distinct()
-            ->get()
-            ->unique('item_id');
-
-
-        $this->eventItemTotals = Event::where('events.ulid', $ulid)
+        $this->eventItemTotals = Event::where(['events.ulid' => $ulid, 'event_items.active' => 1])
             ->join('event_items','event_items.event_id','=','events.id')
             // ->join('events', 'events.id', '=', 'event_items.event_id')
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
@@ -254,24 +251,91 @@ class ManageEvent extends Component
             $count += 1;
         }
 
+        // THERE MIGHT BE A NEED TO USE THE is_relegated COLUMN - LOOK INTO THAT LARRYLEGEND
+        # Check if this event request exists in the Approval Workflow
+        # If it does, then check if the action implies edit/revise
+        # If it does, inform the user on the event management page
+        if(ApprovalWorkflow::where('request_ulid', $this->eventUlid)->exists()){
+            $this->isEventRequestBeingRevised = TRUE;
+            $this->eventRequestRevisionDetails = ApprovalWorkflow::where(['approval_workflows.request_ulid' => $this->eventUlid, 'approval_workflows.is_relegated' => 0, 'approval_level_statuses.implies_revise_action' => 1])
+                ->join('approval_levels', 'approval_levels.id', '=', 'approval_workflows.approval_level_id')
+                ->join('approval_level_statuses', 'approval_level_statuses.id', '=', 'approval_workflows.approval_level_status_id')
+                ->join('users', 'users.id', '=', 'approval_workflows.action_by')
+                ->select(array(
+                    'approval_workflows.updated_at',
+                    'approval_levels.level as approval_level',
+                    'approval_level_statuses.status as action_taken',
+                    DB::raw("CONCAT(users.other_names,' ',users.last_name) AS last_actioned_by"),
+                ))->get()->toArray();
+        }
+
         $this->availableFacilitators = Facilitator::where('active', 1)->whereNotIn('id', $allSelectedFacilitators)->select('id', 'name', 'description')->get();
+    }
+
+    # Check if this event item has been actioned at the approval stage (whether accepted or rejected)
+    public function checkIfItemWasActionedAtApprovalStage($eventUlid, $item_id){
+        # 2 means 'Not actioned' at all
+        $actionStatus = 2;
+        if(EventItemsManagement::where(['event_ulid' => $eventUlid, 'facilitator_item_id' => $item_id])->exists()){
+            $itemActionedStatus = EventItemsManagement::where(['event_ulid' => $eventUlid, 'facilitator_item_id' => $item_id])
+                ->latest('created_at')->value('action');
+            $actionStatus = $itemActionedStatus;
+        }
+        return $actionStatus;
     }
 
     public function addFacilitatorItemToCart(Request $request)
     {
-        if (!is_numeric($request->get('itemUnitsValue'))) {
-            return response()->json(["error" => true, "message" => "Error: Only numeric values are allowed."]);
+        if(!is_numeric($request->get('itemUnitsValue'))){
+            if(empty($request->get('itemUnitsValue'))){
+                return response()->json(["error" => true, "message" => "Error: Only numeric values are allowed. If you are UPDATING this item then the number displayed is simply a placeholder."]);
+            }else{
+                return response()->json(["error" => true, "message" => "Error: Only numeric values are allowed."]);
+            }
         }
 
-        # Begin mark all approval workflows as relegated if this is an edit submission
-        $requestUlid = Event::where('id', $request->get('eventId'))->value('ulid');
-        if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'is_relegated' => 0])->exists()){
-            ApprovalWorkflow::where(['request_ulid' => $requestUlid])->update(['is_relegated' => 1]);
-        }
-        # End mark all approval workflows as relegated if this is an edit submission
-
+        # Get the facilitator ID for the facilitator item
         $facilitatorID = FacilitatorItem::where('id', $request->get('itemIDValue'))->value('facilitator_id');
 
+        # Begin check if this submission is due to an existing 'Revise' action in the approval workflow
+        $requestUlid = Event::where('id', $request->get('eventId'))->value('ulid');
+        // If this event request exists in the workflow
+        if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'is_relegated' => 0])->exists()){
+            // If this item already exists in the event_items table and is active but rejected
+            $IDIfExistsInEventItems = EventItem::where(['event_id' => $request->get('eventId'), 'facilitator_item_id' => $request->get('itemIDValue'), 'active' => 1, 'rejected' => 1])->value('id');
+            // Insert the updated item afresh then deactivate the previous entry
+            if(!is_null($IDIfExistsInEventItems)){
+                // Initialize the array for the item entry anew
+                $updatedItemInsertArray = array(
+                    'event_id' => $request->get('eventId'),
+                    'facilitator_id' => $facilitatorID,
+                    'facilitator_item_id' => $request->get('itemIDValue'),
+                    'added_by' => auth()->user()->id,
+                    'units' => $request->get('itemUnitsValue'),
+                    'charges' => str_replace(',', '', $request->get('itemChargeValue')),
+                    'created_at' => Carbon::parse(date('Y-m-d H:i:s')),
+                    'updated_at' => Carbon::parse(date('Y-m-d H:i:s')),
+                );
+                // Before inserting anew, set the existing entry to inactive
+                if(EventItem::where('id', $IDIfExistsInEventItems)->update(['active' => 0, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))])){
+                    // If the deactivation was successful:
+                    // Insert the new item in the event items table
+                    if(EventItem::insert($updatedItemInsertArray)){
+                        // If successful, relegate all the existing entries in the approval workflows table
+                        // This is because the approval process flow has to start from the beginning
+                        ApprovalWorkflow::where(['request_ulid' => $requestUlid])->update(['is_relegated' => 1, 'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))]);
+                        // Delete the entry in the event_items_management junction table
+                        EventItemsManagement::where(['event_ulid' => $requestUlid, 'facilitator_item_id' => $request->get('itemIDValue')])->delete();
+                        return response()->json(["error" => false, "message" => "Success: Item edited/revised successfully."]);
+                    } else{
+                        return response()->json(["error" => true, "message" => "Error: Could not edit/revise item."]);
+                    }
+                }
+            }
+        }
+        # End check if this submission is due to an existing 'Revise' action in the approval workflow
+
+        # Regular save and update logic, it won't be affected by the code above
         $insertArray = array(
             'event_id' => $request->get('eventId'),
             'facilitator_id' => $facilitatorID,
@@ -322,13 +386,10 @@ class ManageEvent extends Component
         }
     }
 
-
-
     public function getCartItems(Request $request){
 
         $this->selectedFacilitatorItems = DB::table('event_items')
-            ->where('event_items.event_id', $request->get('eventId'))
-            ->where('approved', 0)
+            ->where(['event_items.event_id' => $request->get('eventId'), 'event_items.approved' => 0, 'event_items.active' => 1])
             ->join('users', 'users.id', '=', 'event_items.added_by')
             ->join('facilitator_items', 'facilitator_items.id', '=', 'event_items.facilitator_item_id')
             ->join('facilitators', 'facilitators.id', '=', 'facilitator_items.facilitator_id')
@@ -342,7 +403,6 @@ class ManageEvent extends Component
         $cartItems = json_encode($this->selectedFacilitatorItems);
 
         return response()->json(["error" => false, "message" => $cartItems]);
-
     }
 
 public function storeFacilitatorItems($itemId)

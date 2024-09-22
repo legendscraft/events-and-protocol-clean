@@ -189,7 +189,7 @@
                     <!-- End of Error Modal Content -->
 
                     <!-- Notification Modal Content -->
-                    <div class="modal fade" wire:ignore.self id="modal-booking" tabindex="-1" role="dialog" aria-labelledby="modal-notification" aria-hidden="true">
+                    <div class="modal fade" wire:ignore.self id="modal-booking" tabindex="-1" role="dialog" aria-labelledby="modal-notification" aria-hidden="true" data-bs-backdrop="static">
                         <div class="modal-dialog modal-white modal-dialog-centered modal-lg" role="document">
                             <div class="modal-content">
                                 <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1015,7 +1015,13 @@
                     });
                     // End the form modal -----------------------------------
 
-                    $("#submitEvent").click(function(){
+                    // THis option does not remove previous click events - OLD - 2024-08-26 (should be removed)
+                    // $("#submitEvent").click(function(){
+
+                    // Ensure the submit event is attached only once - NEW
+                    // The off() removes any previous click events before attaching a new one, ensuring that only one click handler is active.
+                    $("#submitEvent").off('click').on('click', function() {
+
                         // start = $.fullCalendar.formatDate(start, "Y-MM-DD");
                         // end = $.fullCalendar.formatDate(end, "Y-MM-DD");
 
@@ -1066,6 +1072,9 @@
                         if (no_of_attendees.length > 0){
                             no_of_attendees_value = parseInt(no_of_attendees);
                         }
+
+                        console.log('Unique ID');
+                        console.log(generateUniqueID());
 
                         $.ajax({
                             url: SITEURL + "/fullcalendarAjax",
@@ -1323,5 +1332,34 @@
                 duration: 5000
             });
         }
+
+        /*-------------Begin Generate a Random and Unique Alphanumeric ID--------------*/
+        // The purpose of this section is to prevent the event request sent to the server from being saved more than once
+
+        // Guarantee uniqueness across different sessions or operations
+        // The unique ID is based on the current timestamp combined with a random alphanumeric string.
+        function generateUniqueID() {
+            const timestamp = Date.now().toString(36); // Converts the current time to a base-36 string
+            const randomPart = generateRandomID(8); // Generates a random alphanumeric part
+            return timestamp + randomPart;
+        }
+
+        function generateRandomID(length) {
+            // All uppercase letters, lowercase letters, and numbers
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            const charactersLength = characters.length;
+
+            for(let i = 0; i < length; i++) {
+                // Math.random(): Generates a random number between 0 and 1.
+                // Math.floor(): Converts the random number to a whole number, and it's used to pick a random character from the characters string.
+                // length: Defines the length of the generated ID
+                result += characters.charAt(Math.floor(Math.random() * charactersLength));
+            }
+
+            return result;
+        }
+
+        /*-------------End Generate a Random and Unique Alphanumeric ID----------------*/
     </script>
 </main>

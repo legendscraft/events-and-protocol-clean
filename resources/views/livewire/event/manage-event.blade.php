@@ -315,6 +315,28 @@
         </div>
     @endif
 
+    <!-- Begin update section for a request already in the approval workflow -->
+    @if($isEventRequestBeingRevised)
+    <div class="alert @if(!empty($eventRequestRevisionDetails)) alert-danger @else alert-info @endif alert-dismissible fade show row mt-3 col-11" role="alert" style="margin:0 auto;">
+        @if(!empty($eventRequestRevisionDetails))
+            <p class="h5 text-danger text-center">You are REQUIRED to EDIT this request.</p>
+            <p class="h6 text-gray-500 text-center">Below are the details of the last action in the approval workflow</p>
+            @foreach($eventRequestRevisionDetails as $eventRequestRevisionDetail)
+                <p class="text-gray-500 text-center">
+                    <span class="text-info">Sent for revision by: {{$eventRequestRevisionDetail["last_actioned_by"]}},
+                    on: {{date('jS M Y H:i A',strtotime($eventRequestRevisionDetail["updated_at"]))}}</span>
+                </p>
+                <p class="h6 text-secondary text-center">Remove or update the rejected facilitator items (highlighted in red). This will resubmit the request for approval</p>
+            @endforeach
+        @else
+            <p class="h5 text-gray-500 text-center">
+                This request is currently in the approval workflow
+            </p>
+        @endif
+    </div>
+    @endif
+    <!-- End update section for a request already in the approval workflow -->
+
     <div class="row mt-3">
         <div class="col-11 rounded-1 shadow-lg pt-3 card" style="margin:0 auto;">
             <h1 class="h6 text-center text-gray-700">Upload Your Guests List File Below</h1>
@@ -455,17 +477,24 @@
                         @foreach($this->eventFacilitationDetails as $eventFacilitationDetail)
                             @if(is_object($eventFacilitationDetail)) {{-- Check if $eventFacilitationDetail is an object --}}
                             @if($eventFacilitationDetail->event_type_charged == $eventFacilitationDetail->event_type)
-                                @php
+                                {{--@php
                                     $isRejected = $eventFacilitationDetail->rejected == 1;
+                                @endphp--}}
+                                <!-- Check if this item was actioned and if this request was sent back for editing -->
+                                @php
+                                    $statusOfItemActionAtApprovalStage = \App\Http\Livewire\Event\ManageEvent::checkIfItemWasActionedAtApprovalStage($eventUlid, $eventFacilitationDetail->item_id);
                                 @endphp
-                                <tr class="{{ $eventFacilitationDetail->approved == 1 ? 'table-success' : '' }}">
+                                {{--<tr class="--}}{{--{{ $eventFacilitationDetail->approved == 1 ? 'table-success' : '' }}--}}{{--">--}}
+                                <!-- An action status of 1 implies accepted, 0 means rejected and 2 is for items that have not been actioned (or a new request) -->
+                                <tr @if($statusOfItemActionAtApprovalStage == 1) style="background-color:#e7ffef;" @elseif($statusOfItemActionAtApprovalStage == 0) style="background-color:#ffe7e7;" @endif>
                                     <td>{{ ++$count }}</td>
                                     <td>{{ $eventFacilitationDetail->name }}</td>
                                     <td>{{ $eventFacilitationDetail->item_id }}</td>
                                     <td>
-                                        <button class="btn btn-gray-100 border border-2 border-gray-200 shadow"
-                                            {{ $isRejected ? 'disabled' : '' }}>
+                                        <button class="btn btn-gray-100 border border-2 border-gray-200 shadow view-item-details-btn"
+                                            {{--{{ $isRejected ? 'disabled' : '' }}--}}>
                                             {{ $eventFacilitationDetail->item_name }}
+                                            <i class="fa fa-hand-pointer text-info" aria-hidden="true"></i>
                                         </button>
                                     </td>
                                     <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
@@ -477,18 +506,19 @@
                                     <td>
                                         <input class="form-control item-units" type="number" min="1"
                                                placeholder="{{ $eventItemTotal ? $eventItemTotal->units : '' }}"
-                                            {{ $eventFacilitationDetail->approved == 1 || $isRejected ? 'disabled' : '' }}>
+                                            {{--{{ $eventFacilitationDetail->approved == 1 || $isRejected ? 'disabled' : '' }}--}}>
                                     </td>
 
                                     <td hidden>{{ $eventFacilitationDetail->item_description }}</td>
                                     <td>
-                                        @if($eventFacilitationDetail->approved == 1)
+                                        @if($statusOfItemActionAtApprovalStage == 1)
                                             <button class="btn btn-mb btn-success text-white" disabled="disabled">
                                                 Approved!
                                             </button>
-                                        @elseif($isRejected)
-                                            <button class="btn btn-mb btn-danger text-white" disabled="disabled">
-                                                Rejected!
+                                        @elseif($statusOfItemActionAtApprovalStage == 0)
+                                            <button class="btn btn-mb btn-danger text-white add-item-btn">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                Update
                                             </button>
                                         @else
                                             <button class="btn btn-mb btn-info text-white add-item-btn">
@@ -590,9 +620,11 @@
                 </div>
             </div>
             <div class="card-body">
-                @if($this->eventFacilitationDetails->where('rejected', 1)->isNotEmpty())
-                    <div class="alert alert-danger alert-dismissible fade show  text-center" role="alert">
-                        <strong>Oops!</strong> Some  items in your basket have been rejected. Please remove them.
+                {{--@if($this->eventFacilitationDetails->where('rejected', 1)->isNotEmpty())--}}
+                <!-- If this event request exists in the workflow with the 'Revise' action requested -->
+                @if($isEventRequestBeingRevised && !empty($eventRequestRevisionDetails))
+                    <div class="alert alert-secondary alert-dismissible fade show  text-center" role="alert">
+                        <strong>Oops!</strong> Some items in your basket have been rejected. Please remove or update them.
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
@@ -650,16 +682,50 @@
             </button>--}}
 
             <div class=" d-flex justify-content-between">
-                <!-- Delete this Event Request -->
-                <button onclick="confirmDelete()" class="btn btn-block btn-md btn-danger shadow-lg">
-                    <i class="fa fa-trash" aria-hidden="true"></i>
-                    Delete this Event Request
-                </button>
-                <!-- Submit this Event Request -->
-                <button {{--wire:click="handleRequestAndNotify"--}} id="submitForApprovalBtn" class="btn btn-block btn-md btn-info shadow-lg ml-auto">
-                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                    Submit for Approval
-                </button>
+                <!-- Begin Delete this Event Request -->
+                <!-- If this event request was sent back for revision and the revision requires editing the user is allowed to delete -->
+                @if($isEventRequestBeingRevised && !empty($eventRequestRevisionDetails))
+                    <button onclick="confirmDelete()" class="btn btn-block btn-md btn-secondary shadow-lg">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        Delete this Event Request
+                    </button>
+                <!-- If the event request is in the workflow but not necessarily with a 'Revise' action, inactivate the 'Delete this Event Request' button -->
+                <!-- The request could still be waiting for more approval actions -->
+                @elseif($isEventRequestBeingRevised && empty($eventRequestRevisionDetails))
+                    <button onclick="confirmDelete()" class="btn btn-block btn-md btn-danger shadow-lg" disabled="disabled">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        Delete this Event Request
+                    </button>
+                @else
+                <!-- Display the normal 'Delete this Event Request' button for new requests -->
+                    <button onclick="confirmDelete()" class="btn btn-block btn-md btn-danger shadow-lg">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        Delete this Event Request
+                    </button>
+                @endif
+                <!-- End Delete this Event Request -->
+
+                <!-- Begin Submit this Event Request -->
+                <!-- If this event request was sent back for revision and the revision requires editing -->
+                @if($isEventRequestBeingRevised && !empty($eventRequestRevisionDetails))
+                    <button {{--wire:click="handleRequestAndNotify"--}} id="submitForApprovalBtn" class="btn btn-block btn-md btn-purple shadow-lg ml-auto">
+                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                        Resubmit for Approval
+                    </button>
+                <!-- If the event request is in the workflow but not necessarily with a 'Revise' action, inactivate the 'Submit for approval' button -->
+                @elseif($isEventRequestBeingRevised && empty($eventRequestRevisionDetails))
+                    <button {{--wire:click="handleRequestAndNotify"--}} id="submitForApprovalBtn" class="btn btn-block btn-md btn-info shadow-lg ml-auto" disabled="disabled">
+                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                        Submit for Approval
+                    </button>
+                @else
+                <!-- Display the normal 'Submit for approval' button for new requests -->
+                    <button {{--wire:click="handleRequestAndNotify"--}} id="submitForApprovalBtn" class="btn btn-block btn-md btn-info shadow-lg ml-auto">
+                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                        Submit for Approval
+                    </button>
+                @endif
+                <!-- End Submit this Event Request -->
             </div>
             <div>
                 @if (!empty($this->message))
@@ -888,17 +954,22 @@
         // Add click event listener to table rows
         $('#facilitator_items tbody').on('click', 'tr', function(event) {
             // Check if the click target is not the action button or the units input field
-            if (!$(event.target).hasClass('add-item-btn') && !$(event.target).hasClass('item-units')) {
-                // Check if the click target is one of the specific columns
-                if ($(event.target).closest('td').index() === 1 || $(event.target).closest('td').index() === 2 ||
-                    $(event.target).closest('td').index() === 3 || $(event.target).closest('td').index() === 4) {
+            // Check if click target is the item name button
+            if ($(event.target).hasClass('view-item-details-btn')) {
+                // Check if the click target is the 3rd specific column
+                if ($(event.target).closest('td').index() === 3) {
                     var data = table.row(this).data();
-                    // Parse description into a comma-separated string
-                    var items = data[6].split(',').map(item => item.trim()).join(', ');
-                    // Display data in SweetAlert with comma-separated string
+                    // Get only the text from the button inside the data[3]
+                    var buttonText = $(data[3]).text().trim(); // Extracts the HTML text within a button
+                    // Parse description into an ordered list - i.e. generate an HTML ordered list (<ol>) with each item inside the <li> (list item) tag
+                    // Left-aligning the list items, and aligning the numbering with the content.
+                    var items = '<div class="border border-2 bg-gray-50" style="padding: 10px;"><ol style="list-style-position: inside; padding-left: 0; margin-left: 0;">'
+                        + data[6].split(',').map(item => '<li style="text-align: left;">' + item.trim() + '</li>').join('')
+                        + '</ol></div>';
+                    // Display the data in SweetAlert
                     Swal.fire({
-                        title: data[3],
-                        text: items,
+                        title: buttonText,
+                        html: items, //  'html' and not 'text' allows HTML rendering
                         icon: 'info',
                         confirmButtonText: 'OK'
                     });

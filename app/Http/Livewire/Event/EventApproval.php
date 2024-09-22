@@ -14,6 +14,7 @@ use App\Models\UserDepartment;
 use App\Models\Venue;
 use App\Traits\NotificationForApprovals;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use Illuminate\Support\Facades\DB;
@@ -94,33 +95,39 @@ class EventApproval extends Component
             }
         }
 
-        # Begin SKIP FACILITATOR APPROVAL if no facilitators selected ---------------------------------------------------------
-        # Get the approval level that is a 'Facilitator Approver' level
+        # Begin SKIP FACILITATOR APPROVAL if no facilitators (or facilitator items) were selected ---------------------------------------------------------
+        # Get the approval level that is an 'Facilitator Approver' level
         $facilitatorApproverID = ApprovalLevel::where(['is_facilitator_approver' => 1, 'active' => 1])->value('id');
+        # If the 'Facilitator Approver' level was found
         if(!is_null($facilitatorApproverID)){
             # Check in the Workflow if this approval level already exists - for this event request
             $doesThisApprovalExist = ApprovalWorkflow::where(['approval_level_id' => $facilitatorApproverID, 'request_ulid' => $this->eventUlid])->exists();
+            # If it does not exist in the Workflow
             if(!$doesThisApprovalExist){
                 # Get all the facilitators selected for this event
                 $eventFacilitators = DB::table('event_facilitators')->where(['active' => 1, 'event_id' => $this->eventId])->get();
                 # Get the 'approval' level status that implies skip a given level
                 $skipLevelStatusID = ApprovalLevelStatus::where(['implies_skip_level' => 1, 'active' => 1])->value('id');
                 # If there are event facilitators selected for this event
+                # This (IF) condition checks if the Requester selected some facilitators but didn't select any items from any of them
+                # The aim is to SKIP the Facilitator Approval requirement if no items from the selected facilitators were added to cart
                 if($eventFacilitators->count() > 0){
                     # Initialise the event facilitators items count
-                    $eventFacilitatorItems = 0;
-                    # For each event facilitator selected
+                    $eventFacilitatorItems = 0; // Initialize as FALSE
+                    # For each event facilitator selected for this event
                     foreach($eventFacilitators as $eventFacilitator){
-                        # Check if there's any whose item has been selected (added to cart) for this event
+                        # Check if there's any Facilitator whose item has been selected (added to cart) for this event
                         if(DB::table('event_items')->where(['active' => 1, 'event_id' => $this->eventId, 'facilitator_id' => $eventFacilitator->facilitator_id])->exists()){
-                            # If there is, increase the count
-                            $eventFacilitatorItems = 1;
+                            # If there is, increase the count by exactly one
+                            $eventFacilitatorItems = 1; // Re-initialize as TRUE
                         }
                     }
                     # If for each facilitator, there are no facilitator items selected (added to cart) for this event, SKIP THE FACILITATOR APPROVAL LEVEL
                     # ====================================================================================================================================
                     if($eventFacilitatorItems == 0){
                         // Create a new record in the approval_workflows table
+                        // This record will register the 'Facilitator Approver' level in the approval workflow but with the 'SKIP' status
+                        // This is because no facilitators will be required to approve.
                         ApprovalWorkflow::create([
                             'ulid' => uniqid(), // Generate a unique id
                             'approver_id' => Event::where('ulid', $ulid)->value('user_id'),
@@ -132,6 +139,7 @@ class EventApproval extends Component
                         ]);
                     }
                 }else{
+                    # This (ELSE) condition checks if the Requester DID NOT SELECT ANY FACILITATORS for this event
                     # If there are no facilitators selected for this event, SKIP THE FACILITATOR APPROVAL LEVEL
                     # ==========================================================================================
                     // Create a new record in the approval_workflows table
@@ -147,7 +155,7 @@ class EventApproval extends Component
                 }
             }
         }
-        # End SKIP FACILITATOR APPROVAL if no facilitators selected ---------------------------------------------------------
+        # End SKIP FACILITATOR APPROVAL if no facilitators (or facilitator items) selected ---------------------------------------------------------
 
         $this->eventFacilitationDetails = EventItem::where(['event_items.event_id' => $this->eventId, 'event_items.active' => 1])
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
@@ -179,7 +187,7 @@ class EventApproval extends Component
         # Get event facilitator items (facilitator approvers and facilitator items for the event)
         $this->facilitatorsUserCanApprove = FacilitatorApproval::where(['approver_id' => auth()->user()->id, 'active' => 1])->select(array('facilitator_id'))->get()->toArray();
         $facilitatorIds = array_column($this->facilitatorsUserCanApprove, 'facilitator_id');
-
+        # Get only the event items that the currently logged in user can approve
         $this->facilitatorItemsUserCanApprove = EventItem::where(['event_items.event_id' => $this->eventId, 'event_items.active' => 1])
             ->whereIn('facilitators.id', $facilitatorIds)
             ->join('facilitator_items','facilitator_items.id','=','event_items.facilitator_item_id')
@@ -188,19 +196,11 @@ class EventApproval extends Component
                 'facilitator_items.id as item_id',
                 'facilitators.name as name',
                 'facilitator_items.name as item_name',
-                'facilitator_items.is_sharable as is_sharable',
+                'facilitator_items.is_sharable',
                 'event_items.units as units',
                 'event_items.approved as accepted',
-                'event_items.charges as charges',
+                'event_items.charges',
             ))->get();
-
-        // dd($this->facilitatorItemsUserCanApprove);
-
-        # $this->approvalLevelsForThisDepartment = Approver::where(['active' => 1, 'department_id' => $this->eventDepartment])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
-        /*foreach($this->approvalLevelsForThisDepartment as $approvalLevelForThisDepartment){
-        }*/
-        # dd($this->approvalLevels );
-        # dd($this->approvalLevelsForThisDepartment);
     }
 
     public static function getLocallyManagedVenues($eventVenueID, $eventVenueAreaID){
@@ -212,8 +212,20 @@ class EventApproval extends Component
         return false;
     }
 
+    public function allocateLocallyManagedVenue(Request $request){
+        $updateArray = array(
+            'venue' => $request->get('selectedVenue'),
+            'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))
+        );
+        if(Event::where('ulid', $request->get('eventUlid'))->update($updateArray)){
+            return response()->json(["error" => false, "message" => "Success: Event venue allocated successfully."]);
+        }else{
+            return response()->json(["error" => true, "message" => "Error: Could not allocate event venue."]);
+        }
+    }
+
     public static function getDepartmentApproversAtAGivenLevel($approvalLevel, $department){
-        # Check if there exists approvers at this level
+        # Check if there exists approvers at this level - for this department (that owns the event)
         if(Approver::where(['active' => 1, 'department_id' => $department, 'approval_level_id' => $approvalLevel])->exists()){
             # Find approvers at this level, sometimes it can be empty (i.e. the count() will be 0) if an approver user account is inactive
             $approversAtThisLevel = Approver::where(['users.active' => 1, 'approvers.active' => 1, 'department_id' => $department, 'approval_level_id' => $approvalLevel])
@@ -233,10 +245,10 @@ class EventApproval extends Component
     }
 
     public static function getApprovalWorkflowForThisLevel($requestUlid, $approvalLevel){
-        # Check for this event request, and at this level, there exists a record in the workflow
-        if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approval_level_id' => $approvalLevel])->exists()){
+        # Check if for this event request, and at this level, there exists a record in the workflow
+        if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approval_level_id' => $approvalLevel, 'is_relegated' => 0])->exists()){
             # Find the action taken and the person 'responsible'
-            $actionByAtThisLevel = ApprovalWorkflow::where(['approval_workflows.request_ulid' => $requestUlid, 'approval_workflows.approval_level_id' => $approvalLevel])
+            $actionByAtThisLevel = ApprovalWorkflow::where(['approval_workflows.request_ulid' => $requestUlid, 'approval_workflows.approval_level_id' => $approvalLevel, 'approval_workflows.is_relegated' => 0])
                 ->join('users', 'users.id', '=', 'approval_workflows.approver_id')
                 ->join('approval_level_statuses', 'approval_level_statuses.id', '=', 'approval_workflows.approval_level_status_id')
                 ->get(array(
@@ -258,7 +270,7 @@ class EventApproval extends Component
     }
 
     public static function checkIfApprovalWorkflowLevelIsNextInLine($requestUlid, $department, $approvalLevel){
-        # Get all active approval levels for the given department, this is to ensure that a certain approval level is applicable to a given department
+        # Get all active approval levels for the given department, this is to ensure that a certain approval level is applicable to that given department (that owns the event)
         $departmentApprovalLevels = Approver::where(['active' => 1, 'department_id' => $department])->groupby('department_id', 'approval_level_id')->distinct()->select('department_id', 'approval_level_id')->get();
 
         $currentApprovalLevel = 0;
@@ -351,7 +363,8 @@ class EventApproval extends Component
         ]);
 
         if($is_requester_confirmation == 1){
-            Event::where('events.ulid', $ulid)->update(array('approved' => 1));
+            // Event::where('events.ulid', $ulid)->update(array('approved' => 1));
+            Event::where('events.ulid', $ulid)->update(array('approved' => $approved));
         }
 
         # $this->emitSelf('refresh');
@@ -363,7 +376,7 @@ class EventApproval extends Component
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         # An item requisition can either be Accepted or Rejected
-        # Determine if the action is a rejection, '0' represents a rejection action
+        # Check if the action is a rejection, '0' represents a rejection action
         $isRejected = 1;
         if($action_type == 1){
             $isRejected = 0;
@@ -413,7 +426,7 @@ class EventApproval extends Component
                     # Select the overall approval status for this level (The Facilitator Approval Level)
                     # The default level is 'Approve' because 'Decline' DOES NOT APPLY due to the fact that "Rejected" items are meant to be 'Revised'
                     # So, if all or a certain item was "Rejected," then the action required from the requester is 'Revise' or edit/modify
-                    # Only the 'Approve' status has the is_green_light set to TRUE
+                    # Only the 'Approve' status has the 'is_green_light' set to TRUE
                     $approved = 1;
                     $approvalStatus = ApprovalLevelStatus::where([
                         'approval_level_id' => $approval_level_id,
@@ -422,7 +435,7 @@ class EventApproval extends Component
                     ])->value('id');
 
                     # If there were any rejected items (or all), then the approval status will be 'Revise' implying editing is required
-                    # Only the 'Revise' status has the implies_revise_action set to TRUE
+                    # Only the 'Revise' status has the 'implies_revise_action' set to TRUE
                     if($rejectedItems){
                         $approved = 0;
                         $approvalStatus = ApprovalLevelStatus::where([
@@ -455,33 +468,25 @@ class EventApproval extends Component
     }
 
     public function checkEventItemActionStatus($ulid, $facilitator_item_id){
-        // $eventItemActionStatus = 2;
+        # 2 means 'Pending'
+        $eventItemActionStatus = 2;
         # Check if a facilitator item was actioned (either accepted or rejected), then select the action type and also fetch the user who actioned it.
-        if(EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])->exists()){
-            $eventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])
-                ->join('users', 'users.id', '=', 'event_items_management.actioned_by')
-                ->latest('event_items_management.created_at')
-                ->get(array(
-                    'users.id as user_id',
-                    'users.last_name',
-                    'users.other_names',
-                    'users.username',
-                    'event_items_management.action',
-                ))
-                ->toArray();
+        $getEventItemActionStatus = EventItemsManagement::where(['facilitator_item_id' => $facilitator_item_id, 'event_ulid' => $ulid])
+            ->join('users', 'users.id', '=', 'event_items_management.actioned_by')
+            ->latest('event_items_management.created_at')
+            ->get(array(
+                'users.id as user_id',
+                'users.last_name',
+                'users.other_names',
+                'users.username',
+                'event_items_management.action',
+            ))
+            ->toArray();
+
+        if(!empty($getEventItemActionStatus)){
+            $eventItemActionStatus = $getEventItemActionStatus;
         }
-        # If the facilitator event item has not been actioned (whether accepted or rejected), mark it as pending.
-        if(empty($eventItemActionStatus)){
-            $eventItemActionStatus = 2;
-        }else{
-            # Hold up! If an item was actioned, but rejected, mark it as pending
-            # This is because rejected items are removed (hard deleted from the event_items table)
-            # Also, in the event_items_management table the record will appear but with an action status that read 0 meaning rejected
-            /*$actionType = array_column($eventItemActionStatus, 'action');
-            if($actionType[0] == 0){
-                $eventItemActionStatus = 2;
-            }*/
-        }
+
         return $eventItemActionStatus;
     }
 

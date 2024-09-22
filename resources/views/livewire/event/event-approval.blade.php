@@ -262,6 +262,7 @@
             <div role="separator" class="dropdown-divider border-1 border-gray-400"></div>
             <div class="col-lg-12 p-3" wire:ignore>
 
+                <!-- This list was fetched by ordering by the approval level's 'position' in 'ASC' order -->
                 @foreach($approvalLevels as $approvalLevel)
                     <!-- BEGIN redesign the approval process flow ------------------------------------------------ -->
 
@@ -273,10 +274,11 @@
                             <h6 class="text-center text-info">{{$approvalLevel->level}}</h6>
                         </div>
                         <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
-                        <!-- begin code here -->
 
+                        <!-- Get the department approvers at this level -->
                         @php $departmentApproversAtAGivenLevel = \App\Http\Livewire\Event\EventApproval::getDepartmentApproversAtAGivenLevel($approvalLevel->id, $this->eventDepartment); @endphp
-                        @if(!$departmentApproversAtAGivenLevel) <!-- If this department has not been assigned approvers at this level -->
+                        <!-- If this department has not been assigned approvers at this level -->
+                        @if(!$departmentApproversAtAGivenLevel)
                             <div class="col-md-12 p-2 border border-1 border-gray-300">
                                 <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
                                 <div role="separator" class="dropdown-divider border-1 border-warning"></div>
@@ -292,10 +294,12 @@
                                 </div>
                             </div>
                         @else
-
-                            @if($departmentApproversAtAGivenLevel->count() > 0) <!-- Double check that there are approvers at this level, sometimes it can be empty when a user account is inactive -->
+                            <!-- Double check that there are approvers at this level, sometimes it can be empty, e.g. when a user account is inactive -->
+                            @if($departmentApproversAtAGivenLevel->count() > 0)
+                                <!-- Check if for this event request, and at this level, there exists a record in the workflow -->
                                 @php $approvalWorkflowStatuses = \App\Http\Livewire\Event\EventApproval::getApprovalWorkflowForThisLevel($this->eventUlid, $approvalLevel->id); @endphp
-                                @if(!$approvalWorkflowStatuses) <!-- If this approval level for this event was not found in the workflow -->
+                                <!-- If this approval level for this event was not found in the workflow - display the approval actions -->
+                                @if(!$approvalWorkflowStatuses)
                                     <!-- Check if the current level is the one that should action the request -->
                                     {{--@php $isLevelNextInLineInTheWorkflow = \App\Http\Livewire\Event\EventApproval::checkIfApprovalWorkflowLevelIsNextInLine($this->eventUlid, $this->eventDepartment, $approvalLevel->id); @endphp--}}
                                     <div class="col-md-6 p-2 border border-1 border-gray-300">
@@ -312,25 +316,27 @@
                                                 @elseif(auth()->user()->id == $approverAtThisLevel->user_id && $approverAtThisLevel->user_id != $eventRequesterID)
                                                     @php $canActionOwnEvent = 1; @endphp
                                                 @endif
-                                                <!-- Show 'No Actions' for someone who is not an approver - or just don't let them access this view ;-) -->
-                                                {{--@if(auth()->user()->id != $approverAtThisLevel->user_id)
-                                                    @php $showNoActionFeedback = 1; @endphp
-                                                @endif--}}
                                             @endforeach
 
-                                            <!-- Begin check if approval level is next -->
+                                            <!-- Begin check if approval level is next ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
                                             @if($isLevelNextInLineInTheWorkflow)
+                                                <!-- If the user is allowed to action this request -->
                                                 @if($canActionOwnEvent == 1)
-                                                    @if($approvalLevel->is_facilitator_approver != 1) <!-- Begin don't show the buttons for facilitator approvers -->
+                                                    <!-- Begin don't show the action buttons for facilitator approvers -->
+                                                    <!-- This is because facilitators have to approve/reject each individual item -->
+                                                    @if($approvalLevel->is_facilitator_approver != 1)
                                                         @foreach($approvalLevelStatuses as $approvalLevelStatus)
+                                                            <!-- If this is the approval level status for this approval level -->
+                                                            <!-- For the record, there are Approval Level Statuses for each Approval Level -->
                                                             @if($approvalLevelStatus['approval_level_id'] == $approvalLevel->id)
                                                                 @foreach($approvalLevelStatus['approval_levels'] as $approval_level_status)
+                                                                    <!-- The approval level status with the 'is_green_light' as TRUE is used to APPROVE -->
                                                                     @if($approval_level_status['is_green_light'] == 1)
                                                                         <button class="btn btn-success shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                             <i class="fa fa-thumbs-up" aria-hidden="true"></i>
                                                                             {{$approval_level_status['status']}}
                                                                         </button>
-                                                                    {{--@elseif($approval_level_status['is_green_light'] == 0 && $approval_level_status['implies_skip_level'] == 0)--}}
+                                                                    <!-- The approval level status with the 'implies_rejection' as TRUE is used to DECLINE -->
                                                                     @elseif($approval_level_status['implies_rejection'] == 1)
                                                                         <button class="btn btn-danger shadow-lg text-white font-weight-bolder" wire:click="addToApprovalWorkflow('{{$eventUlid}}', {{$approvalLevel->id}}, {{$approval_level_status['id'] }}, {{$approval_level_status['is_green_light'] }}, {{$approvalLevel->is_requester_confirmation}})">
                                                                             <i class="fa fa-thumbs-down" aria-hidden="true"></i>
@@ -340,8 +346,11 @@
                                                                 @endforeach
                                                             @endif
                                                         @endforeach
-                                                    @endif <!-- End don't show the buttons for facilitator approvers -->
+                                                    @endif
+                                                    <!-- End don't show the action buttons for facilitator approvers -->
                                                 @else
+                                                    <!-- Sometimes a user can be an approver at this level, but they are not allowed to approve requests that they created -->
+                                                    <!-- I.e. 'can_approve_own_requests' is FALSE, hence, inform them that they are not allowed to action the request -->
                                                     <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert">
                                                         <h6 class="text-gray-500 text-center">
                                                             <strong>
@@ -353,6 +362,7 @@
                                                     </div>
                                                 @endif
                                             @else
+                                                <!-- If the approval level is not the currently active one, inform the user that it is in the 'WAITING' list -->
                                                 <div class="alert alert-info alert-dismissible fade show mt-2" role="alert">
                                                     <h6 class="text-gray-500 text-center">
                                                         <strong>
@@ -362,14 +372,14 @@
                                                     </h6>
                                                 </div>
                                             @endif
-
-                                            <!-- End check if approval level is next -->
+                                            <!-- End check if approval level is next ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
                                             <div role="separator" class="dropdown-divider border-1 border-warning"></div>
                                             <div class="">
                                                 <p class="mt-3 mb-2 text-tertiary">Approvers:</p>
                                                 <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
                                                 <ul style="list-style-type: none;">
+                                                    <!-- Display all approvers at this level for this department -->
                                                     @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
                                                         @php $eventRequester = ''; @endphp
                                                         @if($approverAtThisLevel->user_id == $eventRequesterID)
@@ -387,12 +397,16 @@
 
                                         </div>
                                     </div>
-                                    <div class="col-md-5 p-2 border border-1 border-gray-300">
+                                    <!-- This section was commented out using - style="display: none;" on 2024-09-22 -->
+                                    <!-- Its implementation is incomplete due to the uncertainty of its requirement as of the date above -->
+                                    <div class="col-md-5 p-2 border border-1 border-gray-300" style="display: none;">
                                         <p class="h6 text-center text-gray-600">Upload Attachments</p>
                                         <div role="separator" class="dropdown-divider border-1 border-warning"></div>
                                         <div class="text-center">
                                             <div class="col-lg-12 p-2">
+                                                <!-- If this approval level is not the currently active one, don't allow mouse pointer (click) actions -->
                                                 <div class="row" @if(!$isLevelNextInLineInTheWorkflow) style="pointer-events: none;" @endif>
+                                                    <!-- The condition above also applies if a user is not allowed to approve this request -->
                                                     <div class="col-md-12 m-1 p-1" @if($canActionOwnEvent != 1) style="pointer-events: none;" @endif>
                                                         <form {{--wire:submit.prevent="save"--}}>
                                                             <div class="mb-3">
@@ -422,12 +436,20 @@
                                         </div>
                                     </div>
                                 @else
+                                    <!-- If this approval level for this event EXISTS IN THE WORKFLOW - display the approval actions taken -->
                                     <div class="col-md-12 p-2 border border-1 border-gray-300">
                                         <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
                                         <div role="separator" class="dropdown-divider border-1 border-warning"></div>
                                         <div class="text-center">
-
+                                            <!-- Double check if an entry was found in the workflow-->
                                             @if($approvalWorkflowStatuses->count() > 0)
+                                                <!-- For the approval Workflow Statuses use the div background color 'reflective' of the action taken -->
+                                                <!--
+                                                    implies_skip_level => Means your request SKIPPED this level of approval
+                                                    implies_revise_action => Means EDIT or UPDATE your request and submit again
+                                                    implies_rejection => Means your request was DECLINED at this level
+                                                    is_green_light => Means that your request was APPROVED at this level
+                                                -->
                                                 @foreach($approvalWorkflowStatuses as $approvalWorkflowStatus)
                                                     <div class="alert
                                                         @if($approvalWorkflowStatus->implies_skip_level == 1)
@@ -439,12 +461,19 @@
                                                         @else
                                                             alert-success
                                                         @endif alert-dismissible fade show mt-2" role="alert">
-
+                                                        <!-- Display who (the approver) actioned this request -->
                                                         <h6 class="text-gray-500 text-center">
                                                             <strong>
                                                                 This request has been actioned by <span class="text-success">{{$approvalWorkflowStatus->last_name.', '.$approvalWorkflowStatus->other_names}}</span> on <span class="text-secondary">{{date('jS M Y H:i A',strtotime($approvalWorkflowStatus->updated_at))}}</span>
                                                             </strong>
                                                         </h6>
+                                                        <!-- Display the action taken by the approver -->
+                                                        <!--
+                                                            implies_skip_level => Means your request SKIPPED this level of approval
+                                                            implies_revise_action => Means EDIT or UPDATE your request and submit again
+                                                            implies_rejection => Means your request was DECLINED at this level
+                                                            is_green_light => Means that your request was APPROVED at this level
+                                                        -->
                                                         <h4 class="text-gray-500 text-center">
                                                             @if($approvalWorkflowStatus->is_green_light == 1)
                                                                 Action Taken:
@@ -482,6 +511,7 @@
                                                         </h4>
                                                     </div>
                                                     <div>
+                                                        <!-- Inform the user when the action taken means 'EDIT or UPDATE your request and submit again' -->
                                                         @if($approvalWorkflowStatus->implies_revise_action == 1)
                                                             <p class="h5 text-info">
                                                                 For this event request to move to the next level in the approval chain, all items MUST BE ACCEPTED
@@ -499,6 +529,7 @@
                                                     </div>
                                                 @endforeach
                                             @else
+                                                <!-- If no entry was found in the workflow, inform the user -->
                                                 <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
                                                     <h6 class="text-secondary text-center">
                                                         <strong>
@@ -512,6 +543,7 @@
                                     </div>
                                @endif
                             @else
+                                <!-- If no approvers for this department at this level were found, inform the user -->
                                 <div class="col-md-12 p-2 border border-1 border-gray-300">
                                     <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
                                     <div role="separator" class="dropdown-divider border-1 border-warning"></div>
@@ -528,18 +560,16 @@
                                     </div>
                                 </div>
                             @endif
-
                         @endif
-
-                        <!-- end code here -->
                     </div>
-
+                    <!-- If the current approval level is the 'Facilitator Approver Level', display all the (active) Facilitator Items selected for this event -->
                     @if($approvalLevel->is_facilitator_approver == 1)
                         <div class="row mb-4 border border-3 border-red-100 p-4">
                             <div class="col-md-12">
                                 <h6 class="text-center text-gray-600">Facilitator Items Management</h6>
                             </div>
                             <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                            <!-- If this level is no longer the currently active level (meaning that the facilitators have already taken action on their requested items), disable the pointer/click option -->
                             <table id="facilitator_items" @if($isLevelNextInLineInTheWorkflow != 1) style="pointer-events: none;" @endif class="table table-centered table-nowrap mb-0 rounded table-bordered table-hover">
                                 <thead>
                                 <tr>
@@ -556,14 +586,16 @@
                                 <tbody>
                                 @php
                                     $count = 0;
-                                    $charges = 0;
+                                    $charges = 0; // Can be removed
                                 @endphp
+                                <!-- Below are only the event items that the currently logged in user can approve -->
                                 @foreach($facilitatorItemsUserCanApprove as $facilitatorItemUserCanApprove)
+                                    <!-- If the items have their charges set -->
                                     @if(isset($facilitatorItemUserCanApprove->charges))
                                         @php
-                                            $charges += ($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units);
+                                            $charges += ($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units); // Can be removed
+                                            // Check if this specific item has been acted upon (accepted/rejected)
                                             $eventItemActionStatus = \App\Http\Livewire\Event\EventApproval::checkEventItemActionStatus($eventUlid, $facilitatorItemUserCanApprove->item_id);
-                                            // var_dump($eventItemActionStatus[0]); echo "<br/>";
                                         @endphp
                                         <tr>
                                             <td class="border-0">
@@ -592,13 +624,12 @@
                                                 </a>
                                             </td>
                                             <td class="border-0">
-                                                {{--<div>
-                                                    <span class="h6 fw-bolder">{{$eventFacilitationDetail->charges}}</span>
-                                                </div>--}}
                                                 <div class="d-flex align-items-center">
+                                                    <!-- If an item has not been acted upon, mark it as 'Pending' -->
                                                     @if($eventItemActionStatus == 2)
                                                         <span class="h6 text-gray-400">Pending</span>
                                                     @else
+                                                        <!-- Otherwise, display the action taken, and who took it -->
                                                         @if($facilitatorItemUserCanApprove->accepted == 1)
                                                             <p class="h6 text-success">Accepted
                                                                 <span class="small text-gray-600">&nbsp; By {{$eventItemActionStatus[0]['username']}}</span>
@@ -612,7 +643,9 @@
                                                 </div>
                                             </td>
                                             <td class="border border-1 border-gray-300">
+                                                <!-- Display the action options that the designated item approver can take -->
                                                 <div class="form-check">
+                                                    <!-- The parameter '1' is used to indicate 'approval' -->
                                                     <input class="form-check-input border border-3 border-success rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="1"
                                                            wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 1)" @if(is_array($eventItemActionStatus)) @if($eventItemActionStatus[0]['action'] == 1) checked @endif @endif>
                                                     <label class="form-check-label text-success" for="facilitator_item_action">
@@ -621,6 +654,7 @@
                                                     </label>
                                                 </div>
                                                 <div class="form-check">
+                                                    <!-- The parameter '0' is used to indicate 'rejection' -->
                                                     <input class="form-check-input border border-3 border-danger rounded-circle" {{--wire:model="facilitator_item_action" --}}type="checkbox" name="facilitator_item_action" id="facilitator_item_action" value="0"
                                                            wire:click="handleEventItemAction({{$this->eventId}}, '{{$eventUlid}}', {{$facilitatorItemUserCanApprove->item_id}}, {{$approvalLevel->id}}, 0)" @if(is_array($eventItemActionStatus)) @if($eventItemActionStatus[0]['action'] == 0) checked @endif @endif>
                                                     <label class="form-check-label text-danger" for="facilitator_item_action">
@@ -648,16 +682,27 @@
                                 </div>
                                 <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
                                 <div class="row">
-                                    <div class="col-md-6 mb-1">
-                                        <label for="locally_managed_venues">Select the Venue to Allocate</label>
-                                        <select class="form-control mt-1 custom-select" id="locally_managed_venues">
-                                            <option selected value="">Select...</option>
-                                            @foreach($locallyManagedVenues as $locallyManagedVenue)
-                                                <option data-location="{{$locallyManagedVenue->id}}" value="{{$locallyManagedVenue->id}}">
-                                                    {{$locallyManagedVenue->name.' - '.$locallyManagedVenue->description.' | Cap: '.$locallyManagedVenue->capacity}}
-                                                </option>
-                                            @endforeach
-                                        </select>
+                                    <div class="col-md-12 mb-1">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-1">
+                                                <label for="locally_managed_venues">Select the Venue to Allocate</label>
+                                                <select class="form-control mt-1 custom-select" id="locally_managed_venues">
+                                                    <option selected value="">Select...</option>
+                                                    @foreach($locallyManagedVenues as $locallyManagedVenue)
+                                                        <option data-location="{{$locallyManagedVenue->id}}" value="{{$locallyManagedVenue->id}}">
+                                                            {{$locallyManagedVenue->name.' - '.$locallyManagedVenue->description.' | Cap: '.$locallyManagedVenue->capacity}}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                            <div class="col-md-2 mb-1">
+                                                <label for="allocate_locally_managed_venues">Click to Allocate</label>
+                                                <button class="btn btn-mb btn-info text-white form-control mt-1" id="allocate_locally_managed_venues">
+                                                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                    Submit
+                                                </button>
+                                            </div>
+                                        </div>
                                         {{--<small class="small text-info">Feedback here</small>--}}
                                     </div>
                                 </div>
@@ -704,6 +749,80 @@
                 window.location.reload();
             });
         });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            // Add click event listener to the submit button
+            $('#allocate_locally_managed_venues').click(function(e) {
+                e.preventDefault(); // Prevent the default form submission behavior
+
+                // Get the selected value from the dropdown
+                var selectedVenue = $('#locally_managed_venues').val();
+                var SITEURL = '{{ url('/') }}';
+                var eventUlid = '<?=$eventUlid;?>';
+
+                // Check if a venue is selected
+                if (selectedVenue === "") {
+                    displayNotification('Please select a venue before submitting.', 0);
+                    return;
+                }
+
+                // Send the selected venue to the server via AJAX
+                $.ajax({
+                    url: SITEURL + "/allocate-locally-managed-venue/"+eventUlid,
+                    method: 'POST',
+                    data: {
+                        selectedVenue: selectedVenue,
+                        eventUlid: eventUlid,
+                        _token: '{{ csrf_token() }}' // CSRF token for security
+                    },
+                    success: function(response) {
+                        if (response.error) {
+                            displayNotification(response.message, 0);
+                        }else{
+                            displayNotification(response.message, 1);
+                            setTimeout(function (){
+                                location.reload();
+                            }, 1000);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        // alert('An error occurred: ' + error);
+                        displayNotification('An error occurred: ' + error, 0);
+                    }
+                });
+            });
+        });
+
+        function displayNotification(message, status){
+            var backgroundColor = '#02b50b';
+            if(status == 0){
+                backgroundColor = '#ff0505';
+            }
+            const notyf = new Notyf({
+                position: {
+                    x: 'right',
+                    y: 'top',
+                },
+                types: [
+                    {
+                        type: 'danger',
+                        background: backgroundColor,
+                        icon: {
+                            className: 'fas fa-info-circle',
+                            tagName: 'span',
+                            color: '#fff'
+                        },
+                        dismissible: true
+                    }
+                ]
+            });
+            notyf.open({
+                type: 'danger',
+                message: message
+            });
+        }
     </script>
 
 </div>

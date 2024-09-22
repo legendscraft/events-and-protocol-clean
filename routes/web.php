@@ -222,6 +222,7 @@ Route::middleware('auth')->group(function () {
     // Route::post('/add-facilitator-item/ulid', [\App\Http\Livewire\Event\ManageEvent::class, 'addFacilitatorItemToCart']);
     Route::get('/event-details', \App\Http\Livewire\Event\Index::class)->name('event-details');
     Route::get('/event-approval/{ulid}', \App\Http\Livewire\Event\EventApproval::class)->name('event-approval');
+    Route::post('/allocate-locally-managed-venue/{ulid}', [\App\Http\Livewire\Event\EventApproval::class, 'allocateLocallyManagedVenue']);
 
     // Requester Events
     Route::get('/requester-requests', \App\Http\Livewire\Event\RequesterRequests::class)->name('requester-requests');
