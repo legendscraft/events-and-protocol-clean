@@ -404,7 +404,7 @@ class EventApproval extends Component
 
                 # Get the total items requested for this event that have been actioned (accepted or rejected)
                 $actionedEventItems = EventItemsManagement::where('event_ulid', $ulid)
-                    ->groupBy('facilitator_item_id')
+                    ->groupBy('facilitator_item_id', 'created_at')
                     ->select('facilitator_item_id')
                     ->orderBy('created_at', 'desc')
                     ->get();
