@@ -21,19 +21,19 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Roles & Permissions</h1>
-                <p class="mb-0">View Roles & Permissions</p>
+                <h1 class="h4" style="margin-left: 15px">Roles & Permissions</h1>
+                <p class="mb-0" style="margin-left: 15px">View Roles & Permissions</p>
             </div>
             <div>
-                <a href="#" class="btn btn-danger d-inline-flex align-items-center" disabled>
+                <a href="{{ route('create-role')}}" class="btn btn-danger d-inline-flex align-items-center" disabled>
                     <i class="fa fa-plus" aria-hidden="true"></i>
-                    &nbsp;Create Role and add Permission
+                    &nbsp;Create Role & Add Permission
                 </a>
             </div>
         </div>
     </div>
 
-    <div class="card border-0 shadow">
+    <div class="card border-0 shadow" style="margin-left:15px; width:99%">
         <div class="card-body">
             <div class="table-responsive">
                 <table id="roles" class="table table-centered table-nowrap mb-0 rounded table-hover">
@@ -41,9 +41,12 @@
                     <tr>
                         <th class="border-0 rounded-start">#</th>
                         <th class="border-0">Role Name</th>
+                        <th class="border-0">Display Name</th>
+                        <th class="border-0">Description</th>
                         <th class="border-0">Date Created/Updated</th>
+                        <th class="border-0">Created/Updated By</th>
                         <th class="border-0 rounded-end">Actions</th>
-                        <th class="border-0">Permissions</th>
+                        {{-- <th class="border-0">Permissions</th> --}}
                     </tr>
                     </thead>
                     <tbody>
@@ -63,7 +66,31 @@
                             </td>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6 fw-bolder">{{$role->display_name}}</span></div>
+                                </a>
+                            </td> 
+                           <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div><span class="h6 fw-bolder">{{$role->description}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6">{{date('jS M Y H:i',strtotime($role->updated_at))}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div>
+                                        @if(is_null($role->created_by))
+                                            <span class="h6">
+                                            <i class="fa fa-cog" aria-hidden="true"></i>
+                                            System
+                                        </span>
+                                        @else
+                                            <span class="h6">{{$role->other_names}}</span>
+                                        @endif
+                                    </div>
                                 </a>
                             </td>
                             <td class="border-0">
@@ -79,14 +106,21 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
+                                        
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('show-role', $role->id)}}">
                                             <i class="fa fa-eye" aria-hidden="true"></i>
                                             &nbsp;View
                                         </a>
+                                        @if (Gate::allows('permission','edit-role'))  
+                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-role', $role->id)}}">
+                                            <i class="fa fa-pen" aria-hidden="true"></i>
+                                            &nbsp;Edit
+                                        </a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
-                            <td class="border-0">
+                            {{-- <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div>
                                         <span class="h6 text-tertiary">
@@ -98,7 +132,7 @@
                                         </span>
                                     </div>
                                 </a>
-                            </td>
+                            </td> --}}
                         </tr>
                         <!-- End of Item -->
                     @endforeach

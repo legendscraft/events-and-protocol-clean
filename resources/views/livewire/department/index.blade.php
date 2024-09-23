@@ -21,8 +21,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Departments</h1>
-                <p class="mb-0">Create, Edit or Deactivate a Department</p>
+                <h1 class="h4" style="margin-left: 15px">Departments</h1>
+                <p class="mb-0" style="margin-left: 15px">Create, Edit or Deactivate a Department</p>
             </div>
             <div>
                 <a href="{{route('create-department')}}" class="btn btn-danger d-inline-flex align-items-center">
@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <div class="card border-0 shadow">
+    <div class="card border-0 shadow" style="margin-left:15px;">
         <div class="card-body">
             <div class="table-responsive">
                 <table id="departments" class="table table-centered table-nowrap mb-0 rounded table-hover">
@@ -52,6 +52,7 @@
                     <!-- Item -->
                     @php $count = 0; @endphp
                     @foreach($departments as $department)
+
                         <tr>
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
@@ -96,7 +97,6 @@
                                     @endif
                                 </div>
                             </td>
-
                             <td class="border-0">
                                 <div class="btn-group">
                                     <button class="btn btn-link text-dark dropdown-toggle dropdown-toggle-split m-0 p-0"
@@ -110,10 +110,18 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-department', $department->id)}}">
-                                            <i class="fa fa-pen" aria-hidden="true"></i>
-                                            &nbsp;Edit
-                                        </a>
+                                        @if (Gate::allows('permission','edit-department'))
+                                            <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-department', $department->id)}}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Edit
+                                            </a>
+                                        @endif
+                                        @if(Auth::user()->hasRole('HoD') || Auth::user()->hasRole('Admin'))
+                                            <a class="dropdown-item d-flex align-items-center text-info" href="{{ route('manage-approval', $department->id) }}">
+                                                <i class="fa fa-pen" aria-hidden="true"></i>
+                                                &nbsp;Manage Approval
+                                            </a>
+                                        @endif
                                     </div>
                                 </div>
                             </td>

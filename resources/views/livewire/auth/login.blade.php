@@ -1,7 +1,7 @@
-<main class="login-main-custom">
+<main class="login-main-custom" style="height:100vh">
     <title>{{env('APP_NAME')}} - Sign In page</title>
     <!-- Section -->
-    <section class="vh-lg-100 mt-5 mt-lg-0 bg-soft d-flex align-items-center">
+    <section class="vh-lg-100 mt-7 mt-lg-0 bg-soft d-flex align-items-center">
         <div class="container">
             {{-- <p class="text-center"><a href="{{ route('dashboard') }}" class="text-gray-700"><i
                 class="fas fa-angle-left me-2"></i> Back to homepage</a></p> --}}
@@ -63,19 +63,28 @@
                         </form>
                         <div class="d-flex justify-content-between align-items-top mt-3">
                             <div>
-                                <a href="#" class="custom-text-color fw-bolder">
+                                <a href="/guest/view-calendar" class="custom-text-color fw-bolder">
                                     <i class="fas fa-calendar mx-1"></i>
                                     View Calendar
                                 </a>
                             </div>
                             <div>
-                                <a href="{{ env('FORGOT_PASSWORD_STAFF_URL') }}" target="_blank" class="small text-right text-gray-700">Forgot password?</a>
+                                <a href="/guest/home" class="small text-right text-gray-500 fw-bolder">
+                                    <i class="fa fa-pen" aria-hidden="true"></i>
+                                    Register for an Event
+                                </a>
                             </div>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
                             <a href="#">
                                 <small class="fw-bold text-gray-500">
-                                View our policy
+                                    View our policy
+                                </small>
+                            </a>
+                            &nbsp;<small class="fw-bold text-gray-500">|</small>&nbsp;
+                            <a href="{{ env('FORGOT_PASSWORD_STAFF_URL') }}" target="_blank">
+                                <small class="fw-bold text-gray-500">
+                                    Forgot password?
                                 </small>
                             </a>
                         </div>

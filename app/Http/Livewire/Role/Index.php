@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Role;
 
+use App\Models\Role;
 use Livewire\Component;
 
 class Index extends Component
@@ -13,6 +14,8 @@ class Index extends Component
     }
 
     public static function getAllRoles(){
-        return \App\Models\Role::with('permissions') ->get(['roles.*']);
+        // return Role::with('permissions') ->get(['roles.*']);
+        return Role::leftJoin('users', 'users.id', '=', 'roles.created_by')
+            ->get(['roles.*', 'users.other_names']);
     }
 }

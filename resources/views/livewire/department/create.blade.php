@@ -15,8 +15,8 @@
         </nav>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Departments</h1>
-                <p class="mb-0">Create a Department</p>
+                <h1 class="h4" style="margin-left:15px" >Departments</h1>
+                <p class="mb-0" style="margin-left: 15px">Create a Department</p>
             </div>
             <div>
                 <a href="{{route('department')}}" class="btn btn-warning d-inline-flex align-items-center">
@@ -27,7 +27,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="margin-left:10px;">
         <div class="col-12 col-sm-6 col-xl-4 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">

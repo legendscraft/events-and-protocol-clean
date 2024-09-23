@@ -10,8 +10,10 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Mockery\Exception;
+use Symfony\Component\Uid\Ulid;
 
 class Login extends Component
 {
@@ -75,12 +77,10 @@ class Login extends Component
 
         # Check if User exists in Active Directory
         if ($bind) {
-            # These lines are only for student logins, return back with feedback message saying that they are not allowed to login.
-            # Note that this code (Login.php) as a whole caters to student logins, hence in the future if they will be eligible to login, just remove/comment out these lines.
-            # For context, these comments were added on the 27th of November 2023
             if(is_numeric($username)) {
                 return $this->addError('systemFeedback', trans('Sorry, Only Staff Members are Allowed to Sign In!'));
             }
+
             # ..................Find user in local DB
             $findUser = User::where('username', $username)->get();
             if(empty(array_filter($findUser->toArray()))){
@@ -120,14 +120,7 @@ class Login extends Component
                             # Add this login into the user logins table
                             $user = User::where('username', $student_details->studentNo)->first();
                             Auth::login($user);
-                            /*----------------------------*/
-                            $userLogin = new UserLogin;
-                            $userLogin->user_id = $user->id;
-                            $userLogin->login_at = Carbon::parse(date('Y-m-d H:i:s'));
-                            $userLogin->created_at = Carbon::parse(date('Y-m-d H:i:s'));
-                            $userLogin->updated_at = Carbon::parse(date('Y-m-d H:i:s'));
-                            $userLogin->save();
-                            /*----------------------------*/
+                            $this->logUserLogin($user->id);
                             return redirect()->intended('/dashboard');
                         }catch(Exception $e){
                             return $this->addError('systemFeedback', trans('The system could not create your account, please contact the system admin.'));
@@ -159,14 +152,8 @@ class Login extends Component
                             # Add this login into the user logins table
                             $user = User::where('username', $staff_details->username)->first();
                             Auth::login($user);
-                            /*----------------------------*/
-                            $userLogin = new UserLogin;
-                            $userLogin->user_id = $user->id;
-                            $userLogin->login_at = Carbon::parse(date('Y-m-d H:i:s'));
-                            $userLogin->created_at = Carbon::parse(date('Y-m-d H:i:s'));
-                            $userLogin->updated_at = Carbon::parse(date('Y-m-d H:i:s'));
-                            $userLogin->save();
-                            /*----------------------------*/
+                            $this->logUserLogin($user->id);
+                            $this->checkAndInsertUserDepartment($user->id, $departmentShortName->id);
                             return redirect()->intended('/dashboard');
                         }catch(Exception $e){
                             return $this->addError('systemFeedback', trans('The system could not create your account, please contact the system admin.'));
@@ -187,27 +174,21 @@ class Login extends Component
                 }
                 # Add this login into the user logins table
                 Auth::login($user);
-                /*----------------------------*/
-                $userLogin = new UserLogin;
-                $userLogin->user_id = $user->id;
-                $userLogin->login_at = Carbon::parse(date('Y-m-d H:i:s'));
-                $userLogin->created_at = Carbon::parse(date('Y-m-d H:i:s'));
-                $userLogin->updated_at = Carbon::parse(date('Y-m-d H:i:s'));
-                $userLogin->save();
-                /*----------------------------*/
+                $this->logUserLogin($user->id);
+
+                # Ensure the department is in the event_requesters_departments table
+                $userDepartment = DB::table('user_department')->where('user_id', $user->id)->first();
+                if ($userDepartment) {
+                    $this->checkAndInsertUserDepartment($user->id, $userDepartment->department_id);
+                }
                 return redirect()->intended('/dashboard');
             }
 
         }else{
-            # These lines are only for student logins, return back with feedback message saying that they are not allowed to login.
-            # Note that this code (Login.php) as a whole caters to student logins, hence in the future if they will be eligible to login, just remove/comment out these lines.
-            # For context, these comments were added on the 27th of November 2023
             if(is_numeric($username)) {
                 return $this->addError('systemFeedback', trans('Sorry, Only Staff Members are Allowed to Sign In!'));
             }
 
-            # Check the Web Service for Staff/Students whose details don't exist in the AD
-            # They could also not be identified by the AD
             $arrContextOptions = array(
                 "ssl" => array(
                     "verify_peer" => false,
@@ -241,7 +222,6 @@ class Login extends Component
                 if(!is_null($user_details)){
                     $userLoginID = $user_details->username;
                 }else{
-                    # If the username is an email, make it the userLoginID
                     if(filter_var($username, FILTER_VALIDATE_EMAIL)){
                         $userLoginID = $username;
                     }
@@ -252,25 +232,49 @@ class Login extends Component
                 return $this->addError('systemFeedback', trans('Your details were not found in our records'));
             }
 
-            # Check for Other Users (Neither Staff nor Student)
-            # $user = User::where('email',$username)->first();
             $user = User::where('username',$userLoginID)->first();
             if(is_null($user)){
                 return $this->addError('systemFeedback', trans('Your details were not found in our records'));
             }
             if(Hash::check($password, $user->password)){
                 Auth::login($user);
-                /*----------------------------*/
-                $userLogin = new UserLogin;
-                $userLogin->user_id = $user->id;
-                $userLogin->login_at = Carbon::parse(date('Y-m-d H:i:s'));
-                $userLogin->created_at = Carbon::parse(date('Y-m-d H:i:s'));
-                $userLogin->updated_at = Carbon::parse(date('Y-m-d H:i:s'));
-                $userLogin->save();
-                /*----------------------------*/
+                $this->logUserLogin($user->id);
+
+                # Ensure the department is in the event_requesters_departments table
+                $userDepartment = DB::table('user_department')->where('user_id', $user->id)->first();
+                if ($userDepartment) {
+                    $this->checkAndInsertUserDepartment($user->id, $userDepartment->department_id);
+                }
                 return redirect()->intended('/dashboard');
             }
             return $this->addError('systemFeedback', trans('Invalid credentials'));
+        }
+    }
+
+    private function logUserLogin($user_id) {
+        $userLogin = new UserLogin;
+        $userLogin->user_id = $user_id;
+        $userLogin->login_at = Carbon::parse(date('Y-m-d H:i:s'));
+        $userLogin->created_at = Carbon::parse(date('Y-m-d H:i:s'));
+        $userLogin->updated_at = Carbon::parse(date('Y-m-d H:i:s'));
+        $userLogin->save();
+    }
+
+    private function checkAndInsertUserDepartment($user_id, $department_id) {
+        $exists = DB::table('event_requesters_departments')
+            ->where('user_id', $user_id)
+            ->where('department_id', $department_id)
+            ->exists();
+
+        if (!$exists) {
+            DB::table('event_requesters_departments')->insert([
+                'ulid' => Ulid::generate(),
+                'user_id' => $user_id,
+                'department_id' => $department_id,
+                'active' => 0,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ]);
         }
     }
 

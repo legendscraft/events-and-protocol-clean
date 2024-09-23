@@ -33,6 +33,11 @@
       <!-- Navbar links -->
       <ul class="navbar-nav align-items-center">
         <li class="nav-item dropdown">
+          <a href="{{route('dashboard')}}" class="nav-link dropdown-toggle pt-1 px-0 text-white">
+              <i class="fa fa-home" style="font-size: 22px; margin-top:8px;" aria-hidden="true"></i>
+          </a>
+      </li>      
+        <li class="nav-item dropdown">
           <a class="nav-link text-white notification-bell unread dropdown-toggle" data-unread-notifications="true" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
             <svg class="icon icon-sm text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
               <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path>
@@ -43,39 +48,39 @@
               <a href="#" class="text-center text-primary fw-bold border-bottom border-light py-3">Notifications</a>
               <a href="#" class="list-group-item list-group-item-action border-bottom">
                 <div class="row align-items-center bg-white">
-                  <div class="col-auto">
+                  {{--<div class="col-auto">
                     <!-- Avatar -->
                     <img alt="Image placeholder" src="/assets/img/team/profile-picture-1.jpg" class="avatar-md rounded">
-                  </div>
+                  </div>--}}
                   <div class="col ps-0 ms-2">
                     <div class="d-flex justify-content-between align-items-center">
                       <div>
-                        <h4 class="h6 mb-0 text-small">Jose Leos</h4>
+                        <h4 class="h6 mb-0 text-small">{{auth()->user()->other_names}}</h4>
                       </div>
                       <div class="text-end">
                         <small class="text-danger">a few moments ago</small>
                       </div>
                     </div>
-                    <p class="font-small mt-1 mb-0">Added you to an event "Project stand-up" tomorrow at 12:30 AM.</p>
+                    <p class="font-small mt-1 mb-0">Your event request was approved</p>
                   </div>
                 </div>
               </a>
               <a href="#" class="list-group-item list-group-item-action border-bottom">
                 <div class="row align-items-center">
-                  <div class="col-auto">
+                  {{--<div class="col-auto">
                     <!-- Avatar -->
                     <img alt="Image placeholder" src="/assets/img/team/profile-picture-2.jpg" class="avatar-md rounded">
-                  </div>
+                  </div>--}}
                   <div class="col ps-0 ms-2">
                     <div class="d-flex justify-content-between align-items-center">
                       <div>
-                        <h4 class="h6 mb-0 text-small">Neil Sims</h4>
+                        <h4 class="h6 mb-0 text-small">{{auth()->user()->other_names}}</h4>
                       </div>
                       <div class="text-end">
                         <small class="text-danger">2 hrs ago</small>
                       </div>
                     </div>
-                    <p class="font-small mt-1 mb-0">You've been assigned a task for "Awesome new project".</p>
+                    <p class="font-small mt-1 mb-0">You have pending approvals</p>
                   </div>
                 </div>
               </a>
@@ -89,14 +94,15 @@
             </div>
           </div>
         </li>
-        <li class="nav-item dropdown ms-lg-3 p-1 bg-info rounded border border-2 border-white shadow-lg">
+        <li class="nav-item dropdown ms-lg-1 p-1 bg-info rounded border border-2 border-white shadow-lg">
           <a class="nav-link dropdown-toggle pt-1 px-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <div class="media d-flex align-items-center">
-              <div class="media-body ms-2 text-white align-items-center d-none d-lg-block">
-                {{--<img class="avatar rounded-circle mr-2" alt="Image placeholder" src="/assets/img/team/avatar.jpg">--}}
-                <p class="mb-0 font-small fw-bolder text-white">{{auth()->user()->username}}</p>
-                {{--<span class="mb-0 font-small fw-bold text-white">{{  auth()->user()->other_names ? auth()->user()->other_names . ' ' . auth()->user()->last_name : 'User Name'}}</span>--}}
-              </div>
+            <div class="media d-flex text-center">
+                <p class="mb-0 font-small fw-bolder text-white ">{{auth()->user()->username}}</p>
+                  {{--<div class="media-body ms-2 text-white bg-warning d-none d-lg-block">
+                    --}}{{--<img class="avatar rounded-circle mr-2" alt="Image placeholder" src="/assets/img/team/avatar.jpg">--}}{{--
+                    <p class="mb-0 font-small fw-bolder text-white ">{{auth()->user()->username}}</p>
+                    --}}{{--<span class="mb-0 font-small fw-bold text-white">{{  auth()->user()->other_names ? auth()->user()->other_names . ' ' . auth()->user()->last_name : 'User Name'}}</span>--}}{{--
+                  </div>--}}
             </div>
           </a>
           <div class="dropdown-menu dashboard-dropdown dropdown-menu-end mt-2 py-1">

@@ -3,12 +3,12 @@
     <div>
         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center py-4">
             <div>
-                <button class="btn btn-gray-800 d-inline-flex align-items-center me-2 dropdown-toggle profile-action-btn-custom" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <svg class="icon icon-xs me-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                <button class="btn btn-gray-800 d-inline-flex align-items-center me-2 dropdown-toggle profile-action-btn-custom" style="margin-left:20px;" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <svg class="icon icon-xs me-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                     What would you like to do?
                 </button>
                 <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1">
-                    <div role="separator" class="dropdown-divider my-1"></div>
+                    {{-- <div role="separator" class="dropdown-divider my-1"></div> --}}
                     <a class="dropdown-item d-flex align-items-center" href="{{route('profile')}}">
                         <svg class="dropdown-icon text-gray-400 me-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"></path></svg>
                         Manage Profile
@@ -16,7 +16,7 @@
                 </div>
             </div>
             <div>
-                <a href="{{route('users')}}" class="btn btn-warning d-inline-flex align-items-center me-2">
+                <a href="{{route('users')}}" class="btn btn-warning d-inline-flex align-items-center" style="margin-right:20px;">
                     <i class="fa fa-users mx-1"></i>
                     View Users
                 </a>
@@ -28,7 +28,7 @@
             </div>
         @endif
         <form wire:submit.prevent="submit" autocomplete="off">
-            <div class="row">
+            <div class="row" style="margin-left:10px; width:99%">
                 <div class="col-12 col-xl-8">
                     <div class="card card-body border-0 shadow mb-4">
                         <h2 class="h5 mb-4">General information</h2>

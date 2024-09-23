@@ -13,7 +13,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        'App\Models\Model' => 'App\Policies\ModelPolicy',
     ];
 
     /**
@@ -25,6 +25,14 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::define("permission", function ($user,$permission) {
+            foreach ($user->roles as $role) {
+              // code...
+              if($role->permissions()->where("name","=",$permission)->first()!=null){
+                return true;
+              }
+            }
+          return false;
+          });
     }
 }

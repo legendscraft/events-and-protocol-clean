@@ -2,6 +2,8 @@
 
 namespace App\Console;
 
+use App\Jobs\ApprovalNotifications;
+use App\Jobs\ApprovalReminderJob;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -25,6 +27,8 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+        $schedule->job(new ApprovalReminderJob)->daily();
+        $schedule->job(new ApprovalNotifications)->everyMinute();
     }
 
     /**
@@ -38,4 +42,8 @@ class Kernel extends ConsoleKernel
 
         require base_path('routes/console.php');
     }
+    protected $routeMiddleware = [
+        'auth' => \App\Http\Middleware\Authenticate::class,
+        // other middlewares
+    ];
 }

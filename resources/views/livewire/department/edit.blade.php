@@ -22,8 +22,8 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4">Departments</h1>
-                <p class="mb-0">
+                <h1 class="h4" style="margin-left: 15px">Departments</h1>
+                <p class="mb-0" style="margin-left: 15px">
                     Edit Department :
                     <span class="text-info">{{$this->department->dept_name}}</span>
                 </p>
@@ -37,7 +37,7 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="margin-left:10px;">
         <div class="col-12 col-sm-6 col-xl-4 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
@@ -59,14 +59,12 @@
                                 <div class="mb-3">
                                     <span class="h6 fw-bold">Active/Inactive</span>
                                 </div>
-                                <div class="form-check form-switch">
-                                    @if($this->active == 1)
-                                        <input class="form-check-input" wire:model="active" value="0" type="checkbox" id="flexSwitchCheckChecked" checked>
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Deactivate?</label>
-                                    @else
-                                        <input class="form-check-input" wire:model="active" value="1" type="checkbox" id="flexSwitchCheckChecked">
-                                        <label class="form-check-label" for="flexSwitchCheckChecked">Activate?</label>
-                                    @endif
+                                <div class="form-group">
+                                    <select class="form-control" wire:model="active">
+                                        <option value="">Select Status</option>
+                                        <option value="1">Active</option>
+                                        <option value="0">Inactive </option>
+                                    </select>                            
                                     @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                                 </div>
                             </div>
