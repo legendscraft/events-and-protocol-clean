@@ -85,14 +85,14 @@
                     </form>
                     <div class="row">
                         @for ($i = 0; $i < 4; $i++)
-                            <div wire:loading class="loading-skeleton col-12 col-sm-6 col-md-4 col-lg-3 mb-4 p-3">
+                            <div wire:loading class="loading-skeleton col-md-6 p-3">
                                 <div class="card">
-                                    <img src="//placebear.com/300/200" class="card-img-top mb-2" alt="...">
+                                    <div class="card-img-top mb-2" style="height: 200px; background-color: #eee;"></div>
                                     <div class="d-flex flex-column">
-                                        <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="15" width="50%" alt="...">
-                                        <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="15" width="50%" alt="...">
-                                        <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="15" width="50%" alt="...">
-                                        <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="18" width="80%" alt="...">
+                                        <div class="mb-2 rounded mx-1" style="height: 15px; width: 50%; background-color: #eee;"></div>
+                                        <div class="mb-2 rounded mx-1" style="height: 15px; width: 50%; background-color: #eee;"></div>
+                                        <div class="mb-2 rounded mx-1" style="height: 15px; width: 50%; background-color: #eee;"></div>
+                                        <div class="mb-2 rounded mx-1" style="height: 18px; width: 80%; background-color: #eee;"></div>
                                     </div>
                                 </div>
                             </div>

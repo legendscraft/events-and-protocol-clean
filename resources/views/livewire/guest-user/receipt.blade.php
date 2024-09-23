@@ -80,30 +80,38 @@
                             }
                         }
                 </style>
+                @error('receiptNo')
+                    <div class="alert alert-danger">
+                        <span class="text-danger">Please type the receipt number first.</span>
+                    </div>
+                @enderror
                 <p class="fw-bolder">Search for your receipt here.</p>
                 <form wire:submit.prevent="search">
                     <div class="form-group col-md-6">
                         <input type="text" class="form-control" placeholder="Receipt Number" wire:model.defer="receiptNo">
                     </div>
+
                     <div class="d-flex my-3">
                         <button class="btn btn-primary" type="submit">Get Receipt</button>
                     </div>
                 </form>
 
                 {{-- Search Results --}}
-                <div class="row">
-                    <div wire:loading class="loading-skeleton col-md-6 p-3">
-                        <div class="card">
-                            <img src="//placebear.com/300/200" class="card-img-top mb-2" alt="...">
-                            <div class="d-flex flex-column">
-                                <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="15" width="50%" alt="...">
-                                <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="15" width="50%" alt="...">
-                                <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="15" width="50%" alt="...">
-                                <img src="//placebear.com/300/200" class="mb-2 rounded mx-1" height="18" width="80%" alt="...">
+                @if($receiptNo)
+                    <div class="row">
+                        <div wire:loading class="loading-skeleton col-md-6 p-3">
+                            <div class="card">
+                                <div class="card-img-top mb-2" style="height: 200px; background-color: #eee;"></div>
+                                <div class="d-flex flex-column">
+                                    <div class="mb-2 rounded mx-1" style="height: 15px; width: 50%; background-color: #eee;"></div>
+                                    <div class="mb-2 rounded mx-1" style="height: 15px; width: 50%; background-color: #eee;"></div>
+                                    <div class="mb-2 rounded mx-1" style="height: 15px; width: 50%; background-color: #eee;"></div>
+                                    <div class="mb-2 rounded mx-1" style="height: 18px; width: 80%; background-color: #eee;"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                @endif
 
                 {{-- Search results --}}
                 <div wire:loading.remove>
