@@ -115,7 +115,7 @@ class Show extends Component
 
             $event = Event::find($this->event_id);
             try {
-                Mail::to($this->verify_email)->send(new VerifyEmail($verification, $event));
+                Mail::to($this->verify_email)->queue(new VerifyEmail($verification, $event));
             } catch (\Exception $e) {
                 Log::error('Error sending verification email: ' . $e->getMessage());
                 session()->flash('verify-email-error', 'Verification email could not be sent. Please try again later.');
@@ -135,7 +135,7 @@ class Show extends Component
             $verification->verified = true;
             $verification->save();
 
-            session()->flash('alert-success', 'Email verified. You can now register for the event.');
+            session()->flash('alert-success', '<strong>Email verified.</strong> You can now register for the event. Follow these <strong>steps</strong> to proceed ahead with registration:<br>1.) Click the <strong>Register</strong> button again.<br>2.) Enter your <strong>Verified Email address</strong> and click <strong>"Verify"</strong> to continue with the registration process.');
             $this->email = $verification->email;
 
             return redirect()->route('guest.events.show', ['id' => $verification->event_id]);
