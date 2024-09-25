@@ -20,6 +20,8 @@ class FacilitatorItemSeeder extends Seeder
         $facilitator4 = DB::table('facilitators')->where('name', 'HOUSEKEEPING')->value('id');
         $facilitator5 = DB::table('facilitators')->where('name', 'AER')->value('id');
         $facilitator6 = DB::table('facilitators')->where('name', 'STH-CAFE')->value('id');
+        $facilitator7 = DB::table('facilitators')->where('name', 'UR')->value('id');
+
 
 
         $data =[
@@ -68,14 +70,13 @@ class FacilitatorItemSeeder extends Seeder
             ['id'=>43,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Beers : Option A','outsourced' => 0,'is_sharable'=>0,'description' => 'All local beers'],
             ['id'=>44,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Beers: Option B','outsourced' => 0,'is_sharable'=>0,'description' => 'All imported beers'],
             ['id'=>45,'facilitator_id'=>$facilitator6,'ulid' => Ulid::generate(),'name' => 'Beers : Option C','outsourced' => 0,'is_sharable'=>0,'description' => 'Canned beers(local)'],
-
-
-
-
-
-
-
-
+            ['id'=>46,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Photography','outsourced' => 0,'is_sharable'=>0,'description' => ' Photographic coverage of noteworthy events taking place on the SU campus'],
+            ['id'=>47,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Videography','outsourced' => 0,'is_sharable'=>0,'description' => ' Produces videos that feature events and activities on campus of special interest or newsworthiness'],
+            ['id'=>48,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Design work','outsourced' => 0,'is_sharable'=>0,'description' => '  What is the project about?( Announcement,  Notice, E-card invitation, Invitation Card, Posters/flyers, Brochure, Memo, Indoor and Outdoor advertisement e.g Banners, Rollup banner, Hanging Banner, Scrolling Banner,  Social media posters, Hype (e.g. 1 day to go ...)) , Medium of communication/where it will be shown( STC digital screen,Holding slide, Instagram, Twitter, Facebook,  LinkedIn,  WhatsApp, Website, Email)'],
+            ['id'=>49,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Email dissemination','outsourced' => 0,'is_sharable'=>0,'description' => 'Who should the email be sent to (All Staff, All Students, Full Time Staff only, Mailchimp (Share your mailing list as an excel file (csv)))'],
+            ['id'=>50,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Social Media & writing','outsourced' => 0,'is_sharable'=>0,'description' => 'Social Media & writing includes creating engaging content, managing posts, and handling the communication on various social media platforms. in the SU Campus'],
+            ['id'=>51,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Media Permit Form','outsourced' => 0,'is_sharable'=>0,'description' => 'Media Permit Form'],
+            ['id'=>52,'facilitator_id'=>$facilitator7,'ulid' => Ulid::generate(),'name' => 'Media Consent Form','outsourced' => 0,'is_sharable'=>0,'description' => 'Media Consent Form'],
 
         ];
         DB::table('facilitator_items')->insert($data);
