@@ -27,16 +27,16 @@ class Home extends Component
             ->orderBy('events.start', 'asc');
 
         $categories = EventCategory::all();
-        if ($this->selectedCategory!=null) {
-            $subcategoryIds = $categories
-            ->firstWhere('id', $this->selectedCategory)
-            ->eventSubcategories
-            ->pluck('id')
-            ->toArray();
-            $query->whereIn('events.event_sub_category', $subcategoryIds);
+
+        if (!is_null($this->selectedCategory)) {
+            $query->where('events.event_category', $this->selectedCategory);
         }
+
         if (!empty($this->searchQuery)) {
-            $query->where('events.title', 'like', '%' . $this->searchQuery . '%');
+            $query->where(function ($q) {
+                $q->where('events.title', 'like', '%' . $this->searchQuery . '%')
+                  ->orWhere('venues.name', 'like', '%' . $this->searchQuery . '%');
+            });
         }
 
         $events = $query->select('events.id', 'events.title', 'events.has_registration_fees', 'events.no_of_attendees', 'events.start', 'venues.name')

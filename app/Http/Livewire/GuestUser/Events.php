@@ -21,7 +21,10 @@ class Events extends Component
             ->orderBy('events.start', 'asc');
 
         if (!empty($this->searchQuery)) {
-            $query->where('events.title', 'like', '%' . $this->searchQuery . '%');
+            $query->where(function($query){
+               $query->where('events.title', 'like', '%' . $this->searchQuery . '%')
+                    ->orWhere('venues.name', 'like','%' .  $this->searchQuery . '%');
+            });
         }
 
         $events = $query->select('events.id', 'events.title', 'events.has_registration_fees', 'events.start', 'events.no_of_attendees', 'venues.name')
