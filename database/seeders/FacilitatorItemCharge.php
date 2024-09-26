@@ -25,7 +25,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 2,
                 'event_type_id' => 1,
                 'charges' => 1350.00,
@@ -39,7 +39,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 4,
                 'event_type_id' => 1,
                 'charges' => 350.00,
@@ -53,7 +53,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 6,
                 'event_type_id' => 1,
                 'charges' => 600.00,
@@ -95,7 +95,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 19,
                 'event_type_id' => 1,
                 'charges' => 1100.00,
@@ -137,7 +137,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 2,
                 'event_type_id' => 2,
                 'charges' => 1350.00,
@@ -151,7 +151,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 4,
                 'event_type_id' => 2,
                 'charges' => 350.00,
@@ -165,7 +165,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 6,
                 'event_type_id' => 2,
                 'charges' => 600.00,
@@ -207,7 +207,7 @@ class FacilitatorItemCharge extends Seeder
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
-           [
+            [
                 'facilitator_item_id' => 19,
                 'event_type_id' => 2,
                 'charges' => 1100.00,
@@ -576,6 +576,118 @@ class FacilitatorItemCharge extends Seeder
                 'facilitator_item_id' => 44,
                 'event_type_id' => 2,
                 'charges' => 350.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 45,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 45,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 46,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 46,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 47,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 47,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 48,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 48,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 49,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 49,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 50,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 50,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 51,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 51,
+                'event_type_id' => 2,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 52,
+                'event_type_id' => 1,
+                'charges' => 0.00,
+                'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
+                'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
+            ],
+            [
+                'facilitator_item_id' => 52,
+                'event_type_id' => 2,
+                'charges' => 0.00,
                 'created_at' => Carbon::parse(date('Y-m-d h:i:s')),
                 'updated_at' => Carbon::parse(date('Y-m-d h:i:s')),
             ],
