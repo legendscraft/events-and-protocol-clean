@@ -45,7 +45,7 @@
                     <div class="m-2">
                         @if (session()->has('alert-success'))
                             <div class="alert alert-success {{ session('alert-class') }} alert-dismissible fade show" role="alert">
-                                {{ session('alert-success') }}
+                                {!! session('alert-success') !!}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         @endif
@@ -264,6 +264,7 @@
                     </div>
                     <div wire:loading.remove>
                         <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                             <button type="submit" class="btn btn-sm btn-success text-white ms-auto">Verify Email</button>
                         </div>
                     </div>
@@ -272,6 +273,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- Registration Modal -->
 <div class="modal fade" id="modal-register" tabindex="-1" role="dialog" aria-labelledby="modal-register" aria-hidden="true">
@@ -352,21 +354,31 @@
 </div>
 <script>
     document.addEventListener('livewire:load', function () {
+        // Show Verify Email Modal
         window.addEventListener('show-verify-email-modal', event => {
+            $('#modal-verify-email').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
             $('#modal-verify-email').modal('show');
+        });
+        window.addEventListener('show-register-modal', event => {
+            $('#modal-register').modal({
+                backdrop: 'static',
+                keyboard: false
+            });
+            $('#modal-register').modal('show');
         });
 
         window.addEventListener('refresh-page', event => {
             location.reload();
         });
 
-        window.addEventListener('show-register-modal', event => {
-            $('#modal-register').modal('show');
-        });
-
+        // Show Auth Modal
         window.addEventListener('show-auth-modal', event => {
             $('#modal-auth').modal('show');
         });
     });
 </script>
+
 
