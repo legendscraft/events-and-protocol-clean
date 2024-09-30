@@ -2,10 +2,6 @@
 
 namespace App\Http\Livewire\Event;
 
-use App\Models\EventCategory;
-use App\Models\EventFacilitatorItem;
-use App\Models\EventItem;
-use App\Models\EventItemsManagement;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Event;
@@ -13,26 +9,32 @@ use App\Models\Guest;
 use App\Models\Venue;
 use Ramsey\Uuid\Uuid;
 use Livewire\Component;
+use App\Models\EventItem;
 use App\Models\Department;
-// use http\Env\Request;
 use App\Models\EventGuest;
 use App\Models\FileUpload;
 use App\Models\Facilitator;
+// use http\Env\Request;
 use Illuminate\Http\Request;
 use App\Models\ApprovalLevel;
+use App\Models\EventCategory;
 use Livewire\WithFileUploads;
 use App\Models\FacilitatorItem;
+use Illuminate\Validation\Rule;
 use Symfony\Component\Uid\Ulid;
 use App\Models\ApprovalWorkflow;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use App\Mail\ApprovalNotifications;
 use Illuminate\Support\Facades\Log;
+use App\Models\EventFacilitatorItem;
+use App\Models\EventItemsManagement;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Storage;
 use App\Traits\NotificationForApprovals;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Database\Eloquent\Builder;
@@ -48,6 +50,18 @@ class ManageEvent extends Component
     public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals,$isEventRequestBeingRevised = FALSE,$eventRequestRevisionDetails = [];
     public $file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges, $availableFacilitators, $selectedFacilitators;
     public $selectedFacilitatorItems = [];
+    public $guests = [];
+    public $editingGuestId = null;
+    public $editableGuest = [
+        'last_name' => '',
+        'first_name' => '',
+        'phone' => '',
+        'email' => '',
+        'is_vip' => false,
+        'id_passport_no' => '',
+        'consent' => false,
+    ];
+
 
 
     protected $listeners = ['refresh' => '$refresh'];
@@ -89,7 +103,7 @@ class ManageEvent extends Component
         }
         // Retrieve the file uploads for the current event
         $fileUploads = FileUpload::where('event_id', $this->eventId)->get();
-
+        $this->loadGuests();
         // Initialize an empty array to store filenames
         $fileNames = [];
         $comments = [];
@@ -124,6 +138,7 @@ class ManageEvent extends Component
                 'events.vip_present',
                 'events.active',
                 'events.created_at',
+                'events.approved',
                 'departments.dept_abbr',
                 'departments.dept_name',
                 'venue_types.name as venue_type_name',
@@ -386,6 +401,15 @@ class ManageEvent extends Component
         }
     }
 
+    public function loadGuests()
+    {
+        if ($this->eventId) {
+            $this->guests = EventGuest::where('event_id', $this->eventId)->get()->toArray();
+        } else {
+            $this->guests = [];
+        }
+    }
+
     public function getCartItems(Request $request){
 
         $this->selectedFacilitatorItems = DB::table('event_items')
@@ -598,14 +622,15 @@ public function storeFacilitatorItems($itemId)
         $this->fileName = null;
         $this->filePath = null;
 
-        EventGuest::where('event_id', $this->eventId)->delete();
+        // EventGuest::where('event_id', $this->eventId)->delete();
         FileUpload::where('event_id', $this->eventId)->delete();
 
         session()->forget('fileName');
 
         $this->dispatchBrowserEvent('clear-file');
-        $this->reset('file');
+        $this->reset(['file', 'guests']);
     }
+
 
     public function uploadDocument()
     {
@@ -653,22 +678,20 @@ public function storeFacilitatorItems($itemId)
 
         $headerRow = $excelData->shift()->toArray();
         $guestCount = 0;
+        $validGuestCount = 0;
+
+        $phoneNumberPattern = '/^\+?(\d{1,3})?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/';
         foreach ($excelData as $row) {
             $guestCount++;
 
-            // Check if the row is completely empty (all fields are null)
             if (empty(array_filter($row->toArray(), function ($value) {
                 return $value !== null;
             }))) {
-                // Log or dump to debug
-                // Log::info('Skipping empty row:', ['row' => $row->toArray()]);
-                continue; // Skip this row and proceed with next iteration
+                continue;
             }
 
-            // Check each required field
             $requiredFields = ['Last Name', 'First Name', 'Phone', 'Email', 'IS VIP? (Yes/No)', 'Id/Passport Number', 'Photography Consent? (Yes/No)'];
             foreach ($requiredFields as $index => $field) {
-                // Skip empty fields if not required
                 if (!isset($row[$index])) {
                     continue;
                 }
@@ -681,11 +704,23 @@ public function storeFacilitatorItems($itemId)
                 }
             }
 
-            // Check for unique email
+            if (!preg_match($phoneNumberPattern, $row[2])) {
+                Log::info('Invalid phone number:', ['phone' => $row[2]]);
+                session()->flash('alert-class', 'alert-warning');
+                session()->flash('auth-message', 'Warning: Invalid phone number format in the uploaded file.');
+                return;
+            }
+
+            // $existingGuestById = EventGuest::where('id_passport_no', $row[5])->where('event_id', $this->eventId)->first();
+            // if ($existingGuestById) {
+            //     Log::info('Skipping duplicate id_passport_no:', ['id_passport_no' => $row[5]]);
+            //     continue;
+            // }
+
             $existingGuest = EventGuest::where('email', $row[3])->where('event_id', $this->eventId)->first();
             if ($existingGuest) {
                 Log::info('Skipping duplicate email:', ['email' => $row[3]]);
-                continue; // Skip this row and proceed with next iteration
+                continue;
             }
 
             $guest = new EventGuest([
@@ -694,20 +729,100 @@ public function storeFacilitatorItems($itemId)
                 'first_name' => $row[1] ?? null,
                 'phone' => $row[2] ?? null,
                 'email' => $row[3] ?? null,
-                'is_vip' => isset($row[4]) && strtoupper($row[4]) === 'YES' ? true : false,
+                'is_vip' => isset($row[4]) && strtoupper($row[4]) === 'YES',
                 'id_passport_no' => $row[5] ?? null,
-                'consent' => isset($row[6]) && strtoupper($row[6]) === 'YES' ? true : false,
+                'consent' => isset($row[6]) && strtoupper($row[6]) === 'YES',
                 'event_id' => $this->eventId,
                 'via_fileupload' => true,
             ]);
-            // Log::info($guest);
+
+            $validGuestCount++;
             $guest->save();
         }
 
-        return redirect()->back()->with('message', 'Guest List was successfully uploaded!');
+        $event = Event::find($this->eventId);
+        if ($validGuestCount > $event->no_of_attendees) {
+            session()->flash('alert-class', 'alert-warning');
+            session()->flash('auth-message', 'Warning: The guest list exceeds the allowed number of attendees for this event. Please check your uploaded file.');
+            Storage::delete($filePath);
+            return;
+        }
 
+        $this->loadGuests();
         session()->put('fileName', $this->fileName);
-        $this->emit('refreshComponent');
+        session()->flash('message', 'Guest List was successfully uploaded!');
+        $this->dispatchBrowserEvent('page-refresh');
+
+    }
+    public function editGuest($guestId)
+    {
+        $this->editingGuestId = $guestId;
+        $guest = collect($this->guests)->firstWhere('id', $guestId);
+
+        if ($guest) {
+            $this->editableGuest = [
+                'last_name' => $guest['last_name'],
+                'first_name' => $guest['first_name'],
+                'phone' => $guest['phone'],
+                'email' => $guest['email'],
+                'is_vip' => $guest['is_vip'],
+                'id_passport_no' => $guest['id_passport_no'],
+                'consent' => $guest['consent'],
+            ];
+        }
+    }
+
+    public function updateGuest($guestId)
+    {
+        $this->validate([
+            'editableGuest.phone' => ['required', 'regex:/^\+?(\d{1,3})?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/'],
+            'editableGuest.email' => 'required|email',
+            'editableGuest.id_passport_no' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('event_guests','id_passport_no')->where(function ($query) {
+                    return $query->where('event_id', $this->eventId);
+                })->ignore($guestId),
+            ],
+        ]);
+
+        $guest = EventGuest::find($guestId);
+        if ($guest) {
+            $guest->update($this->editableGuest);
+
+            $this->guests = EventGuest::where('event_id', $this->eventId)->get()->toArray();
+
+            $this->editingGuestId = null;
+            $this->editableGuest = [
+                'last_name' => '',
+                'first_name' => '',
+                'phone' => '',
+                'email' => '',
+                'is_vip' => false,
+                'id_passport_no' => '',
+                'consent' => false,
+            ];
+
+            session()->flash('alert-class', 'alert-success');
+            session()->flash('update-message', 'Guest updated successfully!');
+            $this->dispatchBrowserEvent('page-refresh');
+        }
+    }
+
+    public function cancelEdit()
+    {
+        $this->editingGuestId = null;
+        $this->editableGuest = [
+            'last_name' => '',
+            'first_name' => '',
+            'phone' => '',
+            'email' => '',
+            'is_vip' => false,
+            'id_passport_no' => '',
+            'consent' => false,
+        ];
+
     }
 
     public function checkIfPresentEventItems(){

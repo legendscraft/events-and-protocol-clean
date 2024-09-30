@@ -367,11 +367,15 @@
                                         @if(is_array($fileName))
                                             @foreach($fileName as $name)
                                                 <span id="fileName" class="text-gray-700">{{ $name }}</span>
+                                                @if($eventDetail->approved == 0)
                                                 <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
+                                                @endif
                                             @endforeach
                                         @else
                                             <span id="fileName" class="text-gray-700">{{ $fileName }}</span>
+                                            @if($eventDetail->approved == 0)
                                             <button id="rm-btn" type="button" class="btn btn-link" data-bs-toggle="modal" onclick="confirmFileRemoval()">Remove</button>
+                                            @endif
                                         @endif
                                     @else
                                         <input type="file" class="form-control" id="file" wire:model="file">
@@ -389,10 +393,17 @@
                         <div class="col-md-2 m-1 p-1">
                             <div class="mb-3">
                                 <label for="comment" class="text-gray-800">Upload:</label>
+                                @if($eventDetail->approved == 0)
                                 <button class="btn btn-gray-500" wire:click="uploadDocument">
                                     <i class="fa fa-upload" aria-hidden="true"></i>
                                     Upload Document
                                 </button>
+                                @else
+                                <button class="btn btn-gray-200">
+                                    <i class="fa fa-upload" aria-hidden="true"></i>
+                                    Upload Document
+                                </button>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -420,6 +431,85 @@
                             </div>
                         @endif
                     </div>
+
+                    <!-- Display Guest List for Editing -->
+                    @if(!empty($guests))
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <h2 class="h5 text-center">Uploaded Guest List</h2>
+                            <table id="guestTable" class="table table-bordered mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>Last Name</th>
+                                        <th>First Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Is VIP?</th>
+                                        <th>ID/Passport No.</th>
+                                        <th>Consent</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($guests as $guest)
+                                        <tr>
+                                            @if($editingGuestId === $guest['id'])
+                                                <td>
+                                                    <input type="text" wire:model="editableGuest.last_name" class="form-control">
+                                                    @error('editableGuest.last_name') <span class="text-danger">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td>
+                                                    <input type="text" wire:model="editableGuest.first_name" class="form-control">
+                                                    @error('editableGuest.first_name') <span class="text-danger">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td>
+                                                    <input type="text" wire:model="editableGuest.phone" class="form-control">
+                                                    @error('editableGuest.phone') <span class="text-danger">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td>
+                                                    <input type="email" wire:model="editableGuest.email" class="form-control">
+                                                    @error('editableGuest.email') <span class="text-danger">{{ $message }}</span> @enderror
+                                                </td>
+                                                <td>
+                                                    <select wire:model="editableGuest.is_vip" class="form-control">
+                                                        <option value="0">No</option>
+                                                        <option value="1">Yes</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <input type="text" wire:model="editableGuest.id_passport_no" class="form-control">
+                                                </td>
+                                                <td>
+                                                    <select wire:model="editableGuest.consent" class="form-control">
+                                                        <option value="0">No</option>
+                                                        <option value="1">Yes</option>
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <button class="btn btn-success btn-sm" wire:click="updateGuest({{ $guest['id'] }})">Save</button>
+                                                    <button class="btn btn-secondary btn-sm" wire:click="cancelEdit" onclick="location.reload()">Cancel</button>
+                                                </td>
+                                            @else
+                                                <td>{{ $guest['last_name'] }}</td>
+                                                <td>{{ $guest['first_name'] }}</td>
+                                                <td>{{ $guest['phone'] }}</td>
+                                                <td>{{ $guest['email'] }}</td>
+                                                <td>{{ $guest['is_vip'] ? 'Yes' : 'No' }}</td>
+                                                <td>{{ $guest['id_passport_no'] }}</td>
+                                                <td>{{ $guest['consent'] ? 'Yes' : 'No' }}</td>
+                                                <td>
+                                                    <button class="btn btn-primary btn-sm" wire:click="editGuest({{ $guest['id'] }})">Edit</button>
+                                                </td>
+                                            @endif
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endif
+
+
                 </div>
             </div>
         </div>
@@ -792,7 +882,7 @@
     function confirmDelete() {
         Swal.fire({
             title: 'Are you sure you want to delete this?',
-            text: "This action cannot be undone! Your event details will be removed from the records.",
+            text: "This action cannot be undone..",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#e03c31',
@@ -909,7 +999,7 @@
     function confirmFileRemoval() {
         Swal.fire({
             title: 'Are you sure you would like to delete this?',
-            text: "This action will also delete the associated records! ",
+            // text: "This action will also delete the associated records! ",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
@@ -1225,5 +1315,34 @@
                 element.textContent = formatNumber(num);
             });
         });
+    });
+</script>
+
+<script>
+    let dataTable;
+
+    function initDataTable() {
+        dataTable = $('#guestTable').DataTable({
+            paging: true,
+            searching: true,
+            ordering: true,
+            info: true,
+            lengthChange: false,
+            pageLength: 5,
+        });
+    }
+
+    $(document).ready(function() {
+        initDataTable();
+    });
+
+    window.addEventListener('refreshDatatable', event => {
+        dataTable.rows().invalidate().draw();
+    });
+</script>
+
+<script>
+    window.addEventListener('page-refresh', event => {
+        location.reload();
     });
 </script>
