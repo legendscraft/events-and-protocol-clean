@@ -62,8 +62,26 @@ class ManageEvent extends Component
         'consent' => false,
     ];
 
+    protected $rules = [
+        'editableGuest.phone' => ['required', 'regex:/^\+?(\d{1,3})?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/'],
+        'editableGuest.email' => 'required|email',
+        'editableGuest.id_passport_no' => [
+            'required',
+            'string',
+            'max:255',
+            // Unique rule will be applied dynamically in updateGuest
+        ],
+    ];
 
-
+    protected $messages = [
+        'editableGuest.phone.required' => 'The phone number field cannot be empty.',
+        'editableGuest.phone.regex' => 'Please enter a valid phone number.',
+        'editableGuest.phone.max' => 'The phone number is invalid.',
+        'editableGuest.email.required' => 'The email address field is required.',
+        'editableGuest.email.email' => 'Please enter a valid email address.',
+        'editableGuest.email.unique' => 'This email address is already associated with another guest in this event.',
+        'editableGuest.id_passport_no' => 'The length of the id/Passport number cannot be greater than 10 charachters.',
+    ];
     protected $listeners = ['refresh' => '$refresh'];
 
     # public $requestedUnits = [];
@@ -403,11 +421,7 @@ class ManageEvent extends Component
 
     public function loadGuests()
     {
-        if ($this->eventId) {
-            $this->guests = EventGuest::where('event_id', $this->eventId)->get()->toArray();
-        } else {
-            $this->guests = [];
-        }
+        $this->guests = EventGuest::where('event_id', $this->eventId)->get()->toArray();
     }
 
     public function getCartItems(Request $request){
@@ -757,17 +771,17 @@ public function storeFacilitatorItems($itemId)
     public function editGuest($guestId)
     {
         $this->editingGuestId = $guestId;
-        $guest = collect($this->guests)->firstWhere('id', $guestId);
+        $guest = EventGuest::find($guestId);
 
         if ($guest) {
             $this->editableGuest = [
-                'last_name' => $guest['last_name'],
-                'first_name' => $guest['first_name'],
-                'phone' => $guest['phone'],
-                'email' => $guest['email'],
-                'is_vip' => $guest['is_vip'],
-                'id_passport_no' => $guest['id_passport_no'],
-                'consent' => $guest['consent'],
+                'last_name' => $guest->last_name,
+                'first_name' => $guest->first_name,
+                'phone' => $guest->phone,
+                'email' => $guest->email,
+                'is_vip' => $guest->is_vip,
+                'id_passport_no' => $guest->id_passport_no,
+                'consent' => $guest->consent,
             ];
         }
     }
@@ -775,55 +789,50 @@ public function storeFacilitatorItems($itemId)
     public function updateGuest($guestId)
     {
         $this->validate([
-            'editableGuest.phone' => ['required', 'regex:/^\+?(\d{1,3})?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/'],
-            'editableGuest.email' => 'required|email',
+            'editableGuest.phone' => [
+                'required',
+                'max:14',
+                'regex:/^\+?(\d{1,3})?[-.\s]?\(?\d{1,4}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/'
+            ],
             'editableGuest.id_passport_no' => [
                 'required',
-                'string',
-                'max:255',
-                Rule::unique('event_guests','id_passport_no')->where(function ($query) {
-                    return $query->where('event_id', $this->eventId);
-                })->ignore($guestId),
+                'max:10',
             ],
-        ]);
+            'editableGuest.email' => [
+                'required',
+                'email',
+                Rule::unique('event_guests', 'email')
+                    ->where(function ($query) {
+                        return $query->where('event_id', $this->eventId);
+                    })
+                    ->ignore($guestId)
+            ],
+        ], $this->messages);
 
         $guest = EventGuest::find($guestId);
+
         if ($guest) {
             $guest->update($this->editableGuest);
-
-            $this->guests = EventGuest::where('event_id', $this->eventId)->get()->toArray();
+            $this->loadGuests();
 
             $this->editingGuestId = null;
-            $this->editableGuest = [
-                'last_name' => '',
-                'first_name' => '',
-                'phone' => '',
-                'email' => '',
-                'is_vip' => false,
-                'id_passport_no' => '',
-                'consent' => false,
-            ];
+            $this->reset('editableGuest');
 
             session()->flash('alert-class', 'alert-success');
             session()->flash('update-message', 'Guest updated successfully!');
             $this->dispatchBrowserEvent('page-refresh');
+        } else {
+            session()->flash('alert-class', 'alert-danger');
+            session()->flash('update-message', 'Guest not found.');
         }
     }
 
     public function cancelEdit()
     {
         $this->editingGuestId = null;
-        $this->editableGuest = [
-            'last_name' => '',
-            'first_name' => '',
-            'phone' => '',
-            'email' => '',
-            'is_vip' => false,
-            'id_passport_no' => '',
-            'consent' => false,
-        ];
-
+        $this->reset('editableGuest');
     }
+
 
     public function checkIfPresentEventItems(){
         $eventFacilitators = DB::table('event_facilitators')

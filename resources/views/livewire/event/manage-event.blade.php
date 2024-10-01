@@ -432,10 +432,9 @@
                         @endif
                     </div>
 
-                    <!-- Display Guest List for Editing -->
                     @if(!empty($guests))
                     <div class="row mt-5">
-                        <div class="col-12">
+                        <div class="table-responsive">
                             <h2 class="h5 text-center">Uploaded Guest List</h2>
                             <table id="guestTable" class="table table-bordered mt-3">
                                 <thead>
@@ -455,39 +454,40 @@
                                         <tr>
                                             @if($editingGuestId === $guest['id'])
                                                 <td>
-                                                    <input type="text" wire:model="editableGuest.last_name" class="form-control">
+                                                    <input type="text" wire:model.defer="editableGuest.last_name" class="form-control">
                                                     @error('editableGuest.last_name') <span class="text-danger">{{ $message }}</span> @enderror
                                                 </td>
                                                 <td>
-                                                    <input type="text" wire:model="editableGuest.first_name" class="form-control">
+                                                    <input type="text" wire:model.defer="editableGuest.first_name" class="form-control">
                                                     @error('editableGuest.first_name') <span class="text-danger">{{ $message }}</span> @enderror
                                                 </td>
                                                 <td>
-                                                    <input type="text" wire:model="editableGuest.phone" class="form-control">
+                                                    <input type="text" wire:model.defer="editableGuest.phone" class="form-control">
                                                     @error('editableGuest.phone') <span class="text-danger">{{ $message }}</span> @enderror
                                                 </td>
                                                 <td>
-                                                    <input type="email" wire:model="editableGuest.email" class="form-control">
+                                                    <input type="email" wire:model.defer="editableGuest.email" class="form-control">
                                                     @error('editableGuest.email') <span class="text-danger">{{ $message }}</span> @enderror
                                                 </td>
                                                 <td>
-                                                    <select wire:model="editableGuest.is_vip" class="form-control">
+                                                    <select wire:model.defer="editableGuest.is_vip" class="form-control">
                                                         <option value="0">No</option>
                                                         <option value="1">Yes</option>
                                                     </select>
                                                 </td>
                                                 <td>
-                                                    <input type="text" wire:model="editableGuest.id_passport_no" class="form-control">
+                                                    <input type="text" wire:model.defer="editableGuest.id_passport_no" class="form-control">
+                                                    @error('editableGuest.id_passport_no') <span class="text-danger">{{ $message }}</span> @enderror
                                                 </td>
                                                 <td>
-                                                    <select wire:model="editableGuest.consent" class="form-control">
+                                                    <select wire:model.defer="editableGuest.consent" class="form-control">
                                                         <option value="0">No</option>
                                                         <option value="1">Yes</option>
                                                     </select>
                                                 </td>
                                                 <td>
                                                     <button class="btn btn-success btn-sm" wire:click="updateGuest({{ $guest['id'] }})">Save</button>
-                                                    <button class="btn btn-secondary btn-sm" wire:click="cancelEdit" onclick="location.reload()">Cancel</button>
+                                                    <button class="btn btn-secondary btn-sm" wire:click="cancelEdit">Cancel</button>
                                                 </td>
                                             @else
                                                 <td>{{ $guest['last_name'] }}</td>
@@ -498,7 +498,11 @@
                                                 <td>{{ $guest['id_passport_no'] }}</td>
                                                 <td>{{ $guest['consent'] ? 'Yes' : 'No' }}</td>
                                                 <td>
+                                                    @if($eventDetail->approved == 0)
                                                     <button class="btn btn-primary btn-sm" wire:click="editGuest({{ $guest['id'] }})">Edit</button>
+                                                    @else
+                                                    <button class="btn btn-success text-white btn-sm">Approved!</button>
+                                                    @endif
                                                 </td>
                                             @endif
                                         </tr>
@@ -508,6 +512,7 @@
                         </div>
                     </div>
                 @endif
+
 
 
                 </div>
