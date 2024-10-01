@@ -71,6 +71,7 @@ class Home extends Component
     {
         $this->startDate = null;
         $this->endDate = null;
+        $this->selectedCategory = null;
         $this->searchQuery = '';
         $this->resetPage();
     }
