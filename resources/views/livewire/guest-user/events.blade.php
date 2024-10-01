@@ -77,6 +77,36 @@
                             color: rgb(39, 174, 96);
                         }
                     </style>
+                    <div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
+                        <div class="dropdown" style="margin-left: auto;">
+                            <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">
+                                <i class="fa fa-filter me-1"></i>
+                                Filter Events
+                            </button>
+                        </div>
+                    </div>
+                    <div class="collapse m-3" id="filterContainer">
+                        <div class="card card-body">
+                            <form id="filterForm" wire:submit.prevent="filterEvents">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="startDate" class="form-label">Start Date</label>
+                                        <input type="date" class="form-control" id="startDate" wire:model.defer="startDate">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="endDate" class="form-label">End Date</label>
+                                        <input type="date" class="form-control" id="endDate" wire:model.defer="endDate">
+                                    </div>
+                                </div>
+                                {{-- <div class="m-3" id="activeFiltersContainer">
+                                    <h5>Active Filters:</h5>
+                                    <ul id="activeFiltersList"></ul>
+                                </div> --}}
+                                <button type="button" class="btn btn-primary" id="applyFilterBtn" wire:click="filterEvents">Apply Filter</button>
+                                <button type="button" class="btn btn-secondary" id="resetFilterBtn" wire:click="resetFilters">Reset Filters</button>
+                            </form>
+                        </div>
+                    </div>
                     <p class="fw-bolder">Available Events</p>
                     <form wire:submit.prevent="filterEvents">
                         <div class="form-group">
