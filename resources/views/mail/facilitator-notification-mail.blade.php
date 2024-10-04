@@ -1,9 +1,9 @@
 <x-mail::message>
-# Event Participation Notification
+# Event Facilitation Notification
 
 Dear {{$data['name']}},
 
-We are pleased to inform you that your items have been selected for the upcoming event **{{$data['event_name']}}**. Please find the  event details below:
+You are hereby informed that the items of  **{{$data['facilitator_description']}}**  **({{$data['facilitator_name']}} ) ** have been selected for the upcoming **{{$data['event_name']}}** event. You are therefore required to act on the request:
 
 ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">
@@ -37,8 +37,8 @@ We are pleased to inform you that your items have been selected for the upcoming
         </tr>
 </table>
 
-<x-mail::button :url="$data['url']" color="success">
-        Review Event
+<x-mail::button :url="$data['url'] "  color="primary">
+        View Request
 </x-mail::button>
 
 Thanks,<br>

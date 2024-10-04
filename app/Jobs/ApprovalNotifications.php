@@ -2,6 +2,8 @@
 
 namespace App\Jobs;
 
+use App\Mail\ApprovedMail;
+use App\Mail\RejectedMail;
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\Approver;
@@ -69,11 +71,47 @@ class ApprovalNotifications implements ShouldQueue
                 ->first();
             Log::info("Last workflow for event $event->id: " . ($workflow ? $workflow->id : 'none'));
 
-            // Check if the last workflow was declined
+//            // Check if the last workflow was declined
+//            if ($workflow && $workflow->approved === 0) {
+//                Log::info("Event {$event->id} has been declined at level {$workflow->approval_level_id}. No further emails will be sent.");
+//                continue; // Skip this event
+//            }
+            // Check if the workflow has been rejected
             if ($workflow && $workflow->approved === 0) {
-                Log::info("Event {$event->id} has been declined at level {$workflow->approval_level_id}. No further emails will be sent.");
-                continue; // Skip this event
+                Log::info("Event {$event->id} has been declined at level {$workflow->approval_level_id}. Checking if email has been sent.");
+
+                // Check if rejection email has already been sent
+                if (!$workflow->is_email_sent) {
+                    Log::info("Sending rejection email for event {$event->id}.");
+                    Mail::to($event->user->email)->queue(new RejectedMail($this->getData($event)));
+
+                    // Update the workflow to mark email as sent
+                    $workflow->is_email_sent = true;
+                    $workflow->save();
+                } else {
+                    Log::info("Rejection email already sent for event {$event->id}. Skipping.");
+                }
+
+                return; // Skip further processing for rejected events
             }
+
+            // Check if the workflow has been approved
+            if ($workflow && $workflow->approved === 1) {
+                Log::info("Event {$event->id} has been approved at level {$workflow->approval_level_id}. Checking if email has been sent.");
+
+                // Check if approval email has already been sent
+                if (!$workflow->is_email_sent) {
+                    Log::info("Sending approval email for event {$event->id}.");
+                    Mail::to($event->user->email)->queue(new ApprovedMail($this->getData($event)));
+
+                    // Update the workflow to mark email as sent
+                    $workflow->is_email_sent = true;
+                    $workflow->save();
+                } else {
+                    Log::info("Approval email already sent for event {$event->id}. Skipping.");
+                }
+            }
+
 
             if ($workflow != null) {
                 $approvalLevel = ApprovalLevel::query()->where('id', $workflow->approval_level_id)->first();

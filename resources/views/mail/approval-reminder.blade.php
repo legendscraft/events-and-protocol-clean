@@ -40,7 +40,7 @@ This is a friendly reminder that you have a pending approval request for **{{ $d
 ## Requested By
 **Name:** {{ $data['name'] }}
 
-<x-mail::button :url="$data['url']" color="success">
+<x-mail::button :url="$data['url']"  color="primary">
         Review Event
     </x-mail::button>
 
