@@ -3,7 +3,7 @@
 
 Dear {{$data['name']}},
 
-You are hereby informed that the items of  **{{$data['facilitator_description']}}**  **({{$data['facilitator_name']}} ) ** have been selected for the upcoming **{{$data['event_name']}}** event. You are therefore required to act on the request:
+You are hereby informed that the items of  **{{$data['facilitator_description']}}, ({{$data['facilitator_name']}} )**    have been selected for the upcoming **{{$data['event_name']}}** event. You are therefore required to act on the request:
 
 ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">

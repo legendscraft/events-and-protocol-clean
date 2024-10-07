@@ -26,6 +26,7 @@ use App\Http\Livewire\ProfileExample;
 use App\Http\Livewire\RegisterExample;
 use App\Http\Livewire\TemplateUpload\GuestList;
 use App\Http\Livewire\Transactions;
+use App\Mail\ApprovalNotifications;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -248,4 +249,20 @@ Route::middleware('auth')->group(function () {
     Route::get('/create-event-subcategory', \App\Http\Livewire\EventSubCategory\Create::class)->name('create-event-subcategory');
     Route::get('/edit-event-subcategory/{id}', \App\Http\Livewire\EventSubCategory\Edit::class)->name('edit-event-subcategory');
 
+});
+
+
+Route::get('/play', function () {
+     $data = [];
+    $data['event_details']['title'] = 'test';
+    $data['event_details']['start'] = 'test';
+    $data['event_details']['end'] = 'test';
+    $data['event_details']['purpose'] = 'test';
+    $data['event_details']['no_of_attendees'] = 'test';
+    $data['event_details']['vip_present'] = 'test';
+    $data['event_details']['venue_name'] = 'test';
+    $data['url'] = 'test';
+    $data['name'] = 'test';
+    $data['event_name'] = 'test';
+    return new ApprovalNotifications($data);
 });
