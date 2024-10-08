@@ -51,8 +51,8 @@ class CombinedReport extends Component
         $this->eventCount = Event::whereYear('created_at', $this->selectedYear)->count();
         $this->totalGuests = Guest::whereYear('created_at', $this->selectedYear)->count();
         $this->activeUsers = User::where('active', 1)->count();
-        $this->pendingApproval = Event::where('approved', 0)->count();
-        $this->approvedEvents = Event::where('approved', 1)->count();
+        $this->pendingApproval = Event::where('approved', 0)->whereYear('created_at', $this->selectedYear)->count();
+        $this->approvedEvents = Event::where('approved', 1)->whereYear('created_at', $this->selectedYear)->count();
 
 
         $this->departmentEvents = DB::table('events')
