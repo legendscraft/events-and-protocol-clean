@@ -1,9 +1,9 @@
 <x-mail::message>
-# Approval Rejection Notification
+# Rejection Notification
 
 Dear {{$data['name']}},
 
-Your event,** {{ $data['event_name'] }}**, has been declined at the **{{ $data['approval_level'] }}**  approval stage. Please review the details below.
+Your event, **{{ $data['event_name'] }}**, has been declined at the **{{ $data['approval_level'] }}**  approval stage. Please review the details below.
 
 ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">

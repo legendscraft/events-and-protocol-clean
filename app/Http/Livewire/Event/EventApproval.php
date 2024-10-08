@@ -218,6 +218,9 @@ class EventApproval extends Component
             'updated_at' => Carbon::parse(date('Y-m-d H:i:s'))
         );
         if(Event::where('ulid', $request->get('eventUlid'))->update($updateArray)){
+            $event = Event::query()->firstWhere('ulid', $request->get('eventUlid'));
+            $event->venue_assigned_email_sent = true;
+            $event->save();
             return response()->json(["error" => false, "message" => "Success: Event venue allocated successfully."]);
         }else{
             return response()->json(["error" => true, "message" => "Error: Could not allocate event venue."]);

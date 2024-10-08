@@ -27,6 +27,8 @@ use App\Http\Livewire\RegisterExample;
 use App\Http\Livewire\TemplateUpload\GuestList;
 use App\Http\Livewire\Transactions;
 use App\Mail\ApprovalNotifications;
+use App\Mail\VenueAllocatedMail;
+use App\Models\Event;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -253,16 +255,28 @@ Route::middleware('auth')->group(function () {
 
 
 Route::get('/play', function () {
-     $data = [];
-    $data['event_details']['title'] = 'test';
-    $data['event_details']['start'] = 'test';
-    $data['event_details']['end'] = 'test';
-    $data['event_details']['purpose'] = 'test';
-    $data['event_details']['no_of_attendees'] = 'test';
-    $data['event_details']['vip_present'] = 'test';
-    $data['event_details']['venue_name'] = 'test';
-    $data['url'] = 'test';
-    $data['name'] = 'test';
-    $data['event_name'] = 'test';
-    return new ApprovalNotifications($data);
+    $data = [];
+   $data['event_details']['title'] = 'test';
+   $data['event_details']['start'] = 'test';
+   $data['event_details']['end'] = 'test';
+   $data['event_details']['purpose'] = 'test';
+   $data['event_details']['no_of_attendees'] = 'test';
+   $data['event_details']['vip_present'] = 'test';
+   $data['event_details']['venue_name'] = 'test';
+   $data['url'] = 'test';
+   $data['name'] = 'test';
+   $data['event_name'] = 'test';
+   return new ApprovalReminders($data);
 });
+
+// Route::get('/play', function () {
+//     // Simulate fetching an event from the database
+//     $event = Event::with('venues', 'user')->first();
+
+//     if ($event) {
+//         // Pass the event object directly to the Mailable
+//         return new VenueAllocatedMail($event);
+//     } else {
+//         return "No event found.";
+//     }
+// });

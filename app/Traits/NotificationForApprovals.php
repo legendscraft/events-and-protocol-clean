@@ -43,16 +43,16 @@ trait NotificationForApprovals
         }
 
         if (!$approvalLevel) {
-            $nextApprovalLevel = ApprovalLevel::query()->where('position', 1)->first();
+            $approvalLevel = ApprovalLevel::query()->where('position', 1)->first();
             Log::info("No approval level found for workflow ID: " .  json_encode($nextApprovalLevel));
         }
 
 
-        Log::info('Next approval level: ' . $nextApprovalLevel->level);
+//        Log::info('Next approval level: ' . $nextApprovalLevel->level);
 
         return [
             'event_name' => $event->title,
-            'approval_level' => $nextApprovalLevel->level,  // Using next approval level here
+            'approval_level' => $approvalLevel ->level, // Using next approval level here
             'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
             'url' => route('event-approval', ['ulid' => $event->ulid]),
             'event_details' => [
