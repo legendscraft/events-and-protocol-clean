@@ -27,7 +27,7 @@ class GeneralApprovalNotifications extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Event Notification',
+            subject: ' Event Participation Notification',
         );
     }
 

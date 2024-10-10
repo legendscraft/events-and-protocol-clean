@@ -1,9 +1,10 @@
 <x-mail::message>
-# Reminder: Event Approval Request
+
+ # <span style="color: #e03c31; font-weight: bold; font-size: 18px;">Action Required: Pending Event Approval Request </span>
 
 Dear {{ $data['name'] }},
 
-This is a friendly reminder that you have a pending approval request for **{{ $data['event_name'] }}**. Please review the details below and take the necessary action.
+This is a friendly reminder that there is a pending approval request for **{{ $data['event_name'] }}**. Please review the details below and take the necessary action at your earliest convenience.
 
 ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">
@@ -18,6 +19,10 @@ This is a friendly reminder that you have a pending approval request for **{{ $d
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">End</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['end'] }}</td>
+        </tr>
+         <tr>
+        <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Duration</th>
+        <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['duration'] }}</td>
         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Purpose</th>
@@ -37,13 +42,11 @@ This is a friendly reminder that you have a pending approval request for **{{ $d
         </tr>
 </table>
 
-## Requested By
-**Name:** {{ $data['name'] }}
-
+<br>
 <x-mail::button :url="$data['url']"  color="primary">
         Review Event
-    </x-mail::button>
+</x-mail::button>
 
-    Thank you,<br>
-    {{ config('app.name') }}
+Thank you,<br>
+{{ config('app.name') }}
 </x-mail::message>

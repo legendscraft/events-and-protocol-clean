@@ -1,12 +1,12 @@
 <x-mail::message>
- # Event Participation Notification
+# Event Facilitation Notification
 
- Dear {{ $data['name'] }},
+Dear {{$data['facilitator_description']}},
 
-We are pleased to inform you that your services are required for the upcoming event **{{$data['event_name']}}**. Please find the  event details below:
+You are hereby informed that the items of  **{{$data['facilitator_description']}}, ({{$data['facilitator_name']}} )**    have been selected for the upcoming **{{$data['event_name']}}** event. You are therefore required to act on the request:
 
-## Event Details Summary
-<table style="width: 100%; border-collapse: collapse;">
+ ## Event Details Summary
+    <table style="width: 100%; border-collapse: collapse;">
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Title</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['title'] }}</td>
@@ -18,6 +18,10 @@ We are pleased to inform you that your services are required for the upcoming ev
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">End</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['end'] }}</td>
+        </tr>
+        <tr>
+            <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Duration</th>
+            <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['duration'] }}</td>
         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Purpose</th>
@@ -37,10 +41,10 @@ We are pleased to inform you that your services are required for the upcoming ev
         </tr>
     </table>
 
-<x-mail::button :url="$data['url']"  color="primary">
-        View Approval Progress
+<x-mail::button :url="$data['url'] "  color="primary">
+        View Request
 </x-mail::button>
 
-Thanks,<br>
+ Thanks,<br>
 {{ config('app.name') }}
 </x-mail::message>

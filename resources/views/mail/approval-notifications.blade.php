@@ -1,9 +1,9 @@
 <x-mail::message>
-# Approval Request Notification
+# Event Approval Submission
 
 Dear {{ $data['name'] }},
 
-Your event **{{ $data['event_name'] }}** has been submitted for approval.
+Thank you for submitting your event **{{ $data['event_name'] }}**, for approval. Below is a summary of the event's details:
 
 ## Event Details Summary
  <table style="width: 100%; border-collapse: collapse;">
@@ -13,12 +13,16 @@ Your event **{{ $data['event_name'] }}** has been submitted for approval.
         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Start</th>
-            <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['start'] }}</td>
+            <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['start'] }}</td >
         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">End</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['end'] }}</td>
         </tr>
+     <tr>
+         <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Duration</th>
+         <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['duration'] }}</td>
+     </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Purpose</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['purpose'] }}</td>
@@ -37,7 +41,14 @@ Your event **{{ $data['event_name'] }}** has been submitted for approval.
         </tr>
  </table>
 
- <x-mail::button :url="$data['url'] "  color="primary">
+ <br>
+
+##  Stay Updated!
+
+Keep track of your event’s approval status .  Click the button below to view your progress:
+
+
+<x-mail::button :url="$data['url'] "  color="primary">
 View Approval Progress
 </x-mail::button>
 

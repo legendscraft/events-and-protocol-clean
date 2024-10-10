@@ -25,10 +25,7 @@ trait NotificationForApprovals
         // Fetch the approval workflow
         $workflow = ApprovalWorkflow::where('request_ulid', $event->ulid)->get()->last();
 
-        // Check if workflow exists
-
         $approvalLevel = null;
-
         $nextApprovalLevel = null;
 
         if ($workflow) {
@@ -36,29 +33,44 @@ trait NotificationForApprovals
             $approvalLevel = ApprovalLevel::find($workflow->approval_level_id);
 
             // Fetch the next approval level
-            $nextApprovalLevel = ApprovalLevel::where('position', $approvalLevel->position + 1)->first();
+            if ($approvalLevel) {
+                $nextApprovalLevel = ApprovalLevel::where('position', $approvalLevel->position + 1)->first();
+            }
 
             // Log for debugging
             Log::info('Workflow trait: ' . json_encode($workflow));
         }
 
-        if (!$approvalLevel) {
+        if (!$workflow || !$approvalLevel) {
+            // If no workflow exists or no approval level is found, consider the facilitator as the first approval level
             $approvalLevel = ApprovalLevel::query()->where('position', 1)->first();
-            Log::info("No approval level found for workflow ID: " .  json_encode($nextApprovalLevel));
+            $approvalLevelName = $approvalLevel ? $approvalLevel->level : 'Facilitator Approval';
+        } else {
+            $approvalLevelName = $approvalLevel->level;
         }
 
+        // Fetch all approval levels that are still pending
+        $pendingApprovalLevels = ApprovalLevel::where('position', '>', $approvalLevel->position ?? 0)
+            ->orderBy('position', 'asc')
+            ->pluck('level')
+            ->toArray();
 
-//        Log::info('Next approval level: ' . $nextApprovalLevel->level);
+        // Calculate the event duration
+        $start = Carbon::parse($event->start);
+        $end = Carbon::parse($event->end);
+        $duration = $start->diffForHumans($end, true); // Human-readable duration
 
         return [
             'event_name' => $event->title,
-            'approval_level' => $approvalLevel ->level, // Using next approval level here
+            'approval_level' => $approvalLevelName, //current approval level here
+            'pending_approval_levels' => $pendingApprovalLevels, // Pending levels
             'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
             'url' => route('event-approval', ['ulid' => $event->ulid]),
             'event_details' => [
                 'title' => $event->title,
-                'start' => Carbon::parse($event->start)->format('l, F j, Y g:i A'),
-                'end' => Carbon::parse($event->end)->format('l, F j, Y g:i A'),
+                'start' => $start->format('l, F j, Y g:i A'),
+                'end' => $end->format('l, F j, Y g:i A'),
+                'duration' => $duration,
                 'purpose' => $event->purpose,
                 'no_of_attendees' => $event->no_of_attendees,
                 'vip_present' => $event->vip_present,
@@ -215,43 +227,38 @@ trait NotificationForApprovals
             ->select('facilitators.name', 'facilitators.description')
             ->first();
 
-        // Fetch the approval workflow
         $workflow = ApprovalWorkflow::where('request_ulid', $event->ulid)->get()->last();
-
         $approvalLevel = null;
-
         $nextApprovalLevel = null;
 
         if ($workflow) {
-            // Fetch the current approval level
             $approvalLevel = ApprovalLevel::find($workflow->approval_level_id);
-
-            // Fetch the next approval level
             $nextApprovalLevel = ApprovalLevel::where('position', $approvalLevel->position + 1)->first();
-
-            // Log for debugging
             Log::info('Workflow trait: ' . json_encode($workflow));
         }
 
         if (!$approvalLevel) {
             $nextApprovalLevel = ApprovalLevel::query()->where('position', 1)->first();
-            Log::info("No approval level found for workflow ID: " .  json_encode($nextApprovalLevel));
+            Log::info("No approval level found for workflow ID: " . json_encode($nextApprovalLevel));
         }
 
-
-        Log::info('Next approval level: ' . $nextApprovalLevel->level);
+        // Calculate the event duration
+        $start = Carbon::parse($event->start);
+        $end = Carbon::parse($event->end);
+        $duration = $start->diffForHumans($end, true); // Human-readable duration like "2 hours 30 minutes"
 
         return [
             'event_name' => $event->title,
             'name' => $user->other_names . ' ' . $user->last_name,
             'facilitator_name' => $facilitator ? $facilitator->name : 'Facilitator Not Assigned',
             'facilitator_description' => $facilitator ? $facilitator->description : 'Facilitator Not Assigned',
-            'approval_level' => $nextApprovalLevel->level,  // Using next approval level here
+            'approval_level' => $nextApprovalLevel->level,
             'url' => route('event-approval', ['ulid' => $event->ulid]),
             'event_details' => [
                 'title' => $event->title,
-                'start' => Carbon::parse($event->start)->format('l, F j, Y g:i A'),
-                'end' => Carbon::parse($event->end)->format('l, F j, Y g:i A'),
+                'start' => $start->format('l, F j, Y g:i A'),
+                'end' => $end->format('l, F j, Y g:i A'),
+                'duration' => $duration,
                 'purpose' => $event->purpose,
                 'no_of_attendees' => $event->no_of_attendees,
                 'vip_present' => $event->vip_present,

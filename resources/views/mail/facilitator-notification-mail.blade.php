@@ -1,4 +1,5 @@
 <x-mail::message>
+
 # Event Facilitation Notification
 
 Dear {{$data['name']}},
@@ -19,6 +20,10 @@ You are hereby informed that the items of  **{{$data['facilitator_description']}
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">End</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['end'] }}</td>
         </tr>
+        <tr>
+        <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Duration</th>
+        <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['duration'] }}</td>
+         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Purpose</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['purpose'] }}</td>

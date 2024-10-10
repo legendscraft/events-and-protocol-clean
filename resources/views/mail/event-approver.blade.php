@@ -1,5 +1,6 @@
 <x-mail::message>
-# Event Approval Request
+
+# <span style="color: #e03c31; font-size: 18px; font-weight: bold;">Action Required: Approval Request</span>
 
 Dear {{ $data['name'] }},
 
@@ -18,6 +19,10 @@ You have a new approval request for **{{ $data['event_name'] }}** at the **{{ $d
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">End</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['end'] }}</td>
+        </tr>
+        <tr>
+        <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Duration</th>
+        <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['duration'] }}</td>
         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Purpose</th>

@@ -31,7 +31,7 @@ class ApprovalNotifications extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Approval Request Notification',
+            subject: 'Notification: Event Approval Submission',
         );
     }
 

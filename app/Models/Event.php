@@ -58,7 +58,7 @@ class Event extends Model
 
     public function venues(): BelongsTo
     {
-        return $this->belongsTo(Venue::class);
+        return $this->belongsTo(Venue::class, 'venue');
     }
 
     public function facilitatorItems(): BelongsToMany
