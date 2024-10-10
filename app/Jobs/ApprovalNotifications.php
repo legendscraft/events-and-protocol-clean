@@ -60,10 +60,6 @@ class ApprovalNotifications implements ShouldQueue
                 $event->save();
             }
 
-            // Send facilitator notifications immediately after creator's email
-            Log::info("Sending facilitator approval notifications for event $event->id");
-            $this->sendFacilitatorApprovalNotifications($event);
-
             $workflow = ApprovalWorkflow::query()
                 ->where('request_ulid', $event->ulid)
                 ->orderBy('id', 'desc')
@@ -71,11 +67,6 @@ class ApprovalNotifications implements ShouldQueue
                 ->first();
             Log::info("Last workflow for event $event->id: " . ($workflow ? $workflow->id : 'none'));
 
-//            // Check if the last workflow was declined
-//            if ($workflow && $workflow->approved === 0) {
-//                Log::info("Event {$event->id} has been declined at level {$workflow->approval_level_id}. No further emails will be sent.");
-//                continue; // Skip this event
-//            }
             // Check if the workflow has been rejected
             if ($workflow && $workflow->approved === 0) {
                 Log::info("Event {$event->id} has been declined at level {$workflow->approval_level_id}. Checking if email has been sent.");
@@ -112,13 +103,19 @@ class ApprovalNotifications implements ShouldQueue
                 }
             }
 
-
             if ($workflow != null) {
                 $approvalLevel = ApprovalLevel::query()->where('id', $workflow->approval_level_id)->first();
                 Log::info($approvalLevel);
                 $nextApprovalLevel = ApprovalLevel::query()->where('position', $approvalLevel->position + 1)->first();
 
                 if ($nextApprovalLevel != null) {
+                    // Final level check for Requester Approval
+                    if ($nextApprovalLevel->slug === 'requester-approval') {
+                        Log::info("Sending final confirmation request to the event creator for event $event->id");
+                        $this->sendRequesterConfirmation($event); // New confirmation email method
+                        continue; // Skip further processing for requester approval stage
+                    }
+
                     $approvers = Approver::query()
                         ->where('department_id', $event->event_department)
                         ->where('approval_level_id', $nextApprovalLevel->id)
@@ -140,7 +137,7 @@ class ApprovalNotifications implements ShouldQueue
 
                     $emailSent = false;
 
-                    // Send one notification per approval level, and only send  email if requisition exists
+                    // Handle notifications for different approval levels
                     if ($nextApprovalLevel->slug == 'facilitator-approval') {
                         Log::info("Sending facilitator approval notifications for event $event->id");
                         $this->sendFacilitatorsApprovalNotifications($event, $nextApprovalLevel->id);
@@ -165,55 +162,7 @@ class ApprovalNotifications implements ShouldQueue
                         ]);
                     }
                 }
-            } else {
-                $approvalLevel = ApprovalLevel::query()->where('position', 1)->first();
-                $approvers = Approver::query()
-                    ->where('department_id', $event->event_department)
-                    ->where('approval_level_id', $approvalLevel->id)
-                    ->where('active', 1)
-                    ->get();
-
-                Log::info("Initial approval level: {$approvalLevel->slug}");
-                Log::info("Approvers for initial approval level: " . $approvers->pluck('id')->implode(', '));
-
-                $isEmailSent = EmailChecker::query()
-                    ->where('approval_level_id', $approvalLevel->id)
-                    ->where('event_id', $event->id)
-                    ->first();
-
-                if ($isEmailSent != null && $isEmailSent->is_email_sent) {
-                    Log::info("Email already sent for event {$event->id} at initial approval level");
-                    continue;
-                }
-
-                $emailSent = false;
-
-                // Send one notification per approval level, and only send department-level email if requisition exists
-                if ($requisitionExists) {
-                    if ($approvalLevel->slug == 'facilitator-approval') {
-                        Log::info("Sending facilitator approval notifications for event {$event->id}");
-                        $this->sendFacilitatorsApprovalNotifications($event, $approvalLevel->id);
-                        $emailSent = true;
-                    } elseif ($approvalLevel->slug == 'department-approval') {
-                        Log::info("Sending department approval notifications for event {$event->id}");
-                        $this->sendDepartmentApprovalNotifications($event, $approvalLevel->id);
-                        $emailSent = true;
-                    } else {
-                        Log::info("Sending general approval notifications for event {$event->id}");
-                        $this->sendGeneralApprovalNotifications($event, $approvalLevel->id);
-                        $emailSent = true;
-                    }
-                }
-
-                if ($emailSent) {
-                    EmailChecker::query()->create([
-                        'approval_level_id' => $approvalLevel->id,
-                        'event_id' => $event->id,
-                        'is_email_sent' => true
-                    ]);
-                }
             }
         }
     }
-
 }

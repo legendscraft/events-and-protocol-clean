@@ -6,6 +6,7 @@ use App\Mail\ApprovedMail;
 use App\Mail\EventApprover;
 use App\Mail\FacilitatorNotification;
 use App\Mail\RejectedMail;
+use App\Mail\RequesterConfirmation;
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\EmailChecker;
@@ -77,6 +78,28 @@ trait NotificationForApprovals
                 'venue_name' => Venue::find($event->venue)->name,
             ],
         ];
+    }
+    // Handle requester confirmation
+    protected function sendRequesterConfirmation($event)
+    {
+        // Fetch the event creator (requester)
+        $user = User::find($event->user_id);
+
+        if ($user) {
+            // Prepare email data
+            $data = $this->prepareEmailData($event, $user);
+
+            // Send confirmation email to the event creator
+            Mail::to($user->email)->queue(new RequesterConfirmation($data));
+
+            Log::info("Sent confirmation request to event creator: $user->email");
+
+            // Flash success message
+            session()->flash('alert-class', 'alert-success');
+            session()->flash('message', 'Confirmation request has been sent to the event creator.');
+        } else {
+            Log::warning("Event creator not found for event: $event->title");
+        }
     }
 
     // Handles notifications for department-level approvals.

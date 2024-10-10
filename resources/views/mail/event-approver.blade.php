@@ -4,7 +4,7 @@
 
 Dear {{ $data['name'] }},
 
-You have a new approval request for **{{ $data['event_name'] }}** at the **{{ $data['approval_level'] }}** level. Please review the details below and take the necessary action.
+You have a new approval request for **{{ $data['event_name'] }}** event at the **{{ $data['approval_level'] }}** level. Please review  and take the necessary action.
 
  ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">
