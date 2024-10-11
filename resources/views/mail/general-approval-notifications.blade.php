@@ -1,7 +1,7 @@
 <x-mail::message>
 # Event Facilitation Notification
 
-Dear {{$data['facilitator_description']}},
+Dear Team,
 
 You are hereby informed that the items of  **{{$data['facilitator_description']}}, ({{$data['facilitator_name']}} )**    have been selected for the upcoming **{{$data['event_name']}}** event. You are therefore required to act on the request:
 
