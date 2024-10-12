@@ -4,7 +4,7 @@
 
 Your event **{{ $data['event_name'] }}** has successfully passed all approval levels. Please review the details of your event and confirm .
 
- Event Details Summary
+Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Title</th>
@@ -40,7 +40,7 @@ Your event **{{ $data['event_name'] }}** has successfully passed all approval le
         </tr>
 </table>
 
- Please confirm  by clicking the button below.
+Please confirm  by clicking the button below.
 
 <x-mail::button :url="$data['url']"  color="primary">
         Review Event

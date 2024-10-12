@@ -3,7 +3,7 @@
     <x-slot:header>
         <x-mail::header :url="config('app.url')">
             <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px 0;">
-                <img src="https://strathmore.edu/wp-content/themes/strathmore/images/logo.png"  alt=" " style="width: 150px; max-width: 100%; margin-bottom: 1px;">
+                <img src="https://library.strathmore.edu/application/files/6216/7759/2254/logo_sm.png"  alt=" " style="width: 150px; max-width: 100%; margin-bottom: 1px;">
             </div>
                             <div style="font-size: 18px; color: #111810;">{{ config('app.name') }}</div>
         </x-mail::header>

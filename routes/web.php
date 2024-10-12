@@ -270,7 +270,7 @@ Route::get('/play', function () {
     $data['url'] = 'test';
     $data['name'] = 'test';
     $data['event_name'] = 'test';
-    return new \App\Mail\RequesterConfirmation($data);
+    return new \App\Mail\ApprovalReminders($data);
 });
 
 //Route::get('/play', function () {
