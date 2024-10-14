@@ -5,6 +5,7 @@ use App\Mail\ApprovalNotifications;
 use App\Mail\ApprovedMail;
 use App\Mail\EventApprover;
 use App\Mail\FacilitatorNotification;
+use App\Mail\GeneralApprovalNotifications;
 use App\Mail\RejectedMail;
 use App\Mail\RequesterConfirmation;
 use App\Models\ApprovalLevel;
@@ -184,7 +185,7 @@ trait NotificationForApprovals
 
                 if (!$emailSent) {
                     // Send email to facilitator
-                    Mail::to($facilitator->email)->queue(new FacilitatorNotification($data));
+                    Mail::to($facilitator->email)->queue(new GeneralApprovalNotifications($data));
                     Log::info("Sent facilitator approval notification to:  $facilitator->email");
 
                     $facilitator->events()->updateExistingPivot($event->id, [

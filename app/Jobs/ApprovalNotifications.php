@@ -58,11 +58,12 @@ class ApprovalNotifications implements ShouldQueue
                 Mail::to($event->user->email)->queue(new \App\Mail\ApprovalNotifications($this->getData($event)));
                 $event->is_email_sent = 1;
                 $event->save();
+
+                // Trigger facilitator approval notification only after the creator's email is sent
+                Log::info("Sending facilitator approval notifications for event $event->id");
+                $this->sendFacilitatorApprovalNotifications($event);
             }
 
-            // Send facilitator notifications immediately after creator's email
-            Log::info("Sending facilitator approval notifications for event $event->id");
-            $this->sendFacilitatorApprovalNotifications($event);
 
             $workflow = ApprovalWorkflow::query()
                 ->where('request_ulid', $event->ulid)

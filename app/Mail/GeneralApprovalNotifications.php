@@ -9,9 +9,12 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
+
 class GeneralApprovalNotifications extends Mailable
 {
     use Queueable, SerializesModels;
+
+    public  array $data;
 
     /**
      * Create a new message instance.
@@ -27,7 +30,7 @@ class GeneralApprovalNotifications extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: ' Event Participation Notification',
+            subject: ' Notification: Event Facilitation Request',
         );
     }
 
@@ -38,9 +41,6 @@ class GeneralApprovalNotifications extends Mailable
     {
         return new Content(
             markdown: 'mail.general-approval-notifications',
-            with:  [
-                'data' => $this->data
-            ]
         );
     }
 
