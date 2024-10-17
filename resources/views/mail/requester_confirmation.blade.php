@@ -43,7 +43,7 @@ Event Details Summary
 Please confirm  by clicking the button below.
 
 <x-mail::button :url="$data['url']"  color="primary">
-        Review Event
+ Review Event
 </x-mail::button>
 
 

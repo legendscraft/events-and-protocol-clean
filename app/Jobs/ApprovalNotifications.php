@@ -93,7 +93,7 @@ class ApprovalNotifications implements ShouldQueue
                     Log::info("Rejection email already sent for event {$event->id}. Skipping.");
                 }
 
-                return; // Skip further processing for rejected events
+                continue; // Skip further processing for rejected events
             }
 
             // Check if the workflow has been approved
@@ -221,7 +221,7 @@ class ApprovalNotifications implements ShouldQueue
                 // Send one notification per approval level, and only send department-level email if requisition exists
                 if ($requisitionExists) {
                     if ($approvalLevel->slug == 'facilitator-approval') {
-                        Log::info("Sending facilitator approval notifications for event {$event->id}");
+                        Log::info("Sending facilitator approval notifications for event, Check on this: {$event->id}");
                         $this->sendFacilitatorsApprovalNotifications($event, $approvalLevel->id);
                         $emailSent = true;
                     } elseif ($approvalLevel->slug == 'department-approval') {

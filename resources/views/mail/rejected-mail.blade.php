@@ -1,6 +1,6 @@
 <x-mail::message>
 
-# <span style="color: #e03c31; font-weight: bold; font-size: 18px;">Event Request Rejected at {{ $data['approval_level'] }} Stage </span>
+# <span style="color: #e03c31; font-weight: bold; font-size: 18px;">Event Request Declined at {{ $data['approval_level'] }} Stage </span>
 
 Dear {{$data['name']}},
 
@@ -43,7 +43,7 @@ Your event, **{{ $data['event_name'] }}**, has been declined at the **{{ $data['
 </table>
 
 <x-mail::button :url="$data['url']" color="primary">
-        Review Event
+ Review Event
 </x-mail::button>
 
 Thanks,<br>

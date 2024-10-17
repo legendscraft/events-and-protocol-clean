@@ -52,7 +52,7 @@ The following approval stages are still pending:
 </table>
 
 <x-mail::button :url="$data['url']"  color="primary">
-Review Event
+Check Approval Progress
 </x-mail::button>
 
 Thanks,<br>

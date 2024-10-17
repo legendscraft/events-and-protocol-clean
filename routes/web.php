@@ -274,8 +274,7 @@ Route::get('/play', function () {
 });
 
 //Route::get('/play', function () {
-//    // Simulate fetching an event from the d
-//atabase
+//    // Simulate fetching an event from the database
 //    $event = Event::with('venues', 'user')->first();
 //
 //    if ($event) {

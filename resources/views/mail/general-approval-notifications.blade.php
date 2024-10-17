@@ -42,7 +42,7 @@ You are hereby informed that the items of  **{{$data['facilitator_description']}
 </table>
 
 <x-mail::button :url="$data['url'] "  color="primary">
-        View Request
+    View Request
 </x-mail::button>
 
 Thanks,<br>

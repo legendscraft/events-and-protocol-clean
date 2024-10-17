@@ -33,7 +33,7 @@ A venue has been successfully allocated for your upcoming event, **{{ $event->ti
 </table>
 
 <x-mail::button :url="$event->url" color="primary">
-        View Event Details
+View Event Details
 </x-mail::button>
 
 Thanks,<br>

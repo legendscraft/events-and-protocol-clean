@@ -154,11 +154,25 @@ trait NotificationForApprovals
             ->whereHas('approvalLevel', fn(Builder $query) => $query->where('approval_levels.id', $approval_level))
             ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department)->where('active', 1))
             ->get();
-        foreach ($users as $user) {
-            $data = $this->prepareEmailData($event, $user);
-            Mail::to($user->email)->queue(new FacilitatorNotification($data));
-            Log::info("Sent facilitator approval notification to user: $user->email");
+//        Log::info("This part is what I want: " . $users);
+//        foreach ($users as $user) {
+//            foreach ($this->getAllEventFacilitators($event) as $facilitator) {
+//                Log::debug($this->getAllEventFacilitators($event));
+//                $data = $this->prepareEmailData($event, $user, $facilitator->id);
+//                Mail::to($user->email)->queue(new FacilitatorNotification($data));
+//                Log::info("Sent facilitator approval notification to user: $user->email");
+//            }
+//        }
+        foreach ($this->getAllEventFacilitators($event) as $facilitator) {
+            // Prepare email data for the facilitator only once
+            foreach ($users as $user) {
+                $data = $this->prepareEmailData($event, $user, $facilitator->id);
+                // Send email to each user without duplicating for the same facilitator
+                Mail::to($user->email)->queue(new FacilitatorNotification($data));
+                Log::info("Sent facilitator approval notification to user: $user->email");
+            }
         }
+
 
         if ($users->isEmpty()) {
             Log::warning("No users found for facilitator approval level.");
@@ -241,15 +255,33 @@ trait NotificationForApprovals
 //        Log::info("Rejection notification sent to user: {$user->email} for event: {$event->title}");
 //    }
 
-    // Helper Method for Preparing Email Data
-    protected function prepareEmailData($event, $user)
+
+    protected function getAllEventFacilitators($event)
     {
-        $facilitator = DB::table('facilitators')
+        return DB::table('facilitators')
             ->join('event_facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
             ->where('event_facilitators.event_id', $event->id)
+//            ->where('facilitators.id', $user->id)
             ->where('event_facilitators.active', 1)
+            ->select('facilitators.id','facilitators.name', 'facilitators.description')
+            ->get();
+    }
+
+    // Helper Method for Preparing Email Data
+    protected function prepareEmailData($event, $user, $facilitatorId = null)
+    {
+        $query =  DB::table('facilitators')
+            ->join('event_facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+            ->where('event_facilitators.event_id', $event->id)
+            ->where('event_facilitators.active', 1);
+
+        $facilitator = $query
             ->select('facilitators.name', 'facilitators.description')
             ->first();
+
+        if ($facilitatorId) {
+            $facilitator = $query->where('facilitators.id', $facilitatorId)->select('facilitators.name', 'facilitators.description')->first();
+        }
 
         $workflow = ApprovalWorkflow::where('request_ulid', $event->ulid)->get()->last();
         $approvalLevel = null;
@@ -273,7 +305,7 @@ trait NotificationForApprovals
 
         return [
             'event_name' => $event->title,
-            'name' => $user->other_names . ' ' . $user->last_name,
+            'name' => ($user->other_names ?? '') . ' ' . ($user->last_name ?? 'Last Name Not Provided'),
             'facilitator_name' => $facilitator ? $facilitator->name : 'Facilitator Not Assigned',
             'facilitator_description' => $facilitator ? $facilitator->description : 'Facilitator Not Assigned',
             'approval_level' => $nextApprovalLevel->level,
