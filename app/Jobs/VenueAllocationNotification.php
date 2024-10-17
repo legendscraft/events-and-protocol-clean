@@ -11,6 +11,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -31,18 +32,34 @@ class VenueAllocationNotification implements ShouldQueue
      */
     public function handle()
     {
-        $events  =  Event::query()->where('venue_assigned_email_sent' , true)->get();
+        // Get events where venue_assigned_email_sent is true
+        $events = Event::query()->where('venue_assigned_email_sent', true)->get();
 
         Log::debug('Events: ' . json_encode($events));
+
         if ($events->isNotEmpty()) {
             foreach ($events as $event) {
-                Log::info("Sending venue allocation email for event: {$event->ulid}");
+                // Check if admin has approved the event
+                $adminApproved = DB::table('approval_workflows')
+                    ->join('approval_levels', 'approval_workflows.approval_level_id', '=', 'approval_levels.id')
+                    ->where('approval_workflows.request_ulid', $event->ulid)
+                    ->where('approval_levels.slug', 'admin-approval')
+                    ->where('approval_workflows.approved', true)
+                    ->exists();  // Check if admin approval exists
 
-                Mail::to($event->user->email)->queue(new VenueAllocatedMail($event));
-                $event->venue_assigned_email_sent = false;
-                $event->save();
+                if ($adminApproved) {
+                    Log::info("Sending venue allocation email for event: {$event->ulid}");
+
+                    // Send venue allocation email
+                    Mail::to($event->user->email)->queue(new VenueAllocatedMail($event));
+
+                    // Update venue_assigned_email_sent to false
+                    $event->venue_assigned_email_sent = false;
+                    $event->save();
+                } else {
+                    Log::info("Admin has not approved event: {$event->ulid}. Skipping email.");
+                }
             }
         }
     }
-
 }

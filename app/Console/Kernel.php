@@ -32,7 +32,7 @@ class Kernel extends ConsoleKernel
         $schedule->job(new ApprovalReminderJob)->daily();
         $schedule->job(new ApprovalNotifications)->everyMinute();
         $schedule->job(new VenueAllocationNotification)->everyMinute();
-        $schedule->job(new CheckEventConfirmation)->hourly();
+        $schedule->job(new CheckEventConfirmation)->everyMinute();
     }
 
     /**
