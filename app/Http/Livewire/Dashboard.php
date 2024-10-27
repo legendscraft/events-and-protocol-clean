@@ -38,8 +38,21 @@ class Dashboard extends Component
         dd($event);*/
         if($request->ajax()) {
             $data = Event::where('approved', 1)
+                # ->join('venues', 'events.venue', '=', 'venues.id')
+                # ->get(['events.id', 'events.title', 'events.start', 'events.end', 'events.venue', 'venues.venue_area','events.no_of_attendees']);
                 ->join('venues', 'events.venue', '=', 'venues.id')
-                ->get(['events.id', 'events.title', 'events.start', 'events.end', 'events.venue', 'venues.venue_area','events.no_of_attendees']);
+                ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+                ->get([
+                        'events.id',
+                        'events.title',
+                        'events.start',
+                        'events.end',
+                        'events.venue',
+                        'events.no_of_attendees',
+                        'venues.venue_area',
+                        'venues.name as venue_name',
+                        'venue_areas.name as venue_area_name',
+                ]);
             return response()->json($data);
         }
     }

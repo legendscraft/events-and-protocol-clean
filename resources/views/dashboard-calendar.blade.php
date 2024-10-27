@@ -496,14 +496,26 @@
                             <div class="modal-content">
                                 <button type="button" class="btn-close theme-settings-close fs-6 ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
                                 <div class="modal-header booking-instruction-modal-custom text-center">
-                                    <h4 class="modal-title text-gray-200" id="event-details-modal-title"></h4>
+                                    <h4 class="modal-title text-gray-300">
+                                        Event Name: <span id="event-details-modal-title" class="text-gray-200"></span>
+                                    </h4>
                                 </div>
                                 <div class="modal-body text-white">
-                                    <div class="py-3 text-dark h4">
-                                        <ol>
-                                            <li id="eventStartTime"></li>
-                                            <li id="eventEndTime"></li>
-                                        </ol>
+                                    <div class="row">
+                                        <div class="card row shadow-lg col-md-12">
+                                            <div class="col-md-5 bg-warning">
+                                                <p>X</p>
+                                            </div>
+                                            <div class="col-md-5 bg-info">
+                                                <p>Y</p>
+                                            </div>
+                                        </div>
+                                        <div class="py-3 text-dark h4">
+                                            <ol>
+                                                <li id="eventStartTime"></li>
+                                                <li id="eventEndTime"></li>
+                                            </ol>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="modal-footer">
@@ -1210,11 +1222,30 @@
                     $("#eventStartTime").html("Starts: "+$.fullCalendar.formatDate(event.start, "DD-MM-Y HH:mm:ss"));
                     $("#eventEndTime").html("Ends: "+$.fullCalendar.formatDate(event.end, "DD-MM-Y HH:mm:ss"));
                     $("#event-details-modal-title").html(event.title);
+                    // $("#event-details-modal-title").html(event.venue_name);
                     $('#event-details-modal').modal('show');
 
                     // var deleteMsg = confirm("Do you really want to delete?");
                     // if (deleteMsg) {
                     $("#deleteEvent").click(function(){
+
+
+                        Swal.fire({
+                            title: 'Are you sure you would like to delete this event?',
+                            text: "This action is not reversible",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes, delete it!',
+                            cancelButtonText: "No, cancel!",
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+
+                            }
+                        })
+
+
                         var deleteMsg = confirm("Do you really want to delete?");
                         if (deleteMsg) {
                             $.ajax({

@@ -76,9 +76,9 @@
                             </div>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
-                            <a href="#">
+                            <a href="{{ env('DATA_PRIVACY_POLICY_URL') }}" target="_blank">
                                 <small class="fw-bold text-gray-500">
-                                    View our policy
+                                    Data Privacy policy
                                 </small>
                             </a>
                             &nbsp;<small class="fw-bold text-gray-500">|</small>&nbsp;
@@ -89,9 +89,11 @@
                             </a>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
-                            <span class="fw-bold text-gray-600">
-                                &copy; <?=date('Y');?> {{env('ICTS_NAME')}}
-                            </span>
+                            <a href="{{ env('ICT_SERVICES_URL') }}" target="_blank">
+                                <span class="fw-bold text-gray-600">
+                                    &copy; <?=date('Y');?> {{env('ICTS_NAME')}}
+                                </span>
+                            </a>
                         </div>
                     </div>
                 </div>
