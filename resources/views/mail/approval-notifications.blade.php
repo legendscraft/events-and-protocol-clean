@@ -37,7 +37,7 @@ Your event **{{ $data['event_name'] }}** has been submitted for approval.
         </tr>
  </table>
 
- <x-mail::button :url="$data['url']" color="success">
+ <x-mail::button :url="$data['url'] "  color="primary">
 View Approval Progress
 </x-mail::button>
 

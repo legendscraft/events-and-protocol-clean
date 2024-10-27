@@ -37,7 +37,7 @@ We are pleased to inform you that your services are required for the upcoming ev
         </tr>
     </table>
 
-<x-mail::button :url="$data['url']" color="success">
+<x-mail::button :url="$data['url']"  color="primary">
         View Approval Progress
 </x-mail::button>
 

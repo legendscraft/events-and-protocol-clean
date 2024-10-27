@@ -2,9 +2,12 @@
 namespace App\Traits;
 
 use App\Mail\ApprovalNotifications;
+use App\Mail\ApprovedMail;
 use App\Mail\EventApprover;
 use App\Mail\FacilitatorNotification;
+use App\Mail\RejectedMail;
 use App\Models\ApprovalLevel;
+use App\Models\ApprovalWorkflow;
 use App\Models\EmailChecker;
 use App\Models\Facilitator;
 use App\Models\User;
@@ -19,8 +22,37 @@ trait NotificationForApprovals
 {
     public function getData($event): array
     {
+        // Fetch the approval workflow
+        $workflow = ApprovalWorkflow::where('request_ulid', $event->ulid)->get()->last();
+
+        // Check if workflow exists
+
+        $approvalLevel = null;
+
+        $nextApprovalLevel = null;
+
+        if ($workflow) {
+            // Fetch the current approval level
+            $approvalLevel = ApprovalLevel::find($workflow->approval_level_id);
+
+            // Fetch the next approval level
+            $nextApprovalLevel = ApprovalLevel::where('position', $approvalLevel->position + 1)->first();
+
+            // Log for debugging
+            Log::info('Workflow trait: ' . json_encode($workflow));
+        }
+
+        if (!$approvalLevel) {
+            $nextApprovalLevel = ApprovalLevel::query()->where('position', 1)->first();
+            Log::info("No approval level found for workflow ID: " .  json_encode($nextApprovalLevel));
+        }
+
+
+        Log::info('Next approval level: ' . $nextApprovalLevel->level);
+
         return [
             'event_name' => $event->title,
+            'approval_level' => $nextApprovalLevel->level,  // Using next approval level here
             'name' => User::find($event->user_id)->other_names . ' ' . User::find($event->user_id)->last_name,
             'url' => route('event-approval', ['ulid' => $event->ulid]),
             'event_details' => [
@@ -160,12 +192,61 @@ trait NotificationForApprovals
             session()->flash('message', 'Request for approval has been sent.');
         }
     }
+
+//    public function sendApprovalNotification($event, $user)
+//    {
+//        Mail::to($user->email)->queue(new ApprovedMail($event, $user));
+//        Log::info("Approval notification sent to user: {$user->email} for event: {$event->title}");
+//    }
+//
+//    public function sendRejectionNotification($event, $user)
+//    {
+//        Mail::to($user->email)->queue(new RejectedMail($event, $user));
+//        Log::info("Rejection notification sent to user: {$user->email} for event: {$event->title}");
+//    }
+
     // Helper Method for Preparing Email Data
     protected function prepareEmailData($event, $user)
     {
+        $facilitator = DB::table('facilitators')
+            ->join('event_facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+            ->where('event_facilitators.event_id', $event->id)
+            ->where('event_facilitators.active', 1)
+            ->select('facilitators.name', 'facilitators.description')
+            ->first();
+
+        // Fetch the approval workflow
+        $workflow = ApprovalWorkflow::where('request_ulid', $event->ulid)->get()->last();
+
+        $approvalLevel = null;
+
+        $nextApprovalLevel = null;
+
+        if ($workflow) {
+            // Fetch the current approval level
+            $approvalLevel = ApprovalLevel::find($workflow->approval_level_id);
+
+            // Fetch the next approval level
+            $nextApprovalLevel = ApprovalLevel::where('position', $approvalLevel->position + 1)->first();
+
+            // Log for debugging
+            Log::info('Workflow trait: ' . json_encode($workflow));
+        }
+
+        if (!$approvalLevel) {
+            $nextApprovalLevel = ApprovalLevel::query()->where('position', 1)->first();
+            Log::info("No approval level found for workflow ID: " .  json_encode($nextApprovalLevel));
+        }
+
+
+        Log::info('Next approval level: ' . $nextApprovalLevel->level);
+
         return [
             'event_name' => $event->title,
             'name' => $user->other_names . ' ' . $user->last_name,
+            'facilitator_name' => $facilitator ? $facilitator->name : 'Facilitator Not Assigned',
+            'facilitator_description' => $facilitator ? $facilitator->description : 'Facilitator Not Assigned',
+            'approval_level' => $nextApprovalLevel->level,  // Using next approval level here
             'url' => route('event-approval', ['ulid' => $event->ulid]),
             'event_details' => [
                 'title' => $event->title,
