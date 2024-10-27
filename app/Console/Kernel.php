@@ -4,6 +4,8 @@ namespace App\Console;
 
 use App\Jobs\ApprovalNotifications;
 use App\Jobs\ApprovalReminderJob;
+use App\Jobs\CheckEventConfirmation;
+use App\Jobs\VenueAllocationNotification;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -29,6 +31,8 @@ class Kernel extends ConsoleKernel
         // $schedule->command('inspire')->hourly();
         $schedule->job(new ApprovalReminderJob)->daily();
         $schedule->job(new ApprovalNotifications)->everyMinute();
+        $schedule->job(new VenueAllocationNotification)->everyMinute();
+        $schedule->job(new CheckEventConfirmation)->everyMinute();
     }
 
     /**

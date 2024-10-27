@@ -36,6 +36,7 @@ class EventSubCategoriesSeeder extends Seeder
             ['name' => 'Sports', 'description' => 'Sports event.', 'active' => true],
             ['name' => 'Seminar', 'description' => 'Seminar event.', 'active' => true],
             ['name' => 'Webinar', 'description' => 'Webinar event.', 'active' => true],
+            ['name' => 'Meeting', 'description' => 'Meetings.', 'active' => true],
         ];
 
         // Seed subcategories first with ULIDs

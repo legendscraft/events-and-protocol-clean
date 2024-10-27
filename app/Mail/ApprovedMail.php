@@ -29,7 +29,7 @@ class ApprovedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Approved Mail',
+            subject: 'Notification: Event Request Approved at One Stage',
         );
     }
 

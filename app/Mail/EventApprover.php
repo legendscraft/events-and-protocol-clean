@@ -30,7 +30,7 @@ class EventApprover extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Event Approver',
+            subject: 'Notification: Event Approval Request',
         );
     }
 

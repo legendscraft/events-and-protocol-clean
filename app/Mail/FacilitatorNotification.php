@@ -30,7 +30,7 @@ class FacilitatorNotification extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Facilitator Notification',
+            subject: 'Notification: Event Facilitation Request',
         );
     }
 
