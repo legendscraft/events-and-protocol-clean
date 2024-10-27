@@ -11,6 +11,8 @@ class Events extends Component
     protected $paginationTheme = 'bootstrap';
 
     public $searchQuery = '';
+    public $startDate;
+    public $endDate;
 
     public function render()
     {
@@ -21,10 +23,18 @@ class Events extends Component
             ->orderBy('events.start', 'asc');
 
         if (!empty($this->searchQuery)) {
-            $query->where(function($query){
-               $query->where('events.title', 'like', '%' . $this->searchQuery . '%')
-                    ->orWhere('venues.name', 'like','%' .  $this->searchQuery . '%');
+            $query->where(function($query) {
+                $query->where('events.title', 'like', '%' . $this->searchQuery . '%')
+                    ->orWhere('venues.name', 'like', '%' . $this->searchQuery . '%');
             });
+        }
+
+        if ($this->startDate) {
+            $query->where('events.start', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->where('events.start', '<=', $this->endDate);
         }
 
         $events = $query->select('events.id', 'events.title', 'events.has_registration_fees', 'events.start', 'events.no_of_attendees', 'venues.name')
@@ -43,4 +53,13 @@ class Events extends Component
     {
         $this->resetPage();
     }
+
+    public function resetFilters()
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->searchQuery = '';
+        $this->resetPage();
+    }
 }
+

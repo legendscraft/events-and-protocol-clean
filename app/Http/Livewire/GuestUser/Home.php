@@ -13,6 +13,8 @@ class Home extends Component
 
     public $searchQuery = '';
     public $selectedCategory;
+    public $startDate;
+    public $endDate;
 
     public function mount()
     {
@@ -39,6 +41,14 @@ class Home extends Component
             });
         }
 
+        if ($this->startDate) {
+            $query->where('events.start', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->where('events.start', '<=', $this->endDate);
+        }
+
         $events = $query->select('events.id', 'events.title', 'events.has_registration_fees', 'events.no_of_attendees', 'events.start', 'venues.name')
             ->paginate(12);
 
@@ -54,6 +64,15 @@ class Home extends Component
 
     public function filterEvents()
     {
+        $this->resetPage();
+    }
+
+    public function resetFilters()
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->selectedCategory = null;
+        $this->searchQuery = '';
         $this->resetPage();
     }
     public function selectCategory($categoryId)
