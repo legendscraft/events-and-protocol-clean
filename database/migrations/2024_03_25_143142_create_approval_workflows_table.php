@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('comment')->nullable();
             $table->boolean('approved')->default(false);
             $table->unsignedBigInteger('action_by');
+            $table->boolean('is_email_sent')->default(false);
             $table->boolean('is_relegated')->default(false);
             $table->timestamps();
 

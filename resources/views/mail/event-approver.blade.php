@@ -1,9 +1,10 @@
 <x-mail::message>
-# Event Approval Request
+
+# <span style="color: #e03c31; font-size: 18px; font-weight: bold;">Action Required: Approval Request</span>
 
 Dear {{ $data['name'] }},
 
-You have a new approval request for **{{ $data['event_name'] }}** . Please review the details below and take the necessary action.
+You have a new approval request for **{{ $data['event_name'] }}** event at the **{{ $data['approval_level'] }}** level. Please review  and take the necessary action.
 
  ## Event Details Summary
 <table style="width: 100%; border-collapse: collapse;">
@@ -18,6 +19,10 @@ You have a new approval request for **{{ $data['event_name'] }}** . Please revie
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">End</th>
             <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['end'] }}</td>
+        </tr>
+        <tr>
+        <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Duration</th>
+        <td style="border: 1px solid #dddddd; text-align: left; padding: 8px;">{{ $data['event_details']['duration'] }}</td>
         </tr>
         <tr>
             <th style="border: 1px solid #dddddd; text-align: left; padding: 8px;">Purpose</th>
@@ -38,7 +43,7 @@ You have a new approval request for **{{ $data['event_name'] }}** . Please revie
 </table>
 
 
-<x-mail::button :url="$data['url']" color="primary">
+<x-mail::button :url="$data['url']"  color="primary">
 Review Event
 </x-mail::button>
 

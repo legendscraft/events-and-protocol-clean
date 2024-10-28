@@ -7,7 +7,7 @@
 
     ## Event Details Summary
 
-    <x-mail::button :url="$data['url']" color="success">
+    <x-mail::button :url="$data['url']"  color="primary">
         View Approval Progress
     </x-mail::button>
 
