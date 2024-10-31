@@ -1,8 +1,14 @@
 <div>
-{{--    <div wire:loading>--}}
-{{--        Loading...--}}
-{{--    </div>--}}
-
+   {{-- <div wire:loading>
+       Loading...
+   </div> --}}
+   <style>
+    canvas {
+    /* max-width: 700px; */
+    max-height: 500px;
+    /* margin: auto; */
+}
+   </style>
     <div>
         <div class="col-2" style="float: left; margin-left: 15px;">
             <button class="btn btn-primary" style="width:200px">
@@ -52,7 +58,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-6 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
@@ -84,7 +90,7 @@
                         </div>
                     @else
                         <!-- Render the chart if there is data -->
-                        <div id="eventsPerDepartmentChart"></div>
+                        <canvas id="eventsPerDepartmentChart"></canvas>
                     @endif
                  </div>
             </div>
@@ -104,7 +110,7 @@
                         </div>
                     @else
                         <!-- Render the chart if there is data -->
-                        <div id="eventsPerVenueChart"></div>
+                        <canvas id="eventsPerVenueChart"></canvas>
                     @endif
                 </div>
             </div>
@@ -112,7 +118,7 @@
         <!-- End Total Events per Venue -->
 
         <!-- Start Event Types Donut Graph -->
-        <div class="col-md-6 mb-4" style="width:49.5%">
+        <div class="col-md-6 mb-4" style="width:49.5%;">
             <div class="card border-0 shadow">
                 <div class="card-body">
                     <h5 class="card-title text-primary"><i class="fas fa-chart-pie"></i> Internal vs External Events</h5>
@@ -124,7 +130,7 @@
                         </div>
                     @else
                         <!-- Render the donut graph if there is data -->
-                        <div id="eventTypeChart"></div>
+                        <canvas id="eventTypeChart"></canvas>
                     @endif
                 </div>
             </div>
@@ -144,7 +150,7 @@
                         </div>
                     @else
                         <!-- Render the pie chart if there is data -->
-                        <div id="approvedVsUnapprovedChart"></div>
+                        <canvas id="approvedVsUnapprovedChart"></canvas>
                     @endif
                 </div>
             </div>
@@ -162,7 +168,7 @@
                         </div>
                     @else
                         <!-- Render the chart if there is data -->
-                        <div id="FacilitatorsPerEvent"></div>
+                        <canvas id="FacilitatorsPerEvent"></canvas>
                     @endif
                 </div>
             </div>
@@ -181,7 +187,7 @@
                         </div>
                     @else
                         <!-- Render the chart if there is data -->
-                        <div id="GuestsperEventChart"></div>
+                        <canvas id="GuestsperEventChart"></canvas>
                     @endif
                 </div>
             </div>
@@ -200,7 +206,7 @@
                         </div>
                     @else
                         <!-- Render the chart if there is data -->
-                        <div id="mostRequestedItemsChart"></div>
+                        <canvas id="mostRequestedItemsChart"></canvas>
                     @endif
                 </div>
             </div>
@@ -208,7 +214,7 @@
         <!-- End total Event guests Pie Chart -->
     </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         document.addEventListener('livewire:load', function () {
             Livewire.on('chartDataUpdated', (data) => {
@@ -257,7 +263,7 @@
                     eventApprovalsLabels: initialApprovedVsUnapprovedData.map(item => item.approval_status),
                 });
             }
-            
+
             // Check if initial event Guests data is available
             const initialEventGuestsData = @json($eventGuests);
             if (initialEventGuestsData.length > 0) {
@@ -265,8 +271,8 @@
                     eventGuestCounts: initialEventGuestsData.map(item => item.guest_count),
                     eventGuestsLabels: initialEventGuestsData.map(item => item.event_title),
                 });
-            } 
-            
+            }
+
             const initialMostRequestedItemsData = @json($mostRequestedItems);
             if (initialMostRequestedItemsData.length > 0) {
                 updateMostRequestedItemsChart({
@@ -285,148 +291,154 @@
         });
 
         function updateDepartmentChart(data) {
-            const options = {
-                chart: {
-                    type: 'bar',
-                    height: 350,
+            const ctx = document.getElementById('eventsPerDepartmentChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.departmentAbbrs,
+                    datasets: [{
+                        label: 'Events per Department',
+                        data: data.eventCounts,
+                        backgroundColor: '#00008b',
+                    }]
                 },
-                series: [{
-                    name: 'Events per Department',
-                    data: data.eventCounts,
-                }],
-                xaxis: {
-                    categories: data.departmentAbbrs,
-                },
-                colors: ['#00008b'],
-            };
-
-            const chart = new ApexCharts(document.querySelector("#eventsPerDepartmentChart"), options);
-            chart.render();
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
         }
 
-        function updateVenueChart(data) {
-            const options = {
-                chart: {
-                    type: 'bar',
-                    height: 350,
-                },
-                series: [{
-                    name: 'Events per Venue',
-                    data: data.venueEventCounts,
-                }],
-                xaxis: {
-                    categories: data.venueNames,
-                },
-                colors: ['#00008b'],
-            };
 
-            const chart = new ApexCharts(document.querySelector("#eventsPerVenueChart"), options);
-            chart.render();
+        function updateVenueChart(data) {
+            const ctx = document.getElementById('eventsPerVenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.venueNames,
+                    datasets: [{
+                        label: 'Events per Venue',
+                        data: data.venueEventCounts,
+                        backgroundColor: '#00008b',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
         }
 
         function updateEventFacilitatorsChart(data) {
-            const options = {
-                chart: {
-                    type: 'bar',
-                    height: 350,
+            const ctx = document.getElementById('FacilitatorsPerEvent').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.eventFacilitatorsLabels,
+                    datasets: [{
+                        label: 'Facilitators Per Event',
+                        data: data.eventFacilitatorsCount.map(count => count ?? 0),
+                        backgroundColor: '#00008b',
+                    }]
                 },
-                series: [{
-                    name: 'Facilitators Per Event',
-                    data: data.eventFacilitatorsCount.map(count => count ?? 0),
-                }],
-                xaxis: {
-                    categories: data.eventFacilitatorsLabels,
-                },
-                colors: ['#00008b'],
-            };
-
-            const chart = new ApexCharts(document.querySelector("#FacilitatorsPerEvent"), options);
-            chart.render();
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
         }
 
         function updateMostRequestedItemsChart(data) {
-            const options = {
-                chart: {
-                    type: 'bar',
-                    height: 350,
+            const ctx = document.getElementById('mostRequestedItemsChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.mostRequestedItemsLabels,
+                    datasets: [{
+                        label: 'Most Requested Facilitator Item',
+                        data: data.mostRequestedItemsCount.map(count => count ?? 0),
+                        backgroundColor: '#00008b',
+                    }]
                 },
-                series: [{
-                    name: 'Most Requested Facilitator Item',
-                    data: data.mostRequestedItemsCount.map(count => count ?? 0),
-                }],
-                xaxis: {
-                    categories: data.mostRequestedItemsLabels,
-                },
-                colors: ['#00008b'],
-            };
-
-            const chart = new ApexCharts(document.querySelector("#mostRequestedItemsChart"), options);
-            chart.render();
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
         }
+
 
         function updateEventGuestsChart(data) {
-            const options = {
-                chart: {
-                    type: 'bar',
-                    height: 350,
+            const ctx = document.getElementById('GuestsperEventChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.eventGuestsLabels,
+                    datasets: [{
+                        label: 'Guests per Event',
+                        data: data.eventGuestCounts.map(count => count ?? 0),
+                        backgroundColor: '#00008b',
+                    }]
                 },
-                series: [{
-                    name: 'Guests per Event',
-                    data: data.eventGuestCounts.map(count => count ?? 0), // Handle undefined or null values
-                }],
-                xaxis: {
-                    categories: data.eventGuestsLabels,
-                },
-                colors: ['#00008b'],
-            };
-
-            const chart = new ApexCharts(document.querySelector("#GuestsperEventChart"), options);
-            chart.render();
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
         }
+
 
 
         function updateEventTypeChart(data) {
-            const options = {
-                chart: {
-                    type: 'donut',
-                    height: 350,
+            const ctx = document.getElementById('eventTypeChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.eventTypeLabels,
+                    datasets: [{
+                        data: data.eventTypes,
+                        backgroundColor: ['#00008b', '#b78727'],
+                    }]
                 },
-                plotOptions: {
-                    pie: {
-                        donut: {
-                            size: '50%'
-                        }
-                    }
-                },
-                series: data.eventTypes,
-                labels: data.eventTypeLabels,
-                colors: ['#00008b', '#b78727'],
-            };
-
-            const chart = new ApexCharts(document.querySelector("#eventTypeChart"), options);
-            chart.render();
+                options: {
+                    responsive: true,
+                    // cutout: '50%',
+                }
+            });
         }
+
 
         function updateApprovedVsUnapprovedChart(data) {
             const colors = data.eventApprovalsLabels.map(label => {
-                if (label === 'Approved') return '#008000'; // Green for Approved
-                if (label === 'Unapproved') return '#8b0000'; // Red for Unapproved
-                return '#000000'; // Default color for any other labels
+                return label === 'Approved' ? '#008000' : label === 'Unapproved' ? '#8b0000' : '#000000';
             });
 
-            const options = {
-                chart: {
-                    type: 'pie',
-                    height: 350,
+            const ctx = document.getElementById('approvedVsUnapprovedChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.eventApprovalsLabels,
+                    datasets: [{
+                        data: data.approvedVsUnapprovedEventsCount,
+                        backgroundColor: colors,
+                    }]
                 },
-                series: data.approvedVsUnapprovedEventsCount,
-                labels: data.eventApprovalsLabels,
-                colors: colors,
-            };
-
-            const chart = new ApexCharts(document.querySelector("#approvedVsUnapprovedChart"), options);
-            chart.render();
+                options: {
+                    responsive: true,
+                }
+            });
         }
+
 
         function downloadWithNotification(downloadUrl) {
             var link = document.createElement('a');
