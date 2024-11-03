@@ -18,7 +18,8 @@ class TaskController extends Controller
         })->value('id');
 
         $pendingTasksCount = DB::table('events')
-            ->where('approved', 0)
+            ->where('approved', 0) // Event is not fully approved
+            ->where('user_id', $userId) // Filter by the current user
             ->where(function($query) use ($approvalLevelId) {
                 $query->whereNotIn('ulid', function($subquery) use ($approvalLevelId) {
                     $subquery->select('request_ulid')
@@ -31,4 +32,5 @@ class TaskController extends Controller
 
         return response()->json(['count' => $pendingTasksCount]);
     }
+
 }

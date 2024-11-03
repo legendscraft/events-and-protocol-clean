@@ -257,21 +257,21 @@ Route::middleware('auth')->group(function () {
 });
 
 
-Route::get('/play', function () {
-     $data = [];
-    $data['event_details']['title'] = 'test';
-    $data['event_details']['start'] = 'test';
-    $data['event_details']['end'] = 'test';
-    $data['event_details']['duration'] = 'test';
-    $data['event_details']['purpose'] = 'test';
-    $data['event_details']['no_of_attendees'] = 'test';
-    $data['event_details']['vip_present'] = 'test';
-    $data['event_details']['venue_name'] = 'test';
-    $data['url'] = 'test';
-    $data['name'] = 'test';
-    $data['event_name'] = 'test';
-    return new \App\Mail\ApprovalReminders($data);
-});
+//Route::get('/play', function () {
+//     $data = [];
+//    $data['event_details']['title'] = 'test';
+//    $data['event_details']['start'] = 'test';
+//    $data['event_details']['end'] = 'test';
+//    $data['event_details']['duration'] = 'test';
+//    $data['event_details']['purpose'] = 'test';
+//    $data['event_details']['no_of_attendees'] = 'test';
+//    $data['event_details']['vip_present'] = 'test';
+//    $data['event_details']['venue_name'] = 'test';
+//    $data['url'] = 'test';
+//    $data['name'] = 'test';
+//    $data['event_name'] = 'test';
+//    return new \App\Mail\ApprovalReminders($data);
+//});
 
 //Route::get('/play', function () {
 //    // Simulate fetching an event from the database

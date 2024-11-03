@@ -719,48 +719,50 @@
         <!-- End Roles & Permissions Section -->
 
      @php
-        use Illuminate\Support\Facades\DB;
-        use Illuminate\Support\Facades\Auth;
+     use Illuminate\Support\Facades\DB;
+     use Illuminate\Support\Facades\Auth;
 
-        // Get the current user's ID and role ID
-        $userId = Auth::id();
-        $roleId = DB::table('role_user')->where('user_id', $userId)->value('role_id');
+   // Get the current user's ID and role ID
+     $userId = Auth::id();
+     $roleId = DB::table('role_user')->where('user_id', $userId)->value('role_id');
 
-        // Get the role name
-        $roleName = DB::table('roles')->where('id', $roleId)->value('name');
+    // Get the role name
+      $roleName = DB::table('roles')->where('id', $roleId)->value('name');
 
-        // Get the approval level associated with the user's role
-        $approvalLevelId = DB::table('approval_levels')->where('level', function($query) use ($roleId) {
-            $query->select('display_name')->from('roles')->where('id', $roleId);
-        })->value('id');
+    // Get the approval level associated with the user's role
+      $approvalLevelId = DB::table('approval_levels')->where('level', function($query) use ($roleId) {
+      $query->select('display_name')->from('roles')->where('id', $roleId);
+      })->value('id');
 
-        // Get the count of events where the user's approval is pending
-        $pendingTasksCount = DB::table('events')
-            ->where('approved', 0) // Event is not fully approved
-            ->where(function($query) use ($approvalLevelId) {
-                $query->whereNotIn('ulid', function($subquery) use ($approvalLevelId) {
-                    $subquery->select('request_ulid')
-                        ->from('approval_workflows')
-                        ->where('approval_level_id', $approvalLevelId)
-                        ->where('approved', 1);
-                });
-            })
-            ->count();
+    // Get the count of events where the user's approval is pending
+      $pendingTasksCount = DB::table('events')
+       ->where('approved', 0) // Event is not fully approved
+       ->where('user_id', $userId) // Filter by the current user
+        ->where(function($query) use ($approvalLevelId) {
+          $query->whereNotIn('ulid', function($subquery) use ($approvalLevelId) {
+           $subquery->select('request_ulid')
+           ->from('approval_workflows')
+            ->where('approval_level_id', $approvalLevelId)
+             ->where('approved', 1);
+         });
+         })
+         ->count();
 
-        // Determine the route based on the role
-        $route = ($roleName == 'BasicUser') ? 'requester-pending-requests' : 'approver-pending-requests';
+         // Determine the route based on the role
+          $route = ($roleName == 'BasicUser') ? 'requester-pending-requests' : 'approver-pending-requests';
 
-        // Basic user needs access to approver-pending-requests if they are the last to approve
-        if ($roleName == 'BasicUser') {
-            // Check if the user is the last approver
-            $lastApprovalLevelId = DB::table('approval_levels')->orderBy('id', 'desc')->value('id');
-            if ($approvalLevelId == $lastApprovalLevelId) {
-                $route = 'approver-pending-requests';
+         // Basic user needs access to approver-pending-requests if they are the last to approve
+          if ($roleName == 'BasicUser') {
+        // Check if the user is the last approver
+          $lastApprovalLevelId = DB::table('approval_levels')->orderBy('id', 'desc')->value('id');
+          if ($approvalLevelId == $lastApprovalLevelId) {
+           $route = 'approver-pending-requests';
+           }
             }
-        }
-     @endphp
+       @endphp
 
-     <li class="nav-item">
+
+       <li class="nav-item">
          <a href="{{ route($route) }}" class="nav-link d-flex justify-content-between">
         <span>
             <span class="sidebar-icon">
