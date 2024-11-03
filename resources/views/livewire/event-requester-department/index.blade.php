@@ -35,7 +35,7 @@
                     <div>
                         <a href="{{route('create-event-requester-department')}}" class="btn btn-danger d-inline-flex align-items-center">
                             <i class="fa fa-plus" aria-hidden="true"></i>
-                            &nbsp;Create Requester Department
+                            &nbsp; Create Requester for Department
                         </a>
                     </div>
                 @endif
@@ -110,7 +110,7 @@
                                                 <i class="fa fa-pen" aria-hidden="true"></i>
                                                 &nbsp;Edit
                                             </a>
-                                        @end
+                                        @endif
                                     </div>
                                 </div>
                             </td>

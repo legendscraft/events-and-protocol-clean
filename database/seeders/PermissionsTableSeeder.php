@@ -158,17 +158,20 @@ class PermissionsTableSeeder extends Seeder
             ['id' => 93,'uuid' => Str::uuid(),'name' => 'event-requester-department','display_name'=>'event-requester-department','description'=>'event requester department'],
             ['id' => 94,'uuid' => Str::uuid(),'name' => 'create-event-requester-department','display_name'=>'create-event-requester-department','description'=>'create event requester department'],
             ['id' => 95,'uuid' => Str::uuid(),'name' => 'edit-event-requester-department','display_name'=>'edit-event-requester-department','description'=>'edit event requester department'],
+            ['id' => 96,'uuid' => Str::uuid(),'name' => 'view-event-requester-department','display_name'=>'view-event-requester-department','description'=>'view-event-requester-department'],
 
             //Event Approvers
-            ['id' => 96,'uuid' => Str::uuid(),'name' => 'event-approver-list','display_name'=>'event-approver-list','description'=>'event approver list'],
-            ['id' => 97,'uuid' => Str::uuid(),'name' => 'create-event-approver','display_name'=>'create-event-approver','description'=>'create event approver'],
-            ['id' => 98,'uuid' => Str::uuid(),'name' => 'edit-event-approver','display_name'=>'edit-event-approver','description'=>'edit event approver list'],
+            ['id' => 97,'uuid' => Str::uuid(),'name' => 'event-approver-list','display_name'=>'event-approver-list','description'=>'event approver list'],
+            ['id' => 98,'uuid' => Str::uuid(),'name' => 'create-event-approver','display_name'=>'create-event-approver','description'=>'create event approver'],
+            ['id' => 99,'uuid' => Str::uuid(),'name' => 'edit-event-approver','display_name'=>'edit-event-approver','description'=>'edit event approver list'],
 
             //Event Approver Positions permissions
-            ['id' => 99,'uuid' => Str::uuid(),'name' => 'event-approver-positions-list','display_name'=>'event-approver-positions-list','description'=>'event approver positions list'],
-            ['id' => 100,'uuid' => Str::uuid(),'name' => 'create-event-approver-positions','display_name'=>'create-event-approver-positions','description'=>'create event approver positions'],
-            ['id' => 101,'uuid' => Str::uuid(),'name' => 'edit-event-approver-positions','display_name'=>'edit-event-event-approver-positions','description'=>'edit event approver positions'],
-            ['id' => 102,'uuid' => Str::uuid(),'name' => 'delete-event-approver-positions','display_name'=>'delete-event-approver-positions','description'=>'delete event approver positions'],
+            ['id' => 100,'uuid' => Str::uuid(),'name' => 'event-approver-positions-list','display_name'=>'event-approver-positions-list','description'=>'event approver positions list'],
+            ['id' => 101,'uuid' => Str::uuid(),'name' => 'create-event-approver-positions','display_name'=>'create-event-approver-positions','description'=>'create event approver positions'],
+            ['id' => 102,'uuid' => Str::uuid(),'name' => 'edit-event-approver-positions','display_name'=>'edit-event-event-approver-positions','description'=>'edit event approver positions'],
+            ['id' => 103,'uuid' => Str::uuid(),'name' => 'delete-event-approver-positions','display_name'=>'delete-event-approver-positions','description'=>'delete event approver positions'],
+
+
 
         ];
 
