@@ -10,7 +10,7 @@
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Event Requester Department</li>
-                <li class="breadcrumb-item active" aria-current="page">Show Event Requester for Department</li>
+                <li class="breadcrumb-item active" aria-current="page">Show Department Requester</li>
             </ol>
         </nav>
         <div>
@@ -22,16 +22,16 @@
         </div>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
-                <h1 class="h4" style="margin-left: 15px">Event Requesters for Departments</h1>
+                <h1 class="h4" style="margin-left: 15px">Event Requester Department</h1>
                 <p class="mb-0" style="margin-left: 15px">
-                    Edit Event Requesters for Departments
+                    Edit Requester’s Department
 {{--                    <span class="text-info">{{$this->approver->approval_level_id}}</span>--}}
                 </p>
             </div>
             <div>
                 <a href="{{route('event-requester-department')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View Event Requesters for Departments
+                    &nbsp;View Department Requesters
                 </a>
             </div>
         </div>
@@ -75,7 +75,7 @@
                                 @error('active') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="mt-3">
-                                <button type="button" class="btn btn-danger" wire:click="update">Edit Event Requesters for Departments</button>
+                                <button type="button" class="btn btn-danger" wire:click="update">Edit Requester’s Department</button>
                             </div>
                         </form>
                     </div>

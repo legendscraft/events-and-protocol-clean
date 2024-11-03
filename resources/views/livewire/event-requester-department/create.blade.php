@@ -1,5 +1,5 @@
 <div>
-    <title>{{env('APP_NAME')}} - Create Event Requester Department</title>
+    <title>{{env('APP_NAME')}} - Create Requester for Department</title>
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -16,18 +16,18 @@
                 </li>
                 <li class="breadcrumb-item"><a href="{{route('dashboard')}}">{{env('APP_NAME')}}</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Event Requester Department</li>
-                <li class="breadcrumb-item active" aria-current="page">Create Event  Requester for Department</li>
+                <li class="breadcrumb-item active" aria-current="page">Create  Requesters for Departments</li>
             </ol>
         </nav>
         <div class="d-flex justify-content-between w-100 flex-wrap">
             <div class="mb-3 mb-lg-0">
                 <h1 class="h4" style="margin-left: 15px">Event  Requester Department</h1>
-                <p class="mb-0" style="margin-left: 15px">Create a Event Requester for Department</p>
+                <p class="mb-0" style="margin-left: 15px">Create Requester for Department</p>
             </div>
             <div>
                 <a href="{{route('event-requester-department')}}" class="btn btn-warning d-inline-flex align-items-center">
                     <i class="fa fa-eye" aria-hidden="true"></i>
-                    &nbsp;View Event Requesters for Departments
+                    &nbsp;View Requesters for Departments
                 </a>
             </div>
         </div>
@@ -72,7 +72,7 @@
                             </div>
 
                             <div class="mt-3">
-                                <button type="submit" class="btn btn-info">Save Event Event Requesters</button>
+                                <button type="submit" class="btn btn-info">Save Requester for Department </button>
                             </div>
                         </form>
                     </div>
