@@ -90,20 +90,20 @@
     line-height: 1;
 }
 
-#about-event-timing:hover::after {
-    content: "Events lasting between 1 and 4 hours are considered half-day events, while events lasting 4 to 15 hours are considered full-day events.";
+#about-recurring-event:hover::after {
+    content: "Recurring events are events that occur more than once. Once you check the box it means that your event will be happen on the same day of the week, at the same time and for the same duration for a period of 3 months.";
     position: absolute;
-    left: 20px;
+    right: 20px;
     width: 350px;
     padding: 15px;
     background: #354f9e;
     color: #fff;
     border: 1px solid #ccc;
     border-radius: 5px;
-    z-index: 1;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 22;
     line-height: 1.5;
 }
+
 
 #about-event-start-date-time:hover::after {
     content: "To change this value simply close this pop-up window and click on your new date/time, your details will not disappear as long as you don't refresh the page. Ensure to update the event end date/time accordingly.";

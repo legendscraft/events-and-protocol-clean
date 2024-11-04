@@ -206,6 +206,7 @@ class Dashboard extends Component
                         'event_sub_category' => $request->event_sub_category,
                         'no_of_attendees' => $request->no_of_attendees_value,
                         'vip_present' => (int) $request->vip_present,
+                        'is_recurring' => (int) $request->is_recurring,
                         'event_type' => $request->event_type,
                         'user_id' => auth()->user()->id,
                         'venue' => $request->venue,

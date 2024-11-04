@@ -34,6 +34,7 @@ class Event extends Model
         'venue',
         'approved',
         'has_registration_fees',
+        'is_recurring',
         'active',
     ];
 
