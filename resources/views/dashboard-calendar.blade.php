@@ -377,6 +377,22 @@
                                                     <small class="small text-info">You are required to upload a list of all invited guests.</small>
                                                     @error('vip_present') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                                 </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="is_recurring">12. Is it a Recurring event?</label>
+                                                    <div class="form-check">
+                                                        <input class="form-check-input border-dark" {{--wire:model="vip_present"--}} type="checkbox" name="is_recurring" id="is_recurring" value="">
+                                                        <label class="form-check-label" for="is_recurring">
+                                                            Tick here if this Event is Recurring
+                                                        </label>
+                                                    </div>
+                                                    {{--<small class="small text-info" id="vip_feedback"></small>--}}
+
+                                                    <small class="small text-info" id="about-recurring-event">
+                                                        What is a recurring event?
+                                                        <i class="fa fa-question-circle text-info" aria-hidden="true"></i>
+                                                    </small>
+                                                    @error('is_recurring') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                                                </div>
 {{--                                                 <div class="col-md-6 mb-1">--}}
 {{--                                                    <label for="has_registration_fees">12. Has Registration Charges</label>--}}
 {{--                                                    <div class="form-check">--}}
@@ -398,7 +414,7 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="start_date_time">{{--13.--}} 12. Event Start Date and Time *</label>
+                                                        <label for="start_date_time">{{--13.--}} 13. Event Start Date and Time *</label>
                                                         <input {{--wire:model="start_date_time"--}} class="form-control border-success" id="start_date_time" type="text" placeholder="Select Date and Time" disabled>
                                                     </div>
                                                     <small class="small text-info" id="about-event-start-date-time">
@@ -409,7 +425,7 @@
                                                 </div>
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="end_date_time text-danger">{{--14.--}} 13. Event End Date and Time *</label>
+                                                        <label for="end_date_time text-danger">{{--14.--}} 14. Event End Date and Time *</label>
                                                         <input {{--wire:model="end_date_time"--}} class="form-control border-danger" id="end_date_time" type="text" placeholder="Select Date and Time">
                                                     </div>
                                                     @error('end_date_time') <div class="invalid-feedback">{{ $message }}</div> @enderror
@@ -420,7 +436,7 @@
                                             <div class="row mb-3 mt-3">
                                                 <div class="col-md-6 mb-1">
                                                     <div class="form-group">
-                                                        <label for="no_of_attendees">{{--15.--}} 14. Number of Attendees *</label>
+                                                        <label for="no_of_attendees">{{--15.--}} 15. Number of Attendees *</label>
                                                         <input {{--wire:model="no_of_attendees"--}} class="form-control" id="no_of_attendees" {{--onkeyup="checkRoomCapacity(this)"--}} type="number" min="1" placeholder="No of Attendees">
                                                     </div>
                                                     <small class="small text-danger" style="display: none;" id="attendees_feedback"></small>
@@ -428,7 +444,7 @@
                                                 </div>
 
                                                 <div class="col-md-6 mb-1">
-                                                    <label for="facilitator">{{--16.--}} 15. Facilitator of the Event</label>
+                                                    <label for="facilitator">{{--16.--}} 16. Facilitator of the Event</label>
 
                                                     {{-- ------------Multiple Select------------ --}}
                                                     <div class="multiselect form-group">
@@ -1070,6 +1086,10 @@
                         if (document.getElementById('vip_present').checked) {
                             vip_present = 1;
                         }
+                        var is_recurring = 0;
+                        if (document.getElementById('is_recurring').checked) {
+                            is_recurring = 1;
+                        }
 
                         // var has_registration_fees = 0;
                         // if (document.getElementById('has_registration_fees').checked) {
@@ -1113,6 +1133,7 @@
                                 title: title,
                                 purpose: purpose,
                                 vip_present: vip_present,
+                                is_recurring: is_recurring,
                                 // has_registration_fees: has_registration_fees,
                                 start: start,
                                 end: end,

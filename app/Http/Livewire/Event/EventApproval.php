@@ -2,23 +2,24 @@
 
 namespace App\Http\Livewire\Event;
 
-use App\Jobs\ApproverEmailNotification;
-use App\Models\ApprovalLevel;
-use App\Models\ApprovalWorkflow;
-use App\Models\Approver;
-use App\Models\Event;
-use App\Models\EventItem;
-use App\Models\EventItemsManagement;
-use App\Models\FacilitatorApproval;
-use App\Models\UserDepartment;
-use App\Models\Venue;
-use App\Traits\NotificationForApprovals;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use App\Models\Event;
+use App\Models\Venue;
 use Livewire\Component;
+use App\Models\Approver;
+use App\Models\EventItem;
+use Illuminate\Http\Request;
+use App\Models\ApprovalLevel;
+use App\Models\UserDepartment;
+use Symfony\Component\Uid\Ulid;
+use App\Models\ApprovalWorkflow;
 use Illuminate\Support\Facades\DB;
 use App\Models\ApprovalLevelStatus;
+use App\Models\FacilitatorApproval;
+use App\Models\EventItemsManagement;
+use Illuminate\Support\Facades\Auth;
+use App\Jobs\ApproverEmailNotification;
+use App\Traits\NotificationForApprovals;
 
 class EventApproval extends Component
 {
@@ -368,9 +369,47 @@ class EventApproval extends Component
         if($is_requester_confirmation == 1){
             // Event::where('events.ulid', $ulid)->update(array('approved' => 1));
             Event::where('events.ulid', $ulid)->update(array('approved' => $approved));
-        }
 
-        # $this->emitSelf('refresh');
+            $event = Event::where('ulid', $ulid)->first();
+
+            if ($event && $approved == 1 && $event->is_recurring == 1) {
+                $startDate = Carbon::parse($event->start);
+                $endDate = Carbon::parse($event->end);
+
+                $recurrenceEndDate = $startDate->copy()->addMonths(3);
+
+                $i = 1;
+                while (true) {
+                    $newStart = $startDate->copy()->addWeeks($i);
+                    $newEnd = $endDate->copy()->addWeeks($i);
+
+                    if ($newStart->greaterThanOrEqualTo($recurrenceEndDate)) {
+                        break;
+                    }
+
+                    Event::create([
+                        'ulid' => Ulid::generate(),
+                        'title' => $event->title,
+                        'start' => $newStart,
+                        'end' => $newEnd,
+                        'purpose' => $event->purpose,
+                        'event_department' => $event->event_department,
+                        'venue_type' => $event->venue_type,
+                        'event_category' => $event->event_category,
+                        'event_sub_category' => $event->event_sub_category,
+                        'no_of_attendees' => $event->no_of_attendees,
+                        'vip_present' => $event->vip_present,
+                        'is_recurring' => 0,
+                        'event_type' => $event->event_type,
+                        'user_id' => $event->user_id,
+                        'venue' => $event->venue,
+                        'approved' => 1,
+                    ]);
+
+                    $i++;
+                }
+            }
+        }
         $this->emit('pageReload'); // Emit the pageReload event
     }
 

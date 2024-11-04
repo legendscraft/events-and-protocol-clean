@@ -676,7 +676,7 @@
                             $locallyManagedVenues = \App\Http\Livewire\Event\EventApproval::getLocallyManagedVenues($eventVenueID, $eventVenueAreaID);
                         @endphp
 
-\                        @if($locallyManagedVenues)
+                        @if($locallyManagedVenues)
                             <div class="row mb-4 border border-3 border-gray-300 p-4" @if($isLevelNextInLineInTheWorkflow != 1) style="pointer-events: none;" @endif>
                                 <div class="col-md-12">
                                     <h6 class="text-center text-gray-600">Admin Venue Management</h6>
