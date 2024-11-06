@@ -47,6 +47,6 @@ You have a new approval request for **{{ $data['event_name'] }}** event at the *
 Review Event
 </x-mail::button>
 
-Thank you,<br>
+Warm regards,<br>
 {{ config('app.name') }}
 </x-mail::message>

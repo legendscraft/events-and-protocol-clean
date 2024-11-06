@@ -46,6 +46,6 @@ You are hereby informed that the items of  **{{$data['facilitator_description']}
 View Request
 </x-mail::button>
 
-Thanks,<br>
+Warm regards,<br>
 {{ config('app.name') }}
 </x-mail::message>

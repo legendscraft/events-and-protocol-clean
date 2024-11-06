@@ -47,6 +47,6 @@ This is a friendly reminder that there is a pending approval request for **{{ $d
         Review Event
 </x-mail::button>
 
-Thank you,<br>
+Warm regards,<br>
 {{ config('app.name') }}
 </x-mail::message>

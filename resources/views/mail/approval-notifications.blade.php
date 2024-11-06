@@ -52,6 +52,6 @@ Keep track of your event’s approval status .  Click the button below to view y
 View Approval Progress
 </x-mail::button>
 
-Thanks,<br>
+Warm regards,<br>
  {{ config('app.name') }}
 </x-mail::message>

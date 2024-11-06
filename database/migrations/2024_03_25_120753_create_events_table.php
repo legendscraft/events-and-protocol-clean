@@ -32,6 +32,7 @@ return new class extends Migration
             $table->boolean('active')->default(true);
             $table->boolean('is_email_sent')->default(false);
             $table->boolean('venue_assigned_email_sent')->default(false);
+            $table->boolean('is_recurring_notification_sent')->default(false);
             $table->softDeletes();
             $table->timestamps();
 
