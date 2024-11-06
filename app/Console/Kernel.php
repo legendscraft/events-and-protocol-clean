@@ -5,6 +5,7 @@ namespace App\Console;
 use App\Jobs\ApprovalNotifications;
 use App\Jobs\ApprovalReminderJob;
 use App\Jobs\CheckEventConfirmation;
+use App\Jobs\RecurringEventReminder;
 use App\Jobs\VenueAllocationNotification;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -22,17 +23,18 @@ class Kernel extends ConsoleKernel
 
     /**
      * Define the application's command schedule.
-     *
+     *rec
      * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
      * @return void
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+//         $schedule->command('inspire')->hourly();
         $schedule->job(new ApprovalReminderJob)->daily();
         $schedule->job(new ApprovalNotifications)->everyMinute();
         $schedule->job(new VenueAllocationNotification)->everyMinute();
-        $schedule->job(new CheckEventConfirmation)->everyMinute();
+        $schedule->job(new CheckEventConfirmation)->hourly();
+        $schedule->job(new RecurringEventReminder)->everyMinute();
     }
 
     /**
