@@ -79,7 +79,7 @@ class CheckEventConfirmation implements ShouldQueue
                 $hoursLeft = 72 - $hoursElapsed;
                 Log::info("Sending 48-hour reminder for event $event->id.");
                 Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
-            } elseif ($hoursElapsed >= 68) {
+            } elseif ($hoursElapsed == 68) {
                 // At 68 hours, they have 4 hours left
                 $hoursLeft = 4;  // Set to 4 for the final reminder
                 Log::info("Sending final reminder for event $event->id with $hoursLeft hours remaining.");
