@@ -7,6 +7,7 @@ use App\Jobs\ApprovalReminderJob;
 use App\Jobs\CheckEventConfirmation;
 use App\Jobs\RecurringEventReminder;
 use App\Jobs\VenueAllocationNotification;
+use App\Mail\RecurringEventEmail;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 

@@ -55,6 +55,6 @@ The following approval stages are still pending:
 Check Approval Progress
 </x-mail::button>
 
-Thanks,<br>
+Warm regards,<br>
  {{ config('app.name') }}
 </x-mail::message>
