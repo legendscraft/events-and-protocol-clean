@@ -1008,7 +1008,10 @@ public function storeFacilitatorItems($itemId)
 
     public function deleteEventRequest()
     {
+        FileUpload::where('event_id', $this->eventId)->delete();
+        EventGuest::where('event_id', $this->eventId)->delete();
         Event::find($this->eventId)->delete();
+
         session()->flash('message', 'Event request deleted successfully.');
         return redirect()->route('dashboard');
     }
