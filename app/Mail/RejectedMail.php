@@ -28,7 +28,7 @@ class RejectedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Rejected Mail',
+            subject: 'Event Request Issue',
         );
     }
 
