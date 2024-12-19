@@ -518,14 +518,14 @@
                                 </div>
                                 <div class="modal-body text-white">
                                     <div class="row">
-                                        <div class="card row shadow-lg col-md-12">
+                                        {{--<div class="card row shadow-lg col-md-12">
                                             <div class="col-md-5 bg-warning">
                                                 <p>X</p>
                                             </div>
                                             <div class="col-md-5 bg-info">
                                                 <p>Y</p>
                                             </div>
-                                        </div>
+                                        </div>--}}
                                         <div class="py-3 text-dark h4">
                                             <ol>
                                                 <li id="eventStartTime"></li>
@@ -1262,12 +1262,22 @@
                             cancelButtonText: "No, cancel!",
                         }).then((result) => {
                             if (result.isConfirmed) {
-
+                                $.ajax({
+                                    type: "POST",
+                                    url: SITEURL + '/fullcalendarAjax',
+                                    data: {
+                                        id: event.id,
+                                        type: 'delete'
+                                    },
+                                    success: function (response) {
+                                        calendar.fullCalendar('removeEvents', event.id);
+                                        displayMessage("Event Deleted Successfully");
+                                    }
+                                });
                             }
                         })
 
-
-                        var deleteMsg = confirm("Do you really want to delete?");
+                        /*var deleteMsg = confirm("Do you really want to delete?");
                         if (deleteMsg) {
                             $.ajax({
                                 type: "POST",
@@ -1281,7 +1291,7 @@
                                     displayMessage("Event Deleted Successfully");
                                 }
                             });
-                        }
+                        }*/
                     })
                 },
                 // On mouse hover over an event
