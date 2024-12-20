@@ -277,20 +277,54 @@
 
                         <!-- Get the department approvers at this level -->
                         @php $departmentApproversAtAGivenLevel = \App\Http\Livewire\Event\EventApproval::getDepartmentApproversAtAGivenLevel($approvalLevel->id, $this->eventDepartment); @endphp
+
+                            {{--@if($approvalLevel->is_facilitator_approver == 1)
+                                @php $facilitatorApprovers = \App\Http\Livewire\Event\EventApproval::getFacilitatorApprovers($this->eventId); @endphp
+
+                                @if($facilitatorApprovers)
+                                    <ol>
+                                    @foreach($facilitatorApprovers as $facilitatorApprover)
+                                        <li>{{$facilitatorApprover->last_name}} => {{$facilitatorApprover->facilitator_name}}</li>
+                                    @endforeach
+                                    </ol>
+                                @endif
+                           @endif--}}
+
                         <!-- If this department has not been assigned approvers at this level -->
                         @if(!$departmentApproversAtAGivenLevel)
                             <div class="col-md-12 p-2 border border-1 border-gray-300">
                                 <p class="h6 text-center text-gray-500"><i class="fa fa-comment" aria-hidden="true"></i> System Response</p>
                                 <div role="separator" class="dropdown-divider border-1 border-warning"></div>
                                 <div class="text-center">
-                                    <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
-                                        <h6 class="text-gray-500 text-center">
-                                            <strong>
-                                                The <span class="text-secondary">{{$eventDepartmentName}}</span> department has no event approver(s) at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
-                                            </strong>
-                                        </h6>
-                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
-                                    </div>
+
+                                    @if($approvalLevel->is_facilitator_approver == 1)
+                                        @php $facilitatorApprovers = \App\Http\Livewire\Event\EventApproval::getFacilitatorApprovers($this->eventId); @endphp
+                                        <div class="alert alert-info alert-dismissible fade show mt-2" role="alert">
+                                            @if($facilitatorApprovers)
+                                                <h6 class="text-gray-500 text-center">
+                                                    <strong>
+                                                        <span class="text-gray-600">Waiting for facilitators to approve...</span>
+                                                    </strong>
+                                                </h6>
+                                            @else
+                                                <h6 class="text-gray-500 text-center">
+                                                    <strong>
+                                                        <span class="text-danger">No Facilitator approvers found!</span>
+                                                    </strong>
+                                                </h6>
+                                                <a class="text-white small btn btn-warning btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                            @endif
+                                        </div>
+                                    @else
+                                        <div class="alert alert-danger alert-dismissible fade show mt-2" role="alert">
+                                            <h6 class="text-gray-500 text-center">
+                                                <strong>
+                                                    The <span class="text-secondary">{{$eventDepartmentName}}</span> department has no event approver(s) at the <span class="text-secondary">{{$approvalLevel->level}}</span> level.
+                                                </strong>
+                                            </h6>
+                                            <a class="text-white small btn btn-info btn-xs" target="_blank" href="{{route('eventApprover')}}"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                        </div>
+                                    @endif
                                 </div>
                             </div>
                         @else
@@ -320,8 +354,8 @@
 
                                             <!-- Begin check if approval level is next ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
                                             @if($isLevelNextInLineInTheWorkflow)
-                                                <!-- If the user is allowed to action this request -->
-                                                @if($canActionOwnEvent == 1)
+                                                <!-- If the user is allowed to action this request, or if the user is the creator of this request-->
+                                                @if($canActionOwnEvent == 1 || (auth()->user()->id == $eventRequesterID))
                                                     <!-- Begin don't show the action buttons for facilitator approvers -->
                                                     <!-- This is because facilitators have to approve/reject each individual item -->
                                                     @if($approvalLevel->is_facilitator_approver != 1)
@@ -358,7 +392,7 @@
                                                             </strong>
                                                             <br><small class="text-gray-400">This is because you created this event request</small>
                                                         </h6>
-                                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                                        <a class="text-white small btn btn-info btn-xs" target="_blank" href="{{route('eventApprover')}}"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
                                                     </div>
                                                 @endif
                                             @else
@@ -375,25 +409,40 @@
                                             <!-- End check if approval level is next ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
 
                                             <div role="separator" class="dropdown-divider border-1 border-warning"></div>
-                                            <div class="">
-                                                <p class="mt-3 mb-2 text-tertiary">Approvers:</p>
-                                                <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
-                                                <ul style="list-style-type: none;">
-                                                    <!-- Display all approvers at this level for this department -->
-                                                    @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
-                                                        @php $eventRequester = ''; @endphp
-                                                        @if($approverAtThisLevel->user_id == $eventRequesterID)
-                                                            @php $eventRequester = '=> Requester'; @endphp
-                                                        @endif
+                                            @if($approvalLevel->is_facilitator_approver != 1 && $approvalLevel->is_requester_confirmation != 1)
+                                                <div class="">
+                                                    <p class="mt-3 mb-2 text-tertiary">Approvers:</p>
+                                                    <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
+                                                    <ul style="list-style-type: none;">
+                                                        <!-- Display all approvers at this level for this department -->
+                                                        @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
+                                                            @php $eventRequester = ''; @endphp
+                                                            @if($approverAtThisLevel->user_id == $eventRequesterID)
+                                                                @php $eventRequester = '=> Requester'; @endphp
+                                                            @endif
 
-                                                        @if(auth()->user()->id == $approverAtThisLevel->user_id)
-                                                            <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You) {{$eventRequester}}</span></li>
-                                                        @else
-                                                            <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}} <span class="text-info">{{$eventRequester}}</span></li>
-                                                        @endif
-                                                    @endforeach
-                                                </ul>
-                                            </div>
+                                                            @if(auth()->user()->id == $approverAtThisLevel->user_id)
+                                                                <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You) {{$eventRequester}}</span></li>
+                                                            @else
+                                                                <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}} <span class="text-info">{{$eventRequester}}</span></li>
+                                                            @endif
+                                                        @endforeach
+                                                    </ul>
+                                                </div>
+                                            @else
+                                                <div class="alert alert-info alert-dismissible fade show mt-2" role="alert">
+                                                    <h6 class="text-gray-500 text-center">
+                                                        <strong>
+                                                            @if($approvalLevel->is_facilitator_approver == 1)
+                                                                <span class="text-gray-600">Waiting for facilitators to approve...</span>
+                                                            @endif
+                                                            @if($approvalLevel->is_requester_confirmation == 1)
+                                                                <span class="text-gray-600">Waiting for requester confirmation...</span>
+                                                            @endif
+                                                        </strong>
+                                                    </h6>
+                                                </div>
+                                            @endif
 
                                         </div>
                                     </div>
@@ -555,7 +604,7 @@
                                                 </strong>
                                                 <br><small class="text-gray-400">This is likely because of deactivated user account(s)</small>
                                             </h6>
-                                            <a class="text-white small btn btn-info btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                            <a class="text-white small btn btn-info btn-xs" target="_blank" href="{{route('eventApprover')}}"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
                                         </div>
                                     </div>
                                 </div>

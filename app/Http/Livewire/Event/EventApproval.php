@@ -248,6 +248,28 @@ class EventApproval extends Component
         }
     }
 
+    public static function getFacilitatorApprovers($requestId){
+        $selectedEventFacilitators = Event::where('events.id', $requestId)
+            ->join('event_facilitators', 'event_facilitators.event_id', '=', 'events.id')
+            ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+            ->join('facilitator_approvers', 'facilitator_approvers.facilitator_id', '=', 'facilitators.id')
+            ->join('users', 'users.id', '=', 'facilitator_approvers.approver_id')
+            ->get(array(
+                'users.id as user_id',
+                'users.last_name',
+                'users.other_names',
+                'users.email',
+                'facilitators.name as facilitator_name',
+                'facilitators.description as facilitator_description',
+            ));
+
+        if($selectedEventFacilitators->count() > 0){
+            return $selectedEventFacilitators;
+        }else{
+            return false;
+        }
+    }
+
     public static function getApprovalWorkflowForThisLevel($requestUlid, $approvalLevel){
         # Check if for this event request, and at this level, there exists a record in the workflow
         if(ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'approval_level_id' => $approvalLevel, 'is_relegated' => 0])->exists()){
@@ -340,10 +362,37 @@ class EventApproval extends Component
             }
         }
 
-        # If the approval level making an inquiry if it is next happens to be the current approval level, display the action buttons
-        if($currentApprovalLevel == $approvalLevel){
-            $isLevelNextInLineInTheWorkflow = 1;
+        # Begin (done on 2024-12-19)
+        # Check if the Facilitator Approval Level is listed as Level 1 in the approval levels...
+        if(ApprovalLevel::where(['id' => $approvalLevel, 'position' => 1, 'is_facilitator_approver' => 1])->exists()){
+
+            # Get all approvals in the workflow for this request
+            $approvalsInTheWorkflow = ApprovalWorkflow::where(['request_ulid' => $requestUlid])->get();
+
+            # If there are approvals in the workflow
+            if($approvalsInTheWorkflow->count() > 0){
+                # Check of the Facilitator approval level exists but was canceled (relegated)
+                foreach($approvalsInTheWorkflow as $approvalInTheWorkflow){
+                    if($approvalInTheWorkflow->approval_level_id == $approvalLevel && $approvalInTheWorkflow->is_relegated == 1){
+                        $isLevelNextInLineInTheWorkflow = 1;
+                    }
+                }
+            }
+            else {
+                # If there are no approvals in the workflow, the Facilitator Approval Level is the current approval level
+                $isLevelNextInLineInTheWorkflow = 1;
+            }
+
+        } else {
+
+            # Not done on 2024-12-19
+            # If the approval level making an inquiry if it is next happens to be the current approval level, display the action buttons
+            if($currentApprovalLevel == $approvalLevel){
+                $isLevelNextInLineInTheWorkflow = 1;
+            }
+
         }
+        # End (done on 2024-12-19)
 
         return $isLevelNextInLineInTheWorkflow;
     }
