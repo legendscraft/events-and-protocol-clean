@@ -27,17 +27,16 @@ class Create extends Component
             'approval_level_id' => 'required',
             'user_id' => 'required',
             'department_id' => 'required',
-            'can_approve_own_requests' => 'required',
             'active' => 'required',
         ]);
 
         $validatedData['ulid'] = Ulid::generate();
 
-        $message = 'Failed to Add Venue Charge';
+        $message = 'Failed to Add Event Approver';
         $alert_class = 'alert-danger';
 
         if (Approver::create($validatedData)) {
-            $message = 'Venue Charge Successfully Added';
+            $message = 'Event Approver Successfully Added';
             $alert_class = 'alert-success';
         }
 
