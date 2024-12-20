@@ -297,22 +297,33 @@
                                 <div role="separator" class="dropdown-divider border-1 border-warning"></div>
                                 <div class="text-center">
 
-                                    @if($approvalLevel->is_facilitator_approver == 1)
+                                    @if($approvalLevel->is_facilitator_approver == 1 || $approvalLevel->is_requester_confirmation == 1)
                                         @php $facilitatorApprovers = \App\Http\Livewire\Event\EventApproval::getFacilitatorApprovers($this->eventId); @endphp
                                         <div class="alert alert-info alert-dismissible fade show mt-2" role="alert">
-                                            @if($facilitatorApprovers)
+                                            @if($approvalLevel->is_facilitator_approver == 1)
+                                                @if($facilitatorApprovers)
+                                                    <h6 class="text-gray-500 text-center">
+                                                        <strong>
+                                                            <span class="text-gray-600">Waiting for facilitators to approve...</span>
+                                                        </strong>
+                                                    </h6>
+                                                @else
+                                                    <h6 class="text-gray-500 text-center">
+                                                        <strong>
+                                                            <span class="text-danger">No Facilitator approvers found!</span>
+                                                        </strong>
+                                                    </h6>
+                                                    <a class="text-white small btn btn-warning btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
+                                                @endif
+                                            @endif
+                                            @if($approvalLevel->is_requester_confirmation == 1)
+                                                <!-- If the approval level is not the currently active one, inform the user that it is in the 'WAITING' list -->
                                                 <h6 class="text-gray-500 text-center">
                                                     <strong>
-                                                        <span class="text-gray-600">Waiting for facilitators to approve...</span>
+                                                        In Queue
                                                     </strong>
+                                                    <br><small class="text-gray-400">This level will be active if the immediate previous level approves</small>
                                                 </h6>
-                                            @else
-                                                <h6 class="text-gray-500 text-center">
-                                                    <strong>
-                                                        <span class="text-danger">No Facilitator approvers found!</span>
-                                                    </strong>
-                                                </h6>
-                                                <a class="text-white small btn btn-warning btn-xs" target="_blank" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Change this</a>
                                             @endif
                                         </div>
                                     @else
@@ -355,7 +366,7 @@
                                             <!-- Begin check if approval level is next ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
                                             @if($isLevelNextInLineInTheWorkflow)
                                                 <!-- If the user is allowed to action this request, or if the user is the creator of this request-->
-                                                @if($canActionOwnEvent == 1 || (auth()->user()->id == $eventRequesterID))
+                                                @if($canActionOwnEvent == 1 || ($approvalLevel->is_requester_confirmation == 1 && auth()->user()->id == $eventRequesterID))
                                                     <!-- Begin don't show the action buttons for facilitator approvers -->
                                                     <!-- This is because facilitators have to approve/reject each individual item -->
                                                     @if($approvalLevel->is_facilitator_approver != 1)
