@@ -271,7 +271,7 @@ class Login extends Component
                 'ulid' => Ulid::generate(),
                 'user_id' => $user_id,
                 'department_id' => $department_id,
-                'active' => 0,
+                'active' => 1,
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ]);
