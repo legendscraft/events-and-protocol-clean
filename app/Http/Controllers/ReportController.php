@@ -33,7 +33,7 @@ class ReportController extends Controller
             ->join('departments', 'user_department.department_id', '=', 'departments.id')
             ->select('departments.dept_abbr', 'departments.dept_name', DB::raw('COUNT(events.id) as event_count'))
             ->whereYear('events.created_at', $selectedYear)
-            ->groupBy('departments.dept_abbr')
+            ->groupBy('departments.dept_abbr','departments.dept_name')
             ->orderByDesc('event_count')
             ->limit(10)
             ->get();
@@ -70,7 +70,7 @@ class ReportController extends Controller
             )
             ->whereYear('events.created_at', $selectedYear)
             ->groupBy('event_type', 'venue_types.name')
-            ->get(); 
+            ->get();
 
         // Approved vs Unapproved Events Query
         $approvedVsUnapprovedEvents = DB::table('events')
@@ -83,9 +83,9 @@ class ReportController extends Controller
             ->leftJoin('event_guests', 'events.id', '=', 'event_guests.event_id')
             ->leftJoin('venues', 'events.venue', '=', 'venues.id')
             ->select('events.id as event_id', 'events.title as event_title','venues.name as venue_name', 'events.start as start', 'events.end as end', DB::raw('COUNT(event_guests.id) as guest_count'))
-            ->where('events.approved', 1) 
+            ->where('events.approved', 1)
             ->whereYear('events.created_at', $selectedYear)
-            ->groupBy('events.id', 'event_title')
+            ->groupBy('events.id', 'event_title','venue_name','start','end')
             ->orderByDesc('guest_count')
             ->get();
 
@@ -94,8 +94,8 @@ class ReportController extends Controller
             ->join('facilitator_items', 'event_items.facilitator_item_id', '=', 'facilitator_items.id')
             ->join('facilitators', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
             ->select('facilitator_items.id as facilitator_item_id','facilitators.name as facilitator_name', 'facilitator_items.name as facilitator_item_name', DB::raw('COUNT(event_items.id) as usage_count'))
-            ->where('events.approved', 1) 
-            ->groupBy('facilitator_items.id', 'facilitator_item_name')
+            ->where('events.approved', 1)
+            ->groupBy('facilitator_items.id', 'facilitator_item_name','facilitator_name')
             ->whereYear('events.created_at', $selectedYear)
             ->orderByDesc('usage_count')
             ->limit(10)
@@ -105,12 +105,12 @@ class ReportController extends Controller
             ->join('event_items', 'events.id', '=', 'event_items.event_id')
             ->join('facilitator_items', 'event_items.facilitator_item_id', '=', 'facilitator_items.id')
             ->join('facilitators', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
-            ->select('events.id as event_id', 'events.title as event_title', 
-                     DB::raw('GROUP_CONCAT(DISTINCT facilitators.name SEPARATOR ", ") as names'), 
+            ->select('events.id as event_id', 'events.title as event_title',
+                     DB::raw('GROUP_CONCAT(DISTINCT facilitators.name SEPARATOR ", ") as names'),
                      DB::raw('COUNT(DISTINCT facilitators.id) as facilitator_count'))
-            ->where('events.approved', 1) 
+            ->where('events.approved', 1)
             ->whereYear('events.created_at', $selectedYear)
-            ->groupBy('event_id', 'event_title')
+            ->groupBy('events.id', 'event_title')
             ->orderByDesc('facilitator_count')
             ->limit(10)
             ->get();
