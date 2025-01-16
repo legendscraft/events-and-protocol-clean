@@ -42,16 +42,32 @@ class Dashboard extends Component
                 # ->get(['events.id', 'events.title', 'events.start', 'events.end', 'events.venue', 'venues.venue_area','events.no_of_attendees']);
                 ->join('venues', 'events.venue', '=', 'venues.id')
                 ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+                ->join('departments', 'departments.id', '=', 'events.event_department')
+                ->join('event_types', 'event_types.id', '=', 'events.event_type')
+                ->join('users', 'users.id', '=', 'events.user_id')
+                ->join('event_categories', 'event_categories.id', '=', 'events.event_category')
+                ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
+                ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
                 ->get([
                         'events.id',
                         'events.title',
+                        'events.purpose',
                         'events.start',
                         'events.end',
                         'events.venue',
                         'events.no_of_attendees',
+                        'events.vip_present',
+                        'events.created_at',
                         'venues.venue_area',
                         'venues.name as venue_name',
                         'venue_areas.name as venue_area_name',
+                        'departments.dept_name as event_department_name',
+                        'event_types.name as event_type_name',
+                        DB::raw("CONCAT(users.other_names, ' ', users.last_name) as user_name"),
+                        'event_categories.name as event_category_name',
+                        'event_sub_categories.name as event_sub_category_name',
+                        'venue_types.name as venue_type_name'
+
                 ]);
             return response()->json($data);
         }

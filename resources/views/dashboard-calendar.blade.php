@@ -516,24 +516,50 @@
                                         Event Name: <span id="event-details-modal-title" class="text-gray-200"></span>
                                     </h4>
                                 </div>
-                                <div class="modal-body text-white">
-                                    <div class="row">
-                                        {{--<div class="card row shadow-lg col-md-12">
-                                            <div class="col-md-5 bg-warning">
-                                                <p>X</p>
+                                <div class="row p-1">
+                                    <div class="col-11 rounded-1 shadow-lg pt-3 event-details-banner-custom" style="margin: 0 auto;">
+                                        <h1 class="h6 text-center event-details-banner-header-text-custom">The Event Details are as Below</h1>
+                                        <div role="separator" class="dropdown-divider border-1 border-gray-300"></div>
+                                        <div class="col-lg-12 p-2" wire:ignore>
+                                            <div class="row">
+                                                <div class="col-md-4 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Event Purpose: <span class="text-white" id="event-purpose"></span></p>
+                                                </div>
+                                                <div class="col-md-2 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Starts: <span class="text-white" id="eventStartTime"></span></p>
+                                                    <p class="h6 text-warning">Ends: <span class="text-white" id="eventEndTime"></span></p>
+                                                </div>
+                                                <div class="col-md-2 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Total Attendees: <span class="text-white total-attendees"></span></p>
+                                                    <p class="h6 text-warning">Has VIP?: <span class="text-white vip-present"></span></p>
+                                                </div>
+                                                <div class="col-md-3 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Venue Type: <span class="text-white venue-type"></span></p>
+                                                    <p class="h6 text-warning">Venue: <span class="text-white venue" id="event-details-venue-name"></span></p>
+                                                </div>
                                             </div>
-                                            <div class="col-md-5 bg-info">
-                                                <p>Y</p>
+                                            <div role="separator" class="dropdown-divider border-1 border-gray-400"></div>
+                                            <div class="row">
+                                                <div class="col-md-4 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Requested By: <span class="text-white requested-by"></span></p>
+                                                    <p class="h6 text-warning">Event Department: <span class="text-white event-department"></span></p>
+                                                </div>
+                                                <div class="col-md-2 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Category: <span class="text-white event-category"></span></p>
+                                                    <p class="h6 text-warning">Subcategory: <span class="text-white event-subcategory"></span></p>
+                                                </div>
+                                                <div class="col-md-2 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Event Type: <span class="text-white event-type"></span></p>
+                                                    <p class="h6 text-warning">Venue Area: <span class="text-white venue-area"></span></p>
+                                                </div>
+                                                <div class="col-md-3 m-1 shadow-lg p-1">
+                                                    <p class="h6 text-warning">Date Created: <span class="text-white date-created"></span></p>
+                                                </div>
                                             </div>
-                                        </div>--}}
-                                        <div class="py-3 text-dark h4">
-                                            <ol>
-                                                <li id="eventStartTime"></li>
-                                                <li id="eventEndTime"></li>
-                                            </ol>
                                         </div>
                                     </div>
                                 </div>
+
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-sm btn-danger text-white " id="deleteEvent">Delete</button>
                                     <button type="button" class="btn btn-sm btn-tertiary text-white ms-auto" data-bs-dismiss="modal">Close</button>
@@ -994,7 +1020,7 @@
                 timezone: 'local',
                 axisFormat: 'HH:mm',
                 displayEventTime: true,
-                editable: true,
+                editable: false,
                 allowCalEventOverlap: true,
                 selectable: true,
                 selectHelper: true,
@@ -1145,7 +1171,6 @@
                             },
                             type: "POST",
                             success: function (data) {
-
                                 if (data.error) {
                                     if (data.type === 'overlap') {
                                         // Display the specific overlapping error message
@@ -1223,6 +1248,7 @@
                     var end = $.fullCalendar.formatDate(event.end, "DD-MM-Y HH:mm:ss");
                     $.ajax({
                         url: SITEURL + '/fullcalendarAjax',
+
                         data: {
                             "_token": "{{ csrf_token() }}",
                             title: event.title,
@@ -1237,13 +1263,25 @@
                         }
                     });
                 },
-                // Clicking on an event
                 eventClick: function (event) {
-                    // alert('Edit feature in progress');
-                    $("#eventStartTime").html("Starts: "+$.fullCalendar.formatDate(event.start, "DD-MM-Y HH:mm:ss"));
-                    $("#eventEndTime").html("Ends: "+$.fullCalendar.formatDate(event.end, "DD-MM-Y HH:mm:ss"));
-                    $("#event-details-modal-title").html(event.title);
-                    // $("#event-details-modal-title").html(event.venue_name);
+                    // Populate the modal with event details
+                    $("#eventStartTime").html($.fullCalendar.formatDate(event.start, "DD-MM-Y HH:mm:ss"));
+                    $("#eventEndTime").html($.fullCalendar.formatDate(event.end, "DD-MM-Y HH:mm:ss"));
+                    $("#event-details-modal-title").html(event.title || "No Title");
+                    $("#event-details-venue-name").html(event.venue_name || "Not specified");
+                    $(".total-attendees").text(event.no_of_attendees || "N/A");
+                    $("#event-purpose").text(event.purpose || "N/A");
+                    $(".vip-present").text(event.vip_present ? "Yes" : "No");
+                    $(".venue-type").text(event.venue_type_name || "N/A");
+                    $(".event-category").text(event.event_category_name || "N/A");
+                    $(".event-subcategory").text(event.event_sub_category_name || "N/A");
+                    $(".event-type").text(event.event_type_name || "N/A");
+                    $(".venue-area").text(event.venue_area_name || "N/A");
+                    $(".requested-by").text(event.user_name || "N/A");
+                    $(".event-department").text(event.event_department_name || "N/A");
+                    $(".date-created").text(event.created_at ? new Date(event.created_at).toLocaleString() : "N/A");
+
+                    // Show the event details modal
                     $('#event-details-modal').modal('show');
 
                     // var deleteMsg = confirm("Do you really want to delete?");
