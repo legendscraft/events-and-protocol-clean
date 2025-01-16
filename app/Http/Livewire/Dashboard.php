@@ -228,7 +228,6 @@ class Dashboard extends Component
                         'venue' => $request->venue,
                     ]);
 
-
                     if (session()->has('registeredFacilitator')) {
                         $registeredFacilitators = session()->get('registeredFacilitator');
 
@@ -242,8 +241,14 @@ class Dashboard extends Component
                             ]);
 
                         }
-
                         session()->forget('registeredFacilitator');
+                    }
+                    # If the event requires no facilitators and uses a venue that requires no approval, automatically approve all levels and create it on the calendar
+                    else{
+                        # Set approved to TRUE
+                        if(Venue::where('id', $request->venue)->value('requires_approval') == 0){
+                            Event::where('id', $event->id)->update(['approved' => 1]);
+                        }
                     }
 
                     return response()->json($event);
