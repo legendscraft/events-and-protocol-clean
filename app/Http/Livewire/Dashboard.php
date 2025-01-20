@@ -2,11 +2,14 @@
 
 namespace App\Http\Livewire;
 
+use App\Models\EventGuest;
+use App\Models\FileUpload;
 use DateTime;
 use Carbon\Carbon;
 use App\Models\Event;
 use App\Models\Venue;
 use App\Models\Campus;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use App\Models\EventType;
 use App\Models\VenueArea;
@@ -22,7 +25,7 @@ use Illuminate\Support\Facades\Log;
 
 class Dashboard extends Component
 {
-    public $title, $purpose, $venue, $vip_present, $no_of_attendees, $event_facilitator;
+    public $eventId,$event, $title, $purpose, $venue, $vip_present, $no_of_attendees, $event_facilitator;
     public function mount(Request $request){
         # dd('Hit');
         /*$event = Calendar::event(
@@ -36,6 +39,9 @@ class Dashboard extends Component
             ]
         );
         dd($event);*/
+
+        $this->eventId = Event::where(['active' => 1])->value('id');
+        $this->event = Event::findOrFail($this->eventId);
         if($request->ajax()) {
             $data = Event::where('approved', 1)
                 # ->join('venues', 'events.venue', '=', 'venues.id')
@@ -415,5 +421,35 @@ class Dashboard extends Component
             }
         }
 
+    }
+
+    public function deleteEventRequest()
+    {
+//        if(Auth::user()?->id !== $this->event?->user_id ||  !Auth::user()->hasRole('Admin') || ( !Auth::user()->hasRole('HoD') && $departmentId !== $this->event?->event_department)){
+////            session()->flash('error', 'You do not have permission to delete this event.');
+//            $message = 'Delete Failed! You do not have Appropriate permissions to delete this event request.';
+//            $alert_class = 'alert-danger';
+//        }else {
+//            FileUpload::where('event_id', $this->eventId)->delete();
+//            EventGuest::where('event_id', $this->eventId)->delete();
+//            Event::find($this->eventId)->delete();
+//
+////        session()->flash('message', 'Event request deleted successfully.');
+//            $message = 'Success! Event request deleted successfully';
+//            $alert_class = 'alert-success';
+//        }
+//        session()->flash('message', $message);
+//        session()->flash('alert-class', $alert_class);
+//        return redirect()->route('dashboard');
+        FileUpload::where('event_id', $this->eventId)->delete();
+        EventGuest::where('event_id', $this->eventId)->delete();
+        Event::find($this->eventId)->delete();
+
+        $message = 'Success! Event request deleted successfully';
+        $alert_class = 'alert-success';
+//        session()->flash('message', 'Event request deleted successfully.');
+        session()->flash('message', $message);
+        session()->flash('alert-class', $alert_class);
+        return redirect()->route('dashboard');
     }
 }
