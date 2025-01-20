@@ -3,7 +3,7 @@
     <ul class="nav flex-column pt-3 pt-md-0">
       <li class="nav-item text-center mb-2">
           <a href="#">
-            <img class="rounded text-center" alt="Image placeholder" width="150" src="/assets/img/illustrations/University-Logo-White-Vertical.png">
+            <img class="rounded text-center" alt="Image placeholder" width="250" src="/assets/img/illustrations/University-Logo-New-Vertical-White.png">
           </a>
           <h6>{{env('APP_NAME')}}</h6>
       </li>
