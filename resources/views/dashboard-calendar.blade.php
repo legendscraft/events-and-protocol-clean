@@ -58,7 +58,14 @@
             position: relative;
         }
     </style>
-
+    <div>
+        @if (session()->has('message'))
+            <div class="alert {{session('alert-class')}} alert-dismissible fade show" role="alert">
+                {{ session('message') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+    </div>
     <div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
         <div class="dropdown" style="margin-left: 5px;">
             <button class="btn btn-info d-inline-flex align-items-center me-2" id="createEventBtn" data-bs-toggle="modal" data-bs-target="#notification-modal">
@@ -561,7 +568,15 @@
                                 </div>
 
                                 <div class="modal-footer">
-                                    <button type="button" class="btn btn-sm btn-danger text-white " id="deleteEvent">Delete</button>
+                                    @php
+                                        $departmentId = Auth::user()->departments->pluck('id');
+                                    @endphp
+
+                                    @if(Auth::user()?->id === $this->event?->user_id ||  Auth::user()->hasRole('Admin') || ( Auth::user()->hasRole('HoD') && $departmentId === $this->event?->event_department))
+                                        <button type="button" class="btn btn-sm btn-danger text-white " id="deleteEvent">Delete</button>
+                                    @else
+                                        <button type="button" class="btn btn-sm btn-danger text-white " id="deleteEvent" disabled="disabled">Delete</button>
+                                    @endif
                                     <button type="button" class="btn btn-sm btn-tertiary text-white ms-auto" data-bs-dismiss="modal">Close</button>
                                 </div>
                             </div>
@@ -1290,30 +1305,29 @@
 
 
                         Swal.fire({
-                            title: 'Are you sure you would like to delete this event?',
-                            text: "This action is not reversible",
+                            title: 'Are you sure you want to delete this?',
+                            text: "This action cannot be undone..",
                             icon: 'warning',
                             showCancelButton: true,
-                            confirmButtonColor: '#3085d6',
-                            cancelButtonColor: '#d33',
+                            confirmButtonColor: '#e03c31',
+                            cancelButtonColor: '#354f9e',
                             confirmButtonText: 'Yes, delete it!',
-                            cancelButtonText: "No, cancel!",
+                            cancelButtonText: 'No, cancel!',
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                $.ajax({
-                                    type: "POST",
-                                    url: SITEURL + '/fullcalendarAjax',
-                                    data: {
-                                        id: event.id,
-                                        type: 'delete'
-                                    },
-                                    success: function (response) {
-                                        calendar.fullCalendar('removeEvents', event.id);
-                                        displayMessage("Event Deleted Successfully");
+                            @this.call('deleteEventRequest'); // Call the Livewire method to delete the event
+                                Swal.fire({
+                                    title: 'Deleted!',
+                                    text: 'Delete operation was successful. You will be redirected to the dashboard shortly.',
+                                    icon: 'success',
+                                    timer: 30000, // Display success message for 30 seconds
+                                    timerProgressBar: true,
+                                    willClose: () => {
+                                        window.location.href = '/dashboard'; // Redirect to the dashboard
                                     }
                                 });
                             }
-                        })
+                        });
 
                         /*var deleteMsg = confirm("Do you really want to delete?");
                         if (deleteMsg) {
