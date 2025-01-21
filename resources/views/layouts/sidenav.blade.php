@@ -8,7 +8,7 @@
       </li>--}}
       <li class="nav-item text-center mb-2">
           <a href="/dashboard">
-            <img class="rounded text-center" alt="Image placeholder" width="250" src="/assets/img/illustrations/University-Logo-White-Vertical.png">
+            <img class="rounded text-center" alt="Image placeholder" width="300" src="/assets/img/illustrations/University-Logo-New-Vertical-White.png">
           </a>
           <h5>{{env('APP_NAME')}}</h5>
           {{--<p class="mt-2 ms-1 sidebar-text h6 text-gray-600">

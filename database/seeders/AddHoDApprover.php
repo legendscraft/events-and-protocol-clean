@@ -95,7 +95,9 @@ class AddHoDApprover extends Seeder
                         $HoDUser = User::where('username', $staff_details->hodUsername)->first();
 
                         if ($HoDUser) {
-                            $HoDUser->attachRole($hodRole);
+                            if(DB::table('role_user')->where(['role_id' => $hodRole, 'user_id' => $HoDUser->id])->doesntExist()){
+                                $HoDUser->attachRole($hodRole);
+                            }
                         }
                     }
                     // End Create the HoD account ---------------------------------------------------------
