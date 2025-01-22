@@ -36,7 +36,7 @@
     <div class="card border-0 shadow" style="margin-left:15px;">
         <div class="card-body">
             <div class="table-responsive">
-                <table id="roles" class="table table-centered table-nowrap mb-0 rounded table-hover">
+                <table id="users" class="table table-centered table-nowrap mb-0 rounded table-hover">
                     <thead class="thead-light">
                     <tr>
                         <th class="border-0 rounded-start">#</th>
@@ -116,7 +116,7 @@
                                         <span class="visually-hidden">Toggle Dropdown</span>
                                     </button>
                                     <div class="dropdown-menu dashboard-dropdown dropdown-menu-start mt-2 py-1 border-gray-200">
-                                        @if (Gate::allows('permission','edit-user'))  
+                                        @if (Gate::allows('permission','edit-user'))
                                         <a class="dropdown-item d-flex align-items-center text-info" href="{{route('edit-user', $user->id)}}">
                                             <i class="fa fa-pen" aria-hidden="true"></i>
                                             &nbsp;Edit
