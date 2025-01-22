@@ -4,18 +4,37 @@ namespace App\Http\Livewire\FacilitatorItemCharges;
 
 use Livewire\Component;
 use App\Models\EventType;
+use App\Models\Facilitator;
 use App\Models\FacilitatorItem;
 use App\Models\FacilitatorItemCharge;
 
 class Create extends Component
 {
-    public $facilitator_items;
+    public $facilitators;
+    public $facilitator_items = [];
+    public $facilitator_id;
     public $facilitator_item_id;
     public $event_types;
     public $event_type_id;
     public $charges;
     public $active;
 
+    public function mount()
+    {
+        $this->facilitators = Facilitator::all();
+        $this->event_types = EventType::all();
+    }
+
+    public function updatedFacilitatorId($value)
+    {
+        $this->facilitator_items = FacilitatorItem::where('facilitator_id', $value)->get();
+        $this->facilitator_item_id = null; 
+    }
+
+    public function render()
+    {
+        return view('livewire.facilitator-item-charges.create');
+    }
     public function submit()
     {
         $validatedData = $this->validate([
@@ -45,14 +64,15 @@ class Create extends Component
     //     $VenueAreas = Create::getAllVenueAreas();
     //     return view('livewire.venue-area.create', compact('VenueAreas'));
     // }
-    public function render()
-    {
-        $this->facilitator_items = FacilitatorItem::all();
-        $this->event_types = EventType::all();
-        // $VenueCharges = Create::getAllVenueCharges();
+    // public function render()
+    // {
+    //     $this->facilitators = Facilitator::all();
+    //     $this->facilitator_items = FacilitatorItem::all();
+    //     $this->event_types = EventType::all();
+    //     // $VenueCharges = Create::getAllVenueCharges();
 
-        return view('livewire.facilitator-item-charges.create');
-    }
+    //     return view('livewire.facilitator-item-charges.create');
+    // }
 
     // public static function getAllVenueCharges()
     // {

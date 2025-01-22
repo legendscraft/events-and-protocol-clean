@@ -34,16 +34,25 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
                             <div class="form-group">
-                                <label for="active">Select Facilitator Item</label>
-                                <select class="form-control" id="facilitator_item_id" wire:model="facilitator_item_id">
-                                    <option value="">Select Facilitator Items</option>
-                                    @if($facilitator_items)
-                                        @foreach($facilitator_items as $facilitator_item)
-                                            <option value="{{$facilitator_item->id}}">{{ $facilitator_item->name }}</option>
-                                        @endforeach
-                                    @endif
+                                <label for="facilitator_id">Select Facilitator</label>
+                                <select class="form-control" id="facilitator_id" wire:model="facilitator_id">
+                                    <option value="">Select Facilitator</option>
+                                    @foreach($facilitators as $facilitator)
+                                        <option value="{{ $facilitator->id }}">{{ $facilitator->name }} ({{ $facilitator->department->dept_name}})</option>
+                                    @endforeach
                                 </select>
-                                @error('facilitator_item') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('facilitator_id') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div class="form-group">
+                                <label for="facilitator_item_id">Select Facilitator Item</label>
+                                <select class="form-control" id="facilitator_item_id" wire:model="facilitator_item_id">
+                                    <option value="">Select Facilitator Item</option>
+                                    @foreach($facilitator_items as $facilitator_item)
+                                        <option value="{{ $facilitator_item->id }}">{{ $facilitator_item->name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('facilitator_item_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
                                 <label for="active">Select Event Type</label>
@@ -85,3 +94,6 @@
 
     </div>
 </div>
+<script>
+
+</script>

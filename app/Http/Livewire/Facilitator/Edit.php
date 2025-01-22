@@ -21,6 +21,7 @@ class Edit extends Component
     public $email;
     public $requires_notification;
     public $min_booking_hours;
+    public $departments;
 
 
     public function mount($id)
@@ -37,6 +38,16 @@ class Edit extends Component
         $this->email = $this->facilitator->email;
         $this->requires_notification = $this->facilitator->requires_notification;
         $this->min_booking_hours = $this->facilitator->min_booking_hours;
+        $this->departments = Department::all();
+    }
+    public function updatedDepartmentId($value)
+    {
+        $department = Department::find($value);
+        if ($department) {
+            $this->name = $department->dept_abbr . ' ' . $this->facilitator->name;
+        } else {
+            $this->name = $this->facilitator->name;
+        }
     }
 
     public function update()
@@ -48,9 +59,9 @@ class Edit extends Component
             'name' => 'required|min:1|max:255',
             'description' => 'max:255|nullable',
             'department_id' => 'required',
-            'requires_notification' => 'required',
-            'email' => 'required',
-            'min_booking_hours' => 'required'
+            'requires_notification' => 'nullable',
+            'email' => 'nullable',
+            'min_booking_hours' => 'nullable|integer|min:0|max:72',
         ]);
 
         if($this->active){
