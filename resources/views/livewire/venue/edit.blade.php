@@ -109,11 +109,48 @@
                                 </div>
                             </div>
 
+                            <div class="form-group mt-2">
+                                <div class="mb-3">
+                                    <span class="h6 fw-bold">Assign Venue Approver</span>
+                                </div>
+                                <div class="form-group">
+                                    @if($eventAdmins->count() > 0)
+                                        <select class="form-control" wire:model="assigned_venue_approver">
+                                            <option value="">Select</option>
+                                            @foreach($eventAdmins as $eventAdmin)
+                                                <option value="{{ $eventAdmin->id }}">
+                                                    {{ $eventAdmin->last_name . ' ' . $eventAdmin->other_names . ' | Department: ' . $eventAdmin->dept_name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error('statuses')
+                                        <span class="text-danger">{{ $message }}</span>
+                                        @enderror
+                                    @else
+                                        <div class="alert alert-danger mt-3">
+                                            <p>No users with the <strong>EventsAdmin</strong> role have been found</p>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
                             <div class="mt-3">
                                 {{--<button type="submit" class="btn btn-danger">Edit Department</button>--}}
                                 <button type="button" class="btn btn-danger" wire:click="update">Edit Venue Area</button>
                             </div>
                         </form>
+                        <div class="alert alert-info mt-3">
+                            <p class="h5">Current Venue Approvers:</p>
+                            @if($venueApprovers->count() > 0)
+                                <ol>
+                                    @foreach($venueApprovers as $venueApprover)
+                                        <li>{{$venueApprover->last_name.' '.$venueApprover->other_names.' | Department: '.$venueApprover->dept_name}}</li>
+                                    @endforeach
+                                </ol>
+                            @else
+                                <p>No venue approvers have been assigned</p>
+                            @endif
+                        </div>
                     </div>
                 </div>
             </div>

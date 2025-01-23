@@ -232,6 +232,7 @@ class Dashboard extends Component
                         'event_type' => $request->event_type,
                         'user_id' => auth()->user()->id,
                         'venue' => $request->venue,
+                        'approved' => FALSE,
                     ]);
 
                     if (session()->has('registeredFacilitator')) {
@@ -249,13 +250,16 @@ class Dashboard extends Component
                         }
                         session()->forget('registeredFacilitator');
                     }
-                    # If the event requires no facilitators and uses a venue that requires no approval, automatically approve all levels and create it on the calendar
+                    # If the event requires no facilitators and uses a venue that requires no approval, automatically create it on the calendar by setting 'approved = TRUE'
                     else{
                         # Set approved to TRUE
                         if(Venue::where('id', $request->venue)->value('requires_approval') == 0){
-                            Event::where('id', $event->id)->update(['approved' => 1]);
+                            Event::where('id', $event->id)->update(['approved' => TRUE]);
                         }
                     }
+
+                    # Reload the event to reflect the updated 'approved' value
+                    $event->refresh();
 
                     return response()->json($event);
                 } catch (\Throwable $e) {

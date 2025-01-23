@@ -13,7 +13,7 @@ class VenueApproval extends Model
 
     use HasFactory;
     protected $fillable = [
-        'venue_id', 'approver_id', 'active'
+        'venue_id', 'approver_id', 'active', 'created_at', 'updated_at', 'created_by'
     ];
 
     public function Venue(){

@@ -120,6 +120,21 @@
     line-height: 1.5;
 }
 
+#about-event-timing:hover::after {
+    content: "A 'Half Day' event is any event that is not beyong 4 Hours long, whereas a 'Full Day' event is any event that is more than 4 hours long.";
+    position: absolute;
+    left: 20px;
+    width: 350px;
+    padding: 15px;
+    background: #354f9e;
+    color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    z-index: 1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    line-height: 1.5;
+}
+
 .event-details-basket-items-custom{
     border: 3px solid #cba052!important;
 }
