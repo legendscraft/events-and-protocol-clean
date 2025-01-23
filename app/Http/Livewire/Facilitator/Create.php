@@ -24,6 +24,7 @@ class Create extends Component
         /*if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
             return redirect('dashboard');
         }*/
+        $this->departments = Department::all();
 
     }
 
@@ -33,14 +34,14 @@ class Create extends Component
             'name' => 'required|min:1|max:255',
             'department_id' => 'required',
             'description' => 'max:255|nullable',
-            'requires_notification' => 'required',
-            'min_booking_hours' => 'required',
-            'email' => 'required',
+            'requires_notification' => 'nullable',
+            'min_booking_hours' => 'nullable|integer|min:0|max:72',
+            'email' => 'nullable',
             'active' => 'required',
         ]);
 
         $validatedData['ulid'] = Ulid::generate();
-
+        // dd($validatedData);
         $message = 'Failed to Create facilitator';
         $alert_class = 'alert-danger';
 
@@ -55,6 +56,15 @@ class Create extends Component
         return redirect('facilitator');
     }
 
+    public function updatedDepartmentId($value)
+    {
+        $department = Department::find($value);
+        if ($department) {
+            $this->name = $department->dept_abbr . ' ';
+        } else {
+            $this->name = '';
+        }
+    }
     public function render()
     {
         $facilitators = Create::getAllFacilitators();

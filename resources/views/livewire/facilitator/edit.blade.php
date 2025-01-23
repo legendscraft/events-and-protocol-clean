@@ -1,6 +1,8 @@
+<main>
+    <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
 <div>
     <title>{{env('APP_NAME')}} - Show Facilitator</title>
-    <link href="/public/assests/plugins/customselect/css/jquery-customselect.css" rel="stylesheet" />
+    {{-- <link href="/public/assests/plugins/customselect/css/jquery-customselect.css" rel="stylesheet" /> --}}
     <div class="py-4">
         <nav aria-label="breadcrumb" class="d-none d-md-inline-block">
             <ol class="breadcrumb breadcrumb-dark breadcrumb-transparent">
@@ -44,14 +46,9 @@
                 <div class="card-body">
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="update" autocomplete="off">
-                            <div class="form-group mt-2">
-                                <label for="name">Facilitator name</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. cafeteria" wire:model="name">
-                                @error('name') <span class="text-danger">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="form-group mt-2">
+                            <div class="form-group mt-2" wire:ignore>
                                 <label for="department_id">Department</label>
-                                <select wire:model="department_id" class="form-control">
+                                <select wire:model="department_id" class="form-control custom-select" id="department_id">
                                     <option value="">Select a Department</option>
                                     @foreach($departments as $department)
                                         <option value="{{ $department->id }}">{{ $department->dept_name }}</option>
@@ -59,11 +56,29 @@
                                 </select>
                                 @error('department_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
+
+                            <div class="form-group mt-2">
+                                <label for="name">Facilitator name</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g. cafeteria" wire:model="name">
+                                @error('name') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                            <div class="form-group">
+                                <label for="requires_notification">Do you want to enable Notifications?</label>
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="requires_notification" wire:model="requires_notification" checked>
+                                    <label class="form-check-label" for="requires_notification">Yes</label>
+                                </div>
+                                @error('requires_notification')
+                                    <span class="text-danger">{{ $message }}</span>
+                                @enderror
+                            </div>
+                            @if($requires_notification)
                             <div class="form-group mt-2">
                                 <label for="email">Email</label>
                                 <input type="text" class="form-control" id="email" placeholder="E.g. cafeteria@strathmore.edu" wire:model="email">
                                 @error('email') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
+                            @endif
                             <div class="form-group mt-2">
                                 <label for="description">Description</label>
                                 <textarea cols="10" rows="4" class="form-control" id="description" placeholder="E.g. Cafeteria ..." wire:model="description"></textarea>
@@ -74,16 +89,6 @@
                                 <input type="number" class="form-control" id="min_booking_hours" placeholder="E.g. 8 hours" wire:model="min_booking_hours">
                                 @error('min_booking_hours') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
-                            <div class="form-group">
-                                <label for="requires_notification">Requires Notification?</label>
-                                <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="requires_notification" wire:model="requires_notification" checked>
-                                    <label class="form-check-label" for="requires_notification">Yes</label>
-                                </div>
-                                @error('requires_notification')
-                                    <span class="text-danger">{{ $message }}</span>
-                                @enderror
-                            </div>
                             <div class="form-group">
                                 <label for="active">Status</label>
                                 <select class="form-control" id="status" wire:model="active">
@@ -126,8 +131,31 @@
     })
 </script>--}}
 {{-- <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script> --}}
-<script src="/public/assests/plugins/customselect/js/jquery-customselect.js"></script>
+{{-- <script src="/public/assests/plugins/customselect/js/jquery-customselect.js"></script> --}}
+<script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
+<script>
+    document.addEventListener('livewire:load', function () {
+        initializeCustomSelect();
 
+        $('#department_id').on('change', function () {
+            let selectedValue = $(this).val();
+            console.log('Selected Department ID:', selectedValue);
+            @this.set('department_id', selectedValue);
+        });
+
+        Livewire.hook('message.processed', () => {
+            $('#department_id').customselect('destroy');
+            initializeCustomSelect();
+        });
+    });
+
+    function initializeCustomSelect() {
+        $('#department_id').customselect();
+    }
+</script>
+
+
+    </script>
 {{-- <script>
 
     $(document).ready(function() {
@@ -198,3 +226,5 @@
         })
     }
 </script>
+
+</main>

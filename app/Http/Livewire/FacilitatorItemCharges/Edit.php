@@ -5,13 +5,16 @@ namespace App\Http\Livewire\FacilitatorItemCharges;
 use Carbon\Carbon;
 use Livewire\Component;
 use App\Models\EventType;
+use App\Models\Facilitator;
 use App\Models\FacilitatorItem;
 use App\Models\FacilitatorItemCharge;
 
 class Edit extends Component
 {
     public $facilitator_item_charges;
-    public $facilitator_items;
+    public $facilitator_items = [];
+    public $facilitator_id;
+    public $facilitators;
     public $event_types;
     public $facilitator_item_id;
     public $facilitator_item_ids;
@@ -29,12 +32,21 @@ class Edit extends Component
         $this->event_type_id = $this->facilitator_item_charges->event_type_id;
         $this->charges = (float) $this->facilitator_item_charges->charges;
         $this->active = $this->facilitator_item_charges->active;
-        // $this->charge_per_capacity = $this->venue_charges->charge_per_capacity;
-        // $this->active = $this->venue_charges->active;
-        // $this->facilitator_items = FacilitatorItem::all();
-        // $this->facilitator_item_id = $this->facilitator_item_charges->id;
-        // $this->event_type = EventType::where('active',1)->get();
+        $this->facilitators = Facilitator::all();
+        $this->event_types = EventType::all();
 
+        // Determine the facilitator_id from the facilitator_item_id
+        $facilitatorItem = FacilitatorItem::find($this->facilitator_item_id);
+        if ($facilitatorItem) {
+            $this->facilitator_id = $facilitatorItem->facilitator_id;
+            $this->facilitator_items = FacilitatorItem::where('facilitator_id', $this->facilitator_id)->get();
+        }
+    }
+
+    public function updatedFacilitatorId($value)
+    {
+        $this->facilitator_items = FacilitatorItem::where('facilitator_id', $value)->get();
+        $this->facilitator_item_id = null; // Reset the selected item when the facilitator changes
     }
 
     public function update()
@@ -80,8 +92,8 @@ class Edit extends Component
 
     public function render()
     {
-        $this->facilitator_items = FacilitatorItem::all();
-        $this->event_types = EventType::all();
+        // $this->facilitator_items = FacilitatorItem::all();
+        // $this->event_types = EventType::all();
         // $VenueCharges = Create::getAllVenueCharges();
         return view('livewire.facilitator-item-charges.edit');
     }

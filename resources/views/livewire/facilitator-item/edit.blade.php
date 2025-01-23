@@ -49,7 +49,7 @@
                                 <select wire:model="facilitator_id" class="form-control">
                                     <option value="">Select a facilitator</option>
                                     @foreach($facilitators as $facilitator)
-                                        <option value="{{ $facilitator->id }}">{{ $facilitator->name }}</option>
+                                        <option value="{{ $facilitator->id }}">{{ $facilitator->name }} ({{$facilitator->department?->dept_name}})</option>
                                     @endforeach
                                 </select>
                                 @error('facilitator_id') <span class="text-danger">{{ $message }}</span> @enderror
