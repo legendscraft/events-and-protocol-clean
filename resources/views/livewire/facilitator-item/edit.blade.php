@@ -69,7 +69,7 @@
                             </div>
                             <div class="form-group mt-2">
                                 <div class="mb-3">
-                                    <span class="h6 fw-bold">Is Shareable?</span>
+                                    <span class="h6 fw-bold">Is Shareable? *</span>
                                     <small  class="small text-info">This is an item that can be shared by two events that require the same resource without needing to book another. For example, a tent.</small>
                                 </div>
                                 <div class="form-group">
@@ -95,7 +95,7 @@
 {{--                                </div>--}}
 {{--                            </div>--}}
                             <div class="form-group">
-                                <label for="active">Status</label>
+                                <label for="active">Status *</label>
                                 <select class="form-control" id="status" wire:model="active">
                                     <option value="">Select Status</option>
                                     <option value="1">Active</option>

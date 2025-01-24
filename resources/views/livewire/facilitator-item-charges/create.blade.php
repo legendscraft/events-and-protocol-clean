@@ -34,7 +34,7 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
                             <div class="form-group">
-                                <label for="facilitator_id">Select Facilitator</label>
+                                <label for="facilitator_id">Select Facilitator *</label>
                                 <select class="form-control" id="facilitator_id" wire:model="facilitator_id">
                                     <option value="">Select Facilitator</option>
                                     @foreach($facilitators as $facilitator)
@@ -45,7 +45,7 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="facilitator_item_id">Select Facilitator Item</label>
+                                <label for="facilitator_item_id">Select Facilitator Item *</label>
                                 <select class="form-control" id="facilitator_item_id" wire:model="facilitator_item_id">
                                     <option value="">Select Facilitator Item</option>
                                     @foreach($facilitator_items as $facilitator_item)
@@ -55,7 +55,7 @@
                                 @error('facilitator_item_id') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
-                                <label for="active">Select Event Type</label>
+                                <label for="active">Select Event Type *</label>
                                 <select class="form-control" id="event_type" wire:model="event_type_id">
                                     <option value="">Select Event Type</option>
                                     @if($event_types)
@@ -68,13 +68,13 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="charges">Facilitator Item Charge (KSh)</label>
+                                <label for="charges">Facilitator Item Charge (KSh) *</label>
                                 <input type="number" class="form-control" id="charges" placeholder="E.g Ksh 10000" wire:model="charges">
                                 @error('charges') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-group">
-                                <label for="active">Status</label>
+                                <label for="active">Status *</label>
                                 <select class="form-control" id="status" wire:model="active">
                                     <option value="">Select Status</option>
                                     <option value="1">Active</option>

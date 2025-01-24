@@ -35,7 +35,7 @@ class Create extends Component
             'department_id' => 'required',
             'description' => 'max:255|nullable',
             'requires_notification' => 'nullable',
-            'min_booking_hours' => 'nullable|integer|min:0|max:72',
+            'min_booking_hours' => 'required|integer|min:0|max:72',
             'email' => 'nullable',
             'active' => 'required',
         ]);
