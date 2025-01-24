@@ -64,12 +64,14 @@ class ReportController extends Controller
 
         $eventTypes = DB::table('events')
             ->join('venue_types', 'events.venue_type', '=', 'venue_types.id')
+            ->join('campuses', 'venue_types.campus', '=', 'campuses.id')
             ->select(
                 DB::raw('IF(venue_types.name = "Internal", "Internal", "External") as event_type'),
+                'campuses.name as campus_name',
                 DB::raw('COUNT(events.id) as event_count')
             )
             ->whereYear('events.created_at', $selectedYear)
-            ->groupBy('event_type', 'venue_types.name')
+            ->groupBy('event_type','campus_name', 'venue_types.name')
             ->get();
 
         // Approved vs Unapproved Events Query

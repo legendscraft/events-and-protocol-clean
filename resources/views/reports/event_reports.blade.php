@@ -91,6 +91,7 @@
                 <th>#</th>
                 <!-- <th>Event</th> -->
                 <th>Internal and External Events</th>
+                <th>Campus Name</th>
                 <th>Event Count</th>
             </tr>
             </thead>
@@ -99,6 +100,7 @@
                 <tr>
                     <td>{{ ++$k }}</td>
                     <td>{{ $eventType?->event_type }}</td>
+                    <td>{{ $eventType?->campus_name }}</td>
                     <td>{{ $eventType?->event_count }}</td>
                 </tr>
             @endforeach

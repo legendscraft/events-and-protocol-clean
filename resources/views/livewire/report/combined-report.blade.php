@@ -155,7 +155,7 @@
                 </div>
             </div>
         </div>
-                        <!-- Start Total Event Guests-->
+                        <!-- Start Facilitators Per Event-->
         <div class="col-md-6 mb-4" style="width:49.5%">
             <div class="card border-0 shadow">
                 <div class="card-body">
@@ -173,7 +173,7 @@
                 </div>
             </div>
         </div>
-        <!-- End total Event guests Pie Chart -->
+        <!-- End Facilitators Per Event -->
                 <!-- Start Total Event Guests-->
         <div class="col-md-6 mb-4" style="width:49.5%">
             <div class="card border-0 shadow">
@@ -193,7 +193,7 @@
             </div>
         </div>
         <!-- End total Event guests Pie Chart -->
-        <!-- Start Total Event Guests-->
+        <!-- Start Most Requested Facilitator Items-->
         <div class="col-md-12 mb-4">
             <div class="card border-0 shadow">
                 <div class="card-body">
@@ -211,7 +211,7 @@
                 </div>
             </div>
         </div>
-        <!-- End total Event guests Pie Chart -->
+        <!-- End Most Requested Facilitator Items -->
     </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -251,7 +251,7 @@
             if (initialEventTypeData.length > 0) {
                 updateEventTypeChart({
                     eventTypes: initialEventTypeData.map(item => item.event_count),
-                    eventTypeLabels: initialEventTypeData.map(item => item.event_type),
+                    eventTypeLabels: initialEventTypeData.map(item => `${item.event_type} (${item.campus_name})`),
                 });
             }
 
@@ -402,18 +402,18 @@
         function updateEventTypeChart(data) {
             const ctx = document.getElementById('eventTypeChart').getContext('2d');
             new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: data.eventTypeLabels,
-                    datasets: [{
-                        data: data.eventTypes,
-                        backgroundColor: ['#00008b', '#b78727'],
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    // cutout: '50%',
-                }
+            type: 'doughnut',
+            data: {
+                labels: data.eventTypeLabels,
+            datasets: [{
+                data: data.eventTypes,
+                backgroundColor: ['#00008b', '#b78727', '#ff6347', '#32cd32', '#ff69b4', '#ffa500'],
+            }]
+            },
+            options: {
+                responsive: true,
+            // cutout: '50%',
+            }
             });
         }
 
