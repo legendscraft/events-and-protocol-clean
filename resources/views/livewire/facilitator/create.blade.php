@@ -41,8 +41,8 @@
                     <div class="row d-block d-xl-flex align-items-center">
                         <form wire:submit.prevent="submit" autocomplete="off">
                             <div class="form-group mt-2" wire:ignore>
-                                <label for="department_id">Department</label>
-                                <select wire:model="department_id" class="form-control custom-select" id="department_id">
+                                <label for="department_id">Department *</label>
+                                <select wire:model="department_id" class="form-control custom-select" id="department_id" required>
                                     <option value="">Select a Department</option>
                                     @foreach($departments as $department)
                                         <option value="{{ $department->id }}">{{ $department->dept_name }}</option>
@@ -52,8 +52,8 @@
                             </div>
 
                             <div class="form-group mt-2">
-                                <label for="name">Facilitator name</label>
-                                <input type="text" class="form-control" id="name" placeholder="E.g. cafeteria" wire:model="name">
+                                <label for="name">Facilitator name *</label>
+                                <input type="text" class="form-control" id="name" placeholder="E.g. cafeteria" wire:model="name" readonly>
                                 @error('name') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
@@ -81,12 +81,17 @@
                                 @error('description') <span class="text-danger">{{ $message }}</span> @enderror
                             </div>
                             <div class="form-group">
-                                <label for="min_booking_hours">Minimum Booking Time (In Hours)</label>
-                                <input type="number" class="form-control" id="min_booking_hours" placeholder="E.g. 8 hours" wire:model="min_booking_hours">
+                                <label for="min_booking_hours">Minimum Booking Time (In Hours) *</label>
+                                <select class="form-control" id="min_booking_hours" wire:model="min_booking_hours">
+                                    <option value="">Select Hours</option>
+                                    @for ($i = 0; $i <= 72; $i++)
+                                        <option value="{{ $i }}">{{ $i }} hours</option>
+                                    @endfor
+                                </select>
                                 @error('min_booking_hours') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
                             <div class="form-group">
-                                <label for="active">Status</label>
+                                <label for="active">Status *</label>
                                 <select class="form-control" id="status" wire:model="active">
                                     <option value="">Select Status</option>
                                         <option value="1">Active</option>

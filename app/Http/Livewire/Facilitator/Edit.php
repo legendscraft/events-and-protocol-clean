@@ -61,7 +61,7 @@ class Edit extends Component
             'department_id' => 'required',
             'requires_notification' => 'nullable',
             'email' => 'nullable',
-            'min_booking_hours' => 'nullable|integer|min:0|max:72',
+            'min_booking_hours' => 'required|integer|min:0|max:72',
         ]);
 
         if($this->active){
