@@ -776,6 +776,16 @@
                 Submit for Approval
             </button>--}}
 
+            <div class="mt-1">
+                @if ($this->wasRequestSubmitted)
+                    <div class="alert alert-info">
+                        <p class="h5 text-center text-gray-500">
+                            This request has already been submitted fo approval.
+                        </p>
+                    </div>
+                @endif
+            </div>
+
             <div class=" d-flex justify-content-between">
                 <!-- Begin Delete this Event Request -->
                 <!-- If this event request was sent back for revision and the revision requires editing the user is allowed to delete -->
@@ -890,8 +900,8 @@
             text: "This action cannot be undone..",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#e03c31',
-            cancelButtonColor: '#354f9e',
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#50C878',
             confirmButtonText: 'Yes, delete it!',
             cancelButtonText: 'No, cancel!',
         }).then((result) => {
@@ -969,7 +979,7 @@
                         icon: 'info',
                         showCancelButton: true,
                         confirmButtonColor: '#e03c31',
-                        cancelButtonColor: '#354f9e',
+                        cancelButtonColor: '#50C878',
                         confirmButtonText: data.confirmButtonText,
                         cancelButtonText: data.cancelButtonText,
                     }).then((result) => {
@@ -1007,8 +1017,8 @@
             // text: "This action will also delete the associated records! ",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#50C878',
             confirmButtonText: 'Yes, delete it!',
             cancelButtonText: "No, cancel!",
         }).then((result) => {

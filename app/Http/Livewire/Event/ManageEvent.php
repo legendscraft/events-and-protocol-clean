@@ -48,7 +48,7 @@ class ManageEvent extends Component
     use NotificationForApprovals;
 
     public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals,$isEventRequestBeingRevised = FALSE,$eventRequestRevisionDetails = [];
-    public $file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges, $availableFacilitators, $selectedFacilitators;
+    public $file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges, $availableFacilitators, $selectedFacilitators, $wasRequestSubmitted = FALSE;
     public $selectedFacilitatorItems = [];
     public $guests = [];
     public $editingGuestId = null;
@@ -300,6 +300,11 @@ class ManageEvent extends Component
                     'approval_level_statuses.status as action_taken',
                     DB::raw("CONCAT(users.other_names,' ',users.last_name) AS last_actioned_by"),
                 ))->get()->toArray();
+        }
+
+        # Check if this request was already submitted for approval
+        if(DB::table('event_request_approval_requisitions')->where(['request_ulid' => $ulid, 'active' => 1])->exists()){
+            $this->wasRequestSubmitted = TRUE;
         }
 
         $this->availableFacilitators = Facilitator::where('active', 1)->whereNotIn('id', $allSelectedFacilitators)->select('id', 'name', 'description')->get();
@@ -991,6 +996,9 @@ public function storeFacilitatorItems($itemId)
         }
 
         if ($canBeSubmitted) {
+            // Set all existing approval submissions for this request to FALSE
+            DB::table('event_request_approval_requisitions')->where('request_ulid', $ulid)->update(['active' => 0]);
+
             // Allow new submissions
             $approvalRequisition = [
                 'request_ulid' => $ulid,

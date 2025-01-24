@@ -316,7 +316,7 @@ class EventApproval extends Component
             }
 
             # Get all relevant (required) approval levels that are part of the $allApprovalLevelsInDepartment array, and store them in the $allApprovalLevelsInDepartmentByPosition array
-            $departmentApprovalLevelsByPosition = ApprovalLevel::whereIn('id', $allApprovalLevelsInDepartment)->orderBy('position','ASC')->get()->toArray();
+            $departmentApprovalLevelsByPosition = ApprovalLevel::whereIn('id', $allApprovalLevelsInDepartment)->where(['active' => 1])->orderBy('position','ASC')->get()->toArray();
             $allApprovalLevelsInDepartmentByPosition = [];
             foreach($departmentApprovalLevelsByPosition as $departmentApprovalLevelByPosition){
                 $allApprovalLevelsInDepartmentByPosition[] = $departmentApprovalLevelByPosition['id'];
@@ -353,7 +353,8 @@ class EventApproval extends Component
                             $difference = array_values($difference);
 
                             # Set the first array index as the current approval level
-                            if(!empty($difference) || !is_null($difference)){
+                            # if(!empty($difference) || !is_null($difference)){ // Commented by @lkasera - 2025-01-24
+                            if(sizeof($difference) > 0){
                                 $currentApprovalLevel = $difference[0];
                             }
                         }
