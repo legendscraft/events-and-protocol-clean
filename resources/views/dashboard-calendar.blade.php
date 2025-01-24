@@ -1202,46 +1202,71 @@
                                     document.getElementById("submitEvent").style.display = 'none';
 
                                     console.log(data);
-                                    // alert(data.uuid);
 
-                                    Swal.fire({
-                                        icon: "success",
-                                        title: 'Event Details Saved Successfully!',
-                                        html: `  <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b; text-align: justify !important;">
+                                    // Check if approved is TRUE for venues that require no approval...
+                                    // ...and for events that require no facilitation
+                                    if(data.approved){
+
+                                        Swal.fire({
+                                            title: 'Your event has been created directly on the calendar without requiring approval.',
+                                            html: ` <div class="alert alert-success alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #C1E1C1; text-align: justify !important;">
+                                                      This is because you selected a venue that <strong>DOES NOT</strong> require an approval, and you <strong>DID NOT</strong> select any facilitator(s) for your event.</div> <strong>Check the time slot below on the calendar:</strong> <br/>Start: `+data.start+` <br/>End: `+data.end,
+                                            icon: 'success',
+                                            showCancelButton: false,
+                                            confirmButtonColor: '#3085d6',
+                                            cancelButtonColor: '#354f9e',
+                                            confirmButtonText: 'Noted',
+                                            cancelButtonText: 'No, cancel!', // This will not be displayed
+                                            allowOutsideClick: false, // Don't allow clicks outside the popup
+                                        }).then((result) => {
+                                            if (result.isConfirmed) {
+                                                window.location.href = '<?=url('/');?>'+'/dashboard';
+                                            }
+                                        });
+
+                                       // window.location.href = '<?=url('/');?>'+'/dashboard';
+                                    } else {
+
+                                        Swal.fire({
+                                            icon: "success",
+                                            title: 'Event Details Saved Successfully!',
+                                            html: `  <div class="alert alert-warning alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #f0ad4e; background-color: #fcf8e3; color: #8a6d3b; text-align: justify !important;">
                                                       <strong>Please note: </strong> Submitting your event details is the first step, and it DOES NOT guarantee or imply a successful booking. Further approval steps will be taken as required for your request.</div>`,
-                                        showCancelButton: false,
-                                        confirmButtonColor: "#3085d6",
-                                        cancelButtonColor: "#d33",
-                                        // confirmButtonText: "Ok, finalize your event booking",
-                                        confirmButtonText: "Click Here to Finalize Your Booking",
-                                        allowOutsideClick: false, // Prevent clicking outside the popup to close it
-                                        didClose: () => {
-                                            // This callback will be triggered when the popup is closed (including outside clicks)
-                                            // manage-event
-                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
-                                        }
-                                    }).then((result) => {
-                                        if (!result.isConfirmed) {
-                                            // If the user did not confirm, redirect after 1.5 seconds
-                                            setTimeout(function () {
-                                                window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
-                                            }, 1500);
-                                        } else {
-                                            // If the user confirmed, redirect immediately
-                                            window.location.href = '<?=url('/');?>'+'/manage-event/'+data.ulid;
-                                        }
-                                    });
+                                            showCancelButton: false,
+                                            confirmButtonColor: "#3085d6",
+                                            cancelButtonColor: "#d33",
+                                            // confirmButtonText: "Ok, finalize your event booking",
+                                            confirmButtonText: "Click Here to Finalize Your Booking",
+                                            allowOutsideClick: false, // Prevent clicking outside the popup to close it
+                                            didClose: () => {
+                                                // This callback will be triggered when the popup is closed (including outside clicks)
+                                                // manage-event
+                                                window.location.href = '<?= url('/'); ?>' + '/manage-event/' + data.ulid;
+                                            }
+                                        }).then((result) => {
+                                            if (!result.isConfirmed) {
+                                                // If the user did not confirm, redirect after 1.5 seconds
+                                                setTimeout(function () {
+                                                    window.location.href = '<?= url('/'); ?>' + '/manage-event/' + data.ulid;
+                                                }, 1500);
+                                            } else {
+                                                // If the user confirmed, redirect immediately
+                                                window.location.href = '<?= url('/'); ?>' + '/manage-event/' + data.ulid;
+                                            }
+                                        });
 
-                                    displayMessage("Event Created Successfully");
-                                    calendar.fullCalendar('renderEvent',
-                                        {
-                                            id: data.id,
-                                            title: title,
-                                            start: start,
-                                            end: end,
-                                            allDay: allDay
-                                        },true);
-                                    calendar.fullCalendar('unselect');
+                                        displayMessage("Event Created Successfully");
+                                        calendar.fullCalendar('renderEvent',
+                                            {
+                                                id: data.id,
+                                                title: title,
+                                                start: start,
+                                                end: end,
+                                                allDay: allDay
+                                            }, true);
+                                        calendar.fullCalendar('unselect');
+
+                                    }
                                 }
                             },
                             error: function (error) {
