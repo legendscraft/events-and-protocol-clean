@@ -40,8 +40,11 @@ class Dashboard extends Component
         );
         dd($event);*/
 
-        $this->eventId = Event::where(['active' => 1])->value('id');
-        $this->event = Event::findOrFail($this->eventId);
+
+        $this->eventId = Event::where('active', 1)->value('id');
+        if ($this->eventId) {
+            $this->event = Event::findOrFail($this->eventId);
+        }
         if($request->ajax()) {
             $data = Event::where('approved', 1)
                 # ->join('venues', 'events.venue', '=', 'venues.id')
@@ -235,6 +238,44 @@ class Dashboard extends Component
                         'approved' => FALSE,
                     ]);
 
+                    // if ($event->is_recurring) {
+                    //     $startDate = Carbon::parse($event->start);
+                    //     $endDate = Carbon::parse($event->end);
+
+                    //     $recurrenceEndDate = $startDate->copy()->addMonths(3);
+
+                    //     $i = 1;
+                    //     while (true) {
+                    //         $newStart = $startDate->copy()->addWeeks($i);
+                    //         $newEnd = $endDate->copy()->addWeeks($i);
+
+                    //         if ($newStart->greaterThanOrEqualTo($recurrenceEndDate)) {
+                    //             break;
+                    //         }
+
+                    //         Event::create([
+                    //             'ulid' => Ulid::generate(),
+                    //             'title' => $event->title,
+                    //             'start' => $newStart,
+                    //             'end' => $newEnd,
+                    //             'purpose' => $event->purpose,
+                    //             'event_department' => $event->event_department,
+                    //             'venue_type' => $event->venue_type,
+                    //             'event_category' => $event->event_category,
+                    //             'event_sub_category' => $event->event_sub_category,
+                    //             'no_of_attendees' => $event->no_of_attendees,
+                    //             'vip_present' => $event->vip_present,
+                    //             'is_recurring' => 0,
+                    //             'event_type' => $event->event_type,
+                    //             'user_id' => $event->user_id,
+                    //             'venue' => $event->venue,
+                    //             'approved' => 1,
+                    //         ]);
+
+                    //         $i++;
+                    //     }
+                    // }
+
                     if (session()->has('registeredFacilitator')) {
                         $registeredFacilitators = session()->get('registeredFacilitator');
 
@@ -255,6 +296,43 @@ class Dashboard extends Component
                         # Set approved to TRUE
                         if(Venue::where('id', $request->venue)->value('requires_approval') == 0){
                             Event::where('id', $event->id)->update(['approved' => TRUE]);
+                            if ($event->is_recurring) {
+                                $startDate = Carbon::parse($event->start);
+                                $endDate = Carbon::parse($event->end);
+
+                                $recurrenceEndDate = $startDate->copy()->addMonths(3);
+
+                                $i = 1;
+                                while (true) {
+                                    $newStart = $startDate->copy()->addWeeks($i);
+                                    $newEnd = $endDate->copy()->addWeeks($i);
+
+                                    if ($newStart->greaterThanOrEqualTo($recurrenceEndDate)) {
+                                        break;
+                                    }
+
+                                    Event::create([
+                                        'ulid' => Ulid::generate(),
+                                        'title' => $event->title,
+                                        'start' => $newStart,
+                                        'end' => $newEnd,
+                                        'purpose' => $event->purpose,
+                                        'event_department' => $event->event_department,
+                                        'venue_type' => $event->venue_type,
+                                        'event_category' => $event->event_category,
+                                        'event_sub_category' => $event->event_sub_category,
+                                        'no_of_attendees' => $event->no_of_attendees,
+                                        'vip_present' => $event->vip_present,
+                                        'is_recurring' => 0,
+                                        'event_type' => $event->event_type,
+                                        'user_id' => $event->user_id,
+                                        'venue' => $event->venue,
+                                        'approved' => TRUE,
+                                    ]);
+
+                                    $i++;
+                                }
+                            }
                         }
                     }
 
