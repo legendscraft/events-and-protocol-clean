@@ -24,12 +24,13 @@ class Create extends Component
     public function submit()
     {
         $validatedData = $this->validate([
-            'approval_level_id' => 'required',
-            'user_id' => 'required',
-            'department_id' => 'required',
-            'active' => 'required',
+            'approval_level_id' => 'required|integer',
+            'user_id' => 'required|integer',
+            'department_id' => 'required|integer',
+            'can_approve_own_requests' => 'required',
+            'active' => 'required|boolean',
         ]);
-
+        // dd($validatedData);
         $validatedData['ulid'] = Ulid::generate();
 
         $message = 'Failed to Add Event Approver';
