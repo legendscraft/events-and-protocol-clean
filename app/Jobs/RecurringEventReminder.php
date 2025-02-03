@@ -39,22 +39,33 @@ class RecurringEventReminder implements ShouldQueue
             ->where('start', '<=', Carbon::now()->addHours(48))
             ->where('is_recurring_notification_sent', false) // Only select events without a sent notification
             ->get();
+
         if ($events->isNotEmpty()) {
             Log::info('Recurring event reminder started' . $events);
             foreach ($events as $event) {
                 $facilitators = $event->eventFacilitators()->get();
+
                 if ($facilitators->isNotEmpty()) {
                     Log::info('Facilitators event reminder started' . $facilitators);
+
                     foreach ($facilitators as $facilitator) {
-                        //sending to facilitator group email;
-                        Mail::to($facilitator?->email)->queue(new RecurringEventEmail($event));
-                        //sending to individual facilitator approvers
+                        // Ensure the facilitator is active before sending an email
+                        if ($facilitator->active == 1) {
+                            // Send to facilitator's email
+                            Mail::to($facilitator?->email)->queue(new RecurringEventEmail($event));
+                        }
+
+                        // Send email to active facilitator approvers
                         if ($facilitator->facilitatorApprovals()->count() > 0) {
-                            $facilitator->facilitatorApprovals()->each(function ($approval) use ( $event) {
-                                Mail::to($approval->email)->queue(new FacilitationReminder($event, $approval));
+                            $facilitator->facilitatorApprovals()->each(function ($approval) use ($event) {
+                                // Ensure the facilitator approver is active before sending the email
+                                if ($approval->active == 1) {
+                                    Mail::to($approval->email)->queue(new FacilitationReminder($event, $approval));
+                                }
                             });
                         }
                     }
+
                     // Mark this event's notification as sent
                     $event->is_recurring_notification_sent = true;
                     $event->save();

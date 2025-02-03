@@ -50,8 +50,13 @@ class VenueAllocationNotification implements ShouldQueue
                 if ($adminApproved) {
                     Log::info("Sending venue allocation email for event: {$event->ulid}");
 
-                    // Send venue allocation email
-                    Mail::to($event->user->email)->queue(new VenueAllocatedMail($event));
+                    // Check if the user (requester) is active before sending the email
+                    if ($event->user->active == 1) {
+                        // Send venue allocation email to active user
+                        Mail::to($event->user->email)->queue(new VenueAllocatedMail($event));
+                    } else {
+                        Log::info("User for event {$event->ulid} is not active. Skipping email.");
+                    }
 
                     // Update venue_assigned_email_sent to false
                     $event->venue_assigned_email_sent = false;

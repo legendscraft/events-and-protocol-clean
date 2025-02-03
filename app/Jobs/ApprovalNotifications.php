@@ -51,7 +51,11 @@ class ApprovalNotifications implements ShouldQueue
                 ->where('request_ulid', $event->ulid)
                 ->exists();
             Log::info("Requisition exists for event $event->id: " . ($requisitionExists ? 'yes' : 'no'));
-
+            if ($event->user->active != 1) {
+                Log::info("User for event $event->id is inactive. Skipping email.");
+                continue;
+            }
+            
             // Send notification to the event creator only if requisition exists
             if ($requisitionExists && !$event->is_email_sent) {
                 Log::info("Sending notification email to event creator: {$event->user->email}");

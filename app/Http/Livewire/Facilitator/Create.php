@@ -6,6 +6,7 @@ use App\Models\Department;
 use App\Models\User;
 use Livewire\Component;
 use App\Models\Facilitator;
+use App\Models\Approver;
 use Symfony\Component\Uid\Ulid;
 
 class Create extends Component
@@ -18,6 +19,8 @@ class Create extends Component
     public $requires_notification;
     public $min_booking_hours;
     public $email;
+    public $approver_id;  // New field for selecting an approver
+    public $approvers;    // Holds the list of approvers
 
     public function mount()
     {
@@ -25,7 +28,7 @@ class Create extends Component
             return redirect('dashboard');
         }*/
         $this->departments = Department::all();
-
+        $this->approvers = Approver::where('active', 1)->get();  // Fetch only active approvers
     }
 
     public function submit()
@@ -38,10 +41,12 @@ class Create extends Component
             'min_booking_hours' => 'required|integer|min:0|max:72',
             'email' => 'nullable',
             'active' => 'required',
+            'approver_id' => 'required|exists:approvers,id',  // Validation for approver_id
         ]);
 
         $validatedData['ulid'] = Ulid::generate();
-        // dd($validatedData);
+
+        // Create the facilitator
         $message = 'Failed to Create facilitator';
         $alert_class = 'alert-danger';
 
@@ -65,11 +70,12 @@ class Create extends Component
             $this->name = '';
         }
     }
+
     public function render()
     {
         $facilitators = Create::getAllFacilitators();
         $this->departments = Department::all()->where('active', '=' , 1 );
-        return view('livewire.facilitator.create' ,compact('facilitators'));
+        return view('livewire.facilitator.create',compact('facilitators'));
     }
 
     public static function getAllFacilitators()
