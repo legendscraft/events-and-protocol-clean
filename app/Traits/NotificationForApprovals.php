@@ -80,13 +80,14 @@ trait NotificationForApprovals
             ],
         ];
     }
+
     // Handle requester confirmation
     protected function sendRequesterConfirmation($event)
     {
         // Fetch the event creator (requester)
         $user = User::find($event->user_id);
 
-        if ($user) {
+        if ($user && $user->active) {
             // Prepare email data
             $data = $this->prepareEmailData($event, $user);
 
@@ -99,14 +100,13 @@ trait NotificationForApprovals
             session()->flash('alert-class', 'alert-success');
             session()->flash('message', 'Confirmation request has been sent to the event creator.');
         } else {
-            Log::warning("Event creator not found for event: $event->title");
+            Log::warning("Event creator not found or inactive for event: $event->title");
         }
     }
 
     // Handles notifications for department-level approvals.
     public function sendNotifications($event, $position = 1): void
     {
-
         Log::info("Sending notifications for event: $event->title, position: {$position}");
 
         $approval_level = ApprovalLevel::query()->where('position', $position)->first();
@@ -126,12 +126,12 @@ trait NotificationForApprovals
             $this->sendGeneralApprovalNotifications($event, $approval_level);
         }
     }
-    // Handles notifications for facilitator-level approvals.
+
+    // Handles notifications for department-level approvals.
     protected function sendDepartmentApprovalNotifications($event, $approval_level)
     {
         $users = User::query()
             ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department)->where('active', 1))
-//            ->whereHas('departments', fn(Builder $query) => $query->where('id', $event->event_department))
             ->get();
 
         foreach ($users as $user) {
@@ -147,6 +147,7 @@ trait NotificationForApprovals
             session()->flash('message', 'Request for approval has been sent to the department.');
         }
     }
+
     // Handles notifications for facilitator-level approvals - Individuals.
     protected function sendFacilitatorsApprovalNotifications($event, $approval_level)
     {
@@ -154,15 +155,7 @@ trait NotificationForApprovals
             ->whereHas('approvalLevel', fn(Builder $query) => $query->where('approval_levels.id', $approval_level))
             ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department)->where('active', 1))
             ->get();
-//        Log::info("This part is what I want: " . $users);
-//        foreach ($users as $user) {
-//            foreach ($this->getAllEventFacilitators($event) as $facilitator) {
-//                Log::debug($this->getAllEventFacilitators($event));
-//                $data = $this->prepareEmailData($event, $user, $facilitator->id);
-//                Mail::to($user->email)->queue(new FacilitatorNotification($data));
-//                Log::info("Sent facilitator approval notification to user: $user->email");
-//            }
-//        }
+
         foreach ($this->getAllEventFacilitators($event) as $facilitator) {
             // Prepare email data for the facilitator only once
             foreach ($users as $user) {
@@ -172,7 +165,6 @@ trait NotificationForApprovals
                 Log::info("Sent facilitator approval notification to user: $user->email");
             }
         }
-
 
         if ($users->isEmpty()) {
             Log::warning("No users found for facilitator approval level.");
@@ -190,7 +182,7 @@ trait NotificationForApprovals
         foreach ($facilitators as $facilitator) {
             Log::info('Facilitator: ' . $facilitator);
 
-            if ($facilitator && $facilitator->email) {
+            if ($facilitator && $facilitator->email && $facilitator->active) {
                 // Prepare email data
                 $data = $this->prepareEmailData($event, $facilitator);
 
@@ -213,7 +205,7 @@ trait NotificationForApprovals
                     Log::info("Facilitator approval notification already sent to: {$facilitator->email}");
                 }
             } else {
-                Log::warning("Facilitator email not found or does not require notification for facilitator ID: {$facilitator->facilitator_id}");
+                Log::warning("Facilitator email not found, inactive, or does not require notification for facilitator ID: {$facilitator->facilitator_id}");
             }
         }
 
@@ -243,25 +235,11 @@ trait NotificationForApprovals
         }
     }
 
-//    public function sendApprovalNotification($event, $user)
-//    {
-//        Mail::to($user->email)->queue(new ApprovedMail($event, $user));
-//        Log::info("Approval notification sent to user: {$user->email} for event: {$event->title}");
-//    }
-//
-//    public function sendRejectionNotification($event, $user)
-//    {
-//        Mail::to($user->email)->queue(new RejectedMail($event, $user));
-//        Log::info("Rejection notification sent to user: {$user->email} for event: {$event->title}");
-//    }
-
-
     protected function getAllEventFacilitators($event)
     {
         return DB::table('facilitators')
             ->join('event_facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
             ->where('event_facilitators.event_id', $event->id)
-//            ->where('facilitators.id', $user->id)
             ->where('event_facilitators.active', 1)
             ->select('facilitators.id','facilitators.name', 'facilitators.description')
             ->get();

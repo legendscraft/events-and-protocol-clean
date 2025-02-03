@@ -54,6 +54,7 @@ class ApprovalReminderJob implements ShouldQueue
                             $users = User::query()
                                 ->whereHas('approvalLevel', fn($query) => $query->where('approval_levels.id', $approvalLevel->id))
                                 ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department))
+                                ->where('active', 1)
                                 ->get();
                             if (!$users->isEmpty()) {
                                 Mail::to($users)->queue(new ApprovalReminders($data));
@@ -65,6 +66,7 @@ class ApprovalReminderJob implements ShouldQueue
                                     $users = User::query()
                                         ->whereHas('approvalLevel', fn($query) => $query->where('approval_levels.id', $approvalLevel->id))
                                         ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department))
+                                        ->where('active', 1)
                                         ->get();
                                     if (!$users->isEmpty()) {
                                         Mail::to($users)->queue(new ApprovalReminders($data));
@@ -74,8 +76,9 @@ class ApprovalReminderJob implements ShouldQueue
                         } else {
                                 if ($approvalLevel->users->isNotEmpty()) {
                                     foreach ($approvalLevel->users as $approver) {
-                                        Mail::to($approver->user->email)->queue(new ApprovalReminders($data));
-                                    }
+                                        if ($approver->user->active == 1) { // Ensure user is active
+                                            Mail::to($approver->user->email)->queue(new ApprovalReminders($data));
+                                        }                                    }
                                 }
                             }
                         }
@@ -87,6 +90,7 @@ class ApprovalReminderJob implements ShouldQueue
                                 $users = User::query()
                                     ->whereHas('approvalLevel', fn($query) => $query->where('approval_level_id', $nextApprovalLevel->id))
                                     ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department))
+                                    ->where('active', 1)
                                     ->get();
                                 if (!$users->isEmpty()) {
                                     Mail::to($users)->queue(new ApprovalReminders($data));
@@ -98,6 +102,7 @@ class ApprovalReminderJob implements ShouldQueue
                                         $users = User::query()
                                             ->whereHas('approvalLevel', fn($query) => $query->where('approval_level_id', $nextApprovalLevel->id))
                                             ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department))
+                                            ->where('active', 1)
                                             ->get();
                                         if (!$users->isEmpty()) {
                                             Mail::to($users)->queue(new ApprovalReminders($data));
@@ -107,7 +112,9 @@ class ApprovalReminderJob implements ShouldQueue
                             } else {
                                 if ($nextApprovalLevel->users->isNotEmpty()) {
                                     foreach ($nextApprovalLevel->users as $approver) {
-                                        Mail::to($approver->user->email)->queue(new ApprovalReminders($data));
+                                        if ($approver->user->active == 1) {
+                                            Mail::to($approver->user->email)->queue(new ApprovalReminders($data));
+                                        }
                                     }
                                 }
                             }

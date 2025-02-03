@@ -43,7 +43,7 @@ class CheckEventConfirmation implements ShouldQueue
                 ->where('slug', 'requester-approval')
                 ->value('position');
 
-            // Check if all levels up to just before the requester level are approved
+            // Check if all approval levels up to just before the requester level are approved
             $allLevelsApproved = DB::table('approval_workflows')
                 ->join('approval_levels', 'approval_workflows.approval_level_id', '=', 'approval_levels.id')
                 ->where('approval_workflows.request_ulid', $event->ulid)
@@ -74,16 +74,22 @@ class CheckEventConfirmation implements ShouldQueue
             if ($hoursElapsed == 24) {
                 $hoursLeft = 72 - $hoursElapsed;
                 Log::info("Sending 24-hour reminder for event $event->id.");
-                Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                if ($event->user->active == 1) {
+                    Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                }
             } elseif ($hoursElapsed == 48) {
                 $hoursLeft = 72 - $hoursElapsed;
                 Log::info("Sending 48-hour reminder for event $event->id.");
-                Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                if ($event->user->active == 1) {
+                    Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                }
             } elseif ($hoursElapsed == 68) {
                 // At 68 hours, they have 4 hours left
                 $hoursLeft = 4;  // Set to 4 for the final reminder
                 Log::info("Sending final reminder for event $event->id with $hoursLeft hours remaining.");
-                Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                if ($event->user->active == 1) {
+                    Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                }
             }
         }
     }
