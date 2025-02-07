@@ -94,6 +94,23 @@
                                 </select>
                                 @error('min_booking_hours') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
+                            <div wire:ignore class="form-group">
+                                <label for="approvers">Selected Approvers</label><br>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <select class="form-control" id="approvers" multiple>
+                                            @foreach($users as $user)
+                                                <option value="{{ $user->id }}"
+                                                        {{ in_array($user->id, $selectedApprovers) ? 'selected' : '' }}>
+                                                        {{ $user->other_names }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+
                             <div class="form-group">
                                 <label for="active">Status *</label>
                                 <select class="form-control" id="status" wire:model="active">
@@ -159,8 +176,16 @@
     }
 </script>
 
-
+    <script>
+        document.addEventListener('livewire:load', function () {
+            $('#approvers').select2({
+                theme: 'bootstrap4'
+            }).on('change', function () {
+            @this.set('selectedApprovers', $(this).val());
+            });
+        });
     </script>
+
 {{-- <script>
 
     $(document).ready(function() {

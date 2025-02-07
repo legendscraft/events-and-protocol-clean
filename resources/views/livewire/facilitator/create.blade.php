@@ -90,6 +90,18 @@
                                 </select>
                                 @error('min_booking_hours') <span class="text-danger">{{ $message }}</span> @enderror
                             </div><br>
+                            <!-- Approvers dropdown -->
+                            <div wire:ignore class="form-group">
+                                <label for="approver_ids">Approvers *</label><br>
+                                <select class="form-control" id="approver_ids" multiple wire:model="approver_ids">
+                                    <option value="">Select Approvers</option>
+                                    @foreach($approvers as $approver)
+                                        <option value="{{ $approver->id }}">{{ $approver->other_names }}</option>
+                                    @endforeach
+                                </select>
+                                @error('approver_ids') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+
                             <div class="form-group">
                                 <label for="active">Status *</label>
                                 <select class="form-control" id="status" wire:model="active">
@@ -122,7 +134,6 @@
         </div>
 
     </div>
-</div>
 {{-- <script>
 
     $(document).ready(function() {
@@ -144,6 +155,15 @@
             // Reinitialize on Livewire updates
             Livewire.hook('message.processed', () => {
                 $('#department_id').customselect();
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('livewire:load', function () {
+            $('#approver_ids').select2({
+                theme: 'bootstrap4'
+            }).on('change', function () {
+            @this.set('approver_ids', $(this).val());
             });
         });
     </script>

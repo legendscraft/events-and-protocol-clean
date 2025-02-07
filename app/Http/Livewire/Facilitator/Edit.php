@@ -4,6 +4,7 @@ namespace App\Http\Livewire\Facilitator;
 
 use Carbon\Carbon;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Livewire\Component;
 use App\Models\Department;
 use App\Models\Facilitator;
@@ -22,6 +23,8 @@ class Edit extends Component
     public $requires_notification;
     public $min_booking_hours;
     public $departments;
+    public $users;
+    public $selectedApprovers = [];
 
 
     public function mount($id)
@@ -39,6 +42,8 @@ class Edit extends Component
         $this->requires_notification = $this->facilitator->requires_notification;
         $this->min_booking_hours = $this->facilitator->min_booking_hours;
         $this->departments = Department::all();
+        $this->selectedApprovers = $this->facilitator->facilitatorApprovals()->where('users.active', 1)->pluck('id')->toArray();
+        $this->users = User::query()->whereHas('roles', fn(Builder $query) => $query->whereNot('name', 'BasicUser'))->get();
     }
     public function updatedDepartmentId($value)
     {
@@ -62,6 +67,7 @@ class Edit extends Component
             'requires_notification' => 'nullable',
             'email' => 'nullable',
             'min_booking_hours' => 'required|integer|min:0|max:72',
+            'selectedApprovers' => 'array',
         ]);
 
         if($this->active){
@@ -81,13 +87,23 @@ class Edit extends Component
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         );
 
-        $findFacilitator = Facilitator::where('name',$validatedData['name'])->first();
-        if(!is_null($findFacilitator)){
+        // Avoid updating the name if it already exists
+        $findFacilitator = Facilitator::where('name', $validatedData['name'])->first();
+        if (!is_null($findFacilitator)) {
             unset($updateArray['name']);
         }
 
         $message = 'Failed to Update Facilitator';
         $alert_class = 'alert-danger';
+
+        // Update facilitator details
+        if (Facilitator::where('id', $this->facilitator->id)->update($updateArray)) {
+            // Update the associated approvers using sync() to manage additions and removals
+            $this->facilitator->facilitatorApprovals()->sync($this->selectedApprovers);
+
+            $message = 'Facilitator Updated Successfully';
+            $alert_class = 'alert-success';
+        }
         $facilitators = Create::getAllFacilitators();
 
         if(Facilitator::where('id' , $this->facilitator->id)->update($updateArray)){
@@ -103,6 +119,7 @@ class Edit extends Component
     {
         $facilitators = Create::getAllfacilitators();
         $departments = Department::all()->where('active', '=' , 1 );
+        $approvers = User::where('active', 1)->get();
         return view('livewire.facilitator.edit',compact('facilitators','departments'));
     }
 }
