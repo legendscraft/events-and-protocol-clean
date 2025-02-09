@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Mail;
 class CheckEventConfirmation implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
     /**
      * Create a new job instance.
      */
@@ -57,6 +58,20 @@ class CheckEventConfirmation implements ShouldQueue
                 continue;  // Skip sending the reminder if not all required levels are approved
             }
 
+            // Check if requester approval is the only one pending
+            $pendingRequestApproval = DB::table('approval_workflows')
+                ->where('request_ulid', $event->ulid)
+                ->where('approval_level_id', DB::table('approval_levels')
+                    ->where('slug', 'requester-approval')
+                    ->value('id'))
+                ->where('approved', 0)  // Ensure that only requester's approval is pending
+                ->exists();
+
+            if (!$pendingRequestApproval) {
+                Log::info("Event $event->id does not have pending requester approval. Skipping reminder.");
+                continue;  // Skip sending the reminder if requester approval is not pending
+            }
+
             // Calculate the time elapsed since the event was created
             $timeCreated = Carbon::parse($event->created_at);
             $timeNow = Carbon::now();
@@ -94,3 +109,4 @@ class CheckEventConfirmation implements ShouldQueue
         }
     }
 }
+

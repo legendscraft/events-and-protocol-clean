@@ -31,13 +31,14 @@ class Approver extends Model
     {
         return $this->hasMany(User::class);
     }
-    public function departments(): HasMany
+    public function department(): BelongsTo
     {
-        return $this->hasMany(Department::class);
+        return $this->belongsTo(Department::class);
     }
 
-    public function user(): BelongsTo
+    public function user()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
+
 }
