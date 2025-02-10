@@ -40,7 +40,6 @@ class Dashboard extends Component
         );
         dd($event);*/
 
-
         $this->eventId = Event::where('active', 1)->value('id');
         if ($this->eventId) {
             $this->event = Event::findOrFail($this->eventId);
@@ -383,25 +382,25 @@ class Dashboard extends Component
         # dd(session()->get('registeredFacilitator'));
     }
     public function getEvents(Request $request)
-{
-    $query = Event::query();
+    {
+        $query = Event::query();
 
-    if ($request->filled('venueArea')) {
-        $query->where('venue_area', $request->venueArea);
+        if ($request->filled('venueArea')) {
+            $query->where('venue_area', $request->venueArea);
+        }
+
+        if ($request->filled('venue')) {
+            $query->where('venue', $request->venue);
+        }
+
+        if ($request->filled('date')) {
+            $query->whereDate('start', $request->date);
+        }
+
+        $events = $query->get();
+
+        return response()->json($events);
     }
-
-    if ($request->filled('venue')) {
-        $query->where('venue', $request->venue);
-    }
-
-    if ($request->filled('date')) {
-        $query->whereDate('start', $request->date);
-    }
-
-    $events = $query->get();
-
-    return response()->json($events);
-}
 
 
     public function render()
@@ -503,6 +502,16 @@ class Dashboard extends Component
             }
         }
 
+    }
+
+    public function fetchEventsPerSelection(Request $request){
+
+        $events = Event::where('active', 1)
+            ->whereDate('start', '>=', Carbon::parse($request->startDate)->toDateTimeString())
+            ->whereDate('end', '<=', Carbon::parse($request->endDate)->toDateTimeString())
+            ->sum('no_of_attendees');
+
+        return response()->json(['no_of_attendees' => $events]);
     }
 
     public function deleteEventRequest()

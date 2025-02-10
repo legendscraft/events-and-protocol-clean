@@ -72,10 +72,15 @@
                 How do I create an event?
             </button>
         </div>
-        <div id="weeklyTotalAttendeesContainer" class="dropdown" style="margin-left:auto;">
+        <div id="weeklyTotalAttendeesContainer" class="dropdown" style="margin-left:auto; display:none;">
             {{-- <h6 style="padding:10px; border-radius:10px; background-color:#3b62d6; color:white;">Total Expected Guests This Week: <span id="weeklyTotalAttendees">0</span></h6> --}}
             <div class="alert alert-gray-200 d-inline-flex align-items-center me-1 shadow shadow-lg" aria-expanded="false">
                 Total Guests Expected This Week: <span id="weeklyTotalAttendees" style="margin-left: 5px">0</span>
+            </div>
+        </div>
+        <div id="totalAttendeesContainer" class="dropdown" style="margin-left:auto;">
+            <div class="alert alert-gray-200 d-inline-flex align-items-center me-1 shadow shadow-lg" aria-expanded="false">
+                <span id="totalAttendeesText"></span> <span id="totalAttendees" style="margin-left: 5px">0</span>
             </div>
         </div>
         <div class="dropdown" style="margin-left: auto;">
@@ -643,6 +648,7 @@
 
         $(document).ready(function() {
             $("#event_owning_department").customselect();
+            $('#notification-modal').modal('show'); // Or use `.show()`
         });
 
         document.getElementById('campus').addEventListener('change', function() {
@@ -1047,6 +1053,41 @@
                 eventBorderColor: '#cba052',
                 eventTextColor: 'white',
                 // eventBackgroundColor: '#ff0000',
+
+                // Detect day click
+                /*dayClick: function(date, jsEvent, view) {
+                    alert('You clicked on: ' + date.format('YYYY-MM-DD'));
+                },*/
+
+                // Detect when the view changes (month, week, day)
+                viewRender: function(view, element) {
+                    var start = view.intervalStart.format('YYYY-MM-DD HH:mm:ss');
+                    var end = view.intervalEnd.format('YYYY-MM-DD HH:mm:ss');
+                    var attendeesText = '';
+
+
+                    fetchEventsPerSelection(start, end);
+
+                    if (view.name === 'month') {
+                        // alert('You switched to the Month view.\nStart: ' + start + '\nEnd: ' + end);
+                        // attendeesText = 'Total Attendees for the Month: [Start: '+ start +' End: '+ end +']';
+
+                        attendeesText = 'Total Guests for the Month: ';
+                    } else if (view.name === 'agendaWeek') {
+                        // alert('You switched to the Week view.\nStart: ' + start + '\nEnd: ' + end);
+                        // attendeesText = 'Total Attendees for the Week: [Start: '+ start +' End: '+ end +']';
+
+                        attendeesText = 'Total Guests for the Week: ';
+                    } else if (view.name === 'agendaDay') {
+                        // alert('You switched to the Day view.\nStart: ' + start + '\nEnd: ' + end);
+                        // attendeesText = 'Total Attendees for the Day: [Start: '+ start +' End: '+ end +']';
+
+                        attendeesText = 'Total Guests for the Day: ';
+                    }
+
+                    $("#totalAttendeesText").text(attendeesText);
+                },
+
                 // On rendering all events
                 eventRender: function (event, element, view) {
                     // console.log(event.hod_approved);
@@ -1279,7 +1320,7 @@
                         });
                     })
                 },
-                // Dragging an event
+                // Dragging an event - this has been deactivated
                 eventDrop: function (event, delta) {
                     // alert('Dragged');
                     // var start = $.fullCalendar.formatDate(event.start, "Y-MM-DD");
@@ -1500,5 +1541,28 @@
         }
 
         /*-------------End Generate a Random and Unique Alphanumeric ID----------------*/
+
+        function fetchEventsPerSelection(selectionStart, selectionEnd){
+            var SITEURL = '<?=url('/');?>';
+            $.ajax({
+                url: SITEURL + '/fetch-events-per-selection', // Update with your endpoint
+                type: "POST",
+                data: {
+                    "_token": "{{ csrf_token() }}",
+                    startDate: selectionStart, // Start date of the selected view
+                    endDate: selectionEnd // End date of the selected view
+                },
+                success: function (response) {
+                    // alert(response.no_of_attendees);
+                    // console.log(response); // Handle response data
+                    $("#totalAttendees").text(response.no_of_attendees);
+                },
+                error: function (xhr, status, error) {
+                    // console.error("Error fetching events:", error);
+                    // return "Error fetching events:";
+                    $("#totalAttendees").text("Error fetching events:");
+                }
+            });
+        }
     </script>
 </main>

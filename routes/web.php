@@ -99,6 +99,7 @@ Route::middleware('auth')->group(function () {
     Route::post('fullcalendarAjax', [Dashboard::class, 'ajax']);
     Route::post('fetch-facilitator-items', [Dashboard::class, 'fetchFacilitatorItem']);
     Route::post('register-facilitator', [Dashboard::class, 'registerFacilitator']);
+    Route::post('fetch-events-per-selection', [Dashboard::class, 'fetchEventsPerSelection']);
 
     /*Livewire::component('calendar', Calendar::class);
 
