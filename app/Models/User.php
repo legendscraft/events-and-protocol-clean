@@ -69,6 +69,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Approver::class);
     }
+
+    public function facilitators(): BelongsToMany
+    {
+       return $this->belongsToMany(Facilitator::class, 'facilitator_approvers', 'approver_id', 'facilitator_id')->withPivot('active');
+    }
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);

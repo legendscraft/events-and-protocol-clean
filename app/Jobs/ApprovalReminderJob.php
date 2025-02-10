@@ -61,7 +61,7 @@ class ApprovalReminderJob implements ShouldQueue
                             }
                         } else if ($approvalLevel->slug == 'facilitator-approval') {
                             $facilitators = $event->facilitators;
-                            if (!$facilitators->isEmpty()) {
+                            if (!$facilitators==null) {
                                 foreach ($facilitators as $facilitator) {
                                     $users = User::query()
                                         ->whereHas('approvalLevel', fn($query) => $query->where('approval_levels.id', $approvalLevel->id))
