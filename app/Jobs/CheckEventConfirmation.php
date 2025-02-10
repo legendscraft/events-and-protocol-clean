@@ -6,7 +6,6 @@ use App\Mail\RequesterReminderMail;
 use App\Models\Event;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -19,94 +18,91 @@ class CheckEventConfirmation implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct()
-    {
-        //
-    }
-
-    /**
-     * Execute the job.
-     */
     public function handle(): void
     {
-        // Get events where approval is still pending from requester
         $events = Event::query()
             ->where('approved', false)
             ->whereNull('deleted_at')
             ->get();
 
         foreach ($events as $event) {
-            // Get the position of the requester approval level dynamically
             $requesterLevelPosition = DB::table('approval_levels')
                 ->where('slug', 'requester-approval')
                 ->value('position');
 
-            // Check if all approval levels up to just before the requester level are approved
+            if (!$requesterLevelPosition) {
+                Log::warning("Requester approval level not found. Skipping event processing.");
+                continue;
+            }
+
             $allLevelsApproved = DB::table('approval_workflows')
                 ->join('approval_levels', 'approval_workflows.approval_level_id', '=', 'approval_levels.id')
                 ->where('approval_workflows.request_ulid', $event->ulid)
                 ->where('approval_levels.slug', '!=', 'requester-approval')
-                ->where('approval_levels.position', '<', $requesterLevelPosition)  // Dynamically compare levels before requester
-                ->where('approval_workflows.approved', 0)  // Check if any level before requester is not approved
-                ->doesntExist();  // All levels before requester are approved if this returns true
+                ->where('approval_levels.position', '<', $requesterLevelPosition)
+                ->where('approval_workflows.approved', 0)
+                ->doesntExist();
 
             if (!$allLevelsApproved) {
                 Log::info("Event $event->id is not ready for requester confirmation. Skipping reminder.");
-                continue;  // Skip sending the reminder if not all required levels are approved
-            }
-
-            // Check if requester approval is the only one pending
-            $pendingRequestApproval = DB::table('approval_workflows')
-                ->where('request_ulid', $event->ulid)
-                ->where('approval_level_id', DB::table('approval_levels')
-                    ->where('slug', 'requester-approval')
-                    ->value('id'))
-                ->where('approved', 0)  // Ensure that only requester's approval is pending
-                ->exists();
-
-            if (!$pendingRequestApproval) {
-                Log::info("Event $event->id does not have pending requester approval. Skipping reminder.");
-                continue;  // Skip sending the reminder if requester approval is not pending
-            }
-
-            // Calculate the time elapsed since the event was created
-            $timeCreated = Carbon::parse($event->created_at);
-            $timeNow = Carbon::now();
-            $hoursElapsed = $timeNow->diffInHours($timeCreated);
-
-            // Check if 72 hours have passed and soft delete the event if not confirmed
-            if ($hoursElapsed >= 72) {
-                Log::info("Deleting event $event->id as it was not confirmed within 72 hours.");
-                $event->deleted_at = Carbon::now();  // Soft delete
-                $event->save();
                 continue;
             }
 
-            // Send reminders based on the time elapsed
-            if ($hoursElapsed == 24) {
+            $pendingApprovals = DB::table('approval_workflows')
+                ->join('approval_levels', 'approval_workflows.approval_level_id', '=', 'approval_levels.id')
+                ->where('approval_workflows.request_ulid', $event->ulid)
+                ->where('approval_levels.position', '<', $requesterLevelPosition)
+                ->where(function ($query) {
+                    $query->whereNull('approval_workflows.approved')
+                        ->orWhere('approval_workflows.approved', 0);
+                })
+                ->get();
+
+            if ($pendingApprovals->count() > 0) {
+                Log::info("Event $event->id still has pending approvals. Skipping reminder.");
+                continue;
+            }
+
+            $requesterApprovalPending = DB::table('approval_workflows')
+                ->join('approval_levels', 'approval_workflows.approval_level_id', '=', 'approval_levels.id')
+                ->where('approval_workflows.request_ulid', $event->ulid)
+                ->where('approval_levels.slug', 'requester-approval')
+                ->where(function ($query) {
+                    $query->whereNull('approval_workflows.approved')
+                        ->orWhere('approval_workflows.approved', 0);
+                })
+                ->exists();
+
+            if (!$requesterApprovalPending) {
+                Log::info("Event $event->id: Requester's approval is already completed. Skipping reminder.");
+                continue;
+            }
+
+            if ($event->deleted_at) {
+                Log::info("Skipping event $event->id as it is already soft-deleted.");
+                continue;
+            }
+
+            $timeCreated = Carbon::parse($event->created_at);
+            $timeNow = Carbon::now();
+            $hoursElapsed = $timeNow->diffInRealHours($timeCreated);
+
+            if ($hoursElapsed >= 72) {
+                Log::info("Deleting event $event->id as it was not confirmed within 72 hours.");
+                $event->update(['deleted_at' => Carbon::now()]);
+                continue;
+            }
+
+            if (in_array($hoursElapsed, [24, 48, 68])) {
                 $hoursLeft = 72 - $hoursElapsed;
-                Log::info("Sending 24-hour reminder for event $event->id.");
-                if ($event->user->active == 1) {
+                Log::info("Sending reminder for event $event->id with $hoursLeft hours remaining.");
+
+                if ($event->user && $event->user->active == 1) {
                     Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
-                }
-            } elseif ($hoursElapsed == 48) {
-                $hoursLeft = 72 - $hoursElapsed;
-                Log::info("Sending 48-hour reminder for event $event->id.");
-                if ($event->user->active == 1) {
-                    Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
-                }
-            } elseif ($hoursElapsed == 68) {
-                // At 68 hours, they have 4 hours left
-                $hoursLeft = 4;  // Set to 4 for the final reminder
-                Log::info("Sending final reminder for event $event->id with $hoursLeft hours remaining.");
-                if ($event->user->active == 1) {
-                    Mail::to($event->user->email)->queue(new RequesterReminderMail($event, $hoursLeft));
+                } else {
+                    Log::warning("Skipping email for Event $event->id: No associated active user.");
                 }
             }
         }
     }
 }
-

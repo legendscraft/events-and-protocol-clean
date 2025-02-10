@@ -151,18 +151,23 @@ trait NotificationForApprovals
     // Handles notifications for facilitator-level approvals - Individuals.
     protected function sendFacilitatorsApprovalNotifications($event, $approval_level)
     {
-        $users = User::query()
-            ->whereHas('approvalLevel', fn(Builder $query) => $query->where('approval_levels.id', $approval_level))
-            ->whereHas('approver', fn($query) => $query->where('department_id', $event->event_department)->where('active', 1))
-            ->get();
+        foreach ($event->eventFacilitators as $facilitator) {
+            Log::info("Sent facilitator approval notification to user: $facilitator->id");
+            $users = User::query()
+                ->whereHas('approvalLevel', fn(Builder $query) => $query->where('approval_levels.id', $approval_level))
+                ->whereHas('facilitators', fn($query) => $query->where('department_id',$facilitator->department_id)->where('users.active', 1))
+//                ->whereHas('departments', fn(Builder $query) => $query->where('id', $facilitator->department_id))
+                ->get();
+              Log::info("Sent facilitator approval notification to user: $users");
 
-        foreach ($this->getAllEventFacilitators($event) as $facilitator) {
-            // Prepare email data for the facilitator only once
-            foreach ($users as $user) {
-                $data = $this->prepareEmailData($event, $user, $facilitator->id);
-                // Send email to each user without duplicating for the same facilitator
-                Mail::to($user->email)->queue(new FacilitatorNotification($data));
-                Log::info("Sent facilitator approval notification to user: $user->email");
+            if ($users->isNotEmpty()) {
+                // Prepare email data for the facilitator only once
+                foreach ($users as $user) {
+                    $data = $this->prepareEmailData($event, $user, $facilitator->id);
+                    // Send email to each user without duplicating for the same facilitator
+                    Mail::to($user->email)->queue(new FacilitatorNotification($data));
+                    Log::info("Sent facilitator approval notification to user: $user->email");
+                }
             }
         }
 
