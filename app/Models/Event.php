@@ -72,9 +72,9 @@ class Event extends Model
 //        return $this->belongsToMany(FacilitatorItem::class, 'event_facilitator_items', 'event_id', 'facilitator_item_id')
 //                    ->withPivot('requested_units');
 //    }
-    public function approvalWorkflows()
+    public function approvalWorkflows(): HasMany
     {
-        return $this->hasMany(ApprovalWorkflow::class, 'request_ulid' );
+        return $this->hasMany(ApprovalWorkflow::class, 'request_ulid', 'ulid' );
     }
 
     public function user(): BelongsTo
