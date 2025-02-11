@@ -87,6 +87,12 @@
                                     Forgot password?
                                 </small>
                             </a>
+                            &nbsp;<small class="fw-bold text-gray-500">|</small>&nbsp;
+                            <a href="{{ url('su-events-manual') }}" target="_blank">
+                                <small class="fw-bold text-gray-500">
+                                    Manual
+                                </small>
+                            </a>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
                             <a href="{{ env('ICT_SERVICES_URL') }}" target="_blank">

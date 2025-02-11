@@ -164,9 +164,9 @@
                                             <li>Fill in the required fields in the form and double-check that all details are correct.</li>
                                             <li>Submit the form for approval. If approved, your event will be added to the calendar.</li>
                                             <li>The system will send email notifications to you and other stakeholders.</li>
-                                            <li>If you encounter any issues, refer to the <a href="#" class="text-secondary">user manual</a>.</li>
+                                            <li>If you encounter any issues, refer to the <a id="displayUserManual" href="#" class="text-secondary">user manual</a>.</li>
                                         </ol>
-                                        <p> <strong style="display: none;">This is all Greek to me</strong> </p>
+                                        <iframe style="display:none;" id="userManualIframe" src="{{ asset('assets/pdfs/SUEventsManual.pdf') }}" width="100%" height="600px"></iframe>
                                     </div>
                                 </div>
                                 <div class="modal-footer" style="text-align: right;">
@@ -648,7 +648,12 @@
 
         $(document).ready(function() {
             $("#event_owning_department").customselect();
-            $('#notification-modal').modal('show'); // Or use `.show()`
+            $('#notification-modal').modal('show');
+
+            $("#displayUserManual").click(function(event) {
+                event.preventDefault(); // Prevent default anchor behavior
+                $("#userManualIframe").toggle(); // Show the iframe
+            });
         });
 
         document.getElementById('campus').addEventListener('change', function() {
