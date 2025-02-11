@@ -11,7 +11,7 @@
                 <div class="col-12 d-flex align-items-center justify-content-center">
                     <div class="bg-white shadow-lg border rounded border-white p-4 p-lg-5 w-100 fmxw-500 login-div-custom">
                         <div class="col-12 d-flex align-items-center justify-content-center mb-3">
-                            <img class="rounded login-logo-custom" alt="Image placeholder" width="250" src="/assets/img/illustrations/University-Logo-White-Vertical.png">
+                            <img class="rounded login-logo-custom" alt="Image placeholder" width="270" src="/assets/img/illustrations/University-Logo-New-Vertical-White.png">
                         </div>
                         <div class="text-center text-md-center mb-4 mt-md-0">
                             <h1 class="mb-2 h2 text-gray-700">{{env('APP_NAME')}}</h1>
@@ -58,7 +58,7 @@
                             </div>
                             <div class="d-grid">
                                 {{--<button type="submit" class="btn btn-gray-800">Sign in</button>--}}
-                                <button type="submit" class="btn fw-bold text-white login-submit-btn">Sign in</button>
+                                <button type="submit" class="btn fw-bolder text-white login-submit-btn">Sign in</button>
                             </div>
                         </form>
                         <div class="d-flex justify-content-between align-items-top mt-3">
