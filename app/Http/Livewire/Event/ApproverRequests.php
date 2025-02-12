@@ -19,40 +19,59 @@ class ApproverRequests extends Component
         // Check if the user has the EventsAdmin role
         $isEventsAdmin = $user->roles()->where('name', 'EventsAdmin')->exists();
 
+        // Check if the user has the Finance role
+        $isFinance = $user->roles()->where('name', 'Finance')->exists();
+
         // Check if the user is an EventsFacilitator
         $isFacilitator = $user->roles()->where('name', 'EventsFacilitator')->exists();
 
-        // If Admin, return ALL approved requests
+        // Check if the user is HoD (Head of Department)
+        $isHoD = $user->roles()->where('name', 'HoD')->exists();
+
+        // Admin can view ALL approved events, no matter from where
         if ($isAdmin) {
-            return Event::leftJoin('venues', 'venues.id', '=', 'events.venue')
+            return Event::query()
+                ->leftJoin('venues', 'venues.id', '=', 'events.venue')
                 ->leftJoin('departments', 'departments.id', '=', 'events.event_department')
                 ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
                 ->where('events.approved', 1)
                 ->get();
         }
 
-        // If user is an EventsAdmin
+        // If user is an EventsAdmin, show only events approved under `admin-approval`
         if ($isEventsAdmin) {
+            $adminApprovalLevel = ApprovalLevel::query()->where('slug', 'admin-approval')->first();
+
             return Event::query()
                 ->leftJoin('venues', 'venues.id', '=', 'events.venue')
                 ->leftJoin('departments', 'departments.id', '=', 'events.event_department')
-                ->whereHas('approvers', function (Builder $query) use ($userId) {
-                    $query->whereHas('approvalLevel', function (Builder $query) {
-                        $query->where('slug', 'admin-approval');
-                    })
-                        ->where('user_id', $userId)
-                        ->where('active', 1);
-                })
-                ->whereHas('approvalWorkflows', function (Builder $query) {
-                    $approvalLevel = ApprovalLevel::query()->where('slug', 'admin-approval')->first();
-                    $query->where('approval_level_id', $approvalLevel->id);
+                ->whereHas('approvalWorkflows', function (Builder $query) use ($adminApprovalLevel) {
+                    $query->where('approval_level_id', $adminApprovalLevel->id)
+                        ->where('approved', 1);
                 })
                 ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
                 ->get();
         }
 
-        // If user is an EventsFacilitator
+        // If user has the Finance role, show only events approved at `finance-approval` across all departments
+        if ($isFinance) {
+            $financeApprovalLevel = ApprovalLevel::query()->where('slug', 'finance-approval')->first();
+
+            return Event::query()
+                ->leftJoin('venues', 'venues.id', '=', 'events.venue')
+                ->leftJoin('departments', 'departments.id', '=', 'events.event_department')
+                ->whereHas('approvalWorkflows', function (Builder $query) use ($financeApprovalLevel) {
+                    $query->where('approval_level_id', $financeApprovalLevel->id)
+                        ->where('approved', 1);
+                })
+                ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
+                ->get();
+        }
+
+        // If user is an EventsFacilitator, return only their approved events
         if ($isFacilitator) {
+            $facilitatorApprovalLevel = ApprovalLevel::query()->where('slug', 'facilitator-approval')->first();
+
             return Event::query()
                 ->leftJoin('venues', 'venues.id', '=', 'events.venue')
                 ->leftJoin('departments', 'departments.id', '=', 'events.event_department')
@@ -61,15 +80,34 @@ class ApproverRequests extends Component
                     $query->where('id', auth()->id())
                     );
                 })
-                ->whereHas('approvalWorkflows', function (Builder $query) {
-                    $approvalLevel = ApprovalLevel::query()->where('slug', 'facilitator-approval')->first();
-                    $query->where('approval_level_id', $approvalLevel->id);
+                ->whereHas('approvalWorkflows', function (Builder $query) use ($facilitatorApprovalLevel) {
+                    $query->where('approval_level_id', $facilitatorApprovalLevel->id)
+                        ->where('approved', 1);
                 })
                 ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
                 ->get();
         }
 
-        // If user is not a Facilitator, Admin, or EventsAdmin, return an empty collection
+        //  If user is a HoD, show events approved at department-approval stage
+        if ($isHoD) {
+            // Access the departments through the pivot table
+            $departments = $user->departments;
+            // Fetch approved events for the user's departments at the "department-approval" stage
+            $departmentApprovalLevel = ApprovalLevel::query()->where('slug', 'department-approval')->first();
+
+            return Event::query()
+                ->leftJoin('venues', 'venues.id', '=', 'events.venue')
+                ->leftJoin('departments', 'departments.id', '=', 'events.event_department')
+                ->whereIn('events.event_department', $departments->pluck('id')) // Match events belonging to any of the user's departments
+                ->whereHas('approvalWorkflows', function (Builder $query) use ($departmentApprovalLevel) {
+                    $query->where('approval_level_id', $departmentApprovalLevel->id)
+                        ->where('approved', 1);
+                })
+                ->select('events.*', 'venues.name as venue_name', 'departments.dept_abbr as department_abbr')
+                ->get();
+        }
+
+        // If user is not Admin, EventsAdmin, Finance, Facilitator, or HoD, return an empty collection
         return collect();
     }
 

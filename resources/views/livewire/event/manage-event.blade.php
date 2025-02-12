@@ -780,7 +780,7 @@
                 @if ($this->wasRequestSubmitted)
                     <div class="alert alert-info">
                         <p class="h5 text-center text-gray-500">
-                            This request has already been submitted fo approval.
+                            This request has already been submitted for approval.
                         </p>
                     </div>
                 @endif
