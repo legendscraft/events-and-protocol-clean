@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Venue;
 
 use App\Models\Venue;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 use App\Models\VenueArea;
 use Symfony\Component\Uid\Ulid;
@@ -17,6 +18,13 @@ class Create extends Component
     public $requires_notification;
     public $min_booking_hours;
     public $active;
+
+    public function mount(){
+        if (!Auth::user()->hasRole('Admin') && !Auth::user()->hasRole('EventsAdmin')) {
+            return redirect()->to('/dashboard');
+        }
+    }
+
     public function submit()
     {
         $validatedData = $this->validate([

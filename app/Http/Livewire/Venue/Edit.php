@@ -6,6 +6,7 @@ use App\Models\Role;
 use App\Models\VenueApproval;
 use Carbon\Carbon;
 use App\Models\Venue;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 use App\Models\VenueArea;
@@ -27,6 +28,10 @@ class Edit extends Component
 
     public function mount($id)
     {
+        if (!Auth::user()->hasRole('Admin') && !Auth::user()->hasRole('EventsAdmin')) {
+            return redirect()->to('/dashboard');
+        }
+
         $this->venues = Venue::find($id);
         $this->venue_area = $this->venues->venue_area;
         $this->name = $this->venues->name;

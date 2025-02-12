@@ -1257,7 +1257,7 @@
                                         Swal.fire({
                                             title: 'Your event has been created directly on the calendar without requiring approval.',
                                             html: ` <div class="alert alert-success alert-dismissible fade show mt-2" role="alert" style="border: 1px solid #C1E1C1; text-align: justify !important;">
-                                                      This is because you selected a venue that <strong>DOES NOT</strong> require an approval, and you <strong>DID NOT</strong> select any facilitator(s) for your event.</div> <strong>Check the time slot below on the calendar:</strong> <br/>Start: `+data.start+` <br/>End: `+data.end,
+                                                      This is because you selected a venue that <strong>DOES NOT</strong> require an approval.</div> <strong>Check the time slot below on the calendar:</strong> <br/>Start: `+data.start+` <br/>End: `+data.end,
                                             icon: 'success',
                                             showCancelButton: false,
                                             confirmButtonColor: '#3085d6',

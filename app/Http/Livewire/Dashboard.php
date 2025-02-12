@@ -316,6 +316,10 @@ class Dashboard extends Component
                             ]);
 
                         }
+                        # If the venue does not require approval, create the event on the calendar
+                        if(Venue::where('id', $request->venue)->value('requires_approval') == 0) {
+                            Event::where('id', $event->id)->update(['approved' => TRUE]);
+                        }
                         session()->forget('registeredFacilitator');
                     }
                     # If the event requires no facilitators and uses a venue that requires no approval, automatically create it on the calendar by setting 'approved = TRUE'
