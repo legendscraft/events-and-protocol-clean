@@ -77,6 +77,11 @@ class Event extends Model
         return $this->hasMany(ApprovalWorkflow::class, 'request_ulid', 'ulid' );
     }
 
+    public function approvers(): HasMany
+    {
+        return $this->hasMany(Approver::class, 'department_id', 'event_department');
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
