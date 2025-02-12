@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\User;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
@@ -24,8 +25,8 @@ class Create extends Component
 
     public function mount()
     {
-        if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('Director')) {
-            # return redirect('dashboard');
+        if (!Auth::user()->hasRole('Admin')) {
+            return redirect()->to('/dashboard');
         }
     }
 

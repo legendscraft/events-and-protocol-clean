@@ -7,7 +7,6 @@ use Livewire\Component;
 
 class RequesterRequests extends Component
 {
-
     public static function getAllApprovedEvents($userId)
     {
         return Event::leftJoin('venues', 'venues.id', '=', 'events.venue')

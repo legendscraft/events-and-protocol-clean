@@ -1043,6 +1043,7 @@
                 },
                 titleFormat: 'ddd, Do MMM YYYY',
                 slotDuration: '00:05:00',
+                slotLabelInterval: '00:05:00',
                 timezone: 'local',
                 axisFormat: 'HH:mm',
                 displayEventTime: true,
@@ -1051,8 +1052,8 @@
                 selectable: true,
                 selectHelper: true,
                 // Set start day at 6AM instead of midnight
-                minTime: "06:00:00",
-                maxTime: "22:15:00",
+                minTime: "00:00:00",
+                maxTime: "23:59:00",
                 // Event properties
                 slotEventOverlap: true,
                 eventBorderColor: '#cba052',

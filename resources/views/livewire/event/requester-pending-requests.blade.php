@@ -36,7 +36,7 @@
     <div class="row mb-2">
         <div class="alert alert-warning alert-dismissible fade show col-11 rounded-1 shadow-lg pt-3" role="alert" style="margin:0 auto;">
             <strong>Please note: </strong>
-            These are requests that are pending approval.  <strong>Click on the view event details button to view more details on the progress of your request</strong>
+            These are requests that are <span class="text-danger">pending approval.</span> Click on the <span class="text-info">View Approval Progress</span> to keep track of the approval process.
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </div>
@@ -52,6 +52,7 @@
                         <th class="border-0">Event Department</th>
                         <th class="border-0">Venue</th>
                         <th class="border-0">No. of Attendees</th>
+                        <th class="border-0">Active</th>
                         <th class="border-0"><span class="text-success">Start Date</span></th>
                         <th class="border-0"><span class="text-danger">End Date</span></th>
                         <th class="border-0 rounded-end">Actions</th>
@@ -87,6 +88,17 @@
                                 </a>
                             </td>
                             <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div>
+                                        @if($event->active)
+                                            <span class="h6 fw-bolder text-success">Active</span>
+                                        @else
+                                            <span class="h6 fw-bolder text-danger">Deleted</span>
+                                        @endif
+                                    </div>
+                                </a>
+                            </td>
+                            <td class="border-0">
                                 <a href="#" class="d-flex align-items-center text-success">
                                     <div><span class="h6">{{date('jS M Y H:i A',strtotime($event->start))}}</span></div>
                                 </a>
@@ -115,7 +127,7 @@
                                         </a>
                                         <a href="{{ route('event-approval', ['ulid' => $event->ulid]) }}" class="dropdown-item d-flex align-items-center text-info">
                                             <i class="fa fa-eye" aria-hidden="true"></i>
-                                            &nbsp;View event details
+                                            &nbsp;View Approval Progress
                                         </a>
                                     </div>
                                 </div>

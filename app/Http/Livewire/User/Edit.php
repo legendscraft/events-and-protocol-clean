@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Edit extends Component
@@ -31,8 +32,8 @@ class Edit extends Component
     public function mount($id)
     {
         $this->roles = Role::all();
-        if (!auth()->user()->hasRole('Admin') && !auth()->user()->hasRole('EventsAdmin')) {
-            # return redirect('dashboard');
+        if (!Auth::user()->hasRole('Admin') && !Auth::user()->hasRole('EventsAdmin')) {
+            return redirect()->to('/dashboard');
         }
 
         $this->user = User::find($id);
