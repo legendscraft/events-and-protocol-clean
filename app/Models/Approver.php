@@ -22,9 +22,9 @@ class Approver extends Model
         'can_approve_own_requests',
     ];
 
-    public function approvalLevels(): HasMany
+    public function approvalLevel(): BelongsTo
     {
-        return $this->hasMany(ApprovalLevel::class);
+        return $this->belongsTo(ApprovalLevel::class, 'approval_level_id');
     }
 
     public function users(): HasMany
