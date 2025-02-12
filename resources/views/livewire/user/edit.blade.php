@@ -98,7 +98,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="card card-body border-0 shadow mb-4">
+                    <div class="card card-body border-0 shadow mb-4" style="display: none;">
                         <h2 class="h5 my-4">Address & Contact Information</h2>
                         <div class="row">
                             <div class="col-sm-6 mb-3">

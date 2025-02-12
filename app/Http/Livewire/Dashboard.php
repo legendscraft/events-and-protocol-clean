@@ -45,9 +45,7 @@ class Dashboard extends Component
             $this->event = Event::findOrFail($this->eventId);
         }
         if($request->ajax()) {
-            $data = Event::where('approved', 1)
-                # ->join('venues', 'events.venue', '=', 'venues.id')
-                # ->get(['events.id', 'events.title', 'events.start', 'events.end', 'events.venue', 'venues.venue_area','events.no_of_attendees']);
+            $data = Event::where(['events.approved' => 1, 'events.active' => 1])
                 ->join('venues', 'events.venue', '=', 'venues.id')
                 ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
                 ->join('departments', 'departments.id', '=', 'events.event_department')

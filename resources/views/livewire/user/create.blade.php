@@ -87,36 +87,38 @@
                                 @error('user_type') <span class="text-danger float-right">{{ $message }}</span> @enderror
                             </div>
                         </div>
-                        <h2 class="h5 my-4">Address & Contact Information</h2>
-                        <div class="row">
-                            <div class="col-sm-6 mb-3">
-                                <div class="form-group">
-                                    <label for="address">Address</label>
-                                    <input type="text" class="form-control" id="address" placeholder="Enter home address" wire:model="address">
-                                    @error('address') <span class="text-danger">{{ $message }}</span> @enderror
+                        <div style="display: none;">
+                            <h2 class="h5 my-4">Address & Contact Information</h2>
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-group">
+                                        <label for="address">Address</label>
+                                        <input type="text" class="form-control" id="address" placeholder="Enter home address" wire:model="address">
+                                        @error('address') <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-group">
+                                        <label for="number">Phone Number</label>
+                                        <input type="text" class="form-control" id="number" placeholder="Enter phone number" wire:model="number">
+                                        @error('number') <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-sm-6 mb-3">
-                                <div class="form-group">
-                                    <label for="number">Phone Number</label>
-                                    <input type="text" class="form-control" id="number" placeholder="Enter phone number" wire:model="number">
-                                    @error('number') <span class="text-danger">{{ $message }}</span> @enderror
+                            <div class="row">
+                                <div class="col-sm-6 mb-3">
+                                    <div class="form-group">
+                                        <label for="city">City</label>
+                                        <input type="text" class="form-control" id="city" placeholder="City" wire:model="city">
+                                        @error('city') <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6 mb-3">
-                                <div class="form-group">
-                                    <label for="city">City</label>
-                                    <input type="text" class="form-control" id="city" placeholder="City" wire:model="city">
-                                    @error('city') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="form-group">
-                                    <label for="ZIP">Postal Code / ZIP</label>
-                                    <input type="text" class="form-control" id="ZIP" placeholder="Postal Code" wire:model="ZIP">
-                                    @error('ZIP') <span class="text-danger">{{ $message }}</span> @enderror
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="ZIP">Postal Code / ZIP</label>
+                                        <input type="text" class="form-control" id="ZIP" placeholder="Postal Code" wire:model="ZIP">
+                                        @error('ZIP') <span class="text-danger">{{ $message }}</span> @enderror
+                                    </div>
                                 </div>
                             </div>
                         </div>

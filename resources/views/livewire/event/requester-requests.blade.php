@@ -37,7 +37,7 @@
     <div class="row mb-2">
         <div class="alert alert-warning alert-dismissible fade show col-11 rounded-1 shadow-lg pt-3" role="alert" style="margin:0 auto;">
             <strong>Please note: </strong>
-            These are requests that are  approved.  <strong>Click on the view event details button to view more details</strong>
+            These are <span class="text-success">approved</span> requests. Click on the <span class="text-info">View Event Details</span> button to see more details about the event.
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
     </div>
@@ -47,16 +47,17 @@
             <div class="table-responsive">
                 <table id="roles" class="table table-centered table-nowrap mb-0 rounded table-hover">
                     <thead class="thead-light">
-                    <tr>
-                        <th class="border-0 rounded-start">#</th>
-                        <th class="border-0">Event Title</th>
-                        <th class="border-0">Event Department</th>
-                        <th class="border-0">Venue</th>
-                        <th class="border-0">No. of Attendees</th>
-                        <th class="border-0">Start Date</th>
-                        <th class="border-0">End Date</th>
-                        <th class="border-0 rounded-end">Actions</th>
-                    </tr>
+                        <tr>
+                            <th class="border-0 rounded-start">#</th>
+                            <th class="border-0">Event Title</th>
+                            <th class="border-0">Event Department</th>
+                            <th class="border-0">Venue</th>
+                            <th class="border-0">No. of Attendees</th>
+                            <th class="border-0">Active</th>
+                            <th class="border-0">Start Date</th>
+                            <th class="border-0">End Date</th>
+                            <th class="border-0 rounded-end">Actions</th>
+                        </tr>
                     </thead>
                     <tbody>
                     <!-- Item -->
@@ -85,6 +86,17 @@
                             <td class="border-0">
                                 <a href="#" class="d-flex align-items-center">
                                     <div><span class="h6 fw-bolder">{{$event->no_of_attendees}}</span></div>
+                                </a>
+                            </td>
+                            <td class="border-0">
+                                <a href="#" class="d-flex align-items-center">
+                                    <div>
+                                        @if($event->active)
+                                            <span class="h6 fw-bolder text-success">Active</span>
+                                        @else
+                                            <span class="h6 fw-bolder text-danger">Deleted</span>
+                                        @endif
+                                    </div>
                                 </a>
                             </td>
                             <td class="border-0">
