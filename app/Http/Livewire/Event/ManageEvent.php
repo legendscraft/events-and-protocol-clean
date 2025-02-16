@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Models\EventFacilitator;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Event;
@@ -49,6 +50,7 @@ class ManageEvent extends Component
 
     public $eventId, $eventUlid, $eventCategoryId,$fileName,$comment,$eventDetails,$eventTypeAndVenue,$eventVenueCharges,$eventFacilitationDetails,$eventItemTotals,$isEventRequestBeingRevised = FALSE,$eventRequestRevisionDetails = [];
     public $file, $filePath, $registration_charges, $categoryCharges = [], $categories, $selectedCategories = [], $blendedCategoryId,  $hasRegistrationFees, $eventCharges, $availableFacilitators, $selectedFacilitators, $wasRequestSubmitted = FALSE;
+    public $venueRequiresApproval = FALSE, $facilitatorsSelected = FALSE, $eventCreatorName;
     public $selectedFacilitatorItems = [];
     public $guests = [];
     public $editingGuestId = null;
@@ -88,10 +90,37 @@ class ManageEvent extends Component
     public function mount($ulid)
     {
         $this->eventUlid = $ulid;
-        $this->eventId = Event::where(['ulid' => $ulid, 'active' => 1])->value('id');
+        // $this->eventId = Event::where(['ulid' => $ulid, 'active' => 1])->value('id');
+        $this->eventId = Event::where(['ulid' => $ulid])->value('id');
         if(is_null($this->eventId)) {
             return redirect()->to('/dashboard');
         }
+
+        $this->eventCreatorName = User::where('id', Event::where('ulid', $ulid)->value('user_id'))->value('last_name');
+        # Begin - check for others allowed to 'manage the event'
+        $canManageThisEvent = FALSE;
+        $eventDepartment = Event::where(['ulid' => $ulid])->value('event_department');
+        if(Auth::user()->id == Event::where(['ulid' => $ulid])->value('user_id')){
+            $canManageThisEvent = TRUE;
+        }
+        if(DB::table('user_department')->where(['user_id' => Auth::user()->id, 'department_id' => $eventDepartment])->exists()){
+            $canManageThisEvent = TRUE;
+        }
+        if (Auth::user()->hasRole('Admin') || Auth::user()->hasRole('EventsAdmin')) {
+            $canManageThisEvent = TRUE;
+        }
+        if(!$canManageThisEvent){
+            return redirect()->to('/dashboard');
+        }
+
+        if(Venue::where(['requires_approval' => 1, 'id' => Event::where('ulid', $ulid)->value('venue')])->exists()){
+            $this->venueRequiresApproval = TRUE;
+        }
+
+        if(EventFacilitator::where(['event_id' => $this->eventId, 'active' => 1])->exists()){
+            $this->facilitatorsSelected = TRUE;
+        }
+        # End - check for others allowed to 'manage the event'
 
         $this->message = '';
         $this->alert_class = '';
@@ -166,6 +195,7 @@ class ManageEvent extends Component
                 'event_categories.name as event_category_name',
                 'event_types.name as event_type_name',
                 'venues.name as venue_name',
+                'venues.description as venue_description',
                 'venue_areas.name as venue_area_name',
                 DB::raw("CONCAT(users.other_names,' ',users.last_name) AS created_by"),
             ))->get();
@@ -214,26 +244,20 @@ class ManageEvent extends Component
             ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
             ->join('facilitator_items', 'facilitator_items.facilitator_id', '=', 'facilitators.id')
             ->join('facilitator_item_charges', 'facilitator_item_charges.facilitator_item_id', '=', 'facilitator_items.id')
-            /*->leftJoin('event_items', function($join) {
-                $join->on('event_items.facilitator_item_id', '=', 'facilitator_items.id')
-                    ->on('event_items.event_id', '=', 'events.id');
-            })
-            ->leftJoin('event_request_approval_requisitions', 'event_request_approval_requisitions.request_ulid', '=', 'events.ulid')*/
+            ->join('event_types', 'event_types.id', '=', 'facilitator_item_charges.event_type_id')
             ->select(array(
                 'events.*',
                 'facilitators.name',
+                'facilitators.description as facilitator_description',
+                'facilitator_items.is_sharable',
                 'facilitator_items.id as item_id',
                 'facilitator_items.name as item_name',
                 'facilitator_items.description as item_description',
                 'facilitator_item_charges.charges as item_charge',
                 'facilitator_item_charges.event_type_id as event_type_charged',
-                /*'event_items.approved',
-                'event_items.rejected',
-                'event_request_approval_requisitions.id as submitted'*/
+                'event_types.name as event_type_name',
             ))
-            // ->distinct()
             ->get();
-            // ->unique('item_id');
 
         $this->eventItemTotals = Event::where(['events.ulid' => $ulid, 'event_items.active' => 1])
             ->join('event_items','event_items.event_id','=','events.id')
@@ -275,8 +299,6 @@ class ManageEvent extends Component
             ->distinct()
             ->get();
 
-        // dd($this->selectedFacilitators);
-
         $count = 0;
         $allSelectedFacilitators = [];
         foreach($this->selectedFacilitators as $selectedFacilitator){
@@ -307,7 +329,13 @@ class ManageEvent extends Component
             $this->wasRequestSubmitted = TRUE;
         }
 
-        $this->availableFacilitators = Facilitator::where('active', 1)->whereNotIn('id', $allSelectedFacilitators)->select('id', 'name', 'description')->get();
+        $this->availableFacilitators = Facilitator::join('facilitator_items', 'facilitators.id', '=', 'facilitator_items.facilitator_id')
+            ->where('facilitators.active', 1)
+            ->where('facilitator_items.active', 1)
+            ->whereNotIn('facilitators.id', $allSelectedFacilitators)
+            ->select('facilitators.*')
+            ->distinct()
+            ->get();
     }
 
     # Check if this event item has been actioned at the approval stage (whether accepted or rejected)

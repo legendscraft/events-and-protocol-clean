@@ -31,6 +31,22 @@
         </div>
 
         <h1 class="h4 text-gray-500">Event Request Approval Management</h1>
+        <div class="row mb-2">
+            <div class="col-11" style="margin:0 auto;">
+                <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center border border-warning border-2" role="alert" style="color: #8a6d3b;">
+                    <p class="h6 text-gray-500 text-left">Hey there, <b>{{$eventCreatorName}} &#128522; </b><br/>
+                        @if($venueRequiresApproval)
+                            <span>This is where the venue approval takes place. <b>The venue approver MUST approve your venue here before it can be used.</b></span><br/>
+                        @endif
+                        @if($facilitatorsSelected)
+                            <span>Each facilitator item you selected MUST be approved here by the respective facilitator.</span>
+                        @endif
+                        <br/><span>Once all approvals have been granted, you MUST confirm/accept this request at the <b>Requester Approval</b> level, all the way down below.</span>
+                    </p>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
         <div role="separator" class="col-11 dropdown-divider border-3 border-success" style="margin:0 auto;"></div>
     </div>
 
@@ -61,7 +77,7 @@
                     <div class="col-md-3 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
                             <p class="h6 text-warning">Venue Type: <span class="text-white">{{$eventDetail->venue_type_name}}</span></p>
-                            <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name}}</span></p>
+                            <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name.' ('.$eventDetail->venue_description.')'}}</span></p>
                             @php $eventVenueID = $eventDetail->venue_id; @endphp
                             @php $eventVenueAreaID = $eventDetail->venue_area_id; @endphp
                         @endforeach
@@ -161,9 +177,9 @@
                                     <td class="border-0">
                                         <a href="#" class="d-flex align-items-center">
                                             <div>
-                                                    <span class="h6 fw-bolder text-secondary">
-                                                        {{number_format(($eventFacilitationDetail->charges * $eventFacilitationDetail->units), 2)}}
-                                                    </span>
+                                                <span class="h6 fw-bolder text-secondary">
+                                                    {{number_format(($eventFacilitationDetail->charges * $eventFacilitationDetail->units), 2)}}
+                                                </span>
                                             </div>
                                         </a>
                                     </td>
@@ -266,6 +282,12 @@
                 @foreach($approvalLevels as $approvalLevel)
                     <!-- BEGIN redesign the approval process flow ------------------------------------------------ -->
 
+                    <!-- Check if user can approve this venue -->
+                    @php $canUserApproveThisVenue = 0; @endphp
+                    @if($approvalLevel->is_admin_approver == 1)
+                        @php $canUserApproveThisVenue = \App\Http\Livewire\Event\EventApproval::checkIfUserCanApproveThisVenue($this->eventUlid); @endphp
+                    @endif
+
                     <!-- Check if the current level is the one that should action the request -->
                     @php $isLevelNextInLineInTheWorkflow = \App\Http\Livewire\Event\EventApproval::checkIfApprovalWorkflowLevelIsNextInLine($this->eventUlid, $this->eventDepartment, $approvalLevel->id); @endphp
 
@@ -366,7 +388,7 @@
                                             <!-- Begin check if approval level is next ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ -->
                                             @if($isLevelNextInLineInTheWorkflow)
                                                 <!-- If the user is allowed to action this request, or if the user is the creator of this request-->
-                                                @if($canActionOwnEvent == 1 || ($approvalLevel->is_requester_confirmation == 1 && auth()->user()->id == $eventRequesterID))
+                                                @if($canActionOwnEvent == 1 || ($approvalLevel->is_requester_confirmation == 1 && auth()->user()->id == $eventRequesterID) || ($approvalLevel->is_admin_approver == 1 && $canUserApproveThisVenue) || Auth::user()->hasRole('Admin'))
                                                     <!-- Begin don't show the action buttons for facilitator approvers -->
                                                     <!-- This is because facilitators have to approve/reject each individual item -->
                                                     @if($approvalLevel->is_facilitator_approver != 1)
@@ -425,19 +447,32 @@
                                                     <p class="mt-3 mb-2 text-tertiary">Approvers:</p>
                                                     <div role="separator" class="dropdown-divider border-1 border-gray-200"></div>
                                                     <ul style="list-style-type: none;">
-                                                        <!-- Display all approvers at this level for this department -->
-                                                        @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
-                                                            @php $eventRequester = ''; @endphp
-                                                            @if($approverAtThisLevel->user_id == $eventRequesterID)
-                                                                @php $eventRequester = '=> Requester'; @endphp
-                                                            @endif
-
-                                                            @if(auth()->user()->id == $approverAtThisLevel->user_id)
-                                                                <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You) {{$eventRequester}}</span></li>
+                                                        @if($approvalLevel->is_admin_approver == 1)
+                                                            @php
+                                                                $allVenueApprovers = \App\Http\Livewire\Event\EventApproval::getAllVenueApprovers($eventUlid);
+                                                            @endphp
+                                                            @if(!$allVenueApprovers)
+                                                                <span class="text-danger h5">No Approvers have been assigned.</span></p>
                                                             @else
-                                                                <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}} <span class="text-info">{{$eventRequester}}</span></li>
+                                                                @foreach($allVenueApprovers as $allVenueApprover)
+                                                                    <li>{{$allVenueApprover->last_name.', '.$allVenueApprover->other_names}}</li>
+                                                                @endforeach
                                                             @endif
-                                                        @endforeach
+                                                        @else
+                                                            <!-- Display all approvers at this level for this department -->
+                                                            @foreach($departmentApproversAtAGivenLevel as $approverAtThisLevel)
+                                                                @php $eventRequester = ''; @endphp
+                                                                @if($approverAtThisLevel->user_id == $eventRequesterID)
+                                                                    @php $eventRequester = '=> Requester'; @endphp
+                                                                @endif
+
+                                                                @if(auth()->user()->id == $approverAtThisLevel->user_id)
+                                                                    <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}}<span class="text-info"> (You) {{$eventRequester}}</span></li>
+                                                                @else
+                                                                    <li>{{$approverAtThisLevel->last_name.', '.$approverAtThisLevel->other_names}} <span class="text-info">{{$eventRequester}}</span></li>
+                                                                @endif
+                                                            @endforeach
+                                                        @endif
                                                     </ul>
                                                 </div>
                                             @else
@@ -656,17 +691,39 @@
                                             $charges += ($facilitatorItemUserCanApprove->charges * $facilitatorItemUserCanApprove->units); // Can be removed
                                             // Check if this specific item has been acted upon (accepted/rejected)
                                             $eventItemActionStatus = \App\Http\Livewire\Event\EventApproval::checkEventItemActionStatus($eventUlid, $facilitatorItemUserCanApprove->item_id);
+                                            // Get all facilitator approvers
+                                            $allFacilitatorApprovers = \App\Http\Livewire\Event\EventApproval::getAllFacilitatorApprovers($facilitatorItemUserCanApprove->facilitator_id);
                                         @endphp
                                         <tr>
                                             <td class="border-0">
                                                 <div><span class="h6">{{++$count}}</span></div>
                                             </td>
                                             <td class="border-0">
-                                                <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->name}}</span></div>
+                                                <div>
+                                                    <p><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->name}}</span><br/>
+                                                    <small class="text-info">{{$facilitatorItemUserCanApprove->description}}</small><br/>
+                                                    <small class="text-gray-500">Approvers:</small></p>
+                                                    <div class="bg-gray-200 border border-3 border-gray-300 text-gray-500 rounded" style="width:60%; height:65px; overflow-y: scroll;font-size: .5rem!important;">
+                                                        <p class="p-1">
+                                                        @if($allFacilitatorApprovers)
+                                                            @foreach($allFacilitatorApprovers as $allFacilitatorApprover)
+                                                                <small class="text-gray-500">
+                                                                    {{$allFacilitatorApprover->last_name.', '.$allFacilitatorApprover->other_names}}
+                                                                </small><br/>
+                                                            @endforeach
+                                                        @endif
+                                                        </p>
+                                                    </div>
+                                                </div>
                                             </td>
 
                                             <td class="border-0">
-                                                <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->item_name}}</span></div>
+                                                <div>
+                                                    <p class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->item_name}}</p>
+                                                    @if($facilitatorItemUserCanApprove->is_sharable)
+                                                        <small class="text-success">Sharable</small>
+                                                    @endif
+                                                </div>
                                             </td>
                                             <td class="border-0">
                                                 <div><span class="h6 fw-bolder">{{$facilitatorItemUserCanApprove->units}}</span></div>
@@ -736,7 +793,7 @@
                             $locallyManagedVenues = \App\Http\Livewire\Event\EventApproval::getLocallyManagedVenues($eventVenueID, $eventVenueAreaID);
                         @endphp
 
-                        @if($locallyManagedVenues)
+                        @if($locallyManagedVenues && $canUserApproveThisVenue)
                             <div class="row mb-4 border border-3 border-gray-300 p-4" @if($isLevelNextInLineInTheWorkflow != 1) style="pointer-events: none;" @endif>
                                 <div class="col-md-12">
                                     <h6 class="text-center text-gray-600">Admin Venue Management</h6>

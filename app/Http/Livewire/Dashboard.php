@@ -441,7 +441,12 @@ class Dashboard extends Component
         # return view('fullcalender');
         $venueAreas = VenueArea::where('active',1)->get();
         $venues = Venue::where('active', 1)->get(['id', 'name', 'venue_area']);
-        $facilitators = Facilitator::all();
+        $facilitators = Facilitator::join('facilitator_items', 'facilitators.id', '=', 'facilitator_items.facilitator_id')
+            ->where('facilitators.active', 1)
+            ->where('facilitator_items.active', 1)
+            ->select('facilitators.*') // Select only facilitator columns to avoid duplicate data
+            ->distinct()
+            ->get();
         $eventTypes = EventType::where('active', 1)->get();
         $eventCategories = EventCategory::where('active', 1)->get();
         $eventSubCategories = EventSubCategory::where('active', 1)->get();
