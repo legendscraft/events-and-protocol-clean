@@ -1,21 +1,19 @@
 <nav id="sidebarMenu" class="sidebar d-lg-block bg-info text-white collapse side-nav-custom" data-simplebar>
     <div class="sidebar-inner px-2 pt-3">
         <ul class="nav flex-column pt-3 pt-md-0">
-            <li class="nav-item text-center mb-2">
+            <li class="nav-item text-center">
                 <a href="/dashboard">
                     <img class="rounded text-center" alt="Image placeholder" width="300"
                          src="/assets/img/illustrations/University-Logo-New-Vertical-White.png">
                 </a>
                 <h5>{{env('APP_NAME')}}</h5>
             </li>
+            <li role="separator" class="dropdown-divider mt-1 mb-1 border-white"></li>
             @if (Gate::allows('permission','manage-dashboard'))
             <li class="nav-item {{ Request::segment(1) == 'dashboard' ? 'active' : '' }}">
                 <a href="/dashboard" class="nav-link">
                     <span class="sidebar-icon">
-                        <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
-                            <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
-                        </svg>
+                        <i class="fa fa-tachometer-alt" aria-hidden="true"></i>
                     </span>
                     <span class="sidebar-text">Dashboard</span>
                 </a>
@@ -38,7 +36,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                       data-bs-target="#submenu-myevents" aria-expanded="true">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-calendar me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-calendar"></i></span>
                         <span class="sidebar-text">My Events</span>
                     </span>
                     <span class="link-arrow">
@@ -59,7 +57,10 @@
                         <li class="nav-item">
                             <a class="nav-link collapsed d-flex" data-bs-toggle="collapse" data-bs-target="#submenu-requester"
                                aria-expanded="true">
-                                <span class="sidebar-text">Requester</span>
+                                <span class="sidebar-text">
+                                    <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                    Requester
+                                </span>
                                 <span class="link-arrow">
                                     <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -95,7 +96,10 @@
                         <li class="nav-item">
                             <a class="nav-link collapsed  d-flex" data-bs-toggle="collapse" data-bs-target="#submenu-approver"
                                aria-expanded="true">
-                                <span class="sidebar-text">Approver</span>
+                                <span class="sidebar-text">
+                                    <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                                    Approver
+                                </span>
                                 <span class="link-arrow">
                                     <svg class="icon icon-sm" fill="currentColor" viewBox="0 0 20 20"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -146,7 +150,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-EventApprover" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
                         <span class="sidebar-text"> Approver & Requester</span>
                     </span>
                     <span class="link-arrow">
@@ -202,7 +206,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-Categoriesandsubcategories" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Event Classification</span>
                     </span>
                     <span class="link-arrow">
@@ -285,7 +289,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-Departments" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Departments</span>
                     </span>
                     <span class="link-arrow">
@@ -328,7 +332,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-Venues" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Venues</span>
                     </span>
                     <span class="link-arrow">
@@ -417,7 +421,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-Facilitators" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Facilitators</span>
                     </span>
                     <span class="link-arrow">
@@ -509,7 +513,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-Template" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Template & Forms</span>
                     </span>
                     <span class="link-arrow">
@@ -573,7 +577,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-Reports" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-file me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-hourglass" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Reports</span>
                     </span>
                     <span class="link-arrow">
@@ -628,7 +632,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-users" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-users" aria-hidden="true"></i></span>
                         <span class="sidebar-text">Users</span>
                     </span>
                     <span class="link-arrow">
@@ -672,7 +676,7 @@
                 <span class="nav-link collapsed d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
                 data-bs-target="#submenu-RolesandPermissions" aria-expanded="false">
                     <span>
-                        <span class="sidebar-icon"><i class="fa fa-users me-2"></i></span>
+                        <span class="sidebar-icon"><i class="fa fa-users"></i></span>
                         <span class="sidebar-text">Roles & Permissions</span>
                     </span>
                     <span class="link-arrow">
@@ -794,7 +798,7 @@
                 <a href="{{ route($route) }}" class="nav-link d-flex justify-content-between">
                     <span>
                         <span class="sidebar-icon">
-                            <svg class="icon icon-xs me-2" fill="currentColor" viewBox="0 0 20 20"
+                            <svg class="icon icon-xs" fill="currentColor" viewBox="0 0 20 20"
                                  xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
@@ -812,7 +816,7 @@
             <li class="nav-item {{ Request::segment(1) == 'profile' ? 'active' : '' }}">
                 <a href="{{route('profile')}}"
                    class="nav-link d-flex align-items-center">
-                    <span class="sidebar-icon me-2">
+                    <span class="sidebar-icon">
                         <i class="fa fa-cog" aria-hidden="true"></i>
                     </span>
                     <span class="sidebar-text">Settings</span>

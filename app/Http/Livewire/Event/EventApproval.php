@@ -2,6 +2,9 @@
 
 namespace App\Http\Livewire\Event;
 
+use App\Models\EventFacilitator;
+use App\Models\User;
+use App\Models\VenueApproval;
 use Carbon\Carbon;
 use App\Models\Event;
 use App\Models\Venue;
@@ -25,7 +28,7 @@ class EventApproval extends Component
 {
     use NotificationForApprovals;
     public $eventId, $eventUlid, $approvalWorkflows, $approvalLevelsForThisDepartment, $approvalLevelStatuses = [], $approvalLevels, $eventDetails, $eventFacilitationDetails, $eventCharges, $eventTypeAndVenue, $eventDate, $sharableEvents, $eventDepartment;
-    public $facilitatorsUserCanApprove, $facilitatorItemsUserCanApprove;
+    public $facilitatorsUserCanApprove, $facilitatorItemsUserCanApprove, $venueRequiresApproval = FALSE, $facilitatorsSelected = FALSE, $eventCreatorName;
 
     protected $listeners = ['refresh' => '$refresh'];
     public function mount($ulid)
@@ -34,6 +37,32 @@ class EventApproval extends Component
         $this->eventId = Event::where(['ulid' => $ulid, 'active' => 1])->value('id');
         if (is_null($this->eventId)) {
             return redirect()->to('/dashboard');
+        }
+
+        $this->eventCreatorName = User::where('id', Event::where('ulid', $ulid)->value('user_id'))->value('last_name');
+        # Begin - check for others allowed to 'manage the event'
+        /*$canManageThisEvent = FALSE;
+        $eventDepartment = Event::where(['ulid' => $ulid])->value('event_department');
+        if(Auth::user()->id == Event::where(['ulid' => $ulid])->value('user_id')){
+            $canManageThisEvent = TRUE;
+        }
+        if(DB::table('user_department')->where(['user_id' => Auth::user()->id, 'department_id' => $eventDepartment])->exists()){
+            $canManageThisEvent = TRUE;
+        }
+        if (Auth::user()->hasRole('Admin') || Auth::user()->hasRole('EventsAdmin')) {
+            $canManageThisEvent = TRUE;
+        }
+        if(!$canManageThisEvent){
+            return redirect()->to('/dashboard');
+        }*/
+        # End - check for others allowed to 'manage the event'
+
+        if(Venue::where(['requires_approval' => 1, 'id' => Event::where('ulid', $ulid)->value('venue')])->exists()){
+            $this->venueRequiresApproval = TRUE;
+        }
+
+        if(EventFacilitator::where(['event_id' => $this->eventId, 'active' => 1])->exists()){
+            $this->facilitatorsSelected = TRUE;
         }
 
         $this->approvalWorkflows = ApprovalWorkflow::where('request_ulid', $ulid)->get();
@@ -66,6 +95,7 @@ class EventApproval extends Component
                 'event_categories.name as event_category_name',
                 'event_types.name as event_type_name',
                 'venues.name as venue_name',
+                'venues.description as venue_description',
                 'venues.id as venue_id',
                 'venue_areas.name as venue_area_name',
                 'venue_areas.id as venue_area_id',
@@ -195,7 +225,9 @@ class EventApproval extends Component
             ->join('facilitators','facilitators.id','=','facilitator_items.facilitator_id')
             ->select(array(
                 'facilitator_items.id as item_id',
+                'facilitators.id as facilitator_id',
                 'facilitators.name as name',
+                'facilitators.description as description',
                 'facilitator_items.name as item_name',
                 'facilitator_items.is_sharable',
                 'event_items.units as units',
@@ -326,7 +358,6 @@ class EventApproval extends Component
             # Check if the current approval level is in the $allApprovalLevelsInDepartmentByPosition array
             if(in_array($approvalLevel, $allApprovalLevelsInDepartmentByPosition)){
                 # If there's nothing about this request in the workflow...
-                // if(!ApprovalWorkflow::where('request_ulid', $requestUlid)->exists()){ // Was active until 2024.08.23, is_relegated = 0 means an active entry
                 if(!ApprovalWorkflow::where(['request_ulid' => $requestUlid, 'is_relegated' => 0])->exists()){
                     # ...the approval level in the first position should be the current approval level...
                     $currentApprovalLevel = $allApprovalLevelsInDepartmentByPosition[0];
@@ -580,6 +611,52 @@ class EventApproval extends Component
         }
 
         return $eventItemActionStatus;
+    }
+
+    public function getAllFacilitatorApprovers($facilitatorId){
+        $facilitatorApprovers = FacilitatorApproval::where(['facilitator_approvers.facilitator_id' => $facilitatorId, 'facilitator_approvers.active' => 1])
+            ->join('users', 'users.id', '=', 'facilitator_approvers.approver_id')
+            ->get(array(
+                'users.last_name',
+                'users.other_names',
+                'users.email',
+            ));
+
+        if($facilitatorApprovers->count() > 0){
+            return $facilitatorApprovers;
+        }else{
+            return false;
+        }
+    }
+
+    public function checkIfUserCanApproveThisVenue($eventUlid){
+        $venue = (int) Event::where(['ulid' => $eventUlid])->value('venue');
+
+        $canApproveVenue = VenueApproval::where(['venue_id' => $venue, 'approver_id' => auth()->user()->id, 'active' => 1])->exists();
+
+        if($canApproveVenue){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public function getAllVenueApprovers($eventUlid){
+        $venue = (int) Event::where(['ulid' => $eventUlid])->value('venue');
+
+        $allVenueApprovers = VenueApproval::where(['venue_approvers.venue_id' => $venue, 'venue_approvers.active' => 1])
+            ->join('users', 'users.id', '=', 'venue_approvers.approver_id')
+            ->get(array(
+                'users.last_name',
+                'users.other_names',
+                'users.email',
+            ));
+
+        if($allVenueApprovers->count() > 0){
+            return $allVenueApprovers;
+        }else{
+            return false;
+        }
     }
 
 

@@ -45,6 +45,21 @@
         </div>
 
         <h1 class="h4 text-gray-500">Finalize Your Event Booking Process</h1>
+        <div class="row mb-2">
+            <div class="col-11" style="margin:0 auto;">
+                <div class="alert alert-warning alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center border border-warning border-2" role="alert" style="color: #8a6d3b;">
+                    <p class="h6 text-gray-500 text-left">Hey there, <b>{{$eventCreatorName}} &#128522; </b><br/>
+                        @if($venueRequiresApproval)
+                            <span>You selected a venue that requires approval. <b>This means the venue approver MUST approve it before it can be used.</b></span><br/>
+                        @endif
+                        @if($facilitatorsSelected)
+                            <span>Since your event requires facilitation, <b>each facilitator item that you will select MUST be approved by the respective facilitator.</b></span>
+                        @endif
+                    </p>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
         <div role="separator" class="col-11 dropdown-divider border-3 border-danger" style="margin:0 auto;"></div>
     </div>
 
@@ -75,7 +90,7 @@
                     <div class="col-md-3 m-1 shadow-lg p-1">
                         @foreach($eventDetails  as $eventDetail)
                             <p class="h6 text-warning">Venue Type: <span class="text-white">{{$eventDetail->venue_type_name}}</span></p>
-                            <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name}}</span></p>
+                            <p class="h6 text-warning">Venue: <span class="text-white">{{$eventDetail->venue_name.' ('.$eventDetail->venue_description.')'}}</span></p>
                         @endforeach
                     </div>
                 </div>
@@ -583,16 +598,24 @@
                                 <!-- An action status of 1 implies accepted, 0 means rejected and 2 is for items that have not been actioned (or a new request) -->
                                 <tr @if($statusOfItemActionAtApprovalStage == 1) style="background-color:#e7ffef;" @elseif($statusOfItemActionAtApprovalStage == 0) style="background-color:#ffe7e7;" @endif>
                                     <td>{{ ++$count }}</td>
-                                    <td>{{ $eventFacilitationDetail->name }}</td>
+                                    <td>
+                                        {{ $eventFacilitationDetail->name }}<br/>
+                                        <small class="text-gray-400">{{$eventFacilitationDetail->facilitator_description}}</small>
+                                    </td>
                                     <td>{{ $eventFacilitationDetail->item_id }}</td>
                                     <td>
                                         <button class="btn btn-gray-100 border border-2 border-gray-200 shadow view-item-details-btn"
                                             {{--{{ $isRejected ? 'disabled' : '' }}--}}>
                                             {{ $eventFacilitationDetail->item_name }}
                                             <i class="fa fa-hand-pointer text-info" aria-hidden="true"></i>
+                                            @if($eventFacilitationDetail->is_sharable)
+                                                <br/><small class="text-success">Sharable</small>
+                                            @endif
                                         </button>
                                     </td>
-                                    <td>{{ number_format($eventFacilitationDetail->item_charge, 2) }}</td>
+                                    <td>
+                                        {{ number_format($eventFacilitationDetail->item_charge, 2) }}
+                                    </td>
 
                                     @php
                                         $eventItemTotal = $this->eventItemTotals->where('item_id', $eventFacilitationDetail->item_id)->first();
@@ -609,16 +632,19 @@
                                         @if($statusOfItemActionAtApprovalStage == 1)
                                             <button class="btn btn-mb btn-success text-white" disabled="disabled">
                                                 Approved!
+                                                <br/><small class="text-gray-400">{{$eventFacilitationDetail->event_type_name}}</small>
                                             </button>
                                         @elseif($statusOfItemActionAtApprovalStage == 0)
                                             <button class="btn btn-mb btn-danger text-white add-item-btn">
                                                 <i class="fa fa-pen" aria-hidden="true"></i>
                                                 Update
+                                                <br/><small class="text-gray-400">{{$eventFacilitationDetail->event_type_name}}</small>
                                             </button>
                                         @else
                                             <button class="btn btn-mb btn-info text-white add-item-btn">
                                                 <i class="fa fa-shopping-cart" aria-hidden="true"></i>
                                                 Add
+                                                <br/><small class="text-gray-400">{{$eventFacilitationDetail->event_type_name}}</small>
                                             </button>
                                         @endif
                                     </td>
