@@ -175,7 +175,7 @@ class EventApproval extends Component
                     # ==========================================================================================
                     # Check if this 'approver' exists in the Approvers table, if not, create them
                     # This could be any basic user, hence the reason for creating them with th active = 0 status
-                    if(!Approver::where(['user_id' => Event::where('ulid', $ulid)->value('user_id'), ])){
+                    if(!Approver::where(['user_id' => Event::where('ulid', $ulid)->value('user_id'), 'approval_level_id' => $facilitatorApproverID, 'department_id' => Event::where('ulid', $ulid)->value('event_department')])->exists()){
                         # If the 'approver' does not exist in the Approvers table, add them
                         Approver::create([
                             'ulid' => uniqid(),
