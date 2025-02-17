@@ -159,9 +159,11 @@ class EventApproval extends Component
                         // Create a new record in the approval_workflows table
                         // This record will register the 'Facilitator Approver' level in the approval workflow but with the 'SKIP' status
                         // This is because no facilitators will be required to approve.
+                        $approverID = Approver::where(['user_id' => Event::where('ulid', $ulid)->value('user_id'), 'approval_level_id' => $facilitatorApproverID, 'department_id' => Event::where('ulid', $ulid)->value('event_department')])->value('id');
                         ApprovalWorkflow::create([
                             'ulid' => uniqid(), // Generate a unique id
-                            'approver_id' => Event::where('ulid', $ulid)->value('user_id'),
+                            // 'approver_id' => Event::where('ulid', $ulid)->value('user_id'),
+                            'approver_id' => $approverID,
                             'approval_level_status_id' => $skipLevelStatusID,
                             'request_ulid' => $ulid,
                             'approval_level_id' => $facilitatorApproverID,
@@ -186,10 +188,11 @@ class EventApproval extends Component
                             'can_approve_own_requests' => 1,
                         ]);
                     }
+                    $approverID = Approver::where(['user_id' => Event::where('ulid', $ulid)->value('user_id'), 'approval_level_id' => $facilitatorApproverID, 'department_id' => Event::where('ulid', $ulid)->value('event_department')])->value('id');
                     // Create a new record in the approval_workflows table
                     ApprovalWorkflow::create([
                         'ulid' => uniqid(), // Generate a unique id
-                        'approver_id' => Event::where('ulid', $ulid)->value('user_id'),
+                        'approver_id' => $approverID,
                         'approval_level_status_id' => $skipLevelStatusID,
                         'request_ulid' => $ulid,
                         'approval_level_id' => $facilitatorApproverID,
