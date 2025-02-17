@@ -169,13 +169,9 @@ trait NotificationForApprovals
                     Log::info("Sent facilitator approval notification to user: $user->email");
                 }
             }
-        }
-
-        if ($users->isEmpty()) {
-            Log::warning("No users found for facilitator approval level.");
-        } else {
-            session()->flash('alert-class', 'alert-success');
-            session()->flash('message', 'Request for approval has been sent to the facilitator.');
+            elseif ($users->isEmpty()) {
+                Log::warning("No users found for facilitator approval level.");
+            }
         }
     }
 
