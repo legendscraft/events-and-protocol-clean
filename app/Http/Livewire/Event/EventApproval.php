@@ -173,6 +173,19 @@ class EventApproval extends Component
                     # This (ELSE) condition checks if the Requester DID NOT SELECT ANY FACILITATORS for this event
                     # If there are no facilitators selected for this event, SKIP THE FACILITATOR APPROVAL LEVEL
                     # ==========================================================================================
+                    # Check if this 'approver' exists in the Approvers table, if not, create them
+                    # This could be any basic user, hence the reason for creating them with th active = 0 status
+                    if(!Approver::where(['user_id' => Event::where('ulid', $ulid)->value('user_id'), ])){
+                        # If the 'approver' does not exist in the Approvers table, add them
+                        Approver::create([
+                            'ulid' => uniqid(),
+                            'approval_level_id' => $facilitatorApproverID,
+                            'user_id' => Event::where('ulid', $ulid)->value('user_id'),
+                            'department_id' => Event::where('ulid', $ulid)->value('event_department'),
+                            'active' => 0, // This can be updated via the front-end
+                            'can_approve_own_requests' => 1,
+                        ]);
+                    }
                     // Create a new record in the approval_workflows table
                     ApprovalWorkflow::create([
                         'ulid' => uniqid(), // Generate a unique id
