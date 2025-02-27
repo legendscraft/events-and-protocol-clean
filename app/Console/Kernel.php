@@ -31,9 +31,9 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
 //         $schedule->command('inspire')->hourly();
-        $schedule->job(new ApprovalReminderJob)->daily();
-        $schedule->job(new ApprovalNotifications)->everyMinute();
-        $schedule->job(new VenueAllocationNotification)->everyMinute();
+//        $schedule->job(new ApprovalReminderJob)->daily();
+//        $schedule->job(new ApprovalNotifications)->everyMinute();
+//        $schedule->job(new VenueAllocationNotification)->everyMinute();
 //        $schedule->job(new CheckEventConfirmation)->daily();
 //        $schedule->job(new RecurringEventReminder)->everyMinute();
     }
