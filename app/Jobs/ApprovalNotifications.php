@@ -55,14 +55,15 @@ class ApprovalNotifications implements ShouldQueue
                 Log::info("User for event $event->id is inactive. Skipping email.");
                 continue;
             }
-            
+            Log::info('Email notify this event: ' . $event->is_email_sent);
             // Send notification to the event creator only if requisition exists
             if ($requisitionExists && !$event->is_email_sent) {
                 Log::info("Sending notification email to event creator: {$event->user->email}");
                 Mail::to($event->user->email)->queue(new \App\Mail\ApprovalNotifications($this->getData($event)));
                 $event->is_email_sent = 1;
                 $event->save();
-
+            }
+            elseif ($requisitionExists) {
                 // Trigger facilitator approval notification only after the creator's email is sent
                 Log::info("Sending facilitator approval notifications for event $event->id");
                 $this->sendFacilitatorApprovalNotifications($event);

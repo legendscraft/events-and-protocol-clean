@@ -16,7 +16,7 @@ class FacilitationReminder extends Mailable
 
     public $event;
 
-//    public $user;
+    public $user;
 
     /**
      * Create a new message instance.
@@ -24,6 +24,7 @@ class FacilitationReminder extends Mailable
     public function __construct(Event $event, $user)
     {
         $this->event = $event;
+        $this->user = $user;
     }
 
     /**
@@ -45,6 +46,7 @@ class FacilitationReminder extends Mailable
             markdown: 'mail.facilitation_reminder',
             with: [
                 'event' => $this->event,
+                'user' => $this->user,
             ]
         );
     }
