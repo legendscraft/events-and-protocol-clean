@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Mail\FacilitationReminder;
 use App\Mail\RecurringEventEmail;
 use App\Models\Event;
+use App\Models\Facilitator;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
@@ -32,11 +33,13 @@ class RecurringEventReminder implements ShouldQueue
      */
     public function handle(): void
     {
+        $now = Carbon::now();
+        $next48Hours = Carbon::now()->addHours(48);
+
         $events = Event::query()
             ->where('is_recurring', true)
             ->where('approved', true)
-            ->where('start', '>=', Carbon::now())
-            ->where('start', '<=', Carbon::now()->addHours(48))
+            ->whereBetween('start', [$now, $next48Hours])
             ->where('is_recurring_notification_sent', false) // Only select events without a sent notification
             ->get();
 
@@ -49,9 +52,11 @@ class RecurringEventReminder implements ShouldQueue
                     Log::info('Facilitators event reminder started' . $facilitators);
 
                     foreach ($facilitators as $facilitator) {
+                        /*** @var Facilitator $facilitator **/
                         // Ensure the facilitator is active before sending an email
                         if ($facilitator->active == 1) {
                             // Send to facilitator's email
+                            Log::info('this facilitator email: ' . $facilitator);
                             Mail::to($facilitator?->email)->queue(new RecurringEventEmail($event));
                         }
 
@@ -60,6 +65,7 @@ class RecurringEventReminder implements ShouldQueue
                             $facilitator->facilitatorApprovals()->each(function ($approval) use ($event) {
                                 // Ensure the facilitator approver is active before sending the email
                                 if ($approval->active == 1) {
+                                    Log::info('this facilitator(s) email: ' . $approval?->email);
                                     Mail::to($approval->email)->queue(new FacilitationReminder($event, $approval));
                                 }
                             });

@@ -11,6 +11,7 @@ use App\Mail\RequesterConfirmation;
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalWorkflow;
 use App\Models\EmailChecker;
+use App\Models\Event;
 use App\Models\Facilitator;
 use App\Models\User;
 use App\Models\Venue;
@@ -149,16 +150,16 @@ trait NotificationForApprovals
     }
 
     // Handles notifications for facilitator-level approvals - Individuals.
-    protected function sendFacilitatorsApprovalNotifications($event, $approval_level)
+    protected function sendFacilitatorsApprovalNotifications(Event $event, $approval_level)
     {
-        foreach ($event->eventFacilitators as $facilitator) {
-            Log::info("Sent facilitator approval notification to user: $facilitator->id");
-            $users = User::query()
-                ->whereHas('approvalLevel', fn(Builder $query) => $query->where('approval_levels.id', $approval_level))
-                ->whereHas('facilitators', fn($query) => $query->where('department_id',$facilitator->department_id)->where('users.active', 1))
-//                ->whereHas('departments', fn(Builder $query) => $query->where('id', $facilitator->department_id))
-                ->get();
-              Log::info("Sent facilitator approval notification to user: $users");
+        $facilitators = $event->eventFacilitators()
+            ->whereHas('eventItems', fn($query) => $query->where('event_id', $event->id))
+            ->get();
+
+        foreach ($facilitators as $facilitator) {
+            /*** @var Facilitator $facilitator **/
+//            Log::info("Sent facilitator approval notification to user: $facilitator->id");
+            $users = $facilitator->facilitatorApprovals()->get();
 
             if ($users->isNotEmpty()) {
                 // Prepare email data for the facilitator only once
@@ -176,21 +177,18 @@ trait NotificationForApprovals
     }
 
     // Handles notifications for facilitator-level approvals - All
-    protected function sendFacilitatorApprovalNotifications($event)
+    protected function sendFacilitatorApprovalNotifications(Event $event)
     {
-        $facilitators = $event->eventFacilitators;
+        $facilitators = $event->eventFacilitators()->wherePivot('is_email_sent', 0)->get();
 
-        foreach ($facilitators as $facilitator) {
-            Log::info('Facilitator: ' . $facilitator);
+        Log::info("This is what im looking for: " . $event);
 
-            if ($facilitator && $facilitator->email && $facilitator->active) {
-                // Prepare email data
-                $data = $this->prepareEmailData($event, $facilitator);
+        if ($facilitators->isNotEmpty()) {
+            foreach ($facilitators as $facilitator) {
+                if ($facilitator && $facilitator->email && $facilitator->active) {
+                    // Prepare email data
+                    $data = $this->prepareEmailData($event, $facilitator);
 
-                // Check if an email has already been sent to this facilitator for this event
-                $emailSent = $facilitator->events()->where('event_id', $event->id)->first()->pivot->is_email_sent;
-
-                if (!$emailSent) {
                     // Send email to facilitator
                     Mail::to($facilitator->email)->queue(new GeneralApprovalNotifications($data));
                     Log::info("Sent facilitator approval notification to:  $facilitator->email");
@@ -198,18 +196,11 @@ trait NotificationForApprovals
                     $facilitator->events()->updateExistingPivot($event->id, [
                         'is_email_sent' => 1,
                     ]);
-
-                    // Flash success message
-                    session()->flash('alert-class', 'alert-success');
-                    session()->flash('message', 'Request for approval has been sent to the facilitator.');
                 } else {
-                    Log::info("Facilitator approval notification already sent to: {$facilitator->email}");
+                    Log::warning("Facilitator email not found, inactive, or does not require notification for facilitator ID: {$facilitator->facilitator_id}");
                 }
-            } else {
-                Log::warning("Facilitator email not found, inactive, or does not require notification for facilitator ID: {$facilitator->facilitator_id}");
             }
         }
-
         if ($facilitators->isEmpty()) {
             Log::warning("No facilitators found for event: $event->title");
         }

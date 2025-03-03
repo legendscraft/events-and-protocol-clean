@@ -38,6 +38,10 @@ class Facilitator extends Model
         return $this->belongsToMany(User::class,'facilitator_approvers', 'facilitator_id', 'approver_id');
     }
 
+    public function eventItems(): HasMany
+    {
+        return $this->hasMany(EventItem::class);
+    }
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class);
