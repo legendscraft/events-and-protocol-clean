@@ -48,6 +48,8 @@
     <link type="text/css" href="/css/volt.css" rel="stylesheet">
     <!-- Custom CSS -->
     <link type="text/css" href="/css/custom.css" rel="stylesheet">
+    <!-- Tailwind CSS Accordion -->
+    <link type="text/css" href="/css/tailwind-css-accordion.min.css" rel="stylesheet">
     <!-- DataTables -->
     <link type="text/css" href="/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet">
     <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
@@ -58,10 +60,9 @@
     {{-- Select2 --}}
     <link rel="stylesheet" href="/assets/plugins/select2/css/select2.min.css">
     <link rel="stylesheet" href="/assets/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
-{{--        <link href="https://unpkg.com/filepond/dist/filepond.css" rel="stylesheet">--}}
+    {{--        <link href="https://unpkg.com/filepond/dist/filepond.css" rel="stylesheet">--}}
 
-
-        @livewireStyles
+    @livewireStyles
 
     @livewireScripts
 
@@ -120,8 +121,8 @@
     <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
     <!-- ChartJS -->
     <script src="/assets/plugins/chart.js/Chart.min.js"></script>
-{{--        <script src="https://unpkg.com/filepond/dist/filepond.js"></script>--}}
-     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    {{--        <script src="https://unpkg.com/filepond/dist/filepond.js"></script>--}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
 
     @if(env('IS_DEMO'))
         <!-- Global site tag (gtag.js) - Google Analytics -->

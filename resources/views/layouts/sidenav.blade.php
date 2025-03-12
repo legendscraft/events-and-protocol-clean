@@ -9,6 +9,14 @@
                 <h5>{{env('APP_NAME')}}</h5>
             </li>
             <li role="separator" class="dropdown-divider mt-1 mb-1 border-white"></li>
+            <li class="nav-item {{ Request::segment(1) == 'home' ? 'active' : '' }}">
+                <a href="/home" class="nav-link">
+                    <span class="sidebar-icon">
+                        <i class="fa fa-home" aria-hidden="true"></i>
+                    </span>
+                    <span class="sidebar-text">Home</span>
+                </a>
+            </li>
             @if (Gate::allows('permission','manage-dashboard'))
             <li class="nav-item {{ Request::segment(1) == 'dashboard' ? 'active' : '' }}">
                 <a href="/dashboard" class="nav-link">

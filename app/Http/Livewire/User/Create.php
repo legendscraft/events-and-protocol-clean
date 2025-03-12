@@ -15,12 +15,14 @@ class Create extends Component
     public $email;
     public $username;
     public $gender;
+    public $departments;
     public $user_type;
     public $address;
     public $number;
     public $city;
     public $ZIP;
     public $selected_role;
+    // public $departments;
     # public $group;
 
     public function mount()
@@ -28,6 +30,7 @@ class Create extends Component
         if (!Auth::user()->hasRole('Admin')) {
             return redirect()->to('/dashboard');
         }
+        $this->departments = \App\Models\Department::where('active',1)->get();
     }
 
     public function submit()
@@ -42,6 +45,7 @@ class Create extends Component
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'gender' => ['required', 'string', 'max:255'],
+            'departments' => ['required', 'string', 'max:255'],
             'user_type' => ['required', 'string', 'max:255'],
             'address' => ['max:255'],
             'number' => ['max:255'],
