@@ -33,10 +33,10 @@
       <!-- Navbar links -->
       <ul class="navbar-nav align-items-center">
         <li class="nav-item dropdown">
-          <a href="{{route('dashboard')}}" class="nav-link dropdown-toggle pt-1 px-0 text-white">
+          <a href="{{route('home')}}" class="nav-link dropdown-toggle pt-1 px-0 text-white">
               <i class="fa fa-home" style="font-size: 22px; margin-top:8px;" aria-hidden="true"></i>
           </a>
-      </li>      
+      </li>
         <li class="nav-item dropdown">
           <a class="nav-link text-white notification-bell unread dropdown-toggle" data-unread-notifications="true" href="#" role="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
             <svg class="icon icon-sm text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -116,7 +116,7 @@
               My Profile
             </a>
             <div role="separator" class="dropdown-divider my-1"></div>
-            <a class="dropdown-item d-flex align-items-center">
+            <a class="dropdown-item d-flex align-items-center ml-3">
               <livewire:logout /></a>
           </div>
         </li>

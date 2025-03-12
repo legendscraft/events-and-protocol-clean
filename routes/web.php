@@ -12,6 +12,7 @@ use App\Http\Livewire\Department\Edit;
 use App\Http\Livewire\Err404;
 use App\Http\Livewire\Err500;
 use App\Http\Livewire\Event\Calendar;
+use App\Http\Livewire\Home;
 use App\Http\Livewire\ResetPassword;
 use App\Http\Livewire\ForgotPassword;
 use App\Http\Livewire\Lock;
@@ -26,6 +27,7 @@ use App\Http\Livewire\ProfileExample;
 use App\Http\Livewire\RegisterExample;
 use App\Http\Livewire\TemplateUpload\GuestList;
 use App\Http\Livewire\Transactions;
+use App\Http\Livewire\Welcome;
 use App\Mail\ApprovalNotifications;
 use App\Mail\ApprovalReminders;
 use App\Mail\ApprovedMail;
@@ -85,6 +87,10 @@ Route::get('/su-events-manual', function () {
 Route::middleware('auth')->group(function () {
 
     # -------------------------------------- System routes --------------------------------------
+    Route::get('/welcome', Welcome::class)->name('welcome');
+    Route::get('/home', Home::class)->name('home');
+    Route::post('/action-event', [Home::class, 'actionEvent'])->name('action.event');
+
     # Dashboard
     Route::get('/dashboard', Dashboard::class)->name('dashboard');
     // Route::post('/fetch-children', Dashboard::class,'fetchChildren');

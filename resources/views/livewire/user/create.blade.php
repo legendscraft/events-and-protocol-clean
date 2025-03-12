@@ -87,6 +87,18 @@
                                 @error('user_type') <span class="text-danger float-right">{{ $message }}</span> @enderror
                             </div>
                         </div>
+                        <div class="row align-items-center">
+                            <div class="col-md-6 mb-3">
+                                <label class="my-1 me-2" for="group">Department *</label>
+                                <select class="form-select" id="department" aria-label="Department" wire:model="department">
+                                    <option selected value="">Choose...</option>
+                                    @foreach($this->departments as $department)
+                                        <option value="{{$department->id}}">{{$department->dept_abbr.' ('.$department->dept_name.')'}}</option>
+                                    @endforeach
+                                </select>
+                                @error('department') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
                         <div style="display: none;">
                             <h2 class="h5 my-4">Address & Contact Information</h2>
                             <div class="row">

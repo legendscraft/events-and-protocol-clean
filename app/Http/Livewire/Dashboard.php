@@ -27,34 +27,50 @@ class Dashboard extends Component
 {
     public $eventId,$event, $title, $purpose, $venue, $vip_present, $no_of_attendees, $event_facilitator;
     public function mount(Request $request){
-        # dd('Hit');
-        /*$event = Calendar::event(
-            "Valentine's Day", //event title
-            true, //full day event?
-            '2015-02-14', //start time, must be a DateTime object or valid DateTime format (http://bit.ly/1z7QWbg)
-            '2015-02-14', //end time, must be a DateTime object or valid DateTime format (http://bit.ly/1z7QWbg),
-            1, //optional event ID
-            [
-                'url' => 'http://full-calendar.io'
-            ]
-        );
-        dd($event);*/
-
         $this->eventId = Event::where('active', 1)->value('id');
         if ($this->eventId) {
             $this->event = Event::findOrFail($this->eventId);
         }
         if($request->ajax()) {
-            $data = Event::where(['events.approved' => 1, 'events.active' => 1])
-                ->join('venues', 'events.venue', '=', 'venues.id')
-                ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
-                ->join('departments', 'departments.id', '=', 'events.event_department')
-                ->join('event_types', 'event_types.id', '=', 'events.event_type')
-                ->join('users', 'users.id', '=', 'events.user_id')
-                ->join('event_categories', 'event_categories.id', '=', 'events.event_category')
-                ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
-                ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
-                ->get([
+            # ================== Begin Check if Calendar Filter was Applied ==================
+            if (session()->has('appliedCalendarFilters')) {
+                // Base conditions
+                $where = [
+                    ['events.approved', '=', 1],
+                    ['events.active', '=', 1],
+                ];
+
+                // Loop through applied filters
+                foreach (session()->get('appliedCalendarFilters') as $key => $value) {
+                    switch ($key) {
+                        case 'filtered_end_date_time':
+                            $where[] = ['events.start', '<', \Illuminate\Support\Carbon::parse($value)];
+                            break;
+
+                        case 'filtered_start_date_time':
+                            $where[] = ['events.end', '>', \Illuminate\Support\Carbon::parse($value)];
+                            break;
+
+                        case 'filtered_venue_area':
+                            $where[] = ['venue_areas.id', '=', $value];
+                            break;
+
+                        case 'filtered_venue':
+                            $where[] = ['events.venue', '=', $value];
+                            break;
+                    }
+                }
+
+                $data = Event::where($where)
+                    ->join('venues', 'events.venue', '=', 'venues.id')
+                    ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+                    ->join('departments', 'departments.id', '=', 'events.event_department')
+                    ->join('event_types', 'event_types.id', '=', 'events.event_type')
+                    ->join('users', 'users.id', '=', 'events.user_id')
+                    ->join('event_categories', 'event_categories.id', '=', 'events.event_category')
+                    ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
+                    ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
+                    ->get([
                         'events.id',
                         'events.title',
                         'events.purpose',
@@ -74,7 +90,42 @@ class Dashboard extends Component
                         'event_sub_categories.name as event_sub_category_name',
                         'venue_types.name as venue_type_name'
 
-                ]);
+                    ]);
+            }
+            # ================== End Check if Calendar Filter was Applied ==================
+            else{
+                $data = Event::where(['events.approved' => 1, 'events.active' => 1])
+                    ->join('venues', 'events.venue', '=', 'venues.id')
+                    ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+                    ->join('departments', 'departments.id', '=', 'events.event_department')
+                    ->join('event_types', 'event_types.id', '=', 'events.event_type')
+                    ->join('users', 'users.id', '=', 'events.user_id')
+                    ->join('event_categories', 'event_categories.id', '=', 'events.event_category')
+                    ->join('event_sub_categories', 'event_sub_categories.id', '=', 'events.event_sub_category')
+                    ->join('venue_types', 'venue_types.id', '=', 'events.venue_type')
+                    ->get([
+                        'events.id',
+                        'events.title',
+                        'events.purpose',
+                        'events.start',
+                        'events.end',
+                        'events.venue',
+                        'events.no_of_attendees',
+                        'events.vip_present',
+                        'events.created_at',
+                        'venues.venue_area',
+                        'venues.name as venue_name',
+                        'venue_areas.name as venue_area_name',
+                        'departments.dept_name as event_department_name',
+                        'event_types.name as event_type_name',
+                        DB::raw("CONCAT(users.other_names, ' ', users.last_name) as user_name"),
+                        'event_categories.name as event_category_name',
+                        'event_sub_categories.name as event_sub_category_name',
+                        'venue_types.name as venue_type_name'
+
+                    ]);
+            }
+
             return response()->json($data);
         }
     }
@@ -153,64 +204,21 @@ class Dashboard extends Component
 
                     /*Begin - REDESIGNED Check for conflicting events*/
                     $conflictFeedback = '';
-                    # Find an existing event that completely contains the new event.
-                    # {EXISTING EVENT - (new event) - EXISTING EVENT}
-                    $encapsulatingEvent = Event::where(['active' => 1, 'venue' => $venue])
-                        ->where('start', '<', Carbon::parse($start)->toDateTimeString())
-                        ->where('end', '>', Carbon::parse($end)->toDateTimeString())
-                        ->first();
-                    if($encapsulatingEvent){
-                        $conflictFeedback = 'Failed! Your request is fully contained within an existing request: ' . strtoupper($encapsulatingEvent->title) . ', STARTS: ' . $encapsulatingEvent->start . ', ENDS: ' . $encapsulatingEvent->end . ' at the same venue';
-                        // return response()->json(['error'=>true,'type'=>'encapsulate','message' => $conflictFeedback]);
-                    }
 
-                    # Find an existing event that is fully inside the new event.
-                    # {NEW EVENT - (existing event) - NEW EVENT}
-                    $encapsulatedEvent = Event::where(['active' => 1, 'venue' => $venue])
-                        ->where('start', '>', Carbon::parse($start)->toDateTimeString())
-                        ->where('end', '<', Carbon::parse($end)->toDateTimeString())
+                    # Check for any overlapping event
+                    $overlappingEvent = Event::where(['active' => 1, 'venue' => $venue])
+                        ->where('start', '<', Carbon::parse($end)->toDateTimeString()) // Existing event starts before new event ends
+                        ->where('end', '>', Carbon::parse($start)->toDateTimeString()) // Existing event ends after new event starts
                         ->first();
-                    if($encapsulatedEvent){
-                        $conflictFeedback = 'Failed! Your request fully contains an existing request: ' . strtoupper($encapsulatedEvent->title) . ', STARTS: ' . $encapsulatedEvent->start . ', ENDS: ' . $encapsulatedEvent->end . ' at the same venue';
-                        // return response()->json(['error'=>true,'type'=>'encapsulated','message' => $conflictFeedback]);
-                    }
 
-                    # Existing event partially overlaps at the end of the new event.
-                    # START - NEW EVENT - (start existing event) - END NEW EVENT - (end existing event)
-                    $endFallsWithinExistingEvent = Event::where(['active' => 1, 'venue' => $venue])
-                        ->where('end', '>', Carbon::parse($start)->toDateTimeString())
-                        ->where('end', '<', Carbon::parse($end)->toDateTimeString())
-                        ->first();
-                    if($endFallsWithinExistingEvent){
-                        $conflictFeedback = 'Failed! Your request overlaps with an existing request: ' . strtoupper($endFallsWithinExistingEvent->title) . ', STARTS: ' . $endFallsWithinExistingEvent->start . ', ENDS: ' . $endFallsWithinExistingEvent->end . ' at the same venue';
-                        // return response()->json(['error'=>true,'type'=>'end','message' => $conflictFeedback]);
-                    }
+                    if ($overlappingEvent) {
+                        $conflictFeedback = 'Failed! Your request overlaps with an existing request: ' .
+                            strtoupper($overlappingEvent->title) . ', STARTS: ' .
+                            $overlappingEvent->start . ', ENDS: ' . $overlappingEvent->end .
+                            ' at the same venue';
 
-                    # Existing event partially overlaps at the start of the new event.
-                    # START - EXISTING EVENT - (start new event) - END EXISTING EVENT - (end new event)
-                    $startFallsWithinExistingEvent = Event::where(['active' => 1, 'venue' => $venue])
-                        ->where('start', '>', Carbon::parse($start)->toDateTimeString())
-                        ->where('start', '<', Carbon::parse($end)->toDateTimeString())
-                        ->first();
-                    if($startFallsWithinExistingEvent){
-                        $conflictFeedback = 'Failed! Your request overlaps with an existing request: ' . strtoupper($startFallsWithinExistingEvent->title) . ', STARTS: ' . $startFallsWithinExistingEvent->start . ', ENDS: ' . $startFallsWithinExistingEvent->end . ' at the same venue';
-                        // return response()->json(['error'=>true,'type'=>'start','message' => $conflictFeedback]);
-                    }
-
-                    # Both events have identical start and end times
-                    # {START - EXISTING EVENT = (start new event)} && {END EXISTING EVENT = (end new event)}
-                    $exactMatchEvent = Event::where(['active' => 1, 'venue' => $venue])
-                        ->where('start', Carbon::parse($start)->toDateTimeString())
-                        ->where('end', Carbon::parse($end)->toDateTimeString())
-                        ->first();
-                    if($exactMatchEvent){
-                        $conflictFeedback = 'Failed! Your request overlaps with an existing request: ' . strtoupper($exactMatchEvent->title) . ', STARTS: ' . $exactMatchEvent->start . ', ENDS: ' . $exactMatchEvent->end . ' at the same venue';
-                        // return response()->json(['error'=>true,'type'=>'exact','message' => $conflictFeedback]);
-                    }
-
-                    if(!empty($conflictFeedback)){
                         Log::debug($conflictFeedback);
-                        return response()->json(['error'=>true,'type'=>'overlap','message' => $conflictFeedback]);
+                        return response()->json(['error' => true, 'type' => 'overlap', 'message' => $conflictFeedback]);
                     }
 
                     /*End - REDESIGNED Check for conflicting events*/
@@ -453,13 +461,6 @@ class Dashboard extends Component
         $campuses = Campus::where('active', 1)->get();
         $venueTypes = Campus::with('venueTypes')->where('active', 1)->get();
 
-        /*foreach($venueTypes as $venueType){
-            foreach($venueType->venueTypes as $venueT){
-                var_dump($venueType->name.': '.$venueT->name);
-            }
-        }
-        dd($venueTypes);*/
-
         $eventRequesterDepartments = DB::table('event_requesters_departments')
             ->where(['event_requesters_departments.active' => 1, 'event_requesters_departments.user_id' => auth()->user()->id, 'departments.active' => 1])
             ->join('departments','departments.id','=','event_requesters_departments.department_id')
@@ -549,6 +550,11 @@ class Dashboard extends Component
             ->sum('no_of_attendees');
 
         return response()->json(['no_of_attendees' => $events]);
+    }
+
+    public function clearCalendarFilterSearch(){
+        session()->forget(['appliedCalendarFilters', 'filteredVenueAreaName', 'filteredVenueName']);
+        return redirect('/dashboard');
     }
 
     public function deleteEventRequest()

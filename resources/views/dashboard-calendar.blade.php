@@ -138,6 +138,35 @@
             </div>
         </div>
     </div>
+    @if (session()->has('appliedCalendarFilters'))
+        <div class="row mb-2" style="margin-left:10px; width:99%">
+            <div class="col-12 col-xl-12">
+                <div class="alert alert-info alert-dismissible fade show m-0 flex-grow-1 d-flex align-items-center justify-content-center border border-gray-300 border-1" role="alert">
+                    <p class="small">
+                        <strong>Applied Filter: </strong>
+                        @if(session()->has('filteredVenueAreaName'))
+                            Venue Location: <span class="text-info">{{session()->get('filteredVenueAreaName')}}</span>,
+                        @endif
+                        @if(session()->has('filteredVenueName'))
+                            Venue: <span class="text-info">{{session()->get('filteredVenueName')}}</span>,
+                        @endif
+                        @foreach(session()->get('appliedCalendarFilters') as $key => $value)
+                            @if($key === 'filtered_start_date_time')
+                                Start Date/Time: <span class="text-success">{{date('jS M Y H:i A',strtotime($value))}}</span>,
+                            @elseif($key === 'filtered_end_date_time')
+                                End Date/Time: <span class="text-secondary">{{date('jS M Y H:i A',strtotime($value))}}</span>
+                            @endif
+                        @endforeach
+                    </p>
+                    {{--<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>--}}
+                    <button class="btn btn-danger shadow-lg text-white font-weight-bolder btn-sm ml-3" wire:click="clearCalendarFilterSearch('')">
+                        <i class="fa fa-eraser" aria-hidden="true"></i>
+                        Clear Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+    @endif
 
     <div class="row" style="margin-left:10px; width:99%">
         <div class="col-12 col-xl-12">
@@ -1238,6 +1267,7 @@
                                         // Display the specific overlapping error message
                                         $("#error-message-content").text(data.message);
                                         $("#error-message-container").show();
+                                        displayNotification(data.message);
                                     } else {
                                         console.error("Error:", data.message);
                                         displayNotification(data.message);
