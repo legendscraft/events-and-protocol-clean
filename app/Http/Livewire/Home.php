@@ -62,32 +62,20 @@ class Home extends Component
             // Get the authenticated user
             $this->user = auth()->user();
 
-            // Base conditions for the query
-            $where = [
-                // ['events.active', '=', 1],
-            ];
-
             // User-specific conditions based on roles
             if ($this->user->hasRole('EventsAdmin')) {
                 // For EventsAdmin, restrict events to those they can approve
                 $venuesEventsAdminCanApprove = VenueApproval::where([
                     'active' => 1,
                     'approver_id' => $this->user->id,
-                ])->pluck('venue_id');
+                ])->pluck('venue_id')->toArray();
 
-                $where[] = ['events.user_id', '=', $this->user->id];
-                $where[] = ['events.venue', 'IN', $venuesEventsAdminCanApprove];
-            }
-            // For Admin, no additional restrictions are needed
-            elseif ($this->user->hasRole('Admin')) {
-
-            }
-            // For other users, restrict events to those they created
-            else {
-                $where[] = ['events.user_id', '=', $this->user->id];
-            }
-
-            $this->all_my_action_list = Event::where($where)
+                $this->all_my_action_list = Event::where(function ($query) use ($venuesEventsAdminCanApprove) {
+                    $query->whereIn('venue', $venuesEventsAdminCanApprove);
+                })
+                ->orWhere(function ($query) {
+                    $query->where('user_id', $this->user->id);
+                })
                 ->join('venues', 'venues.id', '=', 'events.venue')
                 ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
                 ->join('departments', 'departments.id', '=', 'events.event_department')
@@ -113,6 +101,64 @@ class Home extends Component
                         'users.email',
                     ]
                 );
+            }
+            // For Admin, no restrictions are needed
+            elseif ($this->user->hasRole('Admin')) {
+                $this->all_my_action_list = Event::join('venues', 'venues.id', '=', 'events.venue')
+                    ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+                    ->join('departments', 'departments.id', '=', 'events.event_department')
+                    ->join('users', 'users.id', '=', 'events.user_id')
+                    ->get(
+                        [
+                            'events.id as event_id',
+                            'events.ulid as event_ulid',
+                            'events.title',
+                            'events.purpose',
+                            'events.start',
+                            'events.end',
+                            'events.created_at',
+                            'events.active',
+                            'events.approved',
+                            'events.no_of_attendees',
+                            'venues.name as venue_name',
+                            'venues.capacity',
+                            'venue_areas.name as venue_area_name',
+                            'venue_areas.managed_locally',
+                            'departments.dept_name',
+                            'users.username',
+                            'users.email',
+                        ]
+                    );
+            }
+            // For other users, restrict events to those they created
+            else {
+                $this->all_my_action_list = Event::where(['events.user_id' => $this->user->id])
+                    ->join('venues', 'venues.id', '=', 'events.venue')
+                    ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+                    ->join('departments', 'departments.id', '=', 'events.event_department')
+                    ->join('users', 'users.id', '=', 'events.user_id')
+                    ->get(
+                        [
+                            'events.id as event_id',
+                            'events.ulid as event_ulid',
+                            'events.title',
+                            'events.purpose',
+                            'events.start',
+                            'events.end',
+                            'events.created_at',
+                            'events.active',
+                            'events.approved',
+                            'events.no_of_attendees',
+                            'venues.name as venue_name',
+                            'venues.capacity',
+                            'venue_areas.name as venue_area_name',
+                            'venue_areas.managed_locally',
+                            'departments.dept_name',
+                            'users.username',
+                            'users.email',
+                        ]
+                    );
+            }
         }
     }
 

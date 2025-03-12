@@ -181,7 +181,7 @@ class Login extends Component
                 if ($userDepartment) {
                     $this->checkAndInsertUserDepartment($user->id, $userDepartment->department_id);
                 }
-                return redirect()->intended('/dashboard');
+                return redirect()->intended('/home');
             }
 
         }else{
