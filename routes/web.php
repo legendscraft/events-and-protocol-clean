@@ -98,7 +98,7 @@ Route::middleware('auth')->group(function () {
     // Calendar
     # Livewire::component('calendar', Calendar::class);
     Route::get('/', function(){
-        return redirect('dashboard');
+        return redirect('home');
     });
     # Route::view('/', 'dashboard');
     # Route::view('/', 'tinkerwell');
