@@ -20,28 +20,36 @@
                         <div role="separator" class="dropdown-divider my-2 border border-1 border-gray-300"></div>
                     </div>
                     <ul class="nav nav-tabs card-header-tabs">
-                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md">
-                            <a wire:click="setActiveTab('tab_1')" class="nav-link{{ session()->get('tabValue') === 'tab_1' ? ' active' : '' }}" href="#">
+                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md m-1">
+                            <a wire:click="setActiveTab('tab_1')"
+                               class="nav-link px-3 py-2 bg-gray-200 rounded-md transition duration-200 {{ session()->get('tabValue') === 'tab_1' ? 'bg-gray-700 text-white' : 'hover:bg-gray-200' }}"
+                               href="#">
                                 <i class="fa fa-search" aria-hidden="true"></i>
-                                Check Venue Availability
+                                Book a Venue
                             </a>
                         </li>
-                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md">
-                            <a wire:click="setActiveTab('tab_2')" class="nav-link{{ session()->get('tabValue') === 'tab_2' ? ' active' : '' }}" href="#">
+                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md m-1">
+                            <a wire:click="setActiveTab('tab_2')"
+                               class="nav-link px-3 py-2 bg-gray-200 rounded-md transition duration-200 {{ session()->get('tabValue') === 'tab_2' ? 'bg-gray-700 text-white' : 'hover:bg-gray-200' }}"
+                               href="#">
                                 <i class="fa fa-calendar" aria-hidden="true"></i>
                                 View Events Calendar
                             </a>
                         </li>
-                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md">
-                            <a wire:click="setActiveTab('tab_3')" class="nav-link{{ session()->get('tabValue') === 'tab_3' ? ' active' : '' }}" href="#">
-                                <i class='fas fa-comments' aria-hidden="true"></i>
-                                Engage Booking Assistant
-                            </a>
-                        </li>
-                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md">
-                            <a wire:click="setActiveTab('tab_4')" class="nav-link{{ session()->get('tabValue') === 'tab_4' ? ' active' : '' }}" href="#">
+                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md m-1">
+                            <a wire:click="setActiveTab('tab_3')"
+                               class="nav-link px-3 py-2 bg-gray-200 rounded-md transition duration-200 {{ session()->get('tabValue') === 'tab_3' ? 'bg-gray-700 text-white' : 'hover:bg-gray-200' }}"
+                               href="#">
                                 <i class="fa fa-hourglass" aria-hidden="true"></i>
                                 View my Action List
+                            </a>
+                        </li>
+                        <li class="nav-item border border-1 border-gray-300 rounded shadow-md m-1">
+                            <a wire:click="setActiveTab('tab_4')"
+                               class="nav-link px-3 py-2 bg-gray-200 rounded-md transition duration-200 {{ session()->get('tabValue') === 'tab_4' ? 'bg-gray-700 text-white' : 'hover:bg-gray-200' }}"
+                               href="#">
+                                <i class='fas fa-comments' aria-hidden="true"></i>
+                                Engage Booking Assistant
                             </a>
                         </li>
                     </ul>
@@ -51,7 +59,7 @@
                         <div class="col-12 col-sm-12 col-xl-12 mb-4 ">
                             <div class="card shadow border border-1 border-gray-300">
                                 <div class="card-header">
-                                    <p class="h6 text-gray-700">Fill in the fields below:</p>
+                                    <p class="h6 text-gray-700">Check Venue Availability:</p>
                                     <span class="small text-secondary">For SBS venues, a specific venue must be assigned to you by the respective venue administrator through this system.</span>
                                 </div>
                                 <div class="card-body">
@@ -164,7 +172,7 @@
                                                                         </li>
                                                                         <li>
                                                                             <span class="small">Ends:</span>
-                                                                            <span class="small text-secondary">{{date('jS M Y H:i A',strtotime($venueEvent->end))}}</span>
+                                                                            <span class="small text-danger">{{date('jS M Y H:i A',strtotime($venueEvent->end))}}</span>
                                                                         </li>
                                                                         <li>
                                                                             <span class="small">Event Department:</span>
@@ -172,7 +180,7 @@
                                                                         </li>
                                                                         <li>
                                                                             <span class="small">Created On:</span>
-                                                                            <span class="small text-danger">{{date('jS M Y H:i A',strtotime($venueEvent->created_at))}}</span>
+                                                                            <span class="small text-purple">{{date('jS M Y H:i A',strtotime($venueEvent->created_at))}}</span>
                                                                         </li>
                                                                         <li>
                                                                             <span class="small">Created By:</span>
@@ -366,6 +374,208 @@
                         <div class="col-12 col-sm-12 col-xl-12 mb-4 ">
                             <div class="card shadow border border-1 border-gray-300">
                                 <div class="card-header">
+                                    <p class="h6 text-gray-700">My Action List:</p>
+                                </div>
+                                <div class="card-body">
+
+                                    <div class="row d-block d-xl-flex align-items-center">
+                                        <div class="table-responsive">
+                                            <table id="my_action_list" class="table table-centered table-nowrap mb-0 rounded table-hover" wire:ignore>
+                                                <thead class="thead-light">
+                                                <tr>
+                                                    <th class="border-0 rounded-start">#</th>
+                                                    <th class="border-0">Event Name</th>
+                                                    <th class="border-0">Start</th>
+                                                    <th class="border-0">End</th>
+                                                    <th class="border-0">Venue & Location</th>
+                                                    <th class="border-0">Approved</th>
+                                                    <th class="border-0">Created On</th>
+                                                    <th class="border-0">Created By</th>
+                                                    <th class="border-0 rounded-end">Actions</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @if($all_my_action_list->count() > 0)
+                                                    @php $count = 0; @endphp
+                                                    @foreach($all_my_action_list as $my_action_list_item)
+                                                        <tr {{--@if($my_action_list_item->active == 0) style="background-color: #FFE5E5;" @endif--}}>
+                                                            <td class="border-0">
+                                                                <a href="#" class="d-flex align-items-center">
+                                                                    <span class="h6">{{++$count}}</span>
+                                                                </a>
+                                                            </td>
+                                                            <td class="border-0">
+                                                                <a href="#" class="d-flex align-items-center">
+                                                                    <span class="h6 fw-bolder">{{$my_action_list_item->title}}</span>
+                                                                </a>
+                                                                <span class="small text-gray-700">Purpose: {{$my_action_list_item->purpose}}</span><br/>
+                                                            </td>
+                                                            <td class="border-0">
+                                                                <div class="d-flex align-items-center">
+                                                                        <span class="small text-success">
+                                                                            <strong>{{date('jS M Y H:i A',strtotime($my_action_list_item->start))}}</strong>
+                                                                        </span>
+                                                                </div>
+                                                            </td>
+                                                            <td class="border-0">
+                                                                <div class="d-flex align-items-center">
+                                                                        <span class="small text-secondary">
+                                                                            <strong>{{date('jS M Y H:i A',strtotime($my_action_list_item->end))}}</strong>
+                                                                        </span>
+                                                                </div>
+                                                            </td>
+                                                            <td class="border-0">
+                                                                <a href="#" class="d-flex align-items-center">
+                                                                    <span class="small fw-bolder"><strong>{{$my_action_list_item->venue_name}}</strong></span>
+                                                                </a>
+                                                                <span class="small text-gray-700">Location: {{$my_action_list_item->venue_area_name}}</span><br/>
+                                                                <span class="small text-gray-500">Attendees/Capacity: {{$my_action_list_item->no_of_attendees.'/'.$my_action_list_item->capacity}}</span><br/>
+                                                                @php $venueUtilization = ($my_action_list_item->no_of_attendees / $my_action_list_item->capacity) * 100 @endphp
+                                                                <span class="small text-secondary">Venue Utilization: {{number_format($venueUtilization, 2).'%'}}</span>
+                                                            </td>
+                                                            <td class="border-0">
+                                                                @if($my_action_list_item->active == 0)
+                                                                    @php $wasThisEventDeclined = \App\Http\Livewire\Home::checkIfEventWasDeclined($my_action_list_item->event_ulid); @endphp
+                                                                    @if($my_action_list_item->approved == 1)
+                                                                        <a href="#" class="d-flex align-items-center bg-danger text-white shadow-md rounded p-1">
+                                                                            <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                            <span class="m-1"><strong>Deleted Event</strong></span>
+                                                                        </a>
+                                                                    @else
+                                                                        <a href="#" class="d-flex align-items-center @if($wasThisEventDeclined) bg-secondary @else bg-danger @endif text-white shadow-md rounded p-1">
+                                                                            @if($wasThisEventDeclined)
+                                                                                <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                                <span class="m-1"><strong>Declined</strong></span>
+                                                                            @else
+                                                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                                <span class="m-1"><strong>Deleted Request</strong></span>
+                                                                            @endif
+                                                                        </a>
+                                                                    @endif
+                                                                    <span class="small text-gray-500">
+                                                                        This event is no longer active
+                                                                    </span>
+                                                                @else
+                                                                    @if($my_action_list_item->approved == 1)
+                                                                        <a href="#" class="d-flex align-items-center text-success">
+                                                                            <strong>Yes</strong>
+                                                                        </a>
+                                                                        <span class="small text-info">
+                                                                            Available on Calendar
+                                                                        </span>
+                                                                    @else
+                                                                        <a href="#" class="d-flex align-items-center text-danger">
+                                                                            <strong>No</strong>
+                                                                        </a>
+                                                                        <span class="small text-secondary">
+                                                                            Not on Calendar
+                                                                        </span>
+                                                                    @endif
+                                                                @endif
+                                                            </td>
+                                                            <td class="border-0">
+                                                                <span class="small text-purple">{{date('jS M Y H:i A',strtotime($my_action_list_item->created_at))}}</span>
+                                                            </td>
+                                                            <td class="border-0">
+                                                                <a href="#" class="d-flex align-items-center">
+                                                                    <span class="h6 fw-bolder text-tertiary">{{$my_action_list_item->username}}</span>
+                                                                </a>
+                                                                <p>
+                                                                    <span class="small text-gray-600">Email: {{$my_action_list_item->email}}</span> |
+                                                                    <span class="small text-info">For: {{$my_action_list_item->dept_name}}</span>
+                                                                </p>
+                                                            </td>
+                                                            <td class="border-1 border-gray-300 shadow-lg">
+                                                                <a href="{{url('/event-approval').'/'.$my_action_list_item->event_ulid}}" class="btn btn-sm btn-warning shadow" target="_blank">
+                                                                    <i class="fa fa-eye" aria-hidden="true"></i>
+                                                                    View
+                                                                </a>
+                                                                @if($my_action_list_item->active == 1)
+                                                                    @if($my_action_list_item->approved == 0)
+                                                                        @if($my_action_list_item->managed_locally == 1)
+                                                                            @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
+                                                                                <a href="{{url('/event-approval').'/'.$my_action_list_item->event_ulid}}" class="btn btn-sm btn-tertiary shadow">
+                                                                                    <i class="fa fa-check-square" aria-hidden="true"></i>
+                                                                                    Allocate a Venue
+                                                                                </a>
+                                                                            @else
+                                                                                <p class="text-info">
+                                                                                    <span class="small">Awaiting Venue Allocation.</span>
+                                                                                </p>
+                                                                            @endif
+                                                                        @else
+
+                                                                            @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
+                                                                                <button class="btn btn-sm btn-success shadow m-1 action-event" data-id="{{$my_action_list_item->event_ulid}}" data-type="{{ 1 }}">
+                                                                                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
+                                                                                    @if($user->hasRole('Admin'))
+                                                                                        Approve <span class="text-warning">(as Admin)</span>
+                                                                                    @elseif($user->hasRole('EventsAdmin'))
+                                                                                        Approve <span class="text-warning">(as Venue Approver)</span>
+                                                                                    @endif
+                                                                                </button>
+                                                                                <button class="btn btn-sm btn-danger shadow m-1 action-event" data-id="{{$my_action_list_item->event_ulid}}" data-type="{{ 0 }}">
+                                                                                    <i class="fa fa-thumbs-down" aria-hidden="true"></i>
+                                                                                    @if($user->hasRole('Admin'))
+                                                                                        Decline <span class="text-warning">(as Admin)</span>
+                                                                                    @elseif($user->hasRole('EventsAdmin'))
+                                                                                        Decline <span class="text-warning">(as Venue Approver)</span>
+                                                                                    @endif
+                                                                                </button>
+                                                                            @else
+                                                                                <p class="text-info">
+                                                                                    <span class="small">Awaiting Approval.</span>
+                                                                                </p>
+                                                                            @endif
+
+                                                                        @endif
+                                                                    @else
+                                                                        <p class="text-warning">
+                                                                            <span class="small">No <strong>Approve</strong> or <strong>Decline</strong> Actions.</span>
+                                                                        </p>
+                                                                    @endif
+
+                                                                    @php
+                                                                        $startDate = \Illuminate\Support\Carbon::parse($my_action_list_item->start);
+                                                                    @endphp
+                                                                    @if ($startDate->gt(now()))
+                                                                        <div>
+                                                                            <button class="btn btn-sm btn-secondary shadow action-event" data-id="{{ $my_action_list_item->event_ulid}}" data-type="{{ 2 }}">
+                                                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                                @if($user->hasRole('Admin'))
+                                                                                    Delete <span class="text-warning">(as Admin)</span>
+                                                                                @elseif($user->hasRole('EventsAdmin'))
+                                                                                    Delete <span class="text-warning">(as Venue Approver)</span>
+                                                                                @else
+                                                                                    Delete <span class="text-warning">(as Event Creator)</span>
+                                                                                @endif
+                                                                            </button>
+                                                                        </div>
+                                                                    @else
+                                                                        <p class="text-danger">
+                                                                            <span class="small">Can't delete past or current events.</span>
+                                                                        </p>
+                                                                    @endif
+                                                                @else
+                                                                    <p class="text-danger">
+                                                                        <span class="small">This event is no longer active.</span>
+                                                                    </p>
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                    @endforeach
+                                                @endif
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @elseif (session()->get('tabValue') === 'tab_4')
+                        <div class="col-12 col-sm-12 col-xl-12 mb-4 ">
+                            <div class="card shadow border border-1 border-gray-300">
+                                <div class="card-header">
                                     <p class="h6 text-gray-700">
                                         Venue Booking Assistant.
                                         <span class="small text-warning">In the Works <i class='fas fa-brain'></i></span>
@@ -397,201 +607,6 @@
                                                 <button wire:click="sendMessage"
                                                         class="bg-info text-white px-4 py-2 rounded-r-md hover:bg-warning">Send</button>
                                             </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @elseif (session()->get('tabValue') === 'tab_4')
-                        <div class="col-12 col-sm-12 col-xl-12 mb-4 ">
-                            <div class="card shadow border border-1 border-gray-300">
-                                <div class="card-header">
-                                    <p class="h6 text-gray-700">My Action List:</p>
-                                </div>
-                                <div class="card-body">
-
-                                    <div class="row d-block d-xl-flex align-items-center">
-                                        <div class="table-responsive">
-                                            <table id="my_action_list" class="table table-centered table-nowrap mb-0 rounded table-hover" wire:ignore>
-                                                <thead class="thead-light">
-                                                <tr>
-                                                    <th class="border-0 rounded-start">#</th>
-                                                    <th class="border-0">Event Name</th>
-                                                    <th class="border-0">Start</th>
-                                                    <th class="border-0">End</th>
-                                                    <th class="border-0">Venue & Location</th>
-                                                    <th class="border-0">Approved</th>
-                                                    <th class="border-0">Created On</th>
-                                                    <th class="border-0">Created By</th>
-                                                    <th class="border-0 rounded-end">Actions</th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                    @if($all_my_action_list->count() > 0)
-                                                        @php $count = 0; @endphp
-                                                        @foreach($all_my_action_list as $my_action_list_item)
-                                                            <tr {{--@if($my_action_list_item->active == 0) style="background-color: #FFE5E5;" @endif--}}>
-                                                                <td class="border-0">
-                                                                    <a href="#" class="d-flex align-items-center">
-                                                                        <span class="h6">{{++$count}}</span>
-                                                                    </a>
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    <a href="#" class="d-flex align-items-center">
-                                                                        <span class="h6 fw-bolder">{{$my_action_list_item->title}}</span>
-                                                                    </a>
-                                                                    <span class="small text-gray-700">Purpose: {{$my_action_list_item->purpose}}</span><br/>
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    <div class="d-flex align-items-center">
-                                                                        <span class="small text-success">
-                                                                            <strong>{{date('jS M Y H:i A',strtotime($my_action_list_item->start))}}</strong>
-                                                                        </span>
-                                                                    </div>
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    <div class="d-flex align-items-center">
-                                                                        <span class="small text-secondary">
-                                                                            <strong>{{date('jS M Y H:i A',strtotime($my_action_list_item->end))}}</strong>
-                                                                        </span>
-                                                                    </div>
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    <a href="#" class="d-flex align-items-center">
-                                                                        <span class="small fw-bolder"><strong>{{$my_action_list_item->venue_name}}</strong></span>
-                                                                    </a>
-                                                                    <span class="small text-gray-700">Location: {{$my_action_list_item->venue_area_name}}</span><br/>
-                                                                    <span class="small text-gray-500">Attendees/Capacity: {{$my_action_list_item->no_of_attendees.'/'.$my_action_list_item->capacity}}</span><br/>
-                                                                    @php $venueUtilization = ($my_action_list_item->no_of_attendees / $my_action_list_item->capacity) * 100 @endphp
-                                                                    <span class="small text-secondary">Venue Utilization: {{number_format($venueUtilization, 2).'%'}}</span>
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    @if($my_action_list_item->active == 0)
-                                                                        @php $wasThisEventDeclined = \App\Http\Livewire\Home::checkIfEventWasDeclined($my_action_list_item->event_ulid); @endphp
-                                                                        <a href="#" class="d-flex align-items-center bg-danger text-white shadow-md rounded p-1">
-                                                                            @if($wasThisEventDeclined)
-                                                                                <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                                <span class="m-1"><strong>Declined</strong></span>
-                                                                            @else
-                                                                                <i class="fa fa-trash" aria-hidden="true"></i>
-                                                                                <span class="m-1"><strong>Deleted</strong></span>
-                                                                            @endif
-                                                                        </a>
-                                                                        <span class="small text-gray-500">
-                                                                            This event is no longer active
-                                                                        </span>
-                                                                    @else
-                                                                        @if($my_action_list_item->approved == 1)
-                                                                            <a href="#" class="d-flex align-items-center text-success">
-                                                                                <strong>Yes</strong>
-                                                                            </a>
-                                                                            <span class="small text-info">
-                                                                                Available on Calendar
-                                                                            </span>
-                                                                        @else
-                                                                            <a href="#" class="d-flex align-items-center text-danger">
-                                                                                <strong>No</strong>
-                                                                            </a>
-                                                                            <span class="small text-secondary">
-                                                                                Not on Calendar
-                                                                            </span>
-                                                                        @endif
-                                                                    @endif
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    <span class="small text-purple">{{date('jS M Y H:i A',strtotime($my_action_list_item->created_at))}}</span>
-                                                                </td>
-                                                                <td class="border-0">
-                                                                    <a href="#" class="d-flex align-items-center">
-                                                                        <span class="h6 fw-bolder text-tertiary">{{$my_action_list_item->username}}</span>
-                                                                    </a>
-                                                                    <p>
-                                                                        <span class="small text-gray-600">Email: {{$my_action_list_item->email}}</span> |
-                                                                        <span class="small text-info">For: {{$my_action_list_item->dept_name}}</span>
-                                                                    </p>
-                                                                </td>
-                                                                <td class="border-1 border-gray-300 shadow-lg">
-                                                                    <a href="{{url('/event-approval').'/'.$my_action_list_item->event_ulid}}" class="btn btn-sm btn-warning shadow" target="_blank">
-                                                                        <i class="fa fa-eye" aria-hidden="true"></i>
-                                                                        View
-                                                                    </a>
-                                                                    @if($my_action_list_item->active == 1)
-                                                                        @if($my_action_list_item->approved == 0)
-                                                                            @if($my_action_list_item->managed_locally == 1)
-                                                                                @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
-                                                                                    <a href="{{url('/event-approval').'/'.$my_action_list_item->event_ulid}}" class="btn btn-sm btn-tertiary shadow">
-                                                                                        <i class="fa fa-check-square" aria-hidden="true"></i>
-                                                                                        Allocate a Venue
-                                                                                    </a>
-                                                                                @else
-                                                                                    <p class="text-info">
-                                                                                        <span class="small">Awaiting Venue Allocation.</span>
-                                                                                    </p>
-                                                                                @endif
-                                                                            @else
-
-                                                                                @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
-                                                                                    <button class="btn btn-sm btn-success shadow m-1 action-event" data-id="{{$my_action_list_item->event_ulid}}" data-type="{{ 1 }}">
-                                                                                        <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                                                                                        @if($user->hasRole('Admin'))
-                                                                                            Approve <span class="text-warning">(as Admin)</span>
-                                                                                        @elseif($user->hasRole('EventsAdmin'))
-                                                                                            Approve <span class="text-warning">(as Venue Approver)</span>
-                                                                                        @endif
-                                                                                    </button>
-                                                                                    <button class="btn btn-sm btn-danger shadow m-1 action-event" data-id="{{$my_action_list_item->event_ulid}}" data-type="{{ 0 }}">
-                                                                                        <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                                        @if($user->hasRole('Admin'))
-                                                                                            Decline <span class="text-warning">(as Admin)</span>
-                                                                                        @elseif($user->hasRole('EventsAdmin'))
-                                                                                            Decline <span class="text-warning">(as Venue Approver)</span>
-                                                                                        @endif
-                                                                                    </button>
-                                                                                @else
-                                                                                    <p class="text-info">
-                                                                                        <span class="small">Awaiting Approval.</span>
-                                                                                    </p>
-                                                                                @endif
-
-                                                                            @endif
-                                                                        @else
-                                                                            <p class="text-warning">
-                                                                                <span class="small">No <strong>Approve</strong> or <strong>Decline</strong> Actions.</span>
-                                                                            </p>
-                                                                        @endif
-
-                                                                        @php
-                                                                            $startDate = \Illuminate\Support\Carbon::parse($my_action_list_item->start);
-                                                                        @endphp
-                                                                        @if ($startDate->gt(now()))
-                                                                            <div>
-                                                                                <button class="btn btn-sm btn-secondary shadow action-event" data-id="{{ $my_action_list_item->event_ulid}}" data-type="{{ 2 }}">
-                                                                                    <i class="fa fa-trash" aria-hidden="true"></i>
-                                                                                    @if($user->hasRole('Admin'))
-                                                                                        Delete <span class="text-warning">(as Admin)</span>
-                                                                                    @elseif($user->hasRole('EventsAdmin'))
-                                                                                        Delete <span class="text-warning">(as Venue Approver)</span>
-                                                                                    @else
-                                                                                        Delete <span class="text-warning">(as Event Creator)</span>
-                                                                                    @endif
-                                                                                </button>
-                                                                            </div>
-                                                                        @else
-                                                                            <p class="text-danger">
-                                                                                <span class="small">Can't delete past or current events.</span>
-                                                                            </p>
-                                                                        @endif
-                                                                    @else
-                                                                        <p class="text-danger">
-                                                                            <span class="small">This event is no longer active.</span>
-                                                                        </p>
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                    @endif
-                                                </tbody>
-                                            </table>
                                         </div>
                                     </div>
                                 </div>
@@ -687,13 +702,13 @@
         flatpickr("#filtered_start_date_time", {
             enableTime: true,
             dateFormat: "Y-m-d H:i",
-            minDate: "today",
+            // minDate: "today",
         });
 
         flatpickr("#filtered_end_date_time", {
             enableTime: true,
             dateFormat: "Y-m-d H:i",
-            minDate: "today",
+            // minDate: "today",
         });
     </script>
 
@@ -788,7 +803,22 @@
                                 }*/
                             },
                             error: function (xhr) {
-                                alert('An error occurred. Please try again.'); // Show generic error message
+                                Swal.fire({
+                                    title: "Error! Could not "+actionDescription+" event.",
+                                    text: "This page will reload.",
+                                    icon: 'error',
+                                    showCancelButton: false,
+                                    confirmButtonColor: '#3085d6',
+                                    cancelButtonColor: '#354f9e',
+                                    confirmButtonText: 'Noted',
+                                    cancelButtonText: 'No, cancel!', // This will not be displayed
+                                    allowOutsideClick: false, // Don't allow clicks outside the popup
+                                }).then((result) => {
+                                    if (result.isConfirmed) {
+                                        window.location.href = '<?= url('/'); ?>' + '/home';
+                                    }
+                                });
+                                // alert('An error occurred. Please try again.'); // Show generic error message
                             }
                         });
                     }

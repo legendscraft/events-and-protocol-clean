@@ -12,6 +12,7 @@ use App\Models\VenueArea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 
 class Home extends Component
@@ -58,7 +59,7 @@ class Home extends Component
             session()->put('tabValue',$this->activeTab);
         }
         # If session tab has been set to tab 4, select items for My Action List
-        if(session()->get('tabValue') == 'tab_4'){
+        if(session()->get('tabValue') == 'tab_3'){
             // Get the authenticated user
             $this->user = auth()->user();
 
@@ -80,6 +81,7 @@ class Home extends Component
                 ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
                 ->join('departments', 'departments.id', '=', 'events.event_department')
                 ->join('users', 'users.id', '=', 'events.user_id')
+                ->orderBy('events.created_at', 'desc')
                 ->get(
                     [
                         'events.id as event_id',
@@ -108,6 +110,7 @@ class Home extends Component
                     ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
                     ->join('departments', 'departments.id', '=', 'events.event_department')
                     ->join('users', 'users.id', '=', 'events.user_id')
+                    ->orderBy('events.created_at', 'desc')
                     ->get(
                         [
                             'events.id as event_id',
@@ -137,6 +140,7 @@ class Home extends Component
                     ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
                     ->join('departments', 'departments.id', '=', 'events.event_department')
                     ->join('users', 'users.id', '=', 'events.user_id')
+                    ->orderBy('events.created_at', 'desc')
                     ->get(
                         [
                             'events.id as event_id',
@@ -314,20 +318,28 @@ class Home extends Component
             $approvalLevelStatus = ApprovalLevelStatus::where(['active' => 1, 'approval_level_id' => $ApprovalLevel->id, 'is_green_light' => 1])->first();
 
             # Set approved to true, meaning that the event will now show on the calendar
-            if(Event::where('ulid', $ulid)->update(['approved' => 1])){
+            try {
+                if (Event::where('ulid', $ulid)->update(['approved' => 1])) {
 
-                // Create a new 'APPROVED' record in the approval_workflows table
-                ApprovalWorkflow::create([
-                    'ulid' => uniqid(),
-                    'approver_id' => auth()->user()->id,
-                    'approval_level_status_id' => $approvalLevelStatus->id,
-                    'request_ulid' => $ulid,
-                    'approval_level_id' => $ApprovalLevel->id,
-                    'action_by' => auth()->user()->id,
-                    'approved' => 1,
+                    // Create a new 'APPROVED' record in the approval_workflows table
+                    ApprovalWorkflow::create([
+                        'ulid' => uniqid(),
+                        'approver_id' => auth()->user()->id,
+                        'approval_level_status_id' => $approvalLevelStatus->id,
+                        'request_ulid' => $ulid,
+                        'approval_level_id' => $ApprovalLevel->id,
+                        'action_by' => auth()->user()->id,
+                        'approved' => 1,
+                    ]);
+
+                    $wasActionPerformed = TRUE;
+                }
+            }
+            catch (\Exception $e) {
+                Log::error('Approval process failed', [
+                    'message' => $e->getMessage(),
+                    'ulid' => $ulid,
                 ]);
-
-                $wasActionPerformed = TRUE;
             }
         }
         # Decline
@@ -340,28 +352,44 @@ class Home extends Component
             $approvalLevelStatus = ApprovalLevelStatus::where(['active' => 1, 'approval_level_id' => $ApprovalLevel->id, 'implies_rejection' => 1])->first();
 
             # Set active to false, this will clear the way for other events to be scheduled in the same time slot
-            if(Event::where('ulid', $ulid)->update(['active' => 0])){
+            try {
+                if (Event::where('ulid', $ulid)->update(['active' => 0])) {
 
-                // Create a new 'DECLINED' record in the approval_workflows table
-                ApprovalWorkflow::create([
-                    'ulid' => uniqid(),
-                    'approver_id' => auth()->user()->id,
-                    'approval_level_status_id' => $approvalLevelStatus->id,
-                    'request_ulid' => $ulid,
-                    'approval_level_id' => $ApprovalLevel->id,
-                    'action_by' => auth()->user()->id,
-                    'approved' => 0,
+                    // Create a new 'DECLINED' record in the approval_workflows table
+                    ApprovalWorkflow::create([
+                        'ulid' => uniqid(),
+                        'approver_id' => auth()->user()->id,
+                        'approval_level_status_id' => $approvalLevelStatus->id,
+                        'request_ulid' => $ulid,
+                        'approval_level_id' => $ApprovalLevel->id,
+                        'action_by' => auth()->user()->id,
+                        'approved' => 0,
+                    ]);
+
+                    $wasActionPerformed = TRUE;
+                }
+            }
+            catch (\Exception $e) {
+                Log::error('Approval process failed', [
+                    'message' => $e->getMessage(),
+                    'ulid' => $ulid,
                 ]);
-
-                $wasActionPerformed = TRUE;
             }
         }
         # Delete
         else{
             $actionTypeDescription = 'DELETED';
             # If it's just a deletion, simply set active to false
-            if(Event::where('ulid', $ulid)->update(['active' => 0])){
-                $wasActionPerformed = TRUE;
+            try {
+                if (Event::where('ulid', $ulid)->update(['active' => 0])) {
+                    $wasActionPerformed = TRUE;
+                }
+            }
+            catch (\Exception $e) {
+                Log::error('Deletion process failed', [
+                    'message' => $e->getMessage(),
+                    'ulid' => $ulid,
+                ]);
             }
         }
 
