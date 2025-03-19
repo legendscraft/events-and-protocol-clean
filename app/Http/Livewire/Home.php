@@ -2,10 +2,14 @@
 
 namespace App\Http\Livewire;
 
+use App\Mail\EventApprovalMail;
+use App\Mail\EventDeletionMail;
+use App\Mail\EventRejectionMail;
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalLevelStatus;
 use App\Models\ApprovalWorkflow;
 use App\Models\Event;
+use App\Models\User;
 use App\Models\Venue;
 use App\Models\VenueApproval;
 use App\Models\VenueArea;
@@ -13,6 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
 class Home extends Component
@@ -331,8 +336,15 @@ class Home extends Component
                         'action_by' => auth()->user()->id,
                         'approved' => 1,
                     ]);
-
                     $wasActionPerformed = TRUE;
+                    // Fetch the event and user details
+                    $event = Event::where('ulid', $ulid)->first();
+                    $user = User::find($event->user_id);
+
+                    // Queue the email notification only if the user exists and is active
+                    if ($user && $user->active) {
+                        Mail::to($user->email)->queue(new EventApprovalMail($event, $user));
+                    }
                 }
             }
             catch (\Exception $e) {
@@ -367,6 +379,11 @@ class Home extends Component
                     ]);
 
                     $wasActionPerformed = TRUE;
+                    // Fetch event and associated user
+                    $event = Event::where('ulid', $ulid)->first();
+                    if ($event && $event->user && $event->user->active) {
+                        Mail::to($event->user->email)->queue(new EventRejectionMail($event));
+                    }
                 }
             }
             catch (\Exception $e) {
@@ -383,6 +400,15 @@ class Home extends Component
             try {
                 if (Event::where('ulid', $ulid)->update(['active' => 0])) {
                     $wasActionPerformed = TRUE;
+                    // Fetch the event and user details
+                    $event = Event::where('ulid', $ulid)->first();
+                    if ($event) {
+                        $user = User::find($event->user_id);
+                        // Only send email if the user is active
+                        if ($user && $user->active) {
+                            Mail::to($user->email)->queue(new EventDeletionMail($event));
+                        }
+                    }
                 }
             }
             catch (\Exception $e) {
