@@ -1,7 +1,7 @@
 <x-mail::message>
 # <span style="color: #28a745; font-size: 24px;">Your Event Has Been Approved!</span>
 
-Dear **{{ $event->user->other_names }},**
+Dear **{{ $event->user?->other_names }},**
 
 We are pleased to inform you that your event **"{{ $event->title }}"** has been **APPROVED**! <br>
 Reviewed & Approved by: <strong>{{ auth()->user()->other_names }}</strong>
