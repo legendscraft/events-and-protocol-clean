@@ -36,6 +36,7 @@ class Event extends Model
         'has_registration_fees',
         'is_recurring',
         'active',
+        'parent_id',
     ];
 
     public function templateUploads(): HasMany
@@ -97,4 +98,10 @@ class Event extends Model
     {
         return $this->belongsTo(EventCategory::class);
     }
+    public function children(): HasMany
+    {
+        return $this->hasMany(Event::class, 'parent_id');
+    }
+
+
 }

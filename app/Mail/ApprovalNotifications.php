@@ -14,15 +14,15 @@ class ApprovalNotifications extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public  array $data;
+    public array $data;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($data)
+    public function __construct(array $data)
     {
         $this->data = $data;
-        Log::info(json_encode($data));
+        Log::info('Approval Email Data: ', $data);
     }
 
     /**
@@ -42,9 +42,7 @@ class ApprovalNotifications extends Mailable
     {
         return new Content(
             markdown: 'mail.approval-notifications',
-            with:  [
-                'data' => $this->data
-            ]
+            with: ['data' => $this->data]
         );
     }
 

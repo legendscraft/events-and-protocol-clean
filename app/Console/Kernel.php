@@ -2,10 +2,13 @@
 
 namespace App\Console;
 
+use App\Console\Commands\MarkEventEmailsAsSent;
 use App\Jobs\ApprovalNotifications;
 use App\Jobs\ApprovalReminderJob;
 use App\Jobs\CheckEventConfirmation;
 use App\Jobs\RecurringEventReminder;
+use App\Jobs\SendApprovalRequestMail;
+use App\Jobs\SendEventSubmissionMail;
 use App\Jobs\VenueAllocationNotification;
 use App\Mail\RecurringEventEmail;
 use Illuminate\Console\Scheduling\Schedule;
@@ -19,7 +22,7 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        //
+        MarkEventEmailsAsSent::class,
     ];
 
     /**
@@ -35,7 +38,9 @@ class Kernel extends ConsoleKernel
 //        $schedule->job(new ApprovalNotifications)->everyMinute();
 //        $schedule->job(new VenueAllocationNotification)->everyMinute();
 //        $schedule->job(new CheckEventConfirmation)->daily();
-//        $schedule->job(new RecurringEventReminder)->everyMinute();
+//        $schedule->job(new RecurringEventReminder)-
+          $schedule->job(new SendEventSubmissionMail())->everyMinute();
+          $schedule->job(new SendApprovalRequestMail())->everyMinute();
     }
 
     /**

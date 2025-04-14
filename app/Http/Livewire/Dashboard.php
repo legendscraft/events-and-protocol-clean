@@ -367,6 +367,7 @@ class Dashboard extends Component
                                         'user_id' => $event->user_id,
                                         'venue' => $event->venue,
                                         'approved' => TRUE,
+                                        'parent_id' => $event->id,
                                     ]);
 
                                     $i++;

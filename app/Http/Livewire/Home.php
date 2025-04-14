@@ -3,11 +3,13 @@
 namespace App\Http\Livewire;
 
 use App\Mail\EventApprovalMail;
+use App\Mail\EventApprover;
 use App\Mail\EventDeletionMail;
 use App\Mail\EventRejectionMail;
 use App\Models\ApprovalLevel;
 use App\Models\ApprovalLevelStatus;
 use App\Models\ApprovalWorkflow;
+use App\Models\Approver;
 use App\Models\Event;
 use App\Models\User;
 use App\Models\Venue;
@@ -314,18 +316,17 @@ class Home extends Component
         $actionType = $request->get('action_type');
 
         # Approve
-        if($actionType == 1){
+        if ($actionType == 1) {
             $actionTypeDescription = 'APPROVED';
 
             # Get the Admin approval level
             $ApprovalLevel = ApprovalLevel::where(['active' => 1, 'is_admin_approver' => 1])->first();
             # Get its corresponding approval level status
-            $approvalLevelStatus = ApprovalLevelStatus::where(['active' => 1, 'approval_level_id' => $ApprovalLevel->id, 'is_green_light' => 1])->first();
+            $approvalLevelStatus = ApprovalLevelStatus::where(['active' => 1, 'approval_level_id' => $ApprovalLevel->id, 'is_green_light' => 1
+            ])->first();
 
-            # Set approved to true, meaning that the event will now show on the calendar
             try {
                 if (Event::where('ulid', $ulid)->update(['approved' => 1])) {
-
                     // Create a new 'APPROVED' record in the approval_workflows table
                     ApprovalWorkflow::create([
                         'ulid' => uniqid(),
@@ -336,7 +337,9 @@ class Home extends Component
                         'action_by' => auth()->user()->id,
                         'approved' => 1,
                     ]);
+
                     $wasActionPerformed = TRUE;
+
                     // Fetch the event and user details
                     $event = Event::where('ulid', $ulid)->first();
                     $user = User::find($event->user_id);
@@ -346,14 +349,14 @@ class Home extends Component
                         Mail::to($user->email)->queue(new EventApprovalMail($event, $user));
                     }
                 }
-            }
-            catch (\Exception $e) {
+            } catch (\Exception $e) {
                 Log::error('Approval process failed', [
                     'message' => $e->getMessage(),
                     'ulid' => $ulid,
                 ]);
             }
         }
+
         # Decline
         elseif ($actionType == 0){
             $actionTypeDescription = 'DECLINED';
