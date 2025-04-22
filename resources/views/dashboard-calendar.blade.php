@@ -245,6 +245,38 @@
                                         <div class="chart-area" id="eventDiv" @if($venues->isEmpty()) style="display: none !important;" @endif>
                                             {{--<form wire:submit.prevent="submit" autocomplete="off">--}}
                                             <div role="separator" class="dropdown-divider my-1 border border-1 border-danger"></div>
+                                            {{-- <div class="row mb-3 mt-3">
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="campus">1. Select Campus *</label>
+                                                    <select class="form-control mt-1" id="campus">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($campuses as $campus)
+                                                            <option data-location="{{$campus->id}}" value="{{$campus->id}}">
+                                                                {{$campus->name}}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                    <small class="small text-danger" id="campus_feedback" style="display: none;"></small>
+                                                    <small class="small text-success" id="campus_description" style="display: none;"></small>
+                                                </div>
+                                                <div class="col-md-6 mb-1">
+                                                    <label for="venue_type">2. Event Location *</label>
+                                                    <select class="form-control mt-1" id="venue_type">
+                                                        <option selected value="">Location...</option>
+                                                    </select>
+                                                    <small class="small text-info">Subject to the selected campus</small>
+                                                    {{--<select class="form-control mt-1" id="event_type">
+                                                        <option selected value="">Select...</option>
+                                                        @foreach($venueTypes as $venueType)
+                                                            @foreach($venueType->venueTypes as $venue_type)
+                                                                <option data-location="{{$venue_type->id}}" value="{{$venue_type->id}}">
+                                                                    {{$venue_type->name.' Venue, Campus: '.$venueType->name}}
+                                                                </option>
+                                                            @endforeach
+                                                        @endforeach
+                                                    </select>--}}
+                                                {{-- </div>
+                                            </div>  --}}
                                             <input type="hidden" id="venue_type" name="venue_type" value="">
 
                                             <div class="row mb-3 mt-3">
