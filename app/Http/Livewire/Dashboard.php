@@ -507,17 +507,14 @@ class Dashboard extends Component
             $venueArea = VenueArea::where('id', request()->get('parent'))->first();
             $description = $venueArea->description;
             $managedLocally = $venueArea->managed_locally;
-            $venueType = $venueArea->venue_type; // Get the venue type directly from the column
+            $venueType = $venueArea->venue_type; 
 
             # If the venue area is managed locally, select only the default display for the venues
-            $venues = Venue::where('venue_area', request()->get('parent'))
-                ->where('active', 1)
-                ->when($managedLocally, function ($query) {
-                    return $query->where('default_display_managed_venues', 1);
-                })
-                ->select('id', 'name', 'capacity', 'requires_approval')
-                ->get()
-                ->toArray();
+            if ($managedLocally) {
+                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1, 'default_display_managed_venues' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+            } else {
+                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+            }
 
             if (empty($venues)) {
                 return response()->json([
