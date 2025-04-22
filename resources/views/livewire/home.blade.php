@@ -459,16 +459,16 @@
                                                                     </span>
                                                                 @else
                                                                     @if($my_action_list_item->approved == 1)
-                                                                        <a href="#" class="d-flex align-items-center justify-content-center text-white bg-success w-20 border-0 rounded p-1">
-                                                                            <strong>Yes</strong>
-                                                                        </a>
+                                                                        <span class="d-flex align-items-center justify-content-center text-white bg-success w-20 border-0 rounded p-1" style="font-size: 1.2rem; font-weight: bold;">
+                                                                            Yes
+                                                                        </span>
                                                                         <span class="small text-info">
                                                                             Available on Calendar
                                                                         </span>
                                                                     @else
-                                                                        <a href="#" class="d-flex align-items-center text-danger">
+                                                                        <span class="d-flex align-items-center justify-content-center text-white bg-danger w-20 border-0 rounded p-1" style="font-size: 1.2rem; font-weight: bold;">
                                                                             <strong>No</strong>
-                                                                        </a>
+                                                                        </span>
                                                                         <span class="small text-secondary">
                                                                             Not on Calendar
                                                                         </span>
