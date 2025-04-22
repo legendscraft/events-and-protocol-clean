@@ -408,7 +408,9 @@
                                                                 <a href="#" class="d-flex align-items-center">
                                                                     <span class="h6 fw-bolder">{{$my_action_list_item->title}}</span>
                                                                 </a>
-                                                                <span class="small text-gray-700">Purpose: {{$my_action_list_item->purpose}}</span><br/>
+                                                                <div class="small text-gray-700" style="max-width: 300px; white-space: normal; word-wrap: break-word;">
+                                                                    Purpose: {{$my_action_list_item->purpose}}
+                                                                </div>
                                                             </td>
                                                             <td class="border-0">
                                                                 <div class="d-flex align-items-center">
@@ -457,7 +459,7 @@
                                                                     </span>
                                                                 @else
                                                                     @if($my_action_list_item->approved == 1)
-                                                                        <a href="#" class="d-flex align-items-center text-success">
+                                                                        <a href="#" class="d-flex align-items-center justify-content-center text-white bg-success w-20 border-0 rounded p-1">
                                                                             <strong>Yes</strong>
                                                                         </a>
                                                                         <span class="small text-info">

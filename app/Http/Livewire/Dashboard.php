@@ -137,8 +137,8 @@ class Dashboard extends Component
         switch ($request->type) {
             case 'add':
                 /* -----------------Begin Validation Checks----------------- */
-                if(empty($request->campus)){ return response()->json(["error" => true, "message" => "Error: Campus is a required field"]); }
-                if(empty($request->venue_type)){ return response()->json(["error" => true, "message" => "Error: Event Location is a required field"]); }
+                // if(empty($request->campus)){ return response()->json(["error" => true, "message" => "Error: Campus is a required field"]); }
+                // if(empty($request->venue_type)){ return response()->json(["error" => true, "message" => "Error: Event Location is a required field"]); }
                 if(empty($request->venue_area)){ return response()->json(["error" => true, "message" => "Error: Venue Area is a required field"]); }
                 if(empty($request->venue)){ return response()->json(["error" => true, "message" => "Error: Venue is a required field"]); }
                 if(empty($request->event_category)){ return response()->json(["error" => true, "message" => "Error: Event Category is a required field"]); }
@@ -487,60 +487,81 @@ class Dashboard extends Component
 
     public function fetchChildren(Request $request)
     {
-        //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
         # If selected type is campus
-        if(request()->get('type') == 1){
-            $description = Campus::where('id', request()->get('parent'))->value('description');
-            $venueTypes =  VenueType::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
-            $venueAreas =  VenueArea::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
-            // dd($venueAreas);
-            if(empty($venueTypes)){
-                return response()->json(['message' => 'There are no venue types for the selected campus', 'status' => 0, 'description' => $description, 'venue_areas' => json_encode($venueAreas)],200);
-            }else{
-                return response()->json(['message' => json_encode($venueTypes), 'status' => 1, 'description' => $description, 'venue_areas' => json_encode($venueAreas)],200);
-            }
-        }
+        // if (request()->get('type') == 1) {
+        //     $description = Campus::where('id', request()->get('parent'))->value('description');
+        //     $venueTypes =  VenueType::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+        //     $venueAreas =  VenueArea::where(['campus' => request()->get('parent'), 'active' => 1])->select('id', 'name')->get()->toArray();
+        //     // dd($venueAreas);
+        //     if (empty($venueTypes)) {
+        //         return response()->json(['message' => 'There are no venue types for the selected campus', 'status' => 0, 'description' => $description, 'venue_areas' => json_encode($venueAreas)], 200);
+        //     } else {
+        //         return response()->json(['message' => json_encode($venueTypes), 'status' => 1, 'description' => $description, 'venue_areas' => json_encode($venueAreas)], 200);
+        //     }
+        // }
 
-        # If selected type is venue area
-        if(request()->get('type') == 2){
-            $managedLocally = VenueArea::where('id', request()->get('parent'))->value('managed_locally');
-            $description = VenueArea::where('id', request()->get('parent'))->value('description');
+        # If selected type is venue area (now the first step in your form)
+        if (request()->get('type') == 2) {
+            $venueArea = VenueArea::where('id', request()->get('parent'))->first();
+            $description = $venueArea->description;
+            $managedLocally = $venueArea->managed_locally;
+            $venueType = $venueArea->venue_type; // Get the venue type directly from the column
 
             # If the venue area is managed locally, select only the default display for the venues
-            if($managedLocally){
-                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1, 'default_display_managed_venues' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
-            }else{
-                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
-            }
+            $venues = Venue::where('venue_area', request()->get('parent'))
+                ->where('active', 1)
+                ->when($managedLocally, function ($query) {
+                    return $query->where('default_display_managed_venues', 1);
+                })
+                ->select('id', 'name', 'capacity', 'requires_approval')
+                ->get()
+                ->toArray();
 
-            if(empty($venues)){
-                return response()->json(['message' => 'There are no venues for the selected venue area', 'status' => 0, 'description' => $description, 'venue_areas' => ''],200);
-            }else{
-                return response()->json(['message' => json_encode($venues), 'status' => 1, 'description' => $description, 'venue_areas' => ''],200);
+            if (empty($venues)) {
+                return response()->json([
+                    'message' => 'There are no venues for the selected venue area',
+                    'status' => 0,
+                    'description' => $description,
+                    'venue_type' => $venueType
+                ], 200);
+            } else {
+                return response()->json([
+                    'message' => json_encode($venues),
+                    'status' => 1,
+                    'description' => $description,
+                    'venue_type' => $venueType
+                ], 200);
             }
         }
 
         # If selected type is an event category
-        if(request()->get('type') == 3){
+        if (request()->get('type') == 3) {
             $description = EventCategory::where('id', request()->get('parent'))->value('description');
-              // Join the pivot table with the subcategories table
             $eventSubCategories = DB::table('event_category_event_sub_category')
                 ->join('event_sub_categories', 'event_category_event_sub_category.event_sub_category_id', '=', 'event_sub_categories.id')
                 ->where('event_category_event_sub_category.event_category_id', request()->get('parent'))
                 ->where('event_sub_categories.active', 1)
                 ->select('event_sub_categories.id', 'event_sub_categories.name')
-                ->inRandomOrder() // Randomize the order of the results
+                ->inRandomOrder()
                 ->get()
                 ->toArray();
-            if(empty($eventSubCategories)){
-                return response()->json(['message' => 'There are no event sub-categories for the selected event category', 'status' => 0, 'description' => $description, 'venue_areas' => ''],200);
-            }else{
-                return response()->json(['message' => json_encode($eventSubCategories), 'status' => 1, 'description' => $description, 'venue_areas' => ''],200);
+
+            if (empty($eventSubCategories)) {
+                return response()->json([
+                    'message' => 'There are no event sub-categories for the selected event category',
+                    'status' => 0,
+                    'description' => $description
+                ], 200);
+            } else {
+                return response()->json([
+                    'message' => json_encode($eventSubCategories),
+                    'status' => 1,
+                    'description' => $description
+                ], 200);
             }
         }
-
     }
 
     public function fetchEventsPerSelection(Request $request){
