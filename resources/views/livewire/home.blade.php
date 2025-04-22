@@ -405,9 +405,9 @@
                                                                 </a>
                                                             </td>
                                                             <td class="border-0">
-                                                                <a href="#" class="d-flex align-items-center">
+                                                                <div style="max-width: 200px; white-space: normal; word-wrap: break-word;">
                                                                     <span class="h6 fw-bolder">{{$my_action_list_item->title}}</span>
-                                                                </a>
+                                                                </div>
                                                                 <div class="small text-gray-700" style="max-width: 300px; white-space: normal; word-wrap: break-word;">
                                                                     Purpose: {{$my_action_list_item->purpose}}
                                                                 </div>
