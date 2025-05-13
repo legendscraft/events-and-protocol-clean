@@ -90,7 +90,7 @@
                         <div class="row align-items-center">
                             <div class="col-md-6 mb-3">
                                 <label class="my-1 me-2" for="group">Department *</label>
-                                <select class="form-select" id="department" aria-label="Department" wire:model="department">
+                                <select class="form-select mt-1 custom-select" id="department" aria-label="Department" wire:model="department">
                                     <option selected value="">Choose...</option>
                                     @foreach($this->departments as $department)
                                         <option value="{{$department->id}}">{{$department->dept_abbr.' ('.$department->dept_name.')'}}</option>
@@ -207,3 +207,22 @@
         </form>
     </div>
 </div>
+<script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
+
+<script>
+    document.addEventListener('livewire:load', function () {
+        // Initialize custom select plugin
+        $('#department').customselect();
+
+        // Update Livewire when the value changes
+        $('#department').on('change', function () {
+            let selectedValue = $(this).val();
+            @this.set('department', selectedValue);
+        });
+
+        // Reinitialize on Livewire updates
+        Livewire.hook('message.processed', () => {
+            $('#department').customselect();
+        });
+    });
+</script>
