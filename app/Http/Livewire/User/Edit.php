@@ -2,14 +2,15 @@
 
 namespace App\Http\Livewire\User;
 
+use Carbon\Carbon;
 use App\Models\Role;
 use App\Models\User;
-use Carbon\Carbon;
-use Illuminate\Contracts\View\Factory;
-use Illuminate\Contracts\View\View;
-use Illuminate\Foundation\Application;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Foundation\Application;
 
 class Edit extends Component
 {
@@ -23,11 +24,12 @@ class Edit extends Component
     public $number;
     public $city;
     public $ZIP;
+    public $user;
     public $selected_role;
+    public $departments;
+    public $department; 
 
     public $roles;
-    # public $group;
-
 
     public function mount($id)
     {
@@ -35,6 +37,7 @@ class Edit extends Component
         if (!Auth::user()->hasRole('Admin') && !Auth::user()->hasRole('EventsAdmin')) {
             return redirect()->to('/dashboard');
         }
+        $this->departments = \App\Models\Department::where('active', 1)->get();
 
         $this->user = User::find($id);
         $this->last_name = $this->user->last_name;
@@ -49,14 +52,17 @@ class Edit extends Component
         $this->ZIP = $this->user->ZIP;
         $this->selected_role = $this->user->roles->first()?->id;
 
+        $userDepartment = DB::table('user_department')->where('user_id', $this->user->id)->first();
+        if ($userDepartment) {
+            $this->department = $userDepartment->department_id;
+        }
     }
 
     public function update()
     {
-        //----------------------Set the Default Time Zone
         date_default_timezone_set(env('DEFAULT_TIME_ZONE'));
 
-        $this->user_type = (string) $this->user_type; // Convert to string
+        $this->user_type = (string) $this->user_type;
 
         $this->validate([
             'last_name' => ['required', 'string', 'max:255'],
@@ -70,9 +76,8 @@ class Edit extends Component
             'city' => ['max:255'],
             'ZIP' => ['max:255'],
             'selected_role' => ['required'],
+            'department' => ['required'],
         ]);
-
-        // No need to toggle the location property as it's handled directly in the Blade view
 
         $updateArray = [
             'last_name' => $this->last_name,
@@ -85,12 +90,10 @@ class Edit extends Component
             'number' => $this->number,
             'city' => $this->city,
             'ZIP' => $this->ZIP,
-//            'selected_role' => $this->selected_role,
             'created_by' => auth()->user()->id,
             'updated_at' => Carbon::parse(date('Y-m-d h:i:s'))
         ];
 
-        // Check if the provided username already exists (excluding the current user)
         $findUser = User::where('username', $this->username)->where('id', '!=', $this->user->id)->first();
         if (!is_null($findUser)) {
             unset($updateArray['username']);
@@ -98,10 +101,33 @@ class Edit extends Component
 
         $message = 'Failed to Update User';
         $alert_class = 'alert-danger';
-//        $users = User::getAllUsers();
 
         if (User::where('id', $this->user->id)->update($updateArray)) {
             $this->user->roles()->sync([$this->selected_role]);
+
+            $department = \App\Models\Department::where(function($q) {
+                $q->where('id', $this->department)
+                  ->orWhere('dept_abbr', $this->department)
+                  ->orWhere('dept_name', $this->department);
+            })->where('active', 1)->first();
+
+            if ($department) {
+                $existing = DB::table('user_department')
+                    ->where('user_id', $this->user->id)
+                    ->first();
+
+                if ($existing) {
+                    DB::table('user_department')
+                        ->where('user_id', $this->user->id)
+                        ->update(['department_id' => $department->id]);
+                } else {
+                    DB::table('user_department')->insert([
+                        'user_id' => $this->user->id,
+                        'department_id' => $department->id
+                    ]);
+                }
+            }
+
             $message = 'User Updated Successfully';
             $alert_class = 'alert-success';
         }
@@ -109,10 +135,10 @@ class Edit extends Component
         session()->flash('message', $message);
         session()->flash('alert-class', $alert_class);
         return redirect('users');
-//        return back()->with($users);
     }
     public function render(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
+
         return view('livewire.user.edit');
     }
 }

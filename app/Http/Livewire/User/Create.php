@@ -16,13 +16,14 @@ class Create extends Component
     public $username;
     public $gender;
     public $departments;
+    public $department; // <-- Added this property to fix the error
     public $user_type;
     public $address;
     public $number;
     public $city;
     public $ZIP;
     public $selected_role;
-    // public $departments;
+    // public $department;
     # public $group;
 
     public function mount()
@@ -31,6 +32,7 @@ class Create extends Component
             return redirect()->to('/dashboard');
         }
         $this->departments = \App\Models\Department::where('active',1)->get();
+        // dd($this->departments);
     }
 
     public function submit()
@@ -45,7 +47,7 @@ class Create extends Component
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'gender' => ['required', 'string', 'max:255'],
-            'departments' => ['required', 'string', 'max:255'],
+            'department' => ['required'], // <-- Validate department
             'user_type' => ['required', 'string', 'max:255'],
             'address' => ['max:255'],
             'number' => ['max:255'],
@@ -94,6 +96,20 @@ class Create extends Component
             $user = User::find($userID);
             $user->attachRole($assignedRole);
 
+            // Insert into user_department table by comparing dept_name
+            $department = \App\Models\Department::where([
+                'dept_name' => $this->department,
+                'active' => 1
+            ])->first();
+
+            if ($department) {
+                $userDepartment = [
+                    'user_id' => $user->id,
+                    'department_id' => $department->id
+                ];
+                DB::table('user_department')->insert($userDepartment);
+            }
+
             # Add to the user_group table, if they are Group HOD's or a Incident Admin
             /*if($assignedRole == 4 || $assignedRole == 5) {
                 $user_group = array('user_id' => $userID, 'group_id' => $assignedGroup, 'is_group_hod' => $is_group_hod);
@@ -115,6 +131,7 @@ class Create extends Component
     public function render()
     {
         $roles = \App\Http\Livewire\Role\Index::getAllRoles();
+        // $departments = \App\Models\Department::where('active',1)->get();
         # $groups = \App\Models\Group::where('active',1)->get();
         # return view('livewire.user.create',compact('roles','groups'));
         return view('livewire.user.create',compact('roles'));
