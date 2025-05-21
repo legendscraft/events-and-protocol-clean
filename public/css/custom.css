@@ -123,7 +123,7 @@
 #about-event-timing:hover::after {
     content: "A 'Half Day' event is any event lasting up to 4 hours, while a 'Full Day' event is any event exceeding 4 hours.";
     position: absolute;
-    left: 20px;
+    right: 20px;
     width: 350px;
     padding: 15px;
     background: #354f9e;

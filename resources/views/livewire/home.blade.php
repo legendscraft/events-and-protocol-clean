@@ -374,13 +374,48 @@
                         <div class="col-12 col-sm-12 col-xl-12 mb-4 ">
                             <div class="card shadow border border-1 border-gray-300">
                                 <div class="card-header">
+                                    <div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
                                     <p class="h6 text-gray-700">My Action List:</p>
+                                    <div class="dropdown" style="margin-left: auto;">
+                                        <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">
+                                            <i class="fa fa-filter me-1"></i>
+                                            Filter Events
+                                        </button>
+                                    </div>
                                 </div>
+                                <div class="collapse m-3" id="filterContainer">
+                                    <div class="card card-body">
+                                        <form id="filterForm" wire:submit.prevent="filterEvents">
+                                            <div class="row">
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="startDate" class="form-label">Start Date</label>
+                                                    <input type="date" class="form-control" id="startDate" wire:model.defer="startDate">
+                                                </div>
+                                                <div class="col-md-4 mb-3">
+                                                    <label for="endDate" class="form-label">End Date</label>
+                                                    <input type="date" class="form-control" id="endDate" wire:model.defer="endDate">
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary" wire:click="filterEvents">Apply Filter</button>
+                                            <button type="button" class="btn btn-secondary" wire:click="resetFilters">Reset Filters</button>
+                                        </form>
+                                    </div>
+                                    @if($startDate || $endDate)
+                                        <div class="mb-2">
+                                            <strong>Active Filters:</strong>
+                                            <ul>
+                                                @if($startDate)<li>Start Date: <span class="text-info">{{$startDate}}</span></li>@endif
+                                                @if($endDate)<li>End Date: <span class="text-info">{{$endDate}}</span></li>@endif
+                                            </ul>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
                                 <div class="card-body">
 
                                     <div class="row d-block d-xl-flex align-items-center">
                                         <div class="table-responsive">
-                                            <table id="my_action_list" class="table table-centered table-nowrap mb-0 rounded table-hover" wire:ignore>
+                                            <table id="my_action_list" class="table table-centered table-nowrap mb-0 rounded table-hover">
                                                 <thead class="thead-light">
                                                 <tr>
                                                     <th class="border-0 rounded-start">#</th>
@@ -432,8 +467,8 @@
                                                                 </a>
                                                                 <span class="small text-gray-700">Location: {{$my_action_list_item->venue_area_name}}</span><br/>
                                                                 <span class="small text-gray-500">Attendees/Capacity: {{$my_action_list_item->no_of_attendees.'/'.$my_action_list_item->capacity}}</span><br/>
-                                                                @php $venueUtilization = ($my_action_list_item->no_of_attendees / $my_action_list_item->capacity) * 100 @endphp
-                                                                <span class="small text-secondary">Venue Utilization: {{number_format($venueUtilization, 2).'%'}}</span>
+                                                                {{-- @php $venueUtilization = ($my_action_list_item->no_of_attendees / $my_action_list_item->capacity) * 100 @endphp
+                                                                <span class="small text-secondary">Venue Utilization: {{number_format($venueUtilization, 2).'%'}}</span> --}}
                                                             </td>
                                                             <td class="border-0">
                                                                 @if($my_action_list_item->active == 0)
@@ -715,11 +750,35 @@
     </script>
 
     <script>
-        $(function () {
-            $("#my_action_list").DataTable({
-                "responsive": true, "lengthChange": false, "autoWidth": false,
-                "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
-            }).buttons().container().appendTo('#my_action_list_wrapper .col-md-6:eq(0)');
+        function initMyActionListTable() {
+            var $table = $('#my_action_list');
+
+            if ($table.length && $table.find('tbody tr').length > 0) {
+                if ($.fn.DataTable.isDataTable('#my_action_list')) {
+                    $table.DataTable().destroy();
+                }
+                $table.DataTable({
+                    "responsive": true, "lengthChange": false, "autoWidth": false,
+                    "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"]
+                }).buttons().container().appendTo('#my_action_list_wrapper .col-md-6:eq(0)');
+                $('#my_action_list_wrapper').show();
+            } else {
+                $('#my_action_list_wrapper').hide();
+            }
+        }
+
+        document.addEventListener('livewire:load', function () {
+            initMyActionListTable();
+
+            Livewire.hook('message.sent', () => {
+                if ($.fn.DataTable.isDataTable('#my_action_list')) {
+                    $('#my_action_list').DataTable().destroy();
+                }
+            });
+
+            Livewire.hook('message.processed', () => {
+                initMyActionListTable();
+            });
         });
     </script>
     <script>
