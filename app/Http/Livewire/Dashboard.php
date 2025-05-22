@@ -344,6 +344,7 @@ class Dashboard extends Component
                                 $endDate = Carbon::parse($event->end);
 
                                 $recurrenceEndDate = $startDate->copy()->addMonths(3);
+                                $venueModel = Venue::with('VenueArea')->findOrFail($request->venue);
                                 $venueTypeId = $venueModel->VenueArea ? $venueModel->VenueArea->venue_type : null;
                                 $i = 1;
                                 while (true) {
