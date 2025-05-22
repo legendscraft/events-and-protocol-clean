@@ -176,7 +176,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/event-venue', \App\Http\Livewire\Report\EventVenue::class)->name('event-venue');
     Route::get('/combined-report', \App\Http\Livewire\Report\CombinedReport::class)->name('combined-report');
     Route::get('/download/report', [\App\Http\Controllers\ReportController::class, 'downloadreport'])->name('download-report');
-
+    Route::post('/download-report', [\App\Http\Livewire\Report\CombinedReport::class, 'download'])->name('download.report');
     #Campuses
     Route::get('/campus', \App\Http\Livewire\Campus\Index::class)->name('campus');
     Route::get('/create-campus', \App\Http\Livewire\Campus\Create::class)->name('create-campus');

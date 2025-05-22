@@ -3,14 +3,18 @@
 namespace App\Http\Livewire\Report;
 
 
-use App\Models\Department;
+use Carbon\Carbon;
+use App\Models\User;
 use App\Models\Event;
 use App\Models\Guest;
-use App\Models\User;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Session;
+use App\Models\Venue;
 use Livewire\Component;
+use App\Models\Department;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Exports\EventsReportExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Session;
 
 class CombinedReport extends Component
 {
@@ -28,15 +32,62 @@ class CombinedReport extends Component
     public $mostRequestedItems;
     public $eventFacilitators;
     public $approvedVsUnapprovedEvents;
+    public $startDate;
+    public $endDate;
+    public $venues;
+    public $selectedVenue;
 
     public $eventTypes;
 
 
     public function mount()
     {
+        $this->venues = Venue::all();
         $this->currentYear = Carbon::now()->year;
         $this->selectedYear = $this->currentYear;
         $this->loadData();
+    }
+    public function download(Request $request)
+    {
+        $validated = $request->validate([
+            'startDate' => 'required|date',
+            'endDate' => 'required|date|after_or_equal:startDate',
+            'selectedVenue' => 'nullable|exists:venues,id'
+        ]);
+
+
+        $startDate = Carbon::parse($validated['startDate'])->startOfDay();
+        $endDate = Carbon::parse($validated['endDate'])->endOfDay();
+
+        $query = Event::query()
+            ->with(['venues', 'user'])
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('start', [$startDate, $endDate])
+                    ->orWhereBetween('end', [$startDate, $endDate])
+                    ->orWhere(function ($q) use ($startDate, $endDate) {
+                        $q->where('start', '<', $startDate)
+                            ->where('end', '>', $endDate);
+                    });
+            })
+            ->when($validated['selectedVenue'], function ($query) use ($validated) {
+                return $query->where('venue', $validated['selectedVenue']);
+            })
+            ->orderBy('start', 'asc');
+
+        $events = $query->get();
+
+        if ($events->isEmpty()) {
+            $message = $validated['selectedVenue']
+                ? 'No events found for the selected venue during this period.'
+                : 'No events found for the selected period.';
+
+            return back()
+                ->withInput()
+                ->with('error', $message);
+        }
+
+        $fileName = 'events_report_' . now()->format('Ymd_His') . '.xlsx';
+        return Excel::download(new EventsReportExport($events), $fileName);
     }
 
     public function onYearChanged()
