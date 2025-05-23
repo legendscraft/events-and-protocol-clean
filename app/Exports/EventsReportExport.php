@@ -34,7 +34,7 @@ class EventsReportExport implements FromCollection, WithHeadings, WithMapping, S
             'Requester Name',
             'Department Name',
             'Venue Name',
-            'Venue Charge',
+            'Venue Charge (Ksh)',
             'Number of Attendees',
             'Created On'
         ];
@@ -54,9 +54,8 @@ class EventsReportExport implements FromCollection, WithHeadings, WithMapping, S
             if (empty($charges)) {
                 $charges = 'N/A';
             }
-            // If charges exist, format them as a comma-separated string (or keep as array)
             else {
-                $charges = implode(', ', $charges); // Converts ["10.00", "20.00"] → "10.00, 20.00"
+                $charges = implode(', ', $charges);
             }
         }
         $user = $event->user;
