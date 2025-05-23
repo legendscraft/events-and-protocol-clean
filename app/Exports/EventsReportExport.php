@@ -34,7 +34,8 @@ class EventsReportExport implements FromCollection, WithHeadings, WithMapping, S
             'Requester Name',
             'Department Name',
             'Venue Name',
-            'Venue Charge (Ksh)',
+            'Event Type',
+            'Venue Charge',
             'Number of Attendees',
             'Created On'
         ];
@@ -43,20 +44,9 @@ class EventsReportExport implements FromCollection, WithHeadings, WithMapping, S
     public function map($event): array
     {
         $venue = $event->venues;
+        $eventTypes = $event->eventType;
         if ($venue) {
-            $venueCharges = VenueCharge::where('venue_id', $venue->id)->get();
-            $charges = [];
-
-            foreach ($venueCharges as $charge) {
-                $charges[] = $charge->charges;
-            }
-
-            if (empty($charges)) {
-                $charges = 'N/A';
-            }
-            else {
-                $charges = implode(', ', $charges);
-            }
+            $venueCharges = VenueCharge::where('venue_id', $venue->id)->where('event_type_id',$event->event_type)->first();
         }
         $user = $event->user;
         $department = $event->departments;
@@ -69,7 +59,8 @@ class EventsReportExport implements FromCollection, WithHeadings, WithMapping, S
             $user->other_names ?? 'N/A',
             $department->dept_name ?? 'N/A',
             $venue->name ?? 'N/A',
-            $charges ?? 'N/A',
+            $eventTypes->name ?? 'N/A',
+            $venueCharges->charges ?? '0',
             $event->no_of_attendees,
             $event->created_at ? $event->created_at->format('jS M Y') : 'N/A'
         ];
