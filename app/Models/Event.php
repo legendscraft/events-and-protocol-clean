@@ -51,7 +51,7 @@ class Event extends Model
 
     public function departments(): BelongsTo
     {
-        return $this->belongsTo(Department::class);
+        return $this->belongsTo(Department::class, 'event_department');
     }
     public function facilitators(): BelongsTo
     {

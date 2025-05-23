@@ -139,11 +139,11 @@ class Dashboard extends Component
                 /* -----------------Begin Validation Checks----------------- */
                 // if(empty($request->campus)){ return response()->json(["error" => true, "message" => "Error: Campus is a required field"]); }
                 // if(empty($request->venue_type)){ return response()->json(["error" => true, "message" => "Error: Event Location is a required field"]); }
-                if(empty($request->venue_area)){ return response()->json(["error" => true, "message" => "Error: Venue Area is a required field"]); }
+                // if(empty($request->venue_area)){ return response()->json(["error" => true, "message" => "Error: Venue Area is a required field"]); }
                 if(empty($request->venue)){ return response()->json(["error" => true, "message" => "Error: Venue is a required field"]); }
                 if(empty($request->event_category)){ return response()->json(["error" => true, "message" => "Error: Event Category is a required field"]); }
                 if(empty($request->event_sub_category)){ return response()->json(["error" => true, "message" => "Error: Event Subcategory is a required field"]); }
-                if(empty($request->event_type)){ return response()->json(["error" => true, "message" => "Error: Event Timing is a required field"]); }
+                // if(empty($request->event_type)){ return response()->json(["error" => true, "message" => "Error: Event Timing is a required field"]); }
                 if(empty($request->event_owning_department)){ return response()->json(["error" => true, "message" => "Error: Event Owning Department is a required field"]); }
                 if(empty($request->title)){ return response()->json(["error" => true, "message" => "Error: Event Name is a required field"]); }
                 if(empty($request->end)){ return response()->json(["error" => true, "message" => "Error: Event End Date and Time is a required field"]); }
@@ -292,6 +292,9 @@ class Dashboard extends Component
                     /* End Check for Events Occurring at the Same Venue & Time */
 
                     // Event creation
+                    $venueModel = Venue::with('VenueArea')->findOrFail($request->venue);
+                    $venueTypeId = $venueModel->VenueArea ? $venueModel->VenueArea->venue_type : null;
+
                     $event = Event::create([
                         'ulid' => Ulid::generate(),
                         'title' => $request->title,
@@ -299,17 +302,18 @@ class Dashboard extends Component
                         'end' => Carbon::parse($request->end),
                         'purpose' => $request->purpose,
                         'event_department' => $request->event_owning_department,
-                        'venue_type' => $request->venue_type,
+                        'venue_type' => $venueTypeId,
                         'event_category' => $request->event_category,
                         'event_sub_category' => $request->event_sub_category,
                         'no_of_attendees' => $request->no_of_attendees_value,
                         'vip_present' => (int) $request->vip_present,
                         'is_recurring' => (int) $request->is_recurring,
-                        'event_type' => $request->event_type,
+                        'event_type' => ($end->diff($start)->days * 24 * 60 + $end->diff($start)->h * 60 + $end->diff($start)->i) > 240 ? 1 : 2,
                         'user_id' => auth()->user()->id,
                         'venue' => $request->venue,
                         'approved' => FALSE,
                     ]);
+
 
                     if (session()->has('registeredFacilitator')) {
                         $registeredFacilitators = session()->get('registeredFacilitator');
@@ -340,7 +344,8 @@ class Dashboard extends Component
                                 $endDate = Carbon::parse($event->end);
 
                                 $recurrenceEndDate = $startDate->copy()->addMonths(3);
-
+                                $venueModel = Venue::with('VenueArea')->findOrFail($request->venue);
+                                $venueTypeId = $venueModel->VenueArea ? $venueModel->VenueArea->venue_type : null;
                                 $i = 1;
                                 while (true) {
                                     $newStart = $startDate->copy()->addWeeks($i);
@@ -357,13 +362,13 @@ class Dashboard extends Component
                                         'end' => $newEnd,
                                         'purpose' => $event->purpose,
                                         'event_department' => $event->event_department,
-                                        'venue_type' => $event->venue_type,
+                                        'venue_type' => $venueTypeId,
                                         'event_category' => $event->event_category,
                                         'event_sub_category' => $event->event_sub_category,
                                         'no_of_attendees' => $event->no_of_attendees,
                                         'vip_present' => $event->vip_present,
                                         'is_recurring' => 0,
-                                        'event_type' => $event->event_type,
+                                        'event_type' => ($end->diff($start)->days * 24 * 60 + $end->diff($start)->h * 60 + $end->diff($start)->i) > 240 ? 1 : 2,
                                         'user_id' => $event->user_id,
                                         'venue' => $event->venue,
                                         'approved' => TRUE,
@@ -449,7 +454,15 @@ class Dashboard extends Component
         # return view('dashboard');
         # return view('fullcalender');
         $venueAreas = VenueArea::where('active',1)->get();
-        $venues = Venue::where('active', 1)->get(['id', 'name', 'venue_area']);
+        $venues = Venue::where('active', 1)
+            ->where(function ($query) {
+            $query->where('venue_area', '!=', 3)
+                  ->orWhere(function ($q) {
+                  $q->where('venue_area', 3)
+                    ->where('default_display_managed_venues', 1);
+                  });
+            })
+            ->get();
         $facilitators = Facilitator::join('facilitator_items', 'facilitators.id', '=', 'facilitator_items.facilitator_id')
             ->where('facilitators.active', 1)
             ->where('facilitator_items.active', 1)
@@ -503,35 +516,35 @@ class Dashboard extends Component
         // }
 
         # If selected type is venue area (now the first step in your form)
-        if (request()->get('type') == 2) {
-            $venueArea = VenueArea::where('id', request()->get('parent'))->first();
-            $description = $venueArea->description;
-            $managedLocally = $venueArea->managed_locally;
-            $venueType = $venueArea->venue_type; 
+        // if (request()->get('type') == 2) {
+        //     $venue = Venue::where('id', request()->get('parent'))->first();
+        //     $description = $venue->description;
+        //     $managedLocally = $venue->VenueArea?->managed_locally;
+        //     $venueType = $venue->VenueArea->venue_type;
 
-            # If the venue area is managed locally, select only the default display for the venues
-            if ($managedLocally) {
-                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1, 'default_display_managed_venues' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
-            } else {
-                $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
-            }
+        //     # If the venue area is managed locally, select only the default display for the venues
+        //     if ($managedLocally) {
+        //         $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1, 'default_display_managed_venues' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+        //     } else {
+        //         $venues =  Venue::where(['venue_area' => request()->get('parent'), 'active' => 1])->select('id', 'name', 'capacity', 'requires_approval')->get()->toArray();
+        //     }
 
-            if (empty($venues)) {
-                return response()->json([
-                    'message' => 'There are no venues for the selected venue area',
-                    'status' => 0,
-                    'description' => $description,
-                    'venue_type' => $venueType
-                ], 200);
-            } else {
-                return response()->json([
-                    'message' => json_encode($venues),
-                    'status' => 1,
-                    'description' => $description,
-                    'venue_type' => $venueType
-                ], 200);
-            }
-        }
+        //     if (empty($venues)) {
+        //         return response()->json([
+        //             'message' => 'There are no venues for the selected venue area',
+        //             'status' => 0,
+        //             'description' => $description,
+        //             'venue_type' => $venueType
+        //         ], 200);
+        //     } else {
+        //         return response()->json([
+        //             'message' => json_encode($venues),
+        //             'status' => 1,
+        //             'description' => $description,
+        //             'venue_type' => $venueType
+        //         ], 200);
+        //     }
+        // }
 
         # If selected type is an event category
         if (request()->get('type') == 3) {

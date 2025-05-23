@@ -3,14 +3,18 @@
 namespace App\Http\Livewire\Report;
 
 
-use App\Models\Department;
+use Carbon\Carbon;
+use App\Models\User;
 use App\Models\Event;
 use App\Models\Guest;
-use App\Models\User;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Session;
+use App\Models\Venue;
 use Livewire\Component;
+use App\Models\Department;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use App\Exports\EventsReportExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Session;
 
 class CombinedReport extends Component
 {
@@ -28,15 +32,62 @@ class CombinedReport extends Component
     public $mostRequestedItems;
     public $eventFacilitators;
     public $approvedVsUnapprovedEvents;
+    public $startDate;
+    public $endDate;
+    public $venues;
+    public $selectedVenue;
 
     public $eventTypes;
 
 
     public function mount()
     {
+        $this->venues = Venue::all();
         $this->currentYear = Carbon::now()->year;
         $this->selectedYear = $this->currentYear;
         $this->loadData();
+    }
+    public function download(Request $request)
+    {
+        $validated = $request->validate([
+            'startDate' => 'required|date',
+            'endDate' => 'required|date|after_or_equal:startDate',
+            'selectedVenue' => 'nullable|exists:venues,id'
+        ]);
+
+
+        $startDate = Carbon::parse($validated['startDate'])->startOfDay();
+        $endDate = Carbon::parse($validated['endDate'])->endOfDay();
+
+        $query = Event::query()
+            ->with(['venues', 'user'])
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('start', [$startDate, $endDate])
+                    ->orWhereBetween('end', [$startDate, $endDate])
+                    ->orWhere(function ($q) use ($startDate, $endDate) {
+                        $q->where('start', '<', $startDate)
+                            ->where('end', '>', $endDate);
+                    });
+            })
+            ->when($validated['selectedVenue'], function ($query) use ($validated) {
+                return $query->where('venue', $validated['selectedVenue']);
+            })
+            ->orderBy('start', 'asc');
+
+        $events = $query->get();
+
+        if ($events->isEmpty()) {
+            $message = $validated['selectedVenue']
+                ? 'No events found for the selected venue during this period.'
+                : 'No events found for the selected period.';
+
+            return back()
+                ->withInput()
+                ->with('error', $message);
+        }
+
+        $fileName = 'events_report_' . now()->format('Ymd_His') . '.xlsx';
+        return Excel::download(new EventsReportExport($events), $fileName);
     }
 
     public function onYearChanged()
@@ -79,21 +130,40 @@ class CombinedReport extends Component
             ->orderByDesc('event_count')
             ->limit(10)
             ->get();
-            // dd($this->venueEvents);
+        // dd($this->venueEvents);
 
-        $this->eventTypes = DB::table('events')
-        ->join('venue_types', 'events.venue_type', '=', 'venue_types.id')
-        ->join('campuses', 'venue_types.campus', '=', 'campuses.id')
-        ->select(
-            DB::raw('IF(venue_types.name = "Internal", "Internal", "External") as event_type'),
-            'campuses.name as campus_name',
-            DB::raw('COUNT(events.id) as event_count')
-        )
-        ->whereYear('events.created_at', $this->selectedYear)
-        ->groupBy('event_type', 'campus_name', 'venue_types.name')
-        ->get();
+            $this->eventTypes = DB::table(DB::raw("(
+                    SELECT
+                        IF(venue_types.name = 'Internal', 'Internal', 'External') as event_type,
+                        campuses.name as campus_name,
+                        events.id
+                    FROM events
+                    JOIN venues ON events.venue = venues.id
+                    JOIN venue_areas ON venues.venue_area = venue_areas.id
+                    JOIN campuses ON venue_areas.campus = campuses.id
+                    JOIN venue_types ON venue_areas.venue_type = venue_types.id
+                    WHERE YEAR(events.created_at) = {$this->selectedYear}
+                ) as derived"))
+                ->select(
+                    'event_type',
+                    'campus_name',
+                    DB::raw('COUNT(id) as event_count')
+                )
+                ->groupBy('event_type', 'campus_name')
+                ->get();
 
-            // dd($this->eventTypes);
+            // $this->eventTypes = DB::table('events')
+            //     ->join('venues','events.venue', '=', 'venues.id')
+            //     ->join('venue_areas','venues.venue_area', '=', 'venue_areas.id')
+            //     ->join('campuses','venue_areas.campus', '=', 'campuses.id')
+            //     ->join('venue_types','venue_areas.venue_type', '=', 'venue_types.id')
+            //     ->select(DB::raw('IF(venue_types.name = "Internal", "Internal","External") as event_type'),
+            //         'campuses.name as campus_name',
+            //         DB::raw('COUNT(events.id) as event_count'))
+            //     ->whereYear('events.created_at', $this->selectedYear)
+            //     ->groupBy('event_type', 'campus_name')
+            //     ->get();
+
 
         // Approved vs Unapproved Events Query
         $this->approvedVsUnapprovedEvents = DB::table('events')

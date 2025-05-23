@@ -9,7 +9,8 @@
     /* margin: auto; */
 }
    </style>
-    <div>
+
+    {{-- <div>
         <div class="col-2" style="float: left; margin-left: 15px;">
             <button class="btn btn-primary" style="width:200px">
                 <a onclick="downloadWithNotification('{{ route('download-report') }}?year={{ $selectedYear }}')" class="text-light" style="font-size:14px;" download>
@@ -19,16 +20,61 @@
         </div>
 
         <div class="col-2" style="float: right; margin-right: 20px;">
-        <select wire:model="selectedYear" id="selectedYear" name="selectedYear" class="form-control">
-            <label for="yearFilter" class="form-label">Filter</label>
+            <select wire:model="selectedYear" id="selectedYear" name="selectedYear" class="form-control">
+                <label for="yearFilter" class="form-label">Filter</label>
 
-            @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)
-                <option value="{{ $year }}">{{ $year }}</option>
-            @endfor
-        </select>
+                @for ($year = $currentYear; $year >= ($currentYear - 10); $year--)
+                    <option value="{{ $year }}">{{ $year }}</option>
+                @endfor
+            </select>
+        </div>
+    </div> --}}
+
+    {{-- <br><br> --}}
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    <div class="row mb-4 m-3">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="h4 text-gray-700">Download Events Report</h2>
+                <div class="row mt-1">
+                    <div role="separator" class="dropdown-divider my-2 border border-1 border-gray-300"></div>
+                </div>
+                <form method="POST" action="{{ route('download.report') }}">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="startDate" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="startDate" name="startDate"
+                                value="{{ old('startDate') }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="endDate" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="endDate" name="endDate"
+                                value="{{ old('endDate') }}" required>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="venue" class="form-label">Select Venue</label>
+                            <select class="form-select custom-select" name="selectedVenue" id="venue">
+                                <option value="">All Venues</option>
+                                @foreach($venues as $venue)
+                                    <option value="{{ $venue->id }}"
+                                        {{ old('selectedVenue') == $venue->id ? 'selected' : '' }}>
+                                        {{ $venue->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Download Report</button>
+                </form>
+            </div>
+        </div>
     </div>
-    </div>
-    <br><br>
 
 {{--    <div class="col-2" style="float: right; margin-right: 20px;">--}}
 {{--        --}}{{--            <label for="yearFilter" class="form-label">Filter</label>--}}
@@ -214,7 +260,15 @@
         <!-- End Most Requested Facilitator Items -->
     </div>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+<script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+
+        $(document).ready(function() {
+            $("#venue").customselect();
+        });
+    </script>
     <script>
         document.addEventListener('livewire:load', function () {
             Livewire.on('chartDataUpdated', (data) => {

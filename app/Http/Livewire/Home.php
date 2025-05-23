@@ -30,6 +30,8 @@ class Home extends Component
     public $activeTab = 'tab_1', $venues, $venue_areas, $selected_venue, $start_date_time, $end_date_time, $date_validation = '';
     public $filtered_venue_area, $filtered_venue, $filtered_start_date_time, $filtered_end_date_time, $filter_validation = '';
     public $all_my_action_list = [], $user = false;
+    public $startDate, $endDate;
+
 
     public function mount()
     {
@@ -172,6 +174,70 @@ class Home extends Component
             }
         }
     }
+    public function filterEvents()
+    {
+        $this->user = auth()->user();
+
+        $query = Event::query()
+            ->join('venues', 'venues.id', '=', 'events.venue')
+            ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
+            ->join('departments', 'departments.id', '=', 'events.event_department')
+            ->join('users', 'users.id', '=', 'events.user_id');
+
+        // Apply role-based filters
+        if ($this->user->hasRole('EventsAdmin')) {
+            $venuesEventsAdminCanApprove = VenueApproval::where([
+                'active' => 1,
+                'approver_id' => $this->user->id,
+            ])->pluck('venue_id')->toArray();
+
+            $query->where(function ($q) use ($venuesEventsAdminCanApprove) {
+                $q->whereIn('venue', $venuesEventsAdminCanApprove)
+                    ->orWhere('events.user_id', $this->user->id);
+            });
+        } elseif (!$this->user->hasRole('Admin')) {
+            $query->where('events.user_id', $this->user->id);
+
+        }
+
+        // Apply date filters
+        if ($this->startDate) {
+            $query->where('events.start', '>=', $this->startDate);
+        }
+
+        if ($this->endDate) {
+            $query->where('events.start', '<=', $this->endDate);
+        }
+
+        $this->all_my_action_list = $query->orderBy('events.created_at', 'desc')->get([
+            'events.id as event_id',
+            'events.ulid as event_ulid',
+            'events.title',
+            'events.purpose',
+            'events.start',
+            'events.end',
+            'events.created_at',
+            'events.active',
+            'events.approved',
+            'events.no_of_attendees',
+            'venues.name as venue_name',
+            'venues.capacity',
+            'venue_areas.name as venue_area_name',
+            'venue_areas.managed_locally',
+            'departments.dept_name',
+            'users.username',
+            'users.email',
+        ]);
+        $this->emit('refreshDatatable');
+    }
+    public function resetFilters()
+    {
+        $this->startDate = null;
+        $this->endDate = null;
+        $this->mount();
+        $this->emit('refreshDatatable');
+    }
+
 
     public function render()
     {
