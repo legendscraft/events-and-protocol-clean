@@ -589,33 +589,20 @@ class Dashboard extends Component
         return redirect('/dashboard');
     }
 
-    public function deleteEventRequest()
+    public function deleteEventRequest($eventId)
     {
-//        if(Auth::user()?->id !== $this->event?->user_id ||  !Auth::user()->hasRole('Admin') || ( !Auth::user()->hasRole('HoD') && $departmentId !== $this->event?->event_department)){
-////            session()->flash('error', 'You do not have permission to delete this event.');
-//            $message = 'Delete Failed! You do not have Appropriate permissions to delete this event request.';
-//            $alert_class = 'alert-danger';
-//        }else {
-//            FileUpload::where('event_id', $this->eventId)->delete();
-//            EventGuest::where('event_id', $this->eventId)->delete();
-//            Event::find($this->eventId)->delete();
-//
-////        session()->flash('message', 'Event request deleted successfully.');
-//            $message = 'Success! Event request deleted successfully';
-//            $alert_class = 'alert-success';
-//        }
-//        session()->flash('message', $message);
-//        session()->flash('alert-class', $alert_class);
-//        return redirect()->route('dashboard');
-        FileUpload::where('event_id', $this->eventId)->delete();
-        EventGuest::where('event_id', $this->eventId)->delete();
-        Event::find($this->eventId)->delete();
-
-        $message = 'Success! Event request deleted successfully';
-        $alert_class = 'alert-success';
-//        session()->flash('message', 'Event request deleted successfully.');
-        session()->flash('message', $message);
-        session()->flash('alert-class', $alert_class);
+        // Log::debug('deleteEventRequest called', ['eventId' => $eventId]);
+        FileUpload::where('event_id', $eventId)->delete();
+        EventGuest::where('event_id', $eventId)->delete();
+        $event = Event::find($eventId);
+        if ($event) {
+            $event->active = 0;
+            $event->save();
+        } else {
+            Log::debug('Event not found', ['eventId' => $eventId]);
+        }
+        session()->flash('message', 'Success! Event request deleted successfully');
+        session()->flash('alert-class', 'alert-success');
         return redirect()->route('dashboard');
     }
 }

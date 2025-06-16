@@ -1409,7 +1409,7 @@
                             cancelButtonText: 'No, cancel!',
                         }).then((result) => {
                             if (result.isConfirmed) {
-                            @this.call('deleteEventRequest'); // Call the Livewire method to delete the event
+                                @this.call('deleteEventRequest', event.id); // Call the Livewire method to delete the event
                                 Swal.fire({
                                     title: 'Deleted!',
                                     text: 'Delete operation was successful. You will be redirected to the dashboard shortly.',
@@ -1418,6 +1418,7 @@
                                     timerProgressBar: true,
                                     willClose: () => {
                                         window.location.href = '/dashboard'; // Redirect to the dashboard
+
                                     }
                                 });
                             }

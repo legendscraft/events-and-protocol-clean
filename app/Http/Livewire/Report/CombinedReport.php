@@ -42,7 +42,7 @@ class CombinedReport extends Component
 
     public function mount()
     {
-        $this->venues = Venue::all();
+        $this->venues = Venue::where('active', 1)->get();
         $this->currentYear = Carbon::now()->year;
         $this->selectedYear = $this->currentYear;
         $this->loadData();
