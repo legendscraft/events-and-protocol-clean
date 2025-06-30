@@ -2,7 +2,6 @@
 
 namespace App\Http\Livewire\Event;
 
-use App\Models\EventFacilitator;
 use Carbon\Carbon;
 use App\Models\User;
 use App\Models\Event;
@@ -15,8 +14,8 @@ use App\Models\Department;
 use App\Models\EventGuest;
 use App\Models\FileUpload;
 use App\Models\Facilitator;
-// use http\Env\Request;
 use Illuminate\Http\Request;
+// use http\Env\Request;
 use App\Models\ApprovalLevel;
 use App\Models\EventCategory;
 use Livewire\WithFileUploads;
@@ -24,6 +23,7 @@ use App\Models\FacilitatorItem;
 use Illuminate\Validation\Rule;
 use Symfony\Component\Uid\Ulid;
 use App\Models\ApprovalWorkflow;
+use App\Models\EventFacilitator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use App\Mail\ApprovalNotifications;
@@ -35,6 +35,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Maatwebsite\Excel\Facades\Excel;
+use App\Mail\FacilitatorNotification;
 use Illuminate\Support\Facades\Storage;
 use App\Traits\NotificationForApprovals;
 use Illuminate\Support\Facades\Response;
@@ -1035,11 +1036,100 @@ public function storeFacilitatorItems($itemId)
                 'updated_at' => Carbon::now()
             ];
             DB::table('event_request_approval_requisitions')->insert($approvalRequisition);
+
+
+            $event = Event::where('ulid', $ulid)->first();
+            if ($event && $event->is_facilitator_email_sent === 0) {
+                $facilitators = DB::table('event_facilitators')
+                    ->where('event_facilitators.event_id', $event->id)
+                    ->join('facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+                    ->whereExists(function ($query) use ($event) {
+                        $query->select(DB::raw(1))
+                            ->from('event_items')
+                            ->whereRaw('event_items.facilitator_id = facilitators.id')
+                            ->where('event_items.event_id', $event->id)
+                            ->where('event_items.active', 1);
+                    })
+                    ->select('facilitators.*')
+                    ->distinct('facilitators.id')
+                    ->get();
+                Log::info('Found ' . $facilitators->count() . ' facilitators with items for event: ' . $event->title);
+                foreach ($facilitators as $facilitator) {
+                    if (!empty($facilitator->email)) {
+                        try {
+                            $user = auth()->user();
+                            $preparedData = $this->prepareEmailData($event, $user, $facilitator->id);
+                            Mail::to($facilitator->email)->send(new FacilitatorNotification($preparedData));
+                        } catch (\Exception $e) {
+                            Log::error('Failed to send FacilitatorNotification: ' . $e->getMessage());
+                        }
+                    }
+                }
+
+                $event->is_facilitator_email_sent = 1;
+                $event->save();
+            }
+
             return redirect()->route('event-approval', ['ulid' => $ulid]);
         } else {
             Log::warning('This request was already submitted for approval');
             return redirect()->back()->with('warning', 'This request was already submitted for approval');
         }
+    }
+
+    protected function prepareEmailData($event, $user, $facilitatorId = null)
+    {
+        $query =  DB::table('facilitators')
+            ->join('event_facilitators', 'facilitators.id', '=', 'event_facilitators.facilitator_id')
+            ->where('event_facilitators.event_id', $event->id)
+            ->where('event_facilitators.active', 1);
+
+        $facilitator = $query
+            ->select('facilitators.name', 'facilitators.description')
+            ->first();
+
+        if ($facilitatorId) {
+            $facilitator = $query->where('facilitators.id', $facilitatorId)->select('facilitators.name', 'facilitators.description')->first();
+        }
+
+        $workflow = ApprovalWorkflow::where('request_ulid', $event->ulid)->get()->last();
+        $approvalLevel = null;
+        $nextApprovalLevel = null;
+
+        if ($workflow) {
+            $approvalLevel = ApprovalLevel::find($workflow->approval_level_id);
+            $nextApprovalLevel = ApprovalLevel::where('position', $approvalLevel->position + 1)->first();
+            Log::info('Workflow trait: ' . json_encode($workflow));
+        }
+
+        if (!$approvalLevel) {
+            $nextApprovalLevel = ApprovalLevel::query()->where('position', 1)->first();
+            Log::info("No approval level found for workflow ID: " . json_encode($nextApprovalLevel));
+        }
+
+        // Calculate the event duration
+        $start = Carbon::parse($event->start);
+        $end = Carbon::parse($event->end);
+        $duration = $start->diffForHumans($end, true); // Human-readable duration like "2 hours 30 minutes"
+
+        return [
+            'event_name' => $event->title,
+            'name' => ($user->other_names ?? '') . ' ' . ($user->last_name ?? 'Last Name Not Provided'),
+            'facilitator_name' => $facilitator ? $facilitator->name : 'Facilitator Not Assigned',
+            'facilitator_description' => $facilitator ? $facilitator->description : 'Facilitator Not Assigned',
+            'approval_level' => $nextApprovalLevel->level,
+            'url' => route('event-approval', ['ulid' => $event->ulid]),
+            'event_details' => [
+                'title' => $event->title,
+                'start' => $start->format('l, F j, Y g:i A'),
+                'end' => $end->format('l, F j, Y g:i A'),
+                'duration' => $duration,
+                'purpose' => $event->purpose,
+                'no_of_attendees' => $event->no_of_attendees,
+                'vip_present' => $event->vip_present,
+                'venue_name' => Venue::find($event->venue)->name,
+            ],
+        ];
     }
 
     public function deleteEventRequest()
