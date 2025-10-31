@@ -64,114 +64,64 @@ class Home extends Component
 
         # where active = 1, is_a_cafeteria = 0, default_display_managed_venues = 0
         # If no session tab has been set, set tab 1 as the default tab
-        if(is_null(session()->get('tabValue'))){
-            session()->put('tabValue',$this->activeTab);
+        if (is_null(session()->get('tabValue'))) {
+            session()->put('tabValue', $this->activeTab);
         }
-        # If session tab has been set to tab 4, select items for My Action List
-        if(session()->get('tabValue') == 'tab_3'){
-            // Get the authenticated user
+
+        if (session()->get('tabValue') === 'tab_3') {
             $this->user = auth()->user();
 
-            // User-specific conditions based on roles
-            if ($this->user->hasRole('EventsAdmin')) {
-                // For EventsAdmin, restrict events to those they can approve
-                $venuesEventsAdminCanApprove = VenueApproval::where([
-                    'active' => 1,
-                    'approver_id' => $this->user->id,
-                ])->pluck('venue_id')->toArray();
-
-                $this->all_my_action_list = Event::where(function ($query) use ($venuesEventsAdminCanApprove) {
-                    $query->whereIn('venue', $venuesEventsAdminCanApprove);
-                })
-                ->orWhere(function ($query) {
-                    $query->where('user_id', $this->user->id);
-                })
-                ->join('venues', 'venues.id', '=', 'events.venue')
+            $columns = [
+                'events.id as event_id',
+                'events.ulid as event_ulid',
+                'events.title',
+                'events.purpose',
+                'events.start',
+                'events.end',
+                'events.created_at',
+                'events.active',
+                'events.approved',
+                'events.no_of_attendees',
+                'venues.name as venue_name',
+                'venues.capacity',
+                'venue_areas.name as venue_area_name',
+                'venue_areas.managed_locally',
+                'departments.dept_name',
+                'users.username',
+                'users.email',
+            ];
+            $query = Event::join('venues', 'venues.id', '=', 'events.venue')
                 ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
                 ->join('departments', 'departments.id', '=', 'events.event_department')
                 ->join('users', 'users.id', '=', 'events.user_id')
-                ->orderBy('events.created_at', 'desc')
-                ->get(
-                    [
-                        'events.id as event_id',
-                        'events.ulid as event_ulid',
-                        'events.title',
-                        'events.purpose',
-                        'events.start',
-                        'events.end',
-                        'events.created_at',
-                        'events.active',
-                        'events.approved',
-                        'events.no_of_attendees',
-                        'venues.name as venue_name',
-                        'venues.capacity',
-                        'venue_areas.name as venue_area_name',
-                        'venue_areas.managed_locally',
-                        'departments.dept_name',
-                        'users.username',
-                        'users.email',
-                    ]
-                );
+                ->orderByDesc('events.created_at')
+                ->select($columns);
+
+
+            if ($this->user->hasRole('Admin')) {
+
+            } elseif ($this->user->hasRole('EventsAdmin')) {
+
+                $venues = VenueApproval::where([
+                    'active' => 1,
+                    'approver_id' => $this->user->id,
+                ])->pluck('venue_id');
+
+                $query->where(function ($q) use ($venues) {
+                    $q->whereIn('events.venue', $venues)
+                        ->orWhere('events.user_id', auth()->id());
+                });
+            } else {
+                $query->where('events.user_id', auth()->id());
             }
-            // For Admin, no restrictions are needed
-            elseif ($this->user->hasRole('Admin')) {
-                $this->all_my_action_list = Event::join('venues', 'venues.id', '=', 'events.venue')
-                    ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
-                    ->join('departments', 'departments.id', '=', 'events.event_department')
-                    ->join('users', 'users.id', '=', 'events.user_id')
-                    ->orderBy('events.created_at', 'desc')
-                    ->get(
-                        [
-                            'events.id as event_id',
-                            'events.ulid as event_ulid',
-                            'events.title',
-                            'events.purpose',
-                            'events.start',
-                            'events.end',
-                            'events.created_at',
-                            'events.active',
-                            'events.approved',
-                            'events.no_of_attendees',
-                            'venues.name as venue_name',
-                            'venues.capacity',
-                            'venue_areas.name as venue_area_name',
-                            'venue_areas.managed_locally',
-                            'departments.dept_name',
-                            'users.username',
-                            'users.email',
-                        ]
-                    );
+
+            if (!empty($this->startDate)) {
+                $query->whereDate('events.start', '>=', $this->startDate);
             }
-            // For other users, restrict events to those they created
-            else {
-                $this->all_my_action_list = Event::where(['events.user_id' => $this->user->id])
-                    ->join('venues', 'venues.id', '=', 'events.venue')
-                    ->join('venue_areas', 'venue_areas.id', '=', 'venues.venue_area')
-                    ->join('departments', 'departments.id', '=', 'events.event_department')
-                    ->join('users', 'users.id', '=', 'events.user_id')
-                    ->orderBy('events.created_at', 'desc')
-                    ->get(
-                        [
-                            'events.id as event_id',
-                            'events.ulid as event_ulid',
-                            'events.title',
-                            'events.purpose',
-                            'events.start',
-                            'events.end',
-                            'events.created_at',
-                            'events.active',
-                            'events.approved',
-                            'events.no_of_attendees',
-                            'venues.name as venue_name',
-                            'venues.capacity',
-                            'venue_areas.name as venue_area_name',
-                            'venue_areas.managed_locally',
-                            'departments.dept_name',
-                            'users.username',
-                            'users.email',
-                        ]
-                    );
+            if (!empty($this->endDate)) {
+                $query->whereDate('events.end', '<=', $this->endDate);
             }
+            $this->all_my_action_list = $query->get();
         }
     }
     public function filterEvents()

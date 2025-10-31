@@ -49,7 +49,7 @@
     <!-- Custom CSS -->
     <link type="text/css" href="/css/custom.css" rel="stylesheet">
     <!-- Tailwind CSS Accordion -->
-    <link type="text/css" href="/css/tailwind-css-accordion.min.css" rel="stylesheet">
+    {{-- <link type="text/css" href="/css/tailwind-css-accordion.min.css" rel="stylesheet"> --}}
     <!-- DataTables -->
     <link type="text/css" href="/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet">
     <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
@@ -113,8 +113,8 @@
     <script src="/assets/plugins/datatables-buttons/js/dataTables.buttons.js"></script>
     <script src="/assets/plugins/datatables-buttons/js/buttons.bootstrap4.js"></script>
     <script src="/assets/plugins/jszip/jszip.min.js"></script>
-    <script src="/assets/plugins/pdfmake/pdfmake.js"></script>
-    <script src="/assets/plugins/pdfmake/vfs_fonts.js"></script>
+    {{-- <script src="/assets/plugins/pdfmake/pdfmake.js"></script>
+    <script src="/assets/plugins/pdfmake/vfs_fonts.js"></script> --}}
     <script src="/assets/plugins/datatables-buttons/js/buttons.html5.js"></script>
     <script src="/assets/plugins/datatables-buttons/js/buttons.print.js"></script>
     <script src="/assets/plugins/datatables-buttons/js/buttons.colVis.js"></script>
