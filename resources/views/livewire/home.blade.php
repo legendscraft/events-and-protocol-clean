@@ -1,12 +1,5 @@
 <main>
     <title>{{env('APP_NAME')}} - Dashboard</title>
-    <link rel="stylesheet" href="/assets/plugins/flatpickr/css/flatpickr.min.css">
-    <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
-    <link rel="stylesheet" href="/assets/plugins/full-calendar/css/toastr.min.css">
-    <!-- DataTables -->
-    <link type="text/css" href="/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet">
-    <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
-    <link type="text/css" href="/assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css" rel="stylesheet">
 
     <div class="font-sans container">
         <div class="row mb-4">
@@ -368,243 +361,176 @@
                                     </div>
                                 </div>
                             @endif
-
                         </div>
                     @elseif (session()->get('tabValue') === 'tab_3')
-                        <div class="col-12 col-sm-12 col-xl-12 mb-4 ">
+                        <div class="col-12 col-sm-12 col-xl-12 mb-4">
                             <div class="card shadow border border-1 border-gray-300">
-                                <div class="card-header">
-                                    <div class="py-2 d-flex align-items-center justify-content-between flex-wrap">
-                                    <p class="h6 text-gray-700">My Action List:</p>
-                                    <div class="dropdown" style="margin-left: auto;">
-                                        <button class="btn btn-info d-inline-flex align-items-center me-2" id="filterBtn" data-bs-toggle="collapse" data-bs-target="#filterContainer" aria-expanded="false" aria-controls="filterContainer">
-                                            <i class="fa fa-filter me-1"></i>
-                                            Filter Events
-                                        </button>
-                                    </div>
+                                <div class="card-header d-flex justify-content-between align-items-center flex-wrap py-2">
+                                    <h6 class="text-gray-700 mb-0">My Action List</h6>
+                                    <button class="btn btn-info d-flex align-items-center" id="filterBtn"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#filterContainer"
+                                        aria-expanded="false"
+                                        aria-controls="filterContainer">
+                                        <i class="fa fa-filter me-1"></i> Filter Events
+                                    </button>
                                 </div>
+
+                                {{-- Filter Form --}}
                                 <div class="collapse m-3" id="filterContainer">
                                     <div class="card card-body">
-                                        <form id="filterForm" wire:submit.prevent="filterEvents">
-                                            <div class="row">
-                                                <div class="col-md-4 mb-3">
-                                                    <label for="startDate" class="form-label">Start Date</label>
-                                                    <input type="date" class="form-control" id="startDate" wire:model.defer="startDate">
-                                                </div>
-                                                <div class="col-md-4 mb-3">
-                                                    <label for="endDate" class="form-label">End Date</label>
-                                                    <input type="date" class="form-control" id="endDate" wire:model.defer="endDate">
-                                                </div>
+                                        <form wire:submit.prevent="filterEvents" class="row g-3">
+                                            <div class="col-md-4">
+                                                <label for="startDate" class="form-label">Start Date</label>
+                                                <input type="date" id="startDate" class="form-control" wire:model.defer="startDate">
                                             </div>
-                                            <button type="submit" class="btn btn-primary" wire:click="filterEvents">Apply Filter</button>
-                                            <button type="button" class="btn btn-secondary" wire:click="resetFilters">Reset Filters</button>
+                                            <div class="col-md-4">
+                                                <label for="endDate" class="form-label">End Date</label>
+                                                <input type="date" id="endDate" class="form-control" wire:model.defer="endDate">
+                                            </div>
+                                            <div class="col-12 d-flex gap-2 mt-2">
+                                                <button type="submit" class="btn btn-primary">
+                                                    <i class="fa fa-check me-1"></i> Apply Filter
+                                                </button>
+                                                <button type="button" class="btn btn-secondary" wire:click="resetFilters">
+                                                    <i class="fa fa-refresh me-1"></i> Reset Filters
+                                                </button>
+                                            </div>
                                         </form>
-                                    </div>
-                                    @if($startDate || $endDate)
-                                        <div class="mb-2">
+
+                                        @if($startDate || $endDate)
+                                        <div class="mt-3">
                                             <strong>Active Filters:</strong>
-                                            <ul>
+                                            <ul class="mb-0">
                                                 @if($startDate)<li>Start Date: <span class="text-info">{{$startDate}}</span></li>@endif
                                                 @if($endDate)<li>End Date: <span class="text-info">{{$endDate}}</span></li>@endif
                                             </ul>
                                         </div>
-                                    @endif
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
+
+                                {{-- Table Section --}}
                                 <div class="card-body">
-
-                                    <div class="row d-block d-xl-flex align-items-center">
-                                        <div class="table-responsive">
-                                            <table id="my_action_list" class="table table-centered table-nowrap mb-0 rounded table-hover">
-                                                <thead class="thead-light">
+                                    <div class="table-responsive">
+                                        <table id="my_action_list" class="table table-centered table-hover align-middle">
+                                            <thead class="thead-light">
                                                 <tr>
-                                                    <th class="border-0 rounded-start">#</th>
-                                                    <th class="border-0">Event Name</th>
-                                                    <th class="border-0">Start</th>
-                                                    <th class="border-0">End</th>
-                                                    <th class="border-0">Venue & Location</th>
-                                                    <th class="border-0">Approved</th>
-                                                    <th class="border-0">Created On</th>
-                                                    <th class="border-0">Created By</th>
-                                                    <th class="border-0 rounded-end">Actions</th>
+                                                    <th>#</th>
+                                                    <th>Event Name</th>
+                                                    <th>Start</th>
+                                                    <th>End</th>
+                                                    <th>Venue & Location</th>
+                                                    <th>Approved</th>
+                                                    <th>Created On</th>
+                                                    <th>Created By</th>
+                                                    <th>Actions</th>
                                                 </tr>
-                                                </thead>
-                                                <tbody>
-                                                @if($all_my_action_list->count() > 0)
-                                                    @php $count = 0; @endphp
-                                                    @foreach($all_my_action_list as $my_action_list_item)
-                                                        <tr {{--@if($my_action_list_item->active == 0) style="background-color: #FFE5E5;" @endif--}}>
-                                                            <td class="border-0">
-                                                                <a href="#" class="d-flex align-items-center">
-                                                                    <span class="h6">{{++$count}}</span>
-                                                                </a>
-                                                            </td>
-                                                            <td class="border-0">
-                                                                <div style="max-width: 200px; white-space: normal; word-wrap: break-word;">
-                                                                    <span class="h6 fw-bolder">{{$my_action_list_item->title}}</span>
-                                                                </div>
-                                                                <div class="small text-gray-700" style="max-width: 300px; white-space: normal; word-wrap: break-word;">
-                                                                    Purpose: {{$my_action_list_item->purpose}}
-                                                                </div>
-                                                            </td>
-                                                            <td class="border-0">
-                                                                <div class="d-flex align-items-center">
-                                                                        <span class="small text-success">
-                                                                            <strong>{{date('jS M Y H:i A',strtotime($my_action_list_item->start))}}</strong>
-                                                                        </span>
-                                                                </div>
-                                                            </td>
-                                                            <td class="border-0">
-                                                                <div class="d-flex align-items-center">
-                                                                        <span class="small text-secondary">
-                                                                            <strong>{{date('jS M Y H:i A',strtotime($my_action_list_item->end))}}</strong>
-                                                                        </span>
-                                                                </div>
-                                                            </td>
-                                                            <td class="border-0">
-                                                                <a href="#" class="d-flex align-items-center">
-                                                                    <span class="small fw-bolder"><strong>{{$my_action_list_item->venue_name}}</strong></span>
-                                                                </a>
-                                                                <span class="small text-gray-700">Location: {{$my_action_list_item->venue_area_name}}</span><br/>
-                                                                <span class="small text-gray-500">Attendees/Capacity: {{$my_action_list_item->no_of_attendees.'/'.$my_action_list_item->capacity}}</span><br/>
-                                                                {{-- @php $venueUtilization = ($my_action_list_item->no_of_attendees / $my_action_list_item->capacity) * 100 @endphp
-                                                                <span class="small text-secondary">Venue Utilization: {{number_format($venueUtilization, 2).'%'}}</span> --}}
-                                                            </td>
-                                                            <td class="border-0">
-                                                                @if($my_action_list_item->active == 0)
-                                                                    @php $wasThisEventDeclined = \App\Http\Livewire\Home::checkIfEventWasDeclined($my_action_list_item->event_ulid); @endphp
-                                                                    @if($my_action_list_item->approved == 1)
-                                                                        <a href="#" class="d-flex align-items-center bg-danger text-white shadow-md rounded p-1">
-                                                                            <i class="fa fa-trash" aria-hidden="true"></i>
-                                                                            <span class="m-1"><strong>Deleted Event</strong></span>
-                                                                        </a>
-                                                                    @else
-                                                                        <a href="#" class="d-flex align-items-center @if($wasThisEventDeclined) bg-secondary @else bg-danger @endif text-white shadow-md rounded p-1">
-                                                                            @if($wasThisEventDeclined)
-                                                                                <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                                <span class="m-1"><strong>Declined</strong></span>
-                                                                            @else
-                                                                                <i class="fa fa-trash" aria-hidden="true"></i>
-                                                                                <span class="m-1"><strong>Deleted Request</strong></span>
-                                                                            @endif
-                                                                        </a>
-                                                                    @endif
-                                                                    <span class="small text-gray-500">
-                                                                        This event is no longer active
-                                                                    </span>
-                                                                @else
-                                                                    @if($my_action_list_item->approved == 1)
-                                                                        <span class="d-flex align-items-center justify-content-center text-white bg-success w-20 border-0 rounded p-1" style="font-size: 1.2rem; font-weight: bold;">
-                                                                            Yes
-                                                                        </span>
-                                                                        <span class="small text-info">
-                                                                            Available on Calendar
-                                                                        </span>
-                                                                    @else
-                                                                        <span class="d-flex align-items-center justify-content-center text-white bg-danger w-20 border-0 rounded p-1" style="font-size: 1.2rem; font-weight: bold;">
-                                                                            <strong>No</strong>
-                                                                        </span>
-                                                                        <span class="small text-secondary">
-                                                                            Not on Calendar
-                                                                        </span>
-                                                                    @endif
-                                                                @endif
-                                                            </td>
-                                                            <td class="border-0">
-                                                                <span class="small text-purple">{{date('jS M Y H:i A',strtotime($my_action_list_item->created_at))}}</span>
-                                                            </td>
-                                                            <td class="border-0">
-                                                                <a href="#" class="d-flex align-items-center">
-                                                                    <span class="h6 fw-bolder text-tertiary">{{$my_action_list_item->username}}</span>
-                                                                </a>
-                                                                <p>
-                                                                    <span class="small text-gray-600">Email: {{$my_action_list_item->email}}</span> |
-                                                                    <span class="small text-info">For: {{$my_action_list_item->dept_name}}</span>
-                                                                </p>
-                                                            </td>
-                                                            <td class="border-1 border-gray-300 shadow-lg">
-                                                                <a href="{{url('/event-approval').'/'.$my_action_list_item->event_ulid}}" class="btn btn-sm btn-warning shadow" target="_blank">
-                                                                    <i class="fa fa-eye" aria-hidden="true"></i>
-                                                                    View
-                                                                </a>
-                                                                @if($my_action_list_item->active == 1)
-                                                                    @if($my_action_list_item->approved == 0)
-                                                                        @if($my_action_list_item->managed_locally == 1)
-                                                                            @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
-                                                                                <a href="{{url('/event-approval').'/'.$my_action_list_item->event_ulid}}" class="btn btn-sm btn-tertiary shadow">
-                                                                                    <i class="fa fa-check-square" aria-hidden="true"></i>
-                                                                                    Allocate a Venue
-                                                                                </a>
-                                                                            @else
-                                                                                <p class="text-info">
-                                                                                    <span class="small">Awaiting Venue Allocation.</span>
-                                                                                </p>
-                                                                            @endif
+                                            </thead>
+
+                                            <tbody>
+                                                @forelse($all_my_action_list as $index => $item)
+                                                <tr>
+                                                    <td>{{ $index + 1 }}</td>
+                                                    <td>
+                                                        <div class="fw-bold text-truncate" style="max-width: 150px;">{{ $item->title }}</div>
+                                                        <div class="small text-gray-700 text-truncate" style="max-width: 150px;">
+                                                            Purpose: {{ $item->purpose }}
+                                                        </div>
+                                                    </td>
+                                                    <td><small class="text-success fw-bold">{{ date('jS M Y H:i A', strtotime($item->start)) }}</small></td>
+                                                    <td><small class="text-secondary fw-bold">{{ date('jS M Y H:i A', strtotime($item->end)) }}</small></td>
+                                                    <td>
+                                                        <span class="fw-bold d-block">{{ $item->venue_name }}</span>
+                                                        <small class="text-gray-700 d-block">Location: {{ $item->venue_area_name }}</small>
+                                                        <small class="text-gray-500">Attendees/Capacity: {{ $item->no_of_attendees }}/{{ $item->capacity }}</small>
+                                                    </td>
+
+                                                    {{-- Approval Status --}}
+                                                    <td>
+                                                        @if(!$item->active)
+                                                            @php $wasDeclined = \App\Http\Livewire\Home::checkIfEventWasDeclined($item->event_ulid); @endphp
+                                                            <div class="badge {{ $wasDeclined ? 'bg-secondary' : 'bg-danger' }}">
+                                                                <i class="fa {{ $wasDeclined ? 'fa-thumbs-down' : 'fa-trash' }}"></i>
+                                                                {{ $wasDeclined ? 'Declined' : 'Deleted' }}
+                                                            </div>
+                                                            <small class="text-muted d-block">Inactive</small>
+                                                        @else
+                                                            @if($item->approved)
+                                                                <div class="badge bg-success">Yes</div>
+                                                                <small class="text-info d-block">On Calendar</small>
+                                                            @else
+                                                                <div class="badge bg-danger">No</div>
+                                                                <small class="text-secondary d-block">Not on Calendar</small>
+                                                            @endif
+                                                        @endif
+                                                    </td>
+
+                                                    {{-- Created Info --}}
+                                                    <td><small class="text-purple">{{ date('jS M Y H:i A', strtotime($item->created_at)) }}</small></td>
+                                                    <td>
+                                                        <span class="fw-bold text-tertiary">{{ $item->username }}</span>
+                                                        <div class="small text-gray-600">
+                                                            Email: {{ $item->email }} |
+                                                            <span class="text-info">For: {{ $item->dept_name }}</span>
+                                                        </div>
+                                                    </td>
+
+                                                    {{-- Actions --}}
+                                                    <td>
+                                                        <div class="d-flex flex-wrap gap-1">
+                                                            <a href="{{ url('/event-approval/'.$item->event_ulid) }}" target="_blank" class="btn btn-sm btn-warning shadow">
+                                                                <i class="fa fa-eye"></i> View
+                                                            </a>
+
+                                                            @if($item->active)
+                                                                @if(!$item->approved)
+                                                                    @if($item->managed_locally)
+                                                                        @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
+                                                                            <a href="{{ url('/event-approval/'.$item->event_ulid) }}" class="btn btn-sm btn-tertiary shadow">
+                                                                                <i class="fa fa-check-square"></i> Allocate a Venue
+                                                                            </a>
                                                                         @else
-
-                                                                            @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
-                                                                                <button class="btn btn-sm btn-success shadow m-1 action-event" data-id="{{$my_action_list_item->event_ulid}}" data-type="{{ 1 }}">
-                                                                                    <i class="fa fa-thumbs-up" aria-hidden="true"></i>
-                                                                                    @if($user->hasRole('Admin'))
-                                                                                        Approve <span class="text-warning">(as Admin)</span>
-                                                                                    @elseif($user->hasRole('EventsAdmin'))
-                                                                                        Approve <span class="text-warning">(as Venue Approver)</span>
-                                                                                    @endif
-                                                                                </button>
-                                                                                <button class="btn btn-sm btn-danger shadow m-1 action-event" data-id="{{$my_action_list_item->event_ulid}}" data-type="{{ 0 }}">
-                                                                                    <i class="fa fa-thumbs-down" aria-hidden="true"></i>
-                                                                                    @if($user->hasRole('Admin'))
-                                                                                        Decline <span class="text-warning">(as Admin)</span>
-                                                                                    @elseif($user->hasRole('EventsAdmin'))
-                                                                                        Decline <span class="text-warning">(as Venue Approver)</span>
-                                                                                    @endif
-                                                                                </button>
-                                                                            @else
-                                                                                <p class="text-info">
-                                                                                    <span class="small">Awaiting Approval.</span>
-                                                                                </p>
-                                                                            @endif
-
+                                                                            <small class="text-info">Awaiting Venue Allocation</small>
                                                                         @endif
                                                                     @else
-                                                                        <p class="text-warning">
-                                                                            <span class="small">No <strong>Approve</strong> or <strong>Decline</strong> Actions.</span>
-                                                                        </p>
-                                                                    @endif
-
-                                                                    @php
-                                                                        $startDate = \Illuminate\Support\Carbon::parse($my_action_list_item->start);
-                                                                    @endphp
-                                                                    @if ($startDate->gt(now()))
-                                                                        <div>
-                                                                            <button class="btn btn-sm btn-secondary shadow action-event" data-id="{{ $my_action_list_item->event_ulid}}" data-type="{{ 2 }}">
-                                                                                <i class="fa fa-trash" aria-hidden="true"></i>
-                                                                                @if($user->hasRole('Admin'))
-                                                                                    Delete <span class="text-warning">(as Admin)</span>
-                                                                                @elseif($user->hasRole('EventsAdmin'))
-                                                                                    Delete <span class="text-warning">(as Venue Approver)</span>
-                                                                                @else
-                                                                                    Delete <span class="text-warning">(as Event Creator)</span>
-                                                                                @endif
+                                                                        @if($user->hasRole('Admin') || $user->hasRole('EventsAdmin'))
+                                                                            <button class="btn btn-sm btn-success shadow action-event"
+                                                                                data-id="{{ $item->event_ulid }}" data-type="1">
+                                                                                <i class="fa fa-thumbs-up"></i> Approve (as {{ $user->hasRole('Admin') ? 'Admin' : 'EventsAdmin' }})
                                                                             </button>
-                                                                        </div>
-                                                                    @else
-                                                                        <p class="text-danger">
-                                                                            <span class="small">Can't delete past or current events.</span>
-                                                                        </p>
+                                                                            <button class="btn btn-sm btn-danger shadow action-event"
+                                                                                data-id="{{ $item->event_ulid }}" data-type="0">
+                                                                                <i class="fa fa-thumbs-down"></i> Decline (as {{ $user->hasRole('Admin') ? 'Admin' : 'EventsAdmin' }})
+                                                                            </button>
+                                                                        @else
+                                                                            <small class="text-info">Awaiting Approval</small>
+                                                                        @endif
                                                                     @endif
-                                                                @else
-                                                                    <p class="text-danger">
-                                                                        <span class="small">This event is no longer active.</span>
-                                                                    </p>
                                                                 @endif
-                                                            </td>
-                                                        </tr>
-                                                    @endforeach
-                                                @endif
-                                                </tbody>
-                                            </table>
-                                        </div>
+
+                                                                @php $eventStart = \Illuminate\Support\Carbon::parse($item->start); @endphp
+                                                                @if ($eventStart->isFuture())
+                                                                    <button class="btn btn-sm btn-secondary shadow action-event"
+                                                                        data-id="{{ $item->event_ulid }}" data-type="2">
+                                                                        <i class="fa fa-trash"></i> Delete (as {{ $user->hasRole('Admin') ? 'Admin' : 'EventsAdmin' }})
+                                                                    </button>
+                                                                @else
+                                                                    <small class="text-danger">Can't delete past/current events</small>
+                                                                @endif
+                                                            @else
+                                                                <small class="text-danger">Inactive Event</small>
+                                                            @endif
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                @empty
+                                                <tr>
+                                                    <td colspan="9" class="text-center text-muted py-3">No events found.</td>
+                                                </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>
@@ -654,27 +580,6 @@
             </div>
         </div>
     </div>
-
-    <script src="/assets/plugins/flatpickr/js/flatpickr.js"></script>
-    <script src="/assets/plugins/full-calendar/js/jquery.min.js"></script>
-    <script src="/assets/plugins/full-calendar/js/moment.min.js"></script>
-    <script src="/assets/plugins/full-calendar/js/toastr.min.js"></script>
-    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
-    <!-- DataTables  & Plugins -->
-    <script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
-    <script src="/assets/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
-    <script src="/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
-    <script src="/assets/plugins/datatables-responsive/js/responsive.bootstrap4.js"></script>
-    <script src="/assets/plugins/datatables-buttons/js/dataTables.buttons.js"></script>
-    <script src="/assets/plugins/datatables-buttons/js/buttons.bootstrap4.js"></script>
-    <script src="/assets/plugins/jszip/jszip.min.js"></script>
-    <script src="/assets/plugins/pdfmake/pdfmake.js"></script>
-    <script src="/assets/plugins/pdfmake/vfs_fonts.js"></script>
-    <script src="/assets/plugins/datatables-buttons/js/buttons.html5.js"></script>
-    <script src="/assets/plugins/datatables-buttons/js/buttons.print.js"></script>
-    <script src="/assets/plugins/datatables-buttons/js/buttons.colVis.js"></script>
-    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
-
     <script>
         document.addEventListener('livewire:load', function () {
             // selected_venue -----------------------------------
