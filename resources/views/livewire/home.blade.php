@@ -1,5 +1,12 @@
 <main>
     <title>{{env('APP_NAME')}} - Dashboard</title>
+    <link rel="stylesheet" href="/assets/plugins/flatpickr/css/flatpickr.min.css">
+    {{-- <link rel="stylesheet" href="/assets/plugins/customselect/css/jquery-customselect.css">
+    <link rel="stylesheet" href="/assets/plugins/full-calendar/css/toastr.min.css"> --}}
+    <!-- DataTables -->
+    {{-- <link type="text/css" href="/assets/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link type="text/css" href="/assets/plugins/datatables-responsive/css/responsive.bootstrap4.min.css" rel="stylesheet">
+    <link type="text/css" href="/assets/plugins/datatables-buttons/css/buttons.bootstrap4.min.css" rel="stylesheet"> --}}
 
     <div class="font-sans container">
         <div class="row mb-4">
@@ -580,6 +587,25 @@
             </div>
         </div>
     </div>
+    <script src="/assets/plugins/flatpickr/js/flatpickr.js"></script>
+    {{-- <script src="/assets/plugins/full-calendar/js/jquery.min.js"></script>
+    <script src="/assets/plugins/full-calendar/js/moment.min.js"></script>
+    <script src="/assets/plugins/full-calendar/js/toastr.min.js"></script>
+    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script>
+    <!-- DataTables  & Plugins -->
+    <script src="/assets/plugins/datatables/jquery.dataTables.min.js"></script>
+    <script src="/assets/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="/assets/plugins/datatables-responsive/js/dataTables.responsive.js"></script>
+    <script src="/assets/plugins/datatables-responsive/js/responsive.bootstrap4.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/dataTables.buttons.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.bootstrap4.js"></script>
+    <script src="/assets/plugins/jszip/jszip.min.js"></script>
+    <script src="/assets/plugins/pdfmake/pdfmake.js"></script>
+    <script src="/assets/plugins/pdfmake/vfs_fonts.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.html5.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.print.js"></script>
+    <script src="/assets/plugins/datatables-buttons/js/buttons.colVis.js"></script>
+    <script src="/assets/plugins/customselect/js/jquery-customselect.js"></script> --}}
     <script>
         document.addEventListener('livewire:load', function () {
             // selected_venue -----------------------------------
